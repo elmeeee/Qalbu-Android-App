@@ -13,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -92,14 +91,14 @@ fun HajjUmrahScreen(
             subtitle = stringResource(R.string.hajj_top_bar_subtitle),
             onBack = onBack,
             bottomContent = {
-                ScrollableTabRow(
+                PrimaryScrollableTabRow(
                     selectedTabIndex = activeTab,
                     containerColor = SaatColors.HomeBg,
                     contentColor = SaatColors.HomeDarkGreen,
                     edgePadding = 16.dp,
-                    indicator = { tabPositions ->
+                    indicator = {
                         TabRowDefaults.SecondaryIndicator(
-                            modifier = Modifier.tabIndicatorOffset(tabPositions[activeTab]),
+                            modifier = Modifier.tabIndicatorOffset(activeTab, matchContentSize = false),
                             color = SaatColors.HomeDarkGreen,
                             height = 3.dp
                         )

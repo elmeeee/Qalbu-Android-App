@@ -30,7 +30,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
-import androidx.compose.ui.platform.LocalClipboardManager
+import android.content.ClipData
+import androidx.compose.ui.platform.ClipEntry
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -41,7 +43,6 @@ import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -80,7 +81,7 @@ fun EncyclopediaDetailScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val clipboardManager = LocalClipboardManager.current
+    val clipboard = LocalClipboard.current
     val coroutineScope = rememberCoroutineScope()
 
     val topic = state.topic
@@ -263,7 +264,9 @@ fun EncyclopediaDetailScreen(
                                     contentTopInset = headerContentInset,
                                     onOpenVerse = onOpenVerse,
                                     onCopyVerse = { text ->
-                                        clipboardManager.setText(AnnotatedString(text))
+                                        coroutineScope.launch {
+                                            clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(null, text)))
+                                        }
                                         Toast.makeText(
                                             context,
                                             context.getString(R.string.encyclopedia_copied_toast),

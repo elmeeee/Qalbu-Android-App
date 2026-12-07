@@ -46,7 +46,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
+import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -177,20 +177,18 @@ fun SunnahPrayerScreen(
                 },
                 onBack = onBack,
                 bottomContent = {
-                    TabRow(
+                    PrimaryTabRow(
                         selectedTabIndex = activeTab,
                         containerColor = SaatColors.HomeBg,
                         contentColor = SaatColors.HomeDarkGreen,
-                        indicator = { tabPositions ->
-                            if (activeTab < tabPositions.size) {
-                                Surface(
-                                    modifier = Modifier
-                                        .tabIndicatorOffset(tabPositions[activeTab])
-                                        .height(3.dp),
-                                    color = SaatColors.HomeDarkGreen,
-                                    shape = RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp)
-                                ) {}
-                            }
+                        indicator = {
+                            Surface(
+                                modifier = Modifier
+                                    .tabIndicatorOffset(activeTab, matchContentSize = false)
+                                    .height(3.dp),
+                                color = SaatColors.HomeDarkGreen,
+                                shape = RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp)
+                            ) {}
                         },
                         divider = {
                             HorizontalDivider(color = Color(0xFFE8E2D2))

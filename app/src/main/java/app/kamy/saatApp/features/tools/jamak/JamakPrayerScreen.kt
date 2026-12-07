@@ -41,10 +41,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.PrimaryScrollableTabRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -121,21 +120,19 @@ fun JamakPrayerScreen(
             subtitle = stringResource(R.string.jamak_prayer_subtitle),
             onBack = onBack,
             bottomContent = {
-                ScrollableTabRow(
+                PrimaryScrollableTabRow(
                     selectedTabIndex = selectedTab,
                     containerColor = SaatColors.HomeBg,
                     contentColor = SaatColors.HomeDarkGreen,
                     edgePadding = 16.dp,
-                    indicator = { tabPositions ->
-                        if (selectedTab in tabPositions.indices) {
-                            Box(
-                                Modifier
-                                    .tabIndicatorOffset(tabPositions[selectedTab])
-                                    .height(3.dp)
-                                    .padding(horizontal = 16.dp)
-                                    .background(SaatColors.GoldDeep, RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
-                            )
-                        }
+                    indicator = {
+                        Box(
+                            Modifier
+                                .tabIndicatorOffset(selectedTab, matchContentSize = false)
+                                .height(3.dp)
+                                .padding(horizontal = 16.dp)
+                                .background(SaatColors.GoldDeep, RoundedCornerShape(topStart = 3.dp, topEnd = 3.dp))
+                        )
                     },
                     divider = {
                         HorizontalDivider(color = Color(0xFFE8E2D2))

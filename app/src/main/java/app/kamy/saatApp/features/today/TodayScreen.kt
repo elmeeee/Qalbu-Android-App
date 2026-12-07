@@ -148,10 +148,10 @@ fun TodayScreen(
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
     )
-    var locationPrompted by rememberSaveable(key = "location_prompt_v2") { mutableStateOf(false) }
-    var notificationsPrompted by rememberSaveable(key = "notifications_prompt_v2") { mutableStateOf(false) }
-    var exactAlarmPrompted by rememberSaveable(key = "exact_alarm_prompt_v2") { mutableStateOf(false) }
-    var batteryOptPrompted by rememberSaveable(key = "battery_opt_prompt_v1") { mutableStateOf(false) }
+    var locationPrompted by rememberSaveable { mutableStateOf(false) }
+    var notificationsPrompted by rememberSaveable { mutableStateOf(false) }
+    var exactAlarmPrompted by rememberSaveable { mutableStateOf(false) }
+    var batteryOptPrompted by rememberSaveable { mutableStateOf(false) }
 
     val notificationsDisabledMsg = stringResource(R.string.notifications_disabled_snackbar)
     val settingsLabel = stringResource(R.string.action_settings)
