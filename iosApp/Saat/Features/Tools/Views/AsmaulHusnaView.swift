@@ -16,36 +16,75 @@ struct AsmaulHusnaItem: Identifiable, Codable, Equatable {
     let meaningEn: String
     let meaningId: String
     let meaningMs: String
+    let meaningDe: String?
+    let meaningTr: String?
+    let meaningFr: String?
+    let meaningJa: String?
+    let meaningKo: String?
+    let meaningPt: String?
     let dalilEn: String?
     let dalilId: String?
     let dalilMs: String?
+    let dalilDe: String?
+    let dalilTr: String?
+    let dalilFr: String?
+    let dalilJa: String?
+    let dalilKo: String?
+    let dalilPt: String?
     let dalilReference: String?
     let fadhilahEn: String?
     let fadhilahId: String?
     let fadhilahMs: String?
+    let fadhilahDe: String?
+    let fadhilahTr: String?
+    let fadhilahFr: String?
+    let fadhilahJa: String?
+    let fadhilahKo: String?
+    let fadhilahPt: String?
     let recommendedCount: Int?
 
     func meaning(for lang: AppLanguage) -> String {
+        let enFallback = meaningEn.isEmpty ? meaningId : meaningEn
         switch lang {
         case .indonesian: return meaningId
         case .malay: return meaningMs.isEmpty ? meaningId : meaningMs
-        default: return meaningEn.isEmpty ? meaningId : meaningEn
+        case .german: return (meaningDe?.isEmpty == false ? meaningDe : nil) ?? enFallback
+        case .turkish: return (meaningTr?.isEmpty == false ? meaningTr : nil) ?? enFallback
+        case .french: return (meaningFr?.isEmpty == false ? meaningFr : nil) ?? enFallback
+        case .japanese: return (meaningJa?.isEmpty == false ? meaningJa : nil) ?? enFallback
+        case .korean: return (meaningKo?.isEmpty == false ? meaningKo : nil) ?? enFallback
+        case .portuguese: return (meaningPt?.isEmpty == false ? meaningPt : nil) ?? enFallback
+        default: return enFallback
         }
     }
 
     func dalil(for lang: AppLanguage) -> String? {
+        let enFallback = dalilEn ?? dalilId
         switch lang {
         case .indonesian: return dalilId
         case .malay: return dalilMs ?? dalilId
-        default: return dalilEn ?? dalilId
+        case .german: return dalilDe ?? enFallback
+        case .turkish: return dalilTr ?? enFallback
+        case .french: return dalilFr ?? enFallback
+        case .japanese: return dalilJa ?? enFallback
+        case .korean: return dalilKo ?? enFallback
+        case .portuguese: return dalilPt ?? enFallback
+        default: return enFallback
         }
     }
 
     func fadhilah(for lang: AppLanguage) -> String? {
+        let enFallback = fadhilahEn ?? fadhilahId
         switch lang {
         case .indonesian: return fadhilahId
         case .malay: return fadhilahMs ?? fadhilahId
-        default: return fadhilahEn ?? fadhilahId
+        case .german: return fadhilahDe ?? enFallback
+        case .turkish: return fadhilahTr ?? enFallback
+        case .french: return fadhilahFr ?? enFallback
+        case .japanese: return fadhilahJa ?? enFallback
+        case .korean: return fadhilahKo ?? enFallback
+        case .portuguese: return fadhilahPt ?? enFallback
+        default: return enFallback
         }
     }
 }

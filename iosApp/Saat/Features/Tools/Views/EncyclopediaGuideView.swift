@@ -6,40 +6,92 @@ struct EncyclopediaTopic: Codable, Identifiable {
     let title: String
     let titleEn: String?
     let titleMs: String?
+    let titleDe: String?
+    let titleTr: String?
+    let titleFr: String?
+    let titleJa: String?
+    let titleKo: String?
+    let titlePt: String?
+    let titleAr: String?
     let subtitle: String?
     let subtitleEn: String?
     let subtitleMs: String?
+    let subtitleDe: String?
+    let subtitleTr: String?
+    let subtitleFr: String?
+    let subtitleJa: String?
+    let subtitleKo: String?
+    let subtitlePt: String?
     let icon: String?
     let readTimeMinutes: Int?
     let summary: String?
     let summaryEn: String?
     let summaryMs: String?
+    let summaryDe: String?
+    let summaryTr: String?
+    let summaryFr: String?
+    let summaryJa: String?
+    let summaryKo: String?
+    let summaryPt: String?
+    let shortDescription: String?
+    let shortDescriptionEn: String?
+    let shortDescriptionMs: String?
+    let shortDescriptionDe: String?
+    let shortDescriptionTr: String?
+    let shortDescriptionFr: String?
+    let shortDescriptionJa: String?
+    let shortDescriptionKo: String?
+    let shortDescriptionPt: String?
     let content: String?
     let contentEn: String?
     let contentMs: String?
+    let contentDe: String?
+    let contentTr: String?
+    let contentFr: String?
+    let contentJa: String?
+    let contentKo: String?
+    let contentPt: String?
     let quranReferences: [EncyclopediaQuranRef]?
 
     func localizedTitle(lang: String) -> String {
         switch lang {
         case "en": return titleEn ?? title
         case "ms": return titleMs ?? title
+        case "de": return titleDe ?? titleEn ?? title
+        case "tr": return titleTr ?? titleEn ?? title
+        case "fr": return titleFr ?? titleEn ?? title
+        case "ja": return titleJa ?? titleEn ?? title
+        case "ko": return titleKo ?? titleEn ?? title
+        case "pt": return titlePt ?? titleEn ?? title
         default: return title
         }
     }
 
     func localizedSubtitle(lang: String) -> String {
         switch lang {
-        case "en": return subtitleEn ?? subtitle ?? ""
-        case "ms": return subtitleMs ?? subtitle ?? ""
-        default: return subtitle ?? ""
+        case "en": return subtitleEn ?? subtitle ?? titleAr ?? ""
+        case "ms": return subtitleMs ?? subtitle ?? titleAr ?? ""
+        case "de": return subtitleDe ?? subtitleEn ?? subtitle ?? titleAr ?? ""
+        case "tr": return subtitleTr ?? subtitleEn ?? subtitle ?? titleAr ?? ""
+        case "fr": return subtitleFr ?? subtitleEn ?? subtitle ?? titleAr ?? ""
+        case "ja": return subtitleJa ?? subtitleEn ?? subtitle ?? titleAr ?? ""
+        case "ko": return subtitleKo ?? subtitleEn ?? subtitle ?? titleAr ?? ""
+        case "pt": return subtitlePt ?? subtitleEn ?? subtitle ?? titleAr ?? ""
+        default: return subtitle ?? titleAr ?? ""
         }
     }
 
     func localizedSummary(lang: String) -> String {
         switch lang {
-        case "en": return summaryEn ?? summary ?? ""
-        case "ms": return summaryMs ?? summary ?? ""
-        default: return summary ?? ""
+        case "en": return summaryEn ?? shortDescriptionEn ?? summary ?? shortDescription ?? ""
+        case "ms": return summaryMs ?? shortDescriptionMs ?? summary ?? shortDescription ?? ""
+        case "de": return summaryDe ?? shortDescriptionDe ?? summaryEn ?? shortDescriptionEn ?? summary ?? shortDescription ?? ""
+        case "tr": return summaryTr ?? shortDescriptionTr ?? summaryEn ?? shortDescriptionEn ?? summary ?? shortDescription ?? ""
+        case "fr": return summaryFr ?? shortDescriptionFr ?? summaryEn ?? shortDescriptionEn ?? summary ?? shortDescription ?? ""
+        case "ja": return summaryJa ?? shortDescriptionJa ?? summaryEn ?? shortDescriptionEn ?? summary ?? shortDescription ?? ""
+        case "ko": return summaryKo ?? shortDescriptionKo ?? summaryEn ?? shortDescriptionEn ?? summary ?? shortDescription ?? ""
+        case "pt": return summaryPt ?? shortDescriptionPt ?? summaryEn ?? shortDescriptionEn ?? summary ?? shortDescription ?? ""
+        default: return summary ?? shortDescription ?? ""
         }
     }
 
@@ -47,6 +99,12 @@ struct EncyclopediaTopic: Codable, Identifiable {
         switch lang {
         case "en": return contentEn ?? content ?? ""
         case "ms": return contentMs ?? content ?? ""
+        case "de": return contentDe ?? contentEn ?? content ?? ""
+        case "tr": return contentTr ?? contentEn ?? content ?? ""
+        case "fr": return contentFr ?? contentEn ?? content ?? ""
+        case "ja": return contentJa ?? contentEn ?? content ?? ""
+        case "ko": return contentKo ?? contentEn ?? content ?? ""
+        case "pt": return contentPt ?? contentEn ?? content ?? ""
         default: return content ?? ""
         }
     }
@@ -88,11 +146,23 @@ struct GlossaryTerm: Codable, Identifiable {
     let definition: String
     let definitionEn: String?
     let definitionMs: String?
+    let definitionDe: String?
+    let definitionTr: String?
+    let definitionFr: String?
+    let definitionJa: String?
+    let definitionKo: String?
+    let definitionPt: String?
 
     func localizedDefinition(lang: String) -> String {
         switch lang {
         case "en": return definitionEn ?? definition
         case "ms": return definitionMs ?? definition
+        case "de": return definitionDe ?? definitionEn ?? definition
+        case "tr": return definitionTr ?? definitionEn ?? definition
+        case "fr": return definitionFr ?? definitionEn ?? definition
+        case "ja": return definitionJa ?? definitionEn ?? definition
+        case "ko": return definitionKo ?? definitionEn ?? definition
+        case "pt": return definitionPt ?? definitionEn ?? definition
         default: return definition
         }
     }
