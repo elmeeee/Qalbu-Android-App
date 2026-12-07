@@ -1,6 +1,7 @@
 package app.kamy.saatApp.infrastructure.local
 
 import android.content.Context
+import app.kamy.saatApp.core.locale.localizedMap
 import app.kamy.saatApp.domain.model.EncyclopediaTopic
 import app.kamy.saatApp.domain.model.GlossaryTerm
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -50,12 +51,15 @@ class LocalEncyclopediaDataSource @Inject constructor(
                                 verseTextLatinEn = refObj.optString("verseTextLatinEn"),
                                 verseTextTranslation = refObj.optString("verseTextTranslation"),
                                 verseTextTranslationEn = refObj.optString("verseTextTranslationEn"),
-                                verseTextTranslationMs = refObj.optString("verseTextTranslationMs")
+                                verseTextTranslationMs = refObj.optString("verseTextTranslationMs"),
+                                surahNameByLang = refObj.localizedMap("surahName"),
+                                verseTranslationByLang = refObj.localizedMap("verseTextTranslation")
                             )
                         )
                     }
                 }
 
+                val summaryByLang = obj.localizedMap("summary").ifEmpty { obj.localizedMap("shortDescription") }
                 list.add(
                     EncyclopediaTopic(
                         id = obj.optString("id"),
@@ -74,7 +78,11 @@ class LocalEncyclopediaDataSource @Inject constructor(
                         content = obj.optString("content"),
                         contentEn = obj.optString("contentEn"),
                         contentMs = obj.optString("contentMs"),
-                        quranReferences = qRefList
+                        quranReferences = qRefList,
+                        titleByLang = obj.localizedMap("title"),
+                        subtitleByLang = obj.localizedMap("subtitle"),
+                        summaryByLang = summaryByLang,
+                        contentByLang = obj.localizedMap("content")
                     )
                 )
             }
@@ -103,7 +111,8 @@ class LocalEncyclopediaDataSource @Inject constructor(
                         termAr = obj.optString("termAr"),
                         definition = obj.optString("definition"),
                         definitionEn = obj.optString("definitionEn"),
-                        definitionMs = obj.optString("definitionMs")
+                        definitionMs = obj.optString("definitionMs"),
+                        definitionByLang = obj.localizedMap("definition")
                     )
                 )
             }

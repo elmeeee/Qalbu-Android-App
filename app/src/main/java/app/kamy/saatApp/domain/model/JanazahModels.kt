@@ -1,6 +1,7 @@
 package app.kamy.saatApp.domain.model
 
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.resolveLocalized
 
 data class JanazahTakbirStep(
     val takbirNumber: Int,
@@ -17,31 +18,25 @@ data class JanazahTakbirStep(
     val translationEn: String,
     val importantNotesId: String? = null,
     val importantNotesMs: String? = null,
-    val importantNotesEn: String? = null
+    val importantNotesEn: String? = null,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val descByLang: Map<String, String> = emptyMap(),
+    val translationByLang: Map<String, String> = emptyMap(),
+    val importantNotesByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> descMs
-        AppLanguage.INDONESIAN -> descId
-        else -> descEn
-    }
+    fun desc(lang: AppLanguage): String = resolveLocalized(lang, descByLang, descId, descMs, descEn)
 
-    fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> translationMs
-        AppLanguage.INDONESIAN -> translationId
-        else -> translationEn
-    }
+    fun translation(lang: AppLanguage): String = resolveLocalized(lang, translationByLang, translationId, translationMs, translationEn)
 
-    fun importantNotes(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> importantNotesMs
-        AppLanguage.INDONESIAN -> importantNotesId
-        else -> importantNotesEn
-    }
+    fun importantNotes(lang: AppLanguage): String? =
+        importantNotesByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> importantNotesMs
+                AppLanguage.INDONESIAN -> importantNotesId
+                else -> importantNotesEn
+            }
 }
 
 data class JanazahNiatItem(
@@ -57,25 +52,16 @@ data class JanazahNiatItem(
     val latin: String,
     val translationId: String,
     val translationMs: String,
-    val translationEn: String
+    val translationEn: String,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val subtitleByLang: Map<String, String> = emptyMap(),
+    val translationByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun subtitle(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> subtitleMs
-        AppLanguage.INDONESIAN -> subtitleId
-        else -> subtitleEn
-    }
+    fun subtitle(lang: AppLanguage): String = resolveLocalized(lang, subtitleByLang, subtitleId, subtitleMs, subtitleEn)
 
-    fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> translationMs
-        AppLanguage.INDONESIAN -> translationId
-        else -> translationEn
-    }
+    fun translation(lang: AppLanguage): String = resolveLocalized(lang, translationByLang, translationId, translationMs, translationEn)
 }
 
 data class JanazahPositionGuide(
@@ -88,25 +74,16 @@ data class JanazahPositionGuide(
     val descriptionId: String,
     val descriptionMs: String,
     val descriptionEn: String,
-    val hadithRef: String
+    val hadithRef: String,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val imamPositionByLang: Map<String, String> = emptyMap(),
+    val descriptionByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun imamPosition(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> imamPositionMs
-        AppLanguage.INDONESIAN -> imamPositionId
-        else -> imamPositionEn
-    }
+    fun imamPosition(lang: AppLanguage): String = resolveLocalized(lang, imamPositionByLang, imamPositionId, imamPositionMs, imamPositionEn)
 
-    fun description(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> descriptionMs
-        AppLanguage.INDONESIAN -> descriptionId
-        else -> descriptionEn
-    }
+    fun description(lang: AppLanguage): String = resolveLocalized(lang, descriptionByLang, descriptionId, descriptionMs, descriptionEn)
 }
 
 data class JanazahDuaItem(
@@ -117,19 +94,13 @@ data class JanazahDuaItem(
     val latin: String,
     val translationId: String,
     val translationMs: String,
-    val translationEn: String
+    val translationEn: String,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val translationByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> translationMs
-        AppLanguage.INDONESIAN -> translationId
-        else -> translationEn
-    }
+    fun translation(lang: AppLanguage): String = resolveLocalized(lang, translationByLang, translationId, translationMs, translationEn)
 }
 
 data class JanazahGuide(
@@ -148,29 +119,29 @@ data class JanazahGuide(
     val takbirSteps: List<JanazahTakbirStep>,
     val niatList: List<JanazahNiatItem>,
     val positionGuides: List<JanazahPositionGuide>,
-    val afterDuas: List<JanazahDuaItem>
+    val afterDuas: List<JanazahDuaItem>,
+    val principleDescByLang: Map<String, String> = emptyMap(),
+    val rewardHadithByLang: Map<String, String> = emptyMap(),
+    val pillarsByLang: Map<String, List<String>> = emptyMap(),
+    val conditionsByLang: Map<String, List<String>> = emptyMap()
 ) {
-    fun principleDesc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> principleDescMs
-        AppLanguage.INDONESIAN -> principleDescId
-        else -> principleDescEn
-    }
+    fun principleDesc(lang: AppLanguage): String = resolveLocalized(lang, principleDescByLang, principleDescId, principleDescMs, principleDescEn)
 
-    fun rewardHadith(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> rewardHadithMs
-        AppLanguage.INDONESIAN -> rewardHadithId
-        else -> rewardHadithEn
-    }
+    fun rewardHadith(lang: AppLanguage): String = resolveLocalized(lang, rewardHadithByLang, rewardHadithId, rewardHadithMs, rewardHadithEn)
 
-    fun pillars(lang: AppLanguage): List<String> = when (lang) {
-        AppLanguage.MALAY -> pillarsMs
-        AppLanguage.INDONESIAN -> pillarsId
-        else -> pillarsEn
-    }
+    fun pillars(lang: AppLanguage): List<String> =
+        pillarsByLang[lang.tag]?.takeIf { it.isNotEmpty() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> pillarsMs
+                AppLanguage.INDONESIAN -> pillarsId
+                else -> pillarsEn
+            }
 
-    fun conditions(lang: AppLanguage): List<String> = when (lang) {
-        AppLanguage.MALAY -> conditionsMs
-        AppLanguage.INDONESIAN -> conditionsId
-        else -> conditionsEn
-    }
+    fun conditions(lang: AppLanguage): List<String> =
+        conditionsByLang[lang.tag]?.takeIf { it.isNotEmpty() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> conditionsMs
+                AppLanguage.INDONESIAN -> conditionsId
+                else -> conditionsEn
+            }
 }

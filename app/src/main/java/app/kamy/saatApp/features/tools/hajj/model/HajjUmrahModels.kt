@@ -2,20 +2,17 @@ package app.kamy.saatApp.features.tools.hajj.model
 
 import androidx.compose.runtime.Immutable
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.resolveLocalized
 
 @Immutable
 data class LocalizedText(
     val id: String,
     val en: String,
-    val ms: String
+    val ms: String,
+    val byLang: Map<String, String> = emptyMap()
 ) {
-    fun get(language: AppLanguage): String {
-        return when (language) {
-            AppLanguage.ENGLISH -> en
-            AppLanguage.MALAY -> ms
-            else -> id
-        }
-    }
+    fun get(language: AppLanguage): String =
+        resolveLocalized(language, byLang, id, ms, en)
 }
 
 enum class ManasikType {

@@ -1,6 +1,7 @@
 package app.kamy.saatApp.core.config
 
 import android.content.Context
+import app.kamy.saatApp.core.locale.localizedMap
 import app.kamy.saatApp.domain.model.JamakDalilItem
 import app.kamy.saatApp.domain.model.JamakGuideData
 import app.kamy.saatApp.domain.model.JamakNiatItem
@@ -43,7 +44,9 @@ object LocalJamakCatalog {
                     titleEn = t.optString("titleEn"),
                     subtitleId = t.optString("subtitleId"),
                     subtitleMs = t.optString("subtitleMs"),
-                    subtitleEn = t.optString("subtitleEn")
+                    subtitleEn = t.optString("subtitleEn"),
+                    titleByLang = t.localizedMap("title"),
+                    subtitleByLang = t.localizedMap("subtitle")
                 )
             )
         }
@@ -69,7 +72,11 @@ object LocalJamakCatalog {
                     referenceEn = d.optString("referenceEn"),
                     explanationId = d.optString("explanationId"),
                     explanationMs = d.optString("explanationMs"),
-                    explanationEn = d.optString("explanationEn")
+                    explanationEn = d.optString("explanationEn"),
+                    titleByLang = d.localizedMap("title"),
+                    translationByLang = d.localizedMap("translation"),
+                    referenceByLang = d.localizedMap("reference"),
+                    explanationByLang = d.localizedMap("explanation")
                 )
             )
         }
@@ -93,7 +100,11 @@ object LocalJamakCatalog {
                     detailEn = r.optString("detailEn"),
                     dalilRefId = r.optString("dalilRefId").takeIf { it.isNotBlank() },
                     dalilRefMs = r.optString("dalilRefMs").takeIf { it.isNotBlank() },
-                    dalilRefEn = r.optString("dalilRefEn").takeIf { it.isNotBlank() }
+                    dalilRefEn = r.optString("dalilRefEn").takeIf { it.isNotBlank() },
+                    titleByLang = r.localizedMap("title"),
+                    descByLang = r.localizedMap("desc"),
+                    detailByLang = r.localizedMap("detail"),
+                    dalilRefByLang = r.localizedMap("dalilRef")
                 )
             )
         }
@@ -117,7 +128,10 @@ object LocalJamakCatalog {
                     noteId = n.optString("noteId").takeIf { it.isNotBlank() },
                     noteMs = n.optString("noteMs").takeIf { it.isNotBlank() },
                     noteEn = n.optString("noteEn").takeIf { it.isNotBlank() },
-                    hadithRef = n.optString("hadithRef").takeIf { it.isNotBlank() }
+                    hadithRef = n.optString("hadithRef").takeIf { it.isNotBlank() },
+                    titleByLang = n.localizedMap("title"),
+                    translationByLang = n.localizedMap("translation"),
+                    noteByLang = n.localizedMap("note")
                 )
             )
         }
@@ -146,7 +160,11 @@ object LocalJamakCatalog {
                         translationEn = s.optString("translationEn").takeIf { it.isNotBlank() },
                         tipId = s.optString("tipId").takeIf { it.isNotBlank() },
                         tipMs = s.optString("tipMs").takeIf { it.isNotBlank() },
-                        tipEn = s.optString("tipEn").takeIf { it.isNotBlank() }
+                        tipEn = s.optString("tipEn").takeIf { it.isNotBlank() },
+                        titleByLang = s.localizedMap("title"),
+                        descByLang = s.localizedMap("desc"),
+                        translationByLang = s.localizedMap("translation"),
+                        tipByLang = s.localizedMap("tip")
                     )
                 )
             }

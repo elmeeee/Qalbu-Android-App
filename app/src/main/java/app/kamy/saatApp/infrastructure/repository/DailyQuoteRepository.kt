@@ -2,6 +2,7 @@ package app.kamy.saatApp.infrastructure.repository
 
 import android.content.Context
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.nestedLangMap
 import dagger.hilt.android.qualifiers.ApplicationContext
 import org.json.JSONArray
 import java.util.Calendar
@@ -71,19 +72,9 @@ class DailyQuoteRepository @Inject constructor(
                 val theme = obj.optString("theme", "GENERAL")
                 val mascot = obj.optString("mascot", "mascot_prayer")
 
-                val refObj = obj.optJSONObject("reference")
-                val refMap = mapOf(
-                    "id" to (refObj?.optString("id") ?: "Qur'an"),
-                    "ms" to (refObj?.optString("ms") ?: "Al-Quran"),
-                    "en" to (refObj?.optString("en") ?: "Qur'an")
-                )
-
-                val qtObj = obj.optJSONObject("quote")
-                val qtMap = mapOf(
-                    "id" to (qtObj?.optString("id") ?: ""),
-                    "ms" to (qtObj?.optString("ms") ?: ""),
-                    "en" to (qtObj?.optString("en") ?: "")
-                )
+                val refMap = obj.optJSONObject("reference").nestedLangMap()
+                    .ifEmpty { mapOf("en" to "Qur'an", "id" to "Qur'an", "ms" to "Al-Quran") }
+                val qtMap = obj.optJSONObject("quote").nestedLangMap()
 
                 list.add(DailyQuoteItemRaw(id, dayOfYear, category, theme, refMap, qtMap, mascot))
             }
@@ -153,14 +144,10 @@ class DailyQuoteRepository @Inject constructor(
                 mascot = "mascot_prayer"
             )
 
-        val langKey = when (language) {
-            AppLanguage.MALAY -> "ms"
-            AppLanguage.ENGLISH -> "en"
-            else -> "id"
-        }
+        val langKey = language.tag
 
-        val quoteText = raw.quoteMap[langKey] ?: raw.quoteMap["id"] ?: raw.quoteMap["en"].orEmpty()
-        val refLabel = raw.referenceMap[langKey] ?: raw.referenceMap["id"] ?: raw.referenceMap["en"].orEmpty()
+        val quoteText = raw.quoteMap[langKey] ?: raw.quoteMap["en"] ?: raw.quoteMap["id"].orEmpty()
+        val refLabel = raw.referenceMap[langKey] ?: raw.referenceMap["en"] ?: raw.referenceMap["id"].orEmpty()
 
         return DailyQuoteItem(
             id = raw.id,

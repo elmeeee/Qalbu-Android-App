@@ -3,6 +3,7 @@ package app.kamy.saatApp.domain.model
 import androidx.annotation.StringRes
 import app.kamy.saatApp.R
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.resolveLocalized
 
 enum class EncyclopediaCategory(
     val id: String,
@@ -32,24 +33,20 @@ data class QuranReference(
     val verseTextLatinEn: String = "",
     val verseTextTranslation: String = "",
     val verseTextTranslationEn: String = "",
-    val verseTextTranslationMs: String = ""
+    val verseTextTranslationMs: String = "",
+    val surahNameByLang: Map<String, String> = emptyMap(),
+    val verseTranslationByLang: Map<String, String> = emptyMap()
 ) {
-    fun localizedSurahName(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> surahNameEn.ifBlank { surahName }
-        AppLanguage.MALAY -> surahNameMs.ifBlank { surahName }
-        else -> surahName
-    }
+    fun localizedSurahName(language: AppLanguage): String =
+        resolveLocalized(language, surahNameByLang, surahName, surahNameMs, surahNameEn)
 
     fun localizedVerseLatin(language: AppLanguage): String = when (language) {
         AppLanguage.ENGLISH -> verseTextLatinEn.ifBlank { verseTextLatin }
         else -> verseTextLatin
     }
 
-    fun localizedVerseTranslation(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> verseTextTranslationEn.ifBlank { verseTextTranslation }
-        AppLanguage.MALAY -> verseTextTranslationMs.ifBlank { verseTextTranslation }
-        else -> verseTextTranslation
-    }
+    fun localizedVerseTranslation(language: AppLanguage): String =
+        resolveLocalized(language, verseTranslationByLang, verseTextTranslation, verseTextTranslationMs, verseTextTranslationEn)
 }
 
 data class EncyclopediaTopic(
@@ -69,31 +66,23 @@ data class EncyclopediaTopic(
     val content: String,
     val contentEn: String = "",
     val contentMs: String = "",
-    val quranReferences: List<QuranReference> = emptyList()
+    val quranReferences: List<QuranReference> = emptyList(),
+    val titleByLang: Map<String, String> = emptyMap(),
+    val subtitleByLang: Map<String, String> = emptyMap(),
+    val summaryByLang: Map<String, String> = emptyMap(),
+    val contentByLang: Map<String, String> = emptyMap()
 ) {
-    fun localizedTitle(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> titleEn.ifBlank { title }
-        AppLanguage.MALAY -> titleMs.ifBlank { title }
-        else -> title
-    }
+    fun localizedTitle(language: AppLanguage): String =
+        resolveLocalized(language, titleByLang, title, titleMs, titleEn)
 
-    fun localizedSubtitle(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> subtitleEn.ifBlank { subtitle }
-        AppLanguage.MALAY -> subtitleMs.ifBlank { subtitle }
-        else -> subtitle
-    }
+    fun localizedSubtitle(language: AppLanguage): String =
+        resolveLocalized(language, subtitleByLang, subtitle, subtitleMs, subtitleEn)
 
-    fun localizedSummary(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> summaryEn.ifBlank { summary }
-        AppLanguage.MALAY -> summaryMs.ifBlank { summary }
-        else -> summary
-    }
+    fun localizedSummary(language: AppLanguage): String =
+        resolveLocalized(language, summaryByLang, summary, summaryMs, summaryEn)
 
-    fun localizedContent(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> contentEn.ifBlank { content }
-        AppLanguage.MALAY -> contentMs.ifBlank { content }
-        else -> content
-    }
+    fun localizedContent(language: AppLanguage): String =
+        resolveLocalized(language, contentByLang, content, contentMs, contentEn)
 }
 
 data class GlossaryTerm(
@@ -102,11 +91,9 @@ data class GlossaryTerm(
     val termAr: String,
     val definition: String,
     val definitionEn: String = "",
-    val definitionMs: String = ""
+    val definitionMs: String = "",
+    val definitionByLang: Map<String, String> = emptyMap()
 ) {
-    fun localizedDefinition(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> definitionEn.ifBlank { definition }
-        AppLanguage.MALAY -> definitionMs.ifBlank { definition }
-        else -> definition
-    }
+    fun localizedDefinition(language: AppLanguage): String =
+        resolveLocalized(language, definitionByLang, definition, definitionMs, definitionEn)
 }

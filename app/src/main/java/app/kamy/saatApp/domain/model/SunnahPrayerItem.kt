@@ -1,6 +1,7 @@
 package app.kamy.saatApp.domain.model
 
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.resolveLocalized
 
 data class NiatItem(
     val titleId: String,
@@ -10,19 +11,15 @@ data class NiatItem(
     val latin: String,
     val translationId: String,
     val translationMs: String,
-    val translationEn: String
+    val translationEn: String,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val translationByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String =
+        resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> translationMs
-        AppLanguage.INDONESIAN -> translationId
-        else -> translationEn
-    }
+    fun translation(lang: AppLanguage): String =
+        resolveLocalized(lang, translationByLang, translationId, translationMs, translationEn)
 }
 
 data class PrayerStepItem(
@@ -34,19 +31,15 @@ data class PrayerStepItem(
     val descMs: String,
     val descEn: String,
     val arabic: String? = null,
-    val latin: String? = null
+    val latin: String? = null,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val descByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String =
+        resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> descMs
-        AppLanguage.INDONESIAN -> descId
-        else -> descEn
-    }
+    fun desc(lang: AppLanguage): String =
+        resolveLocalized(lang, descByLang, descId, descMs, descEn)
 }
 
 data class SunnahPrayerItem(
@@ -80,53 +73,52 @@ data class SunnahPrayerItem(
     val doaLatin: String? = null,
     val doaTranslationId: String? = null,
     val doaTranslationMs: String? = null,
-    val doaTranslationEn: String? = null
+    val doaTranslationEn: String? = null,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val summaryByLang: Map<String, String> = emptyMap(),
+    val waktuByLang: Map<String, String> = emptyMap(),
+    val rakaatInfoByLang: Map<String, String> = emptyMap(),
+    val fadhilahByLang: Map<String, String> = emptyMap(),
+    val dalilHadithByLang: Map<String, String> = emptyMap(),
+    val recommendedSurahsByLang: Map<String, String> = emptyMap(),
+    val doaTranslationByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String =
+        resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun summary(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> summaryMs
-        AppLanguage.INDONESIAN -> summaryId
-        else -> summaryEn
-    }
+    fun summary(lang: AppLanguage): String =
+        resolveLocalized(lang, summaryByLang, summaryId, summaryMs, summaryEn)
 
-    fun waktu(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> waktuMs
-        AppLanguage.INDONESIAN -> waktuId
-        else -> waktuEn
-    }
+    fun waktu(lang: AppLanguage): String =
+        resolveLocalized(lang, waktuByLang, waktuId, waktuMs, waktuEn)
 
-    fun rakaatInfo(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> rakaatInfoMs
-        AppLanguage.INDONESIAN -> rakaatInfoId
-        else -> rakaatInfoEn
-    }
+    fun rakaatInfo(lang: AppLanguage): String =
+        resolveLocalized(lang, rakaatInfoByLang, rakaatInfoId, rakaatInfoMs, rakaatInfoEn)
 
-    fun fadhilah(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> fadhilahMs
-        AppLanguage.INDONESIAN -> fadhilahId
-        else -> fadhilahEn
-    }
+    fun fadhilah(lang: AppLanguage): String =
+        resolveLocalized(lang, fadhilahByLang, fadhilahId, fadhilahMs, fadhilahEn)
 
-    fun dalilHadith(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> dalilHadithMs
-        AppLanguage.INDONESIAN -> dalilHadithId
-        else -> dalilHadithEn
-    }
+    fun dalilHadith(lang: AppLanguage): String? =
+        dalilHadithByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> dalilHadithMs
+                AppLanguage.INDONESIAN -> dalilHadithId
+                else -> dalilHadithEn
+            }
 
-    fun recommendedSurahs(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> recommendedSurahsMs
-        AppLanguage.INDONESIAN -> recommendedSurahsId
-        else -> recommendedSurahsEn
-    }
+    fun recommendedSurahs(lang: AppLanguage): String? =
+        recommendedSurahsByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> recommendedSurahsMs
+                AppLanguage.INDONESIAN -> recommendedSurahsId
+                else -> recommendedSurahsEn
+            }
 
-    fun doaTranslation(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> doaTranslationMs
-        AppLanguage.INDONESIAN -> doaTranslationId
-        else -> doaTranslationEn
-    }
+    fun doaTranslation(lang: AppLanguage): String? =
+        doaTranslationByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> doaTranslationMs
+                AppLanguage.INDONESIAN -> doaTranslationId
+                else -> doaTranslationEn
+            }
 }

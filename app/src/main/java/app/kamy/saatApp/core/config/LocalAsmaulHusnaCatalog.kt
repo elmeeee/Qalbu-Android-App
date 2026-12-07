@@ -1,6 +1,7 @@
 package app.kamy.saatApp.core.config
 
 import android.content.Context
+import app.kamy.saatApp.core.locale.localizedMap
 import app.kamy.saatApp.domain.model.AsmaulHusnaItem
 import org.json.JSONArray
 
@@ -41,7 +42,10 @@ object LocalAsmaulHusnaCatalog {
                     fadhilahEn = obj.getString("fadhilahEn"),
                     fadhilahId = obj.getString("fadhilahId"),
                     fadhilahMs = obj.getString("fadhilahMs"),
-                    recommendedCount = obj.optInt("recommendedCount", 100)
+                    recommendedCount = obj.optInt("recommendedCount", 100),
+                    meaningByLang = obj.localizedMap("meaning"),
+                    dalilByLang = obj.localizedMap("dalil"),
+                    fadhilahByLang = obj.localizedMap("fadhilah")
                 )
             )
         }

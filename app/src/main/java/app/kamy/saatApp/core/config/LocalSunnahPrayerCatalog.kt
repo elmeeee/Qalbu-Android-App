@@ -1,6 +1,7 @@
 package app.kamy.saatApp.core.config
 
 import android.content.Context
+import app.kamy.saatApp.core.locale.localizedMap
 import app.kamy.saatApp.domain.model.NiatItem
 import app.kamy.saatApp.domain.model.PrayerStepItem
 import app.kamy.saatApp.domain.model.SunnahPrayerItem
@@ -43,7 +44,9 @@ object LocalSunnahPrayerCatalog {
                         latin = n.optString("latin"),
                         translationId = n.optString("translationId"),
                         translationMs = n.optString("translationMs"),
-                        translationEn = n.optString("translationEn")
+                        translationEn = n.optString("translationEn"),
+                        titleByLang = n.localizedMap("title"),
+                        translationByLang = n.localizedMap("translation")
                     )
                 )
             }
@@ -62,7 +65,9 @@ object LocalSunnahPrayerCatalog {
                         descMs = s.optString("descMs"),
                         descEn = s.optString("descEn"),
                         arabic = s.optString("arabic").takeIf { it.isNotBlank() },
-                        latin = s.optString("latin").takeIf { it.isNotBlank() }
+                        latin = s.optString("latin").takeIf { it.isNotBlank() },
+                        titleByLang = s.localizedMap("title"),
+                        descByLang = s.localizedMap("desc")
                     )
                 )
             }
@@ -104,7 +109,15 @@ object LocalSunnahPrayerCatalog {
                     doaLatin = obj.optString("doaLatin").takeIf { it.isNotBlank() },
                     doaTranslationId = obj.optString("doaTranslationId").takeIf { it.isNotBlank() },
                     doaTranslationMs = obj.optString("doaTranslationMs").takeIf { it.isNotBlank() },
-                    doaTranslationEn = obj.optString("doaTranslationEn").takeIf { it.isNotBlank() }
+                    doaTranslationEn = obj.optString("doaTranslationEn").takeIf { it.isNotBlank() },
+                    titleByLang = obj.localizedMap("title"),
+                    summaryByLang = obj.localizedMap("summary"),
+                    waktuByLang = obj.localizedMap("waktu"),
+                    rakaatInfoByLang = obj.localizedMap("rakaatInfo"),
+                    fadhilahByLang = obj.localizedMap("fadhilah"),
+                    dalilHadithByLang = obj.localizedMap("dalilHadith"),
+                    recommendedSurahsByLang = obj.localizedMap("recommendedSurahs"),
+                    doaTranslationByLang = obj.localizedMap("doaTranslation")
                 )
             )
         }

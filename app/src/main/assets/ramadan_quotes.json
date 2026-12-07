@@ -5,12 +5,24 @@
     "reference": {
       "en": "Al-Baqarah 2:184",
       "id": "Al-Baqarah 2:184",
-      "ms": "Al-Baqarah 2:184"
+      "ms": "Al-Baqarah 2:184",
+      "de": "Al-Baqara 2:184",
+      "tr": "Bakara 2:184",
+      "fr": "Al-Baqarah 2:184",
+      "ja": "アル・バカラ 2:184",
+      "ko": "알 바카라 2:184",
+      "pt": "Al-Baqarah 2:184"
     },
     "quote": {
       "en": "And fast, it is better for you if you only knew.",
       "id": "Dan berpuasa itu lebih baik bagimu jika kamu mengetahui.",
-      "ms": "Dan berpuasa itu lebih baik bagi kamu sekiranya kamu mengetahui."
+      "ms": "Dan berpuasa itu lebih baik bagi kamu sekiranya kamu mengetahui.",
+      "de": "Und zu fasten ist besser für euch, wenn ihr es nur wüsstet.",
+      "tr": "Oruç tutmanız sizin için daha hayırlıdır, keşke bilseniz.",
+      "fr": "Et jeûner est meilleur pour vous, si seulement vous saviez.",
+      "ja": "断食をすることは、もしあなたがたが知っているなら、あなたがたにとってより良いことである。",
+      "ko": "단식하는 것이 너희에게 더 나으니, 너희가 알기만 한다면 말이다.",
+      "pt": "E jejuar é melhor para vós, se ao menos soubésseis."
     }
   },
   {
@@ -19,12 +31,24 @@
     "reference": {
       "en": "HR. Bukhari & Muslim",
       "id": "HR. Bukhari & Muslim",
-      "ms": "HR. Bukhari & Muslim"
+      "ms": "HR. Bukhari & Muslim",
+      "de": "Überliefert von Al-Buchari & Muslim",
+      "tr": "Buhârî & Müslim",
+      "fr": "Rapporté par Al-Boukhari & Mouslim",
+      "ja": "ブハーリー＆ムスリム伝承",
+      "ko": "부카리 & 무슬림 전승",
+      "pt": "Narrado por Al-Bukhari & Muslim"
     },
     "quote": {
       "en": "Whoever fasts Ramadan out of faith and hope for reward, all their past sins will be forgiven.",
       "id": "Barangsiapa berpuasa Ramadan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu.",
-      "ms": "Sesiapa yang berpuasa Ramadan kerana iman dan mengharapkan pahala, diampuni dosa-dosanya yang telah lalu."
+      "ms": "Sesiapa yang berpuasa Ramadan kerana iman dan mengharapkan pahala, diampuni dosa-dosanya yang telah lalu.",
+      "de": "Wer den Ramadan im Glauben und in der Hoffnung auf Belohnung fastet, dem werden all seine vergangenen Sünden vergeben.",
+      "tr": "Kim inanarak ve sevabını umarak Ramazan orucunu tutarsa, geçmiş günahları bağışlanır.",
+      "fr": "Quiconque jeûne le Ramadan avec foi et en espérant la récompense verra tous ses péchés passés pardonnés.",
+      "ja": "信仰心と報奨への希望をもってラマダンに断食する者は、過去のすべての罪が赦される。",
+      "ko": "믿음과 보상을 바라는 마음으로 라마단을 단식하는 자는 과거의 모든 죄를 용서받을 것이다.",
+      "pt": "Quem jejuar no Ramadã por fé e esperança de recompensa terá todos os seus pecados passados perdoados."
     }
   },
   {
@@ -33,12 +57,24 @@
     "reference": {
       "en": "HR. Tirmidzi & Ahmad",
       "id": "HR. Tirmidzi & Ahmad",
-      "ms": "HR. Tirmidzi & Ahmad"
+      "ms": "HR. Tirmidzi & Ahmad",
+      "de": "Überliefert von At-Tirmidhi & Ahmad",
+      "tr": "Tirmizî & Ahmed",
+      "fr": "Rapporté par At-Tirmidhi & Ahmad",
+      "ja": "ティルミズィー＆アフマド伝承",
+      "ko": "티르미지 & 아흐마드 전승",
+      "pt": "Narrado por At-Tirmidhi & Ahmad"
     },
     "quote": {
       "en": "Fasting is a shield with which a servant protects himself from the Fire.",
       "id": "Puasa adalah perisai yang dengannya seorang hamba membentengi diri dari api neraka.",
-      "ms": "Puasa adalah perisai yang dengannya seorang hamba membentengi dirinya daripada api neraka."
+      "ms": "Puasa adalah perisai yang dengannya seorang hamba membentengi dirinya daripada api neraka.",
+      "de": "Das Fasten ist ein Schutzschild, mit dem sich der Diener vor dem Höllenfeuer schützt.",
+      "tr": "Oruç, kulun kendisini ateşten koruduğu bir kalkandır.",
+      "fr": "Le jeûne est un bouclier avec lequel le serviteur se protège du Feu.",
+      "ja": "断食は、しもべが自らを地獄の火から守る盾である。",
+      "ko": "단식은 종이 불지옥으로부터 자신을 보호하는 방패이다.",
+      "pt": "O jejum é um escudo com o qual o servo se protege do Fogo."
     }
   },
   {
@@ -47,12 +83,24 @@
     "reference": {
       "en": "Imam Al-Ghazali (Ihya Ulumuddin)",
       "id": "Imam Al-Ghazali (Ihya Ulumuddin)",
-      "ms": "Imam Al-Ghazali (Ihya Ulumuddin)"
+      "ms": "Imam Al-Ghazali (Ihya Ulumuddin)",
+      "de": "Imam Al-Ghazali (Ihya Ulum ad-Din)",
+      "tr": "İmam Gazâlî (İhyâu Ulûmi'd-Dîn)",
+      "fr": "Imam Al-Ghazali (Ihya Ulum ad-Din)",
+      "ja": "イマーム・アル＝ガザーリー（『宗教諸学の復興』）",
+      "ko": "이맘 알 가잘리 (이흐야 울루뭇딘)",
+      "pt": "Imam Al-Ghazali (Ihya Ulumuddin)"
     },
     "quote": {
       "en": "True fasting is when all limbs are restrained from everything Allah dislikes.",
       "id": "Hakikat puasa adalah menahan seluruh anggota badan dari segala yang dibenci Allah.",
-      "ms": "Hakikat puasa adalah menahan seluruh anggota badan daripada apa jua yang dibenci Allah."
+      "ms": "Hakikat puasa adalah menahan seluruh anggota badan daripada apa jua yang dibenci Allah.",
+      "de": "Wahres Fasten bedeutet, dass alle Gliedmaßen von allem zurückgehalten werden, was Allah missfällt.",
+      "tr": "Gerçek oruç, tüm uzuvların Allah'ın hoşlanmadığı her şeyden uzak tutulmasıdır.",
+      "fr": "Le véritable jeûne consiste à retenir tous ses membres de tout ce qu'Allah réprouve.",
+      "ja": "真の断食とは、すべての器官をアッラーが嫌われるあらゆることから遠ざけることである。",
+      "ko": "진정한 단식은 모든 신체가 알라께서 싫어하시는 모든 것으로부터 절제되는 것이다.",
+      "pt": "O verdadeiro jejum é quando todos os membros são contidos de tudo o que Allah desaprova."
     }
   },
   {
@@ -61,12 +109,24 @@
     "reference": {
       "en": "Al-Baqarah 2:185",
       "id": "Al-Baqarah 2:185",
-      "ms": "Al-Baqarah 2:185"
+      "ms": "Al-Baqarah 2:185",
+      "de": "Al-Baqara 2:185",
+      "tr": "Bakara 2:185",
+      "fr": "Al-Baqarah 2:185",
+      "ja": "アル・バカラ 2:185",
+      "ko": "알 바카라 2:185",
+      "pt": "Al-Baqarah 2:185"
     },
     "quote": {
       "en": "The month of Ramadan in which was revealed the Qur'an, a guidance for the people.",
       "id": "Bulan Ramadan adalah bulan yang di dalamnya diturunkan Al-Qur'an sebagai petunjuk bagi manusia.",
-      "ms": "Bulan Ramadan yang padanya diturunkan Al-Quran, menjadi petunjuk bagi sekalian manusia."
+      "ms": "Bulan Ramadan yang padanya diturunkan Al-Quran, menjadi petunjuk bagi sekalian manusia.",
+      "de": "Der Monat Ramadan, in dem der Koran als Rechtleitung für die Menschen herabgesandt wurde.",
+      "tr": "Ramazan ayı, insanlara yol gösterici olarak Kur'an'ın indirildiği aydır.",
+      "fr": "Le mois de Ramadan au cours duquel le Coran a été descendu comme guide pour les gens.",
+      "ja": "ラマダンの月は、人々への導きとしてクルアーンが下された月である。",
+      "ko": "라마단 달은 사람들을 위한 인도서로서 꾸란이 계시된 달이다.",
+      "pt": "O mês do Ramadã, no qual foi revelado o Alcorão, uma orientação para as pessoas."
     }
   },
   {
@@ -75,12 +135,24 @@
     "reference": {
       "en": "HR. Tirmidzi",
       "id": "HR. Tirmidzi",
-      "ms": "HR. Tirmidzi"
+      "ms": "HR. Tirmidzi",
+      "de": "Überliefert von At-Tirmidhi",
+      "tr": "Tirmizî",
+      "fr": "Rapporté par At-Tirmidhi",
+      "ja": "ティルミズィー伝承",
+      "ko": "티르미지 전승",
+      "pt": "Narrado por At-Tirmidhi"
     },
     "quote": {
       "en": "Whoever provides iftar for a fasting person will receive a reward equal to theirs, without reducing anything from the faster's reward.",
       "id": "Siapa yang memberi makan orang berpuasa, baginya pahala seperti orang itu tanpa mengurangi pahalanya sedikitpun.",
-      "ms": "Sesiapa yang memberi iftar kepada orang berpuasa, baginya pahala seperti orang itu tanpa mengurangkan pahalanya sedikitpun."
+      "ms": "Sesiapa yang memberi iftar kepada orang berpuasa, baginya pahala seperti orang itu tanpa mengurangkan pahalanya sedikitpun.",
+      "de": "Wer einem Fastenden das Fastenbrechen (Iftar) ermöglicht, erhält denselben Lohn wie dieser, ohne dass der Lohn des Fastenden im Geringsten geschmälert wird.",
+      "tr": "Kim bir oruçluya iftar verirse, oruçlunun sevabından hiçbir şey eksilmeksizin onun sevabı kadar sevap kazanır.",
+      "fr": "Quiconque offre l'iftar à un jeûneur recevra une récompense égale à la sienne, sans que rien ne soit diminué de la récompense du jeûneur.",
+      "ja": "断食をしている者にイフタール（断食明けの食事）を提供する者は、断食者の報奨を少しも減らすことなく、同じ報奨を得る。",
+      "ko": "단식하는 자에게 이프타르를 제공하는 자는 단식자의 보상에서 조금도 줄어들지 않고 그와 같은 보상을 받을 것이다.",
+      "pt": "Quem oferecer o iftar a uma pessoa em jejum receberá uma recompensa igual à dela, sem diminuir nada da recompensa de quem jejuou."
     }
   },
   {
@@ -89,12 +161,24 @@
     "reference": {
       "en": "Ibn Rajab Al-Hanbali (Latha'if Al-Ma'arif)",
       "id": "Ibnu Rajab Al-Hanbali (Lathaif Al-Ma'arif)",
-      "ms": "Ibnu Rajab Al-Hanbali (Lathaif Al-Ma'arif)"
+      "ms": "Ibnu Rajab Al-Hanbali (Lathaif Al-Ma'arif)",
+      "de": "Ibn Radschab al-Hanbali (Lata'if al-Ma'arif)",
+      "tr": "İbn Receb el-Hanbelî (Letâifü'l-Meârif)",
+      "fr": "Ibn Rajab Al-Hanbali (Lata'if Al-Ma'arif)",
+      "ja": "イブン・ラジャブ・アル＝ハンバリー（『ラターイフ・アル＝マアーリフ』）",
+      "ko": "이븐 라잡 알 한발리 (라타이풀 마아리프)",
+      "pt": "Ibn Rajab Al-Hanbali (Lata'if Al-Ma'arif)"
     },
     "quote": {
       "en": "How can a believer not shed tears at the passing of Ramadan, when in it the gates of Heaven are opened?",
       "id": "Bagaimana seorang mukmin tidak meneteskan air mata melepas Ramadan, padahal padanya pintu-pintu surga dibuka?",
-      "ms": "Bagaimanakah seorang mukmin tidak menitiskan air mata melepaskan Ramadan, padahal padanya pintu-pintu syurga dibuka?"
+      "ms": "Bagaimanakah seorang mukmin tidak menitiskan air mata melepaskan Ramadan, padahal padanya pintu-pintu syurga dibuka?",
+      "de": "Wie könnte ein Gläubiger beim Abschied des Ramadan keine Tränen vergießen, wo doch in ihm die Tore des Himmels geöffnet sind?",
+      "tr": "Cennetin kapılarının açıldığı Ramazan'ın gidişine bir mümin nasıl gözyaşı dökmez?",
+      "fr": "Comment un croyant ne verserait-il pas des larmes au départ du Ramadan, alors que les portes du Ciel y sont ouvertes ?",
+      "ja": "天国の門が開かれるラマダンが過ぎ去るにあたり、信者が涙を流さずにいられるだろうか。",
+      "ko": "하늘의 문이 열리는 라마단이 지나갈 때, 어찌 신자가 눈물을 흘리지 않을 수 있겠는가?",
+      "pt": "Como pode um crente não derramar lágrimas com a partida do Ramadã, quando nele as portas do Céu se abrem?"
     }
   },
   {
@@ -103,12 +187,24 @@
     "reference": {
       "en": "HR. Bukhari & Muslim",
       "id": "HR. Bukhari & Muslim",
-      "ms": "HR. Bukhari & Muslim"
+      "ms": "HR. Bukhari & Muslim",
+      "de": "Überliefert von Al-Buchari & Muslim",
+      "tr": "Buhârî & Müslim",
+      "fr": "Rapporté par Al-Boukhari & Mouslim",
+      "ja": "ブハーリー＆ムスリム伝承",
+      "ko": "부카리 & 무슬림 전승",
+      "pt": "Narrado por Al-Bukhari & Muslim"
     },
     "quote": {
       "en": "Take Sahur, for indeed in Sahur there is blessing.",
       "id": "Makan sahurlah kalian, karena sesungguhnya di dalam sahur itu terdapat keberkahan.",
-      "ms": "Bersahurlah kamu sekalian, sesungguhnya dalam sahur itu terdapat keberkatan."
+      "ms": "Bersahurlah kamu sekalian, sesungguhnya dalam sahur itu terdapat keberkatan.",
+      "de": "Nehmt das Sahur ein, denn wahrlich, im Sahur liegt Segen.",
+      "tr": "Sahura kalkın, çünkü sahurda bereket vardır.",
+      "fr": "Prenez le Sahour, car il y a certes une bénédiction dans le Sahour.",
+      "ja": "サフール（夜明け前の食事）をとりなさい。まことにサフールには祝福がある。",
+      "ko": "사후르를 먹어라. 실로 사후르에는 축복이 있느니라.",
+      "pt": "Tomai o Sahur, pois certamente no Sahur há bênção."
     }
   },
   {
@@ -117,12 +213,24 @@
     "reference": {
       "en": "Al-Baqarah 2:186",
       "id": "Al-Baqarah 2:186",
-      "ms": "Al-Baqarah 2:186"
+      "ms": "Al-Baqarah 2:186",
+      "de": "Al-Baqara 2:186",
+      "tr": "Bakara 2:186",
+      "fr": "Al-Baqarah 2:186",
+      "ja": "アル・バカラ 2:186",
+      "ko": "알 바카라 2:186",
+      "pt": "Al-Baqarah 2:186"
     },
     "quote": {
       "en": "And when My servants ask you concerning Me, indeed I am near. I respond to the invocation of the supplicant when he calls upon Me.",
       "id": "Dan apabila hamba-hamba-Ku bertanya kepadamu tentang Aku, maka sesungguhnya Aku dekat. Aku mengabulkan permohonan orang yang berdoa.",
-      "ms": "Dan apabila hamba-hamba-Ku bertanya kepadamu tentang Aku, maka sesungguhnya Aku amat dekat. Aku memperkenankan permohonan orang yang berdoa."
+      "ms": "Dan apabila hamba-hamba-Ku bertanya kepadamu tentang Aku, maka sesungguhnya Aku amat dekat. Aku memperkenankan permohonan orang yang berdoa.",
+      "de": "Und wenn dich Meine Diener nach Mir fragen, so bin Ich nahe; Ich erhöre den Ruf des Bittenden, wenn er Mich anruft.",
+      "tr": "Kullarım sana Beni sorduğunda, şüphesiz Ben çok yakınım. Bana dua ettiğinde dua edenin duasına icabet ederim.",
+      "fr": "Et quand Mes serviteurs t'interrogent à Mon sujet, Je suis tout proche : Je réponds à l'appel de celui qui M'invoque quand il M'invoque.",
+      "ja": "また、わたしのしもべたちがわたしについてあなたに尋ねるとき、まことにわたしは近くにいる。わたしに祈り求める者が呼びかけるとき、わたしはその祈願に応える。",
+      "ko": "나의 종들이 너에게 나에 대해 물을 때, 실로 나는 가까이에 있노라. 간구하는 자가 나를 부를 때 나는 그의 간구에 응답하노라.",
+      "pt": "E quando Meus servos te perguntarem sobre Mim, certamente estou próximo. Respondo à súplica do suplicante quando ele Me invoca."
     }
   },
   {
@@ -131,12 +239,24 @@
     "reference": {
       "en": "HR. Ibnu Majah",
       "id": "HR. Ibnu Majah",
-      "ms": "HR. Ibnu Majah"
+      "ms": "HR. Ibnu Majah",
+      "de": "Überliefert von Ibn Madscha",
+      "tr": "Rivayet: İbn Mâce",
+      "fr": "Rapporté par Ibn Majah",
+      "ja": "イブン・マージャ伝",
+      "ko": "이븐 마자 전승",
+      "pt": "Narrado por Ibn Majah"
     },
     "quote": {
       "en": "The fasting person has a supplication at the time of their iftar that is never rejected.",
       "id": "Sesungguhnya orang yang berpuasa memiliki doa yang tidak tertolak pada saat berbuka.",
-      "ms": "Sesungguhnya bagi orang yang berpuasa ketika dia berbuka ada doa yang tidak ditolak."
+      "ms": "Sesungguhnya bagi orang yang berpuasa ketika dia berbuka ada doa yang tidak ditolak.",
+      "de": "Der Fastende hat zur Zeit seines Iftar ein Bittgebet, das niemals abgewiesen wird.",
+      "tr": "Oruçlunun iftar vaktinde geri çevrilmeyen bir duası vardır.",
+      "fr": "Le jeûneur a, au moment de son iftar, une invocation qui n'est jamais rejetée.",
+      "ja": "断食者にはイフタールの時に、決して拒まれることのないドゥアー（祈願）がある。",
+      "ko": "단식하는 자에게는 이프타르 시간에 결코 거절되지 않는 기도(두아)가 있다.",
+      "pt": "O jejuador tem, no momento do seu iftar, uma súplica que nunca é rejeitada."
     }
   },
   {
@@ -145,12 +265,24 @@
     "reference": {
       "en": "Ibn Al-Qayyim (Zad Al-Ma'ad)",
       "id": "Ibnu Qayyim Al-Jauziyyah (Zad Al-Ma'ad)",
-      "ms": "Ibnu Qayyim Al-Jauziyyah (Zad Al-Ma'ad)"
+      "ms": "Ibnu Qayyim Al-Jauziyyah (Zad Al-Ma'ad)",
+      "de": "Ibn al-Qayyim (Zad al-Ma'ad)",
+      "tr": "İbnü'l-Kayyim (Zâdü'l-Meâd)",
+      "fr": "Ibn Al-Qayyim (Zad Al-Ma'ad)",
+      "ja": "イブン・アル＝カイイム（ザード・アル＝マアード）",
+      "ko": "이븐 알 카이임 (자드 알 마아드)",
+      "pt": "Ibn Al-Qayyim (Zad Al-Ma'ad)"
     },
     "quote": {
       "en": "Fasting curbs the desires of the soul and draws it nearer to the remembrance of Allah.",
       "id": "Puasa mengekang hawa nafsu jiwa dan mendekatkannya pada mengingat Allah.",
-      "ms": "Puasa mengekang hawa nafsu jiwa dan mendekatkannya kepada mengingati Allah."
+      "ms": "Puasa mengekang hawa nafsu jiwa dan mendekatkannya kepada mengingati Allah.",
+      "de": "Das Fasten zügelt die Begierden der Seele und bringt sie dem Gedenken an Allah näher.",
+      "tr": "Oruç, nefsin arzularını dizginler ve onu Allah'ı zikretmeye yaklaştırır.",
+      "fr": "Le jeûne refrène les désirs de l'âme et la rapproche du rappel d'Allah.",
+      "ja": "断食は魂の欲望を抑え、アッラーの記憶（ズィクル）へと近づける。",
+      "ko": "단식은 영혼의 욕망을 억제하고 알라를 기억함(지크르)에 더 가까이 이끌어 준다.",
+      "pt": "O jejum refreia os desejos da alma e a aproxima da recordação de Allah."
     }
   },
   {
@@ -159,12 +291,24 @@
     "reference": {
       "en": "HR. Bukhari",
       "id": "HR. Bukhari",
-      "ms": "HR. Bukhari"
+      "ms": "HR. Bukhari",
+      "de": "Überliefert von al-Buchari",
+      "tr": "Rivayet: Buhârî",
+      "fr": "Rapporté par Al-Boukhari",
+      "ja": "ブハーリー伝",
+      "ko": "부카리 전승",
+      "pt": "Narrado por Al-Bukhari"
     },
     "quote": {
       "en": "Allah says: Every action of the son of Adam is for himself, except fasting; it is for Me, and I shall reward it.",
       "id": "Allah berfirman: Setiap amalan anak Adam adalah untuknya kecuali puasa, puasa itu untuk-Ku dan Aku yang akan membalasnya.",
-      "ms": "Allah berfirman: Setiap amalan anak Adam adalah untuknya kecuali puasa, puasa itu untuk-Ku dan Aku yang akan membalasnya."
+      "ms": "Allah berfirman: Setiap amalan anak Adam adalah untuknya kecuali puasa, puasa itu untuk-Ku dan Aku yang akan membalasnya.",
+      "de": "Allah spricht: Jede Tat des Sohnes Adams ist für ihn selbst, außer dem Fasten; es ist für Mich, und Ich werde es belohnen.",
+      "tr": "Allah şöyle buyurur: Âdemoğlunun her ameli kendisi içindir, oruç hariç; o benim içindir ve onun mükâfatını ben vereceğim.",
+      "fr": "Allah dit : Toute œuvre du fils d'Adam est pour lui-même, excepté le jeûne ; il est pour Moi, et c'est Moi qui en accorde la récompense.",
+      "ja": "アッラーは仰せになった。「アダムの子のすべての行いは彼自身のためであるが、断食だけは別である。それはわれのためであり、われ自らが報奨を与える。」",
+      "ko": "알라께서 말씀하셨다: '아담의 자손의 모든 행위는 그 자신을 위한 것이나, 단식만은 예외이다. 그것은 나를 위한 것이며, 내가 친히 보상하리라.'",
+      "pt": "Allah diz: Toda ação do filho de Adão é para si mesmo, exceto o jejum; ele é para Mim, e Eu o recompensarei."
     }
   },
   {
@@ -173,12 +317,24 @@
     "reference": {
       "en": "Hasan Al-Basri",
       "id": "Hasan Al-Bashri",
-      "ms": "Hasan Al-Bashri"
+      "ms": "Hasan Al-Bashri",
+      "de": "Hasan al-Basri",
+      "tr": "Hasan-ı Basrî",
+      "fr": "Al-Hasan Al-Basri",
+      "ja": "ハサン・アル＝バスリー",
+      "ko": "하산 알 바스리",
+      "pt": "Hasan Al-Basri"
     },
     "quote": {
       "en": "The month of Ramadan is a racecourse wherein Allah's servants strive in obedience to attain His pleasure.",
       "id": "Bulan Ramadan adalah medan pacuan ketaatan bagi para hamba untuk meraih ridha-Nya.",
-      "ms": "Bulan Ramadan adalah medan perlumbaan ketaatan bagi para hamba untuk mencapai keredhaan-Nya."
+      "ms": "Bulan Ramadan adalah medan perlumbaan ketaatan bagi para hamba untuk mencapai keredhaan-Nya.",
+      "de": "Der Monat Ramadan ist eine Rennbahn, auf der Allahs Diener im Gehorsam wetteifern, um Sein Wohlgefallen zu erlangen.",
+      "tr": "Ramazan ayı, Allah'ın kullarının O'nun rızasını kazanmak için itaatte yarıştıkları bir meydandır.",
+      "fr": "Le mois de Ramadan est un champ de course dans lequel les serviteurs d'Allah s'efforcent dans l'obéissance pour atteindre Son agrément.",
+      "ja": "ラマダーン月は、アッラーの僕たちが御方の御満悦を得るために服従において競い合う競走の場である。",
+      "ko": "라마단 달은 알라의 종들이 그분의 기쁨을 얻기 위해 순종하며 경주하는 경주로와 같다.",
+      "pt": "O mês do Ramadan é uma pista de corrida na qual os servos de Allah se esforçam na obediência para alcançar Sua satisfação."
     }
   },
   {
@@ -187,12 +343,24 @@
     "reference": {
       "en": "HR. Bukhari & Muslim",
       "id": "HR. Bukhari & Muslim",
-      "ms": "HR. Bukhari & Muslim"
+      "ms": "HR. Bukhari & Muslim",
+      "de": "Überliefert von al-Buchari & Muslim",
+      "tr": "Rivayet: Buhârî ve Müslim",
+      "fr": "Rapporté par Al-Boukhari et Mouslim",
+      "ja": "ブハーリー＆ムスリム伝",
+      "ko": "부카리 및 무슬림 전승",
+      "pt": "Narrado por Al-Bukhari e Muslim"
     },
     "quote": {
       "en": "The Messenger of Allah was the most generous of people, and he was most generous in Ramadan.",
       "id": "Rasulullah ﷺ adalah orang yang paling dermawan, dan beliau lebih dermawan lagi di bulan Ramadan.",
-      "ms": "Rasulullah ﷺ adalah manusia yang paling pemurah, dan baginda lebih pemurah lagi pada bulan Ramadan."
+      "ms": "Rasulullah ﷺ adalah manusia yang paling pemurah, dan baginda lebih pemurah lagi pada bulan Ramadan.",
+      "de": "Der Gesandte Allahs war der großzügigste aller Menschen, und am großzügigsten war er im Ramadan.",
+      "tr": "Allah'ın Resûlü insanların en cömerdi idi ve en çok Ramazan ayında cömert olurdu.",
+      "fr": "Le Messager d'Allah était le plus généreux des hommes, et il était encore plus généreux pendant le Ramadan.",
+      "ja": "アッラーの使徒は人々の中で最も寛大であり、ラマダーン月にはさらに一層寛大であられた。",
+      "ko": "알라의 사도께서는 사람들 중 가장 너그러우셨으며, 라마단 달에 가장 너그러우셨다.",
+      "pt": "O Mensageiro de Allah era o mais generoso das pessoas, e era ainda mais generoso no Ramadan."
     }
   },
   {
@@ -201,12 +369,24 @@
     "reference": {
       "en": "Al-Baqarah 2:183",
       "id": "Al-Baqarah 2:183",
-      "ms": "Al-Baqarah 2:183"
+      "ms": "Al-Baqarah 2:183",
+      "de": "Al-Baqara 2:183",
+      "tr": "Bakara 2:183",
+      "fr": "Al-Baqarah 2:183",
+      "ja": "アル＝バカラ章 2:183",
+      "ko": "알 바카라 2:183",
+      "pt": "Al-Baqarah 2:183"
     },
     "quote": {
       "en": "O you who have believed, decreed upon you is fasting as it was decreed upon those before you that you may become righteous.",
       "id": "Wahai orang-orang yang beriman, diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang sebelum kamu agar kamu bertakwa.",
-      "ms": "Wahai orang-orang yang beriman! Kamu diwajibkan berpuasa sebagaimana diwajibkan atas orang yang terdahulu daripada kamu, supaya kamu bertakwa."
+      "ms": "Wahai orang-orang yang beriman! Kamu diwajibkan berpuasa sebagaimana diwajibkan atas orang yang terdahulu daripada kamu, supaya kamu bertakwa.",
+      "de": "O die ihr glaubt, vorgeschrieben ist euch das Fasten, so wie es denjenigen vor euch vorgeschrieben war, auf dass ihr gottesfürchtig werdet.",
+      "tr": "Ey iman edenler! Oruç, sizden öncekilere farz kılındığı gibi size de farz kılındı; umulur ki takvaya erersiniz.",
+      "fr": "Ô vous qui avez cru ! Le jeûne vous a été prescrit comme il a été prescrit à ceux qui vous ont précédés, afin que vous atteigniez la piété.",
+      "ja": "信仰する者たちよ、あなたがた以前の者たちに定められたように、あなたがたにも断食が定められた。おそらくあなたがたは主を畏れる者となるであろう。",
+      "ko": "믿는 자들이여, 너희 이전의 자들에게 의무로 주어졌던 것처럼 너희에게도 단식이 의무로 주어졌나니, 그리하여 너희가 경건함에 이르게 되리라.",
+      "pt": "Ó vós que credes, foi-vos prescrito o jejum, assim como foi prescrito aos que vos precederam, para que alcanceis a retidão."
     }
   },
   {
@@ -215,12 +395,24 @@
     "reference": {
       "en": "Sufyan Al-Thawri",
       "id": "Sufyan Ats-Tsauri",
-      "ms": "Sufyan Ats-Tsauri"
+      "ms": "Sufyan Ats-Tsauri",
+      "de": "Sufyan ath-Thauri",
+      "tr": "Süfyân es-Sevrî",
+      "fr": "Soufyan Ath-Thawri",
+      "ja": "スフヤーン・アッ＝サウリー",
+      "ko": "수피얀 알 사우리",
+      "pt": "Sufyan Al-Thawri"
     },
     "quote": {
       "en": "Fasting illuminates the heart and purifies the thoughts.",
       "id": "Puasa menerangi kalbu dan mensucikan lintasan pikiran.",
-      "ms": "Puasa menerangi hati dan menyucikan lintasan fikiran."
+      "ms": "Puasa menerangi hati dan menyucikan lintasan fikiran.",
+      "de": "Das Fasten erleuchtet das Herz und reinigt die Gedanken.",
+      "tr": "Oruç kalbi nurlandırır ve düşünceleri arındırır.",
+      "fr": "Le jeûne illumine le cœur et purifie les pensées.",
+      "ja": "断食は心を照らし、思考を清める。",
+      "ko": "단식은 마음을 밝히고 생각을 정화한다.",
+      "pt": "O jejum ilumina o coração e purifica os pensamentos."
     }
   },
   {
@@ -229,12 +421,24 @@
     "reference": {
       "en": "HR. Bukhari & Muslim",
       "id": "HR. Bukhari & Muslim",
-      "ms": "HR. Bukhari & Muslim"
+      "ms": "HR. Bukhari & Muslim",
+      "de": "Überliefert von al-Buchari & Muslim",
+      "tr": "Rivayet: Buhârî ve Müslim",
+      "fr": "Rapporté par Al-Boukhari et Mouslim",
+      "ja": "ブハーリー＆ムスリム伝",
+      "ko": "부카리 및 무슬림 전승",
+      "pt": "Narrado por Al-Bukhari e Muslim"
     },
     "quote": {
       "en": "In Paradise there is a gate called Ar-Rayyan, through which only those who used to fast will enter on the Day of Resurrection.",
       "id": "Di surga ada sebuah pintu bernama Ar-Rayyan, yang hanya dimasuki oleh orang-orang yang berpuasa pada hari kiamat.",
-      "ms": "Di dalam syurga ada satu pintu yang dinamakan Ar-Rayyan, yang hanya dimasuki oleh orang-orang yang berpuasa pada hari kiamat."
+      "ms": "Di dalam syurga ada satu pintu yang dinamakan Ar-Rayyan, yang hanya dimasuki oleh orang-orang yang berpuasa pada hari kiamat.",
+      "de": "Im Paradies gibt es ein Tor namens Ar-Rayyan, durch das am Tag der Auferstehung nur diejenigen eintreten werden, die zu fasten pflegten.",
+      "tr": "Cennette Reyyân adında bir kapı vardır; kıyamet günü oradan yalnızca oruç tutanlar girecektir.",
+      "fr": "Au Paradis, il y a une porte appelée Ar-Rayyan, par laquelle seuls ceux qui jeûnaient entreront au Jour de la Résurrection.",
+      "ja": "楽園にはアッ＝ライヤーンと呼ばれる門があり、復活の日には断食を行っていた者だけがその門を通って入ることができる。",
+      "ko": "천국에는 아르 라이얀이라 불리는 문이 있으며, 부활의 날에 오직 단식하던 자들만이 그 문을 통해 들어갈 것이다.",
+      "pt": "No Paraíso há uma porta chamada Ar-Rayyan, pela qual apenas aqueles que jejuavam entrarão no Dia da Ressurreição."
     }
   },
   {
@@ -243,12 +447,24 @@
     "reference": {
       "en": "HR. Bukhari & Muslim",
       "id": "HR. Bukhari & Muslim",
-      "ms": "HR. Bukhari & Muslim"
+      "ms": "HR. Bukhari & Muslim",
+      "de": "Überliefert von al-Buchari & Muslim",
+      "tr": "Rivayet: Buhârî ve Müslim",
+      "fr": "Rapporté par Al-Boukhari et Mouslim",
+      "ja": "ブハーリー＆ムスリム伝",
+      "ko": "부카리 및 무슬림 전승",
+      "pt": "Narrado por Al-Bukhari e Muslim"
     },
     "quote": {
       "en": "Whoever stands in prayer during Ramadan (Taraweeh) with faith and hoping for reward, all previous sins will be forgiven.",
       "id": "Barangsiapa mendirikan shalat malam di bulan Ramadan (Tarawih) dengan iman dan mengharap pahala, diampuni dosanya yang telah lalu.",
-      "ms": "Sesiapa yang mendirikan solat malam pada bulan Ramadan (Tarawih) dengan iman dan mengharapkan pahala, diampuni dosa-dosanya yang telah lalu."
+      "ms": "Sesiapa yang mendirikan solat malam pada bulan Ramadan (Tarawih) dengan iman dan mengharapkan pahala, diampuni dosa-dosanya yang telah lalu.",
+      "de": "Wer im Ramadan im Gebet (Tarawih) steht, im Glauben und in Hoffnung auf Lohn, dem werden alle seine früheren Sünden vergeben.",
+      "tr": "Kim inanarak ve sevabını Allah'tan umarak Ramazan'da (teravih) namazı kılarsa, geçmiş günahları bağışlanır.",
+      "fr": "Quiconque prie la nuit pendant le Ramadan (Tarawih) avec foi et en espérant la récompense verra tous ses péchés passés pardonnés.",
+      "ja": "信仰を持ち、報奨を願ってラマダーンの夜に礼拝（タラーウィーフ）に立つ者は、過去のすべての罪が赦される。",
+      "ko": "믿음과 보상에 대한 희망을 가지고 라마단 기간에 예배(타라위흐)를 드리는 자는 이전의 모든 죄가 용서될 것이다.",
+      "pt": "Quem permanecer em oração durante o Ramadan (Taraweeh) com fé e esperando a recompensa, todos os seus pecados anteriores serão perdoados."
     }
   },
   {
@@ -257,12 +473,24 @@
     "reference": {
       "en": "Ibn Qudamah Al-Maqdisi",
       "id": "Ibnu Qudamah Al-Maqdisi",
-      "ms": "Ibnu Qudamah Al-Maqdisi"
+      "ms": "Ibnu Qudamah Al-Maqdisi",
+      "de": "Ibn Qudama al-Maqdisi",
+      "tr": "İbn Kudâme el-Makdisî",
+      "fr": "Ibn Qudama al-Maqdisi",
+      "ja": "イブン・クダーマ・アル＝マクディスィー",
+      "ko": "이븐 쿠다마 알 마크디시",
+      "pt": "Ibn Qudamah Al-Maqdisi"
     },
     "quote": {
       "en": "Fasting is a secret between the servant and their Creator, untouched by ostentation.",
       "id": "Puasa adalah rahasia antara seorang hamba dengan Penciptanya, tidak ada riya di dalamnya.",
-      "ms": "Puasa adalah rahsia antara seorang hamba dengan Penciptanya, tiada riyak di dalamnya."
+      "ms": "Puasa adalah rahsia antara seorang hamba dengan Penciptanya, tiada riyak di dalamnya.",
+      "de": "Das Fasten ist ein Geheimnis zwischen dem Diener und seinem Schöpfer, unberührt von Augendienerei.",
+      "tr": "Oruç, kul ile Yaradan'ı arasında gösterişten uzak bir sırdır.",
+      "fr": "Le jeûne est un secret entre le serviteur et son Créateur, préservé de toute ostentation.",
+      "ja": "断食は、しもべとその創造主との間の秘密であり、虚飾に汚されることのないものである。",
+      "ko": "단식은 종과 창조주 사이의 비밀로, 겉치레가 범접할 수 없는 것입니다.",
+      "pt": "O jejum é um segredo entre o servo e o seu Criador, intocado pela ostentação."
     }
   },
   {
@@ -271,12 +499,24 @@
     "reference": {
       "en": "HR. Bukhari & Muslim",
       "id": "HR. Bukhari & Muslim",
-      "ms": "HR. Bukhari & Muslim"
+      "ms": "HR. Bukhari & Muslim",
+      "de": "Überliefert von Buchari & Muslim",
+      "tr": "Buhârî & Müslim",
+      "fr": "Rapporté par Al-Boukhari et Mouslim",
+      "ja": "ブハーリー・ムスリム伝承",
+      "ko": "부하리 & 무슬림 전승",
+      "pt": "Relatado por Bukhari e Muslim"
     },
     "quote": {
       "en": "When the last ten nights of Ramadan arrived, the Prophet would tighten his waist belt, pray through the night, and wake his family.",
       "id": "Ketika memasuki sepuluh malam terakhir Ramadan, Nabi ﷺ mengencangkan sarungnya, menghidupkan malamnya, dan membangunkan keluarganya.",
-      "ms": "Apabila masuk sepuluh malam terakhir Ramadan, Nabi ﷺ mengetatkan kainnya, menghidupkan malamnya, dan mengejutkan keluarganya."
+      "ms": "Apabila masuk sepuluh malam terakhir Ramadan, Nabi ﷺ mengetatkan kainnya, menghidupkan malamnya, dan mengejutkan keluarganya.",
+      "de": "Wenn die letzten zehn Nächte des Ramadan anbrachen, gürtete der Prophet sein Gewand fest, betete die ganze Nacht hindurch und weckte seine Familie.",
+      "tr": "Ramazan'ın son on gecesi geldiğinde Peygamber kuşağını sıkar, gece boyunca namaz kılar ve ailesini uyandırırdı.",
+      "fr": "À l'arrivée des dix dernières nuits du Ramadan, le Prophète serrait sa ceinture, priait toute la nuit et réveillait sa famille.",
+      "ja": "ラマダーンの最後の10夜が訪れると、預言者は腰帯を締め、夜通し礼拝し、家族を起こされた。",
+      "ko": "라마단의 마지막 열흘 밤이 되면 예언자께서는 허리띠를 동여매고 밤새 기도하시며 가족들을 깨우셨습니다.",
+      "pt": "Quando chegavam as últimas dez noites do Ramadã, o Profeta apertava o cinto, orava durante a noite e acordava sua família."
     }
   },
   {
@@ -285,12 +525,24 @@
     "reference": {
       "en": "Al-Qadr 97:1-3",
       "id": "Al-Qadr 97:1-3",
-      "ms": "Al-Qadr 97:1-3"
+      "ms": "Al-Qadr 97:1-3",
+      "de": "Al-Qadr 97:1-3",
+      "tr": "Kadir 97:1-3",
+      "fr": "Al-Qadr 97:1-3",
+      "ja": "アル＝カドル章 97:1-3",
+      "ko": "알 카드르 97:1-3",
+      "pt": "Al-Qadr 97:1-3"
     },
     "quote": {
       "en": "Indeed, We sent it down in the Night of Decree. The Night of Decree is better than a thousand months.",
       "id": "Sesungguhnya Kami telah menurunkannya pada malam kemuliaan. Dan tahukah kamu apakah malam kemuliaan itu? Malam kemuliaan itu lebih baik dari seribu bulan.",
-      "ms": "Sesungguhnya Kami telah menurunkannya pada malam kemuliaan. Dan tahukah kamu apa itu malam kemuliaan? Malam kemuliaan itu lebih baik daripada seribu bulan."
+      "ms": "Sesungguhnya Kami telah menurunkannya pada malam kemuliaan. Dan tahukah kamu apa itu malam kemuliaan? Malam kemuliaan itu lebih baik daripada seribu bulan.",
+      "de": "Wahrlich, Wir haben ihn hinabgesandt in der Nacht der Bestimmung. Die Nacht der Bestimmung ist besser als tausend Monate.",
+      "tr": "Şüphesiz Biz onu Kadir Gecesi'nde indirdik. Kadir Gecesi bin aydan daha hayırlıdır.",
+      "fr": "Certes, Nous l'avons fait descendre durant la Nuit du Destin. La Nuit du Destin est meilleure que mille mois.",
+      "ja": "実にわれは、みいつの夜にこれを下した。みいつの夜は千か月よりも優れている。",
+      "ko": "실로 우리는 그것을 권능의 밤에 계시하였노라. 권능의 밤은 천 달보다 나으니라.",
+      "pt": "Em verdade, Nós o revelamos na Noite do Decreto. A Noite do Decreto é melhor do que mil meses."
     }
   },
   {
@@ -299,12 +551,24 @@
     "reference": {
       "en": "HR. Bukhari",
       "id": "HR. Bukhari",
-      "ms": "HR. Bukhari"
+      "ms": "HR. Bukhari",
+      "de": "Überliefert von Buchari",
+      "tr": "Buhârî",
+      "fr": "Rapporté par Al-Boukhari",
+      "ja": "ブハーリー伝承",
+      "ko": "부하리 전승",
+      "pt": "Relatado por Bukhari"
     },
     "quote": {
       "en": "Seek Laylatul Qadr in the odd nights of the last ten nights of Ramadan.",
       "id": "Carilah Lailatul Qadar pada malam-malam ganjil di sepuluh malam terakhir bulan Ramadan.",
-      "ms": "Carilah Lailatul Qadar pada malam-malam ganjil dalam sepuluh malam terakhir bulan Ramadan."
+      "ms": "Carilah Lailatul Qadar pada malam-malam ganjil dalam sepuluh malam terakhir bulan Ramadan.",
+      "de": "Sucht nach der Lailat al-Qadr in den ungeraden Nächten der letzten zehn Nächte des Ramadan.",
+      "tr": "Kadir Gecesi'ni Ramazan'ın son on gecesindeki tek gecelerde arayın.",
+      "fr": "Recherchez Laylat al-Qadr durant les nuits impaires des dix dernières nuits du Ramadan.",
+      "ja": "ラマダーンの最後の10夜の奇数夜に、ライラトゥル・カドル（みいつの夜）を求めなさい。",
+      "ko": "라마단 마지막 열흘 중 홀수 밤에서 라이라툴 까드르(권능의 밤)를 찾으십시오.",
+      "pt": "Buscai Laylatul Qadr nas noites ímpares das últimas dez noites do Ramadã."
     }
   },
   {
@@ -313,12 +577,24 @@
     "reference": {
       "en": "HR. Tirmidzi & Ibnu Majah",
       "id": "HR. Tirmidzi & Ibnu Majah",
-      "ms": "HR. Tirmidzi & Ibnu Majah"
+      "ms": "HR. Tirmidzi & Ibnu Majah",
+      "de": "Überliefert von at-Tirmidhi & Ibn Madscha",
+      "tr": "Tirmizî & İbn Mâce",
+      "fr": "Rapporté par At-Tirmidhi et Ibn Majah",
+      "ja": "ティルミズィー＆イブン・マージャ伝承",
+      "ko": "티르미디 & 이븐 마자 전승",
+      "pt": "Relatado por Tirmidhi e Ibn Majah"
     },
     "quote": {
       "en": "O Allah, You are Most Forgiving and You love forgiveness, so forgive me.",
       "id": "Ya Allah, sesungguhnya Engkau Maha Pemaaf dan mencintai kemaafan, maka maafkanlah aku.",
-      "ms": "Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai kemaafan, maka maafkanlah daku."
+      "ms": "Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai kemaafan, maka maafkanlah daku.",
+      "de": "O Allah, Du bist Allvergebend und Du liebst die Vergebung, so vergib mir.",
+      "tr": "Allah'ım! Sen çok bağışlayıcısın, bağışlamayı seversin; beni de bağışla.",
+      "fr": "Ô Allah, Tu es Pardonneur et Tu aimes le pardon, alors pardonne-moi.",
+      "ja": "おおアッラーよ、あなたは極めて赦し深く、赦すことをお好みになります。どうか私をお赦しください。",
+      "ko": "오 알라여, 당신은 가장 용서하시는 분이시며 용서함을 사랑하시니, 저를 용서하소서.",
+      "pt": "Ó Allah, Tu és o Perdoador e amas o perdão, portanto, perdoa-me."
     }
   },
   {
@@ -327,12 +603,24 @@
     "reference": {
       "en": "Imam Ibn Al-Jawzi (Sayd Al-Khatir)",
       "id": "Ibnu Al-Jauzi (Shaidul Khatir)",
-      "ms": "Ibnu Al-Jauzi (Shaidul Khatir)"
+      "ms": "Ibnu Al-Jauzi (Shaidul Khatir)",
+      "de": "Imam Ibn al-Dschauzi (Said al-Chatir)",
+      "tr": "İmam İbnü'l-Cevzî (Saydü'l-Hâtır)",
+      "fr": "Imam Ibn Al-Jawzi (Sayd Al-Khatir)",
+      "ja": "イマーム・イブン・アル＝ジャウズィー（サイド・アル＝ハーティル）",
+      "ko": "이맘 이븐 알 자우지 (사이드 알 카티르)",
+      "pt": "Imam Ibn Al-Jawzi (Sayd Al-Khatir)"
     },
     "quote": {
       "en": "Do not let the end of Ramadan be like the beginning; rather, race towards good deeds as the finish line draws near.",
       "id": "Jangan biarkan akhir Ramadan sama seperti awalnya, paculah amal kebajikan saat garis akhir semakin dekat.",
-      "ms": "Jangan biarkan akhir Ramadan sama seperti awalnya, tingkatkanlah amal kebajikan apabila garisan penamat semakin hampir."
+      "ms": "Jangan biarkan akhir Ramadan sama seperti awalnya, tingkatkanlah amal kebajikan apabila garisan penamat semakin hampir.",
+      "de": "Lass das Ende des Ramadan nicht wie den Anfang sein; wetteifere vielmehr um gute Taten, je näher das Ziel rückt.",
+      "tr": "Ramazan'ın sonunu başlangıcı gibi geçirme; bilakis bitiş çizgisi yaklaşırken hayırlı amellerde yarış.",
+      "fr": "Ne laisse pas la fin du Ramadan ressembler au début ; rivalise plutôt dans les bonnes œuvres à l'approche de la ligne d'arrivée.",
+      "ja": "ラマダーンの終わりを始まりのように過ごしてはならない。むしろゴールが近づくにつれて、善行へと競い合いなさい。",
+      "ko": "라마단의 끝을 처음처럼 보내지 말고, 결승선이 가까워질수록 선행을 향해 달려가십시오.",
+      "pt": "Não deixe que o fim do Ramadã seja como o início; antes, corra em direção às boas ações à medida que a linha de chegada se aproxima."
     }
   },
   {
@@ -341,12 +629,24 @@
     "reference": {
       "en": "HR. Bukhari",
       "id": "HR. Bukhari",
-      "ms": "HR. Bukhari"
+      "ms": "HR. Bukhari",
+      "de": "Überliefert von Buchari",
+      "tr": "Buhârî",
+      "fr": "Rapporté par Al-Boukhari",
+      "ja": "ブハーリー伝承",
+      "ko": "부하리 전승",
+      "pt": "Relatado por Bukhari"
     },
     "quote": {
       "en": "Whoever stands in prayer on the Night of Qadr with faith and hoping for reward, all their past sins will be forgiven.",
       "id": "Barangsiapa shalat pada malam Lailatul Qadar karena iman dan mengharap pahala, diampuni dosanya yang telah lalu.",
-      "ms": "Sesiapa yang solat pada malam Lailatul Qadar kerana iman dan mengharapkan pahala, diampuni dosanya yang telah lalu."
+      "ms": "Sesiapa yang solat pada malam Lailatul Qadar kerana iman dan mengharapkan pahala, diampuni dosanya yang telah lalu.",
+      "de": "Wer in der Nacht der Bestimmung (Lailat al-Qadr) im Glauben und in Hoffnung auf Belohnung im Gebet steht, dem werden alle seine vergangenen Sünden vergeben.",
+      "tr": "Kim inanarak ve sevabını umarak Kadir Gecesi'ni namazla ihya ederse, geçmiş günahları bağışlanır.",
+      "fr": "Quiconque prie durant la Nuit d'Al-Qadr avec foi et en espérant la récompense d'Allah, tous ses péchés passés lui seront pardonnés.",
+      "ja": "信仰と報奨への希望をもってカドルの夜に礼拝に立つ者は、過去のすべての罪が赦される。",
+      "ko": "믿음과 보상에 대한 희망으로 까드르의 밤에 서서 기도하는 자는 과거의 모든 죄를 용서받을 것입니다.",
+      "pt": "Quem permanecer em oração na Noite do Decreto (Qadr) com fé e esperança de recompensa, terá todos os seus pecados passados perdoados."
     }
   },
   {
@@ -355,12 +655,24 @@
     "reference": {
       "en": "Imam Ahmad bin Hanbal",
       "id": "Imam Ahmad bin Hanbal",
-      "ms": "Imam Ahmad bin Hanbal"
+      "ms": "Imam Ahmad bin Hanbal",
+      "de": "Imam Ahmad ibn Hanbal",
+      "tr": "İmam Ahmed bin Hanbel",
+      "fr": "Imam Ahmad ibn Hanbal",
+      "ja": "イマーム・アフマド・イブン・ハンバル",
+      "ko": "이맘 아흐마드 빈 한발",
+      "pt": "Imam Ahmad bin Hanbal"
     },
     "quote": {
       "en": "Fasting is a vessel of sincere devotion; guard it from anything that might tear its purity.",
       "id": "Puasa adalah bejana keikhlasan, jagalah ia dari segala yang dapat merusak kemurniannya.",
-      "ms": "Puasa adalah bekas keikhlasan, peliharalah ia daripada apa jua yang boleh merosakkan kemurniannya."
+      "ms": "Puasa adalah bekas keikhlasan, peliharalah ia daripada apa jua yang boleh merosakkan kemurniannya.",
+      "de": "Das Fasten ist ein Gefäß aufrichtiger Hingabe; bewahre es vor allem, was seine Reinheit trüben könnte.",
+      "tr": "Oruç samimi bir kulluk kabıdır; onun saflığını bozabilecek her şeyden onu koru.",
+      "fr": "Le jeûne est un récipient de dévotion sincère ; préserve-le de tout ce qui pourrait altérer sa pureté.",
+      "ja": "断食は誠実な献身の器である。その純粋さを損なう恐れのあるあらゆるものからそれを守りなさい。",
+      "ko": "단식은 진실된 헌신의 그릇이니, 그 순수함을 해칠 수 있는 모든 것으로부터 그것을 지키십시오.",
+      "pt": "O jejum é um recipiente de devoção sincera; proteja-o de qualquer coisa que possa macular sua pureza."
     }
   },
   {
@@ -369,12 +681,24 @@
     "reference": {
       "en": "HR. Muslim",
       "id": "HR. Muslim",
-      "ms": "HR. Muslim"
+      "ms": "HR. Muslim",
+      "de": "Überliefert von Muslim",
+      "tr": "Müslim",
+      "fr": "Rapporté par Mouslim",
+      "ja": "ムスリム伝承",
+      "ko": "무슬림 전승",
+      "pt": "Relatado por Muslim"
     },
     "quote": {
       "en": "The best prayer after the obligatory prayers is the night prayer (Tahajjud & Taraweeh).",
       "id": "Shalat yang paling utama setelah shalat fardhu adalah shalat malam.",
-      "ms": "Solat yang paling utama selepas solat fardhu ialah solat malam."
+      "ms": "Solat yang paling utama selepas solat fardhu ialah solat malam.",
+      "de": "Das beste Gebet nach den Pflichtgebeten ist das Nachtgebet (Tahadschud & Tarawih).",
+      "tr": "Farz namazlardan sonra en faziletli namaz gece namazıdır (Teheccüd ve Teravih).",
+      "fr": "La meilleure prière après les prières obligatoires est la prière nocturne (Tahajjud et Tarawih).",
+      "ja": "義務の礼拝の後に最も優れた礼拝は、夜の礼拝（タハッジュドおよびタラーウィーフ）である。",
+      "ko": "의무 예배 다음으로 가장 훌륭한 예배는 밤 예배(타하주드 및 타라위)입니다.",
+      "pt": "A melhor oração após as orações obrigatórias é a oração noturna (Tahajjud e Taraweeh)."
     }
   },
   {
@@ -383,12 +707,24 @@
     "reference": {
       "en": "Ali 'Imran 3:133",
       "id": "Ali 'Imran 3:133",
-      "ms": "Ali 'Imran 3:133"
+      "ms": "Ali 'Imran 3:133",
+      "de": "Ali 'Imran 3:133",
+      "tr": "Âl-i İmrân 3:133",
+      "fr": "Âl 'Imrân 3:133",
+      "ja": "アーリ・イムラーン 3:133",
+      "ko": "알 임란 3:133",
+      "pt": "Al-Imran 3:133"
     },
     "quote": {
       "en": "And hasten to forgiveness from your Lord and a garden as wide as the heavens and earth, prepared for the righteous.",
       "id": "Dan bersegeralah kamu mencari ampunan dari Tuhanmu dan mendapatkan surga yang luasnya seluas langit dan bumi yang disediakan untuk orang-orang yang bertakwa.",
-      "ms": "Dan bersegeralah kamu kepada keampunan dari Tuhanmu, dan kepada syurga yang lebarnya seluas langit dan bumi, yang disediakan bagi orang-orang yang bertakwa."
+      "ms": "Dan bersegeralah kamu kepada keampunan dari Tuhanmu, dan kepada syurga yang lebarnya seluas langit dan bumi, yang disediakan bagi orang-orang yang bertakwa.",
+      "de": "Und beeilt euch um Vergebung von eurem Herrn und um einen Garten, dessen Weite die Himmel und die Erde umfasst, bereitet für die Gottesfürchtigen.",
+      "tr": "Rabbinizden bir bağışlanmaya ve genişliği göklerle yer kadar olan, takvâ sahipleri için hazırlanmış cennete koşun.",
+      "fr": "Et hâtez-vous vers un pardon de votre Seigneur, ainsi que vers un Paradis large comme les cieux et la terre, préparé pour les pieux.",
+      "ja": "そして、あなた方の主からの赦しと、天と地ほどの広さを持つ楽園へと急ぎなさい。それは敬虔な者たちのために備えられている。",
+      "ko": "그리고 너희 주님으로부터의 용서와 하늘과 땅만큼 넓은 천국을 향해 서둘러 나아가라. 그곳은 경건한 자들을 위해 준비되어 있느니라.",
+      "pt": "E apressai-vos para o perdão de vosso Senhor e para um Paraíso tão amplo quanto os céus e a terra, preparado para os piedosos."
     }
   },
   {
@@ -397,12 +733,24 @@
     "reference": {
       "en": "Ibn Rajab Al-Hanbali",
       "id": "Ibnu Rajab Al-Hanbali",
-      "ms": "Ibnu Rajab Al-Hanbali"
+      "ms": "Ibnu Rajab Al-Hanbali",
+      "de": "Ibn Rajab al-Hanbali",
+      "tr": "İbn Receb el-Hanbelî",
+      "fr": "Ibn Rajab al-Hanbalî",
+      "ja": "イブン・ラジャブ・アル＝ハンバリー",
+      "ko": "이븐 라잡 알 한발리",
+      "pt": "Ibn Rajab Al-Hanbali"
     },
     "quote": {
       "en": "O servants of Allah, Ramadan is drawing to a close, so conclude it with istighfar and sincere deeds.",
       "id": "Wahai hamba Allah, Ramadan akan segera berlalu, maka sudahilah ia dengan istighfar dan amal kebaikan yang tulus.",
-      "ms": "Wahai hamba Allah, Ramadan akan segera berlalu, maka sudahilah ia dengan istighfar dan amal kebaikan yang tulus."
+      "ms": "Wahai hamba Allah, Ramadan akan segera berlalu, maka sudahilah ia dengan istighfar dan amal kebaikan yang tulus.",
+      "de": "O Diener Allahs, der Ramadan neigt sich dem Ende zu, so beendet ihn mit Istighfar und aufrichtigen Taten.",
+      "tr": "Ey Allah'ın kulları! Ramazan sona ermekte; onu istiğfar ve ihlaslı amellerle tamamlayın.",
+      "fr": "Ô serviteurs d'Allah, le Ramadan touche à sa fin, alors concluez-le par l'istighfar et des œuvres sincères.",
+      "ja": "アッラーの僕たちよ、ラマダーンは終わりに近づいている。ゆえに、イスティグファールと誠実な行いをもって締めくくりなさい。",
+      "ko": "알라의 종들이여, 라마단이 저물어가고 있으니 이스티그파르와 진실된 선행으로 마무리하십시오.",
+      "pt": "Ó servos de Allah, o Ramadã está chegando ao fim, portanto concluam-no com istighfar e ações sinceras."
     }
   },
   {
@@ -411,12 +759,24 @@
     "reference": {
       "en": "HR. Bukhari & Muslim",
       "id": "HR. Bukhari & Muslim",
-      "ms": "HR. Bukhari & Muslim"
+      "ms": "HR. Bukhari & Muslim",
+      "de": "Überliefert von Buchari & Muslim",
+      "tr": "Buhârî ve Müslim rivayeti",
+      "fr": "Rapporté par Al-Boukhârî & Mouslim",
+      "ja": "ブハーリー＆ムスリム伝",
+      "ko": "부카리 & 무슬림 전승",
+      "pt": "Narrado por Al-Bukhari & Muslim"
     },
     "quote": {
       "en": "For the fasting person there are two moments of joy: when breaking the fast and when meeting their Lord.",
       "id": "Bagi orang yang berpuasa ada dua kegembiraan: kegembiraan saat berbuka puasa dan kegembiraan saat berjumpa dengan Rabb-nya.",
-      "ms": "Bagi orang yang berpuasa ada dua kegembiraan: kegembiraan ketika berbuka puasa dan kegembiraan ketika bertemu dengan Tuhannya."
+      "ms": "Bagi orang yang berpuasa ada dua kegembiraan: kegembiraan ketika berbuka puasa dan kegembiraan ketika bertemu dengan Tuhannya.",
+      "de": "Für den Fastenden gibt es zwei Momente der Freude: beim Fastenbrechen und bei der Begegnung mit seinem Herrn.",
+      "tr": "Oruçlu için iki sevinç anı vardır: iftar ettiği zaman ve Rabbine kavuştuğu zaman.",
+      "fr": "Le jeûneur connaît deux moments de joie : lorsqu'il rompt le jeûne et lorsqu'il rencontre son Seigneur.",
+      "ja": "断食をする者には二つの喜びの瞬間がある。断食を解く時と、主にお会いする時である。",
+      "ko": "단식하는 자에게는 두 번의 기쁨의 순간이 있으니, 단식을 깰 때와 주님을 만날 때이다.",
+      "pt": "Para quem jejua há dois momentos de alegria: ao quebrar o jejum e ao encontrar o seu Senhor."
     }
   }
 ]

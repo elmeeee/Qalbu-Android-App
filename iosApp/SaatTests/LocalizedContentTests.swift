@@ -84,10 +84,9 @@ struct LocalizedContentTests {
         let dhikrEN = try await source.getDhikrBySlug(slug: "morning-dhikir", language: .english)
         #expect(dhikrEN.first?.title == "Morning Dhikr")
 
-        let doasID = try await source.getDoasBySlug(slug: "doa-ketika-sakit", language: .indonesian)
-        #expect(doasID.isEmpty == false)
-        #expect(doasID.first?.title?.isEmpty == false)
-        let doasEN = try await source.getDoasBySlug(slug: "doa-ketika-sakit", language: .english)
-        #expect(doasEN.first?.title != doasID.first?.title)
+        let selectedID = try await source.getDoasBySlug(slug: "selected", language: .indonesian)
+        let selectedEN = try await source.getDoasBySlug(slug: "selected", language: .english)
+        #expect(selectedID.isEmpty == false)
+        #expect(selectedID.first?.title != selectedEN.first?.title)
     }
 }

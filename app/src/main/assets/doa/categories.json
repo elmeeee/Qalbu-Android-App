@@ -1,1 +1,187 @@
-{"success":true,"message":"List all category","data":[{"id":"651f74994b931b6523055762","type":"dhikir","slug":"morning-dhikir","name":{"id":"Zikir Pagi","ms":"Zikir Pagi","en":"Morning Dhikr"},"photo":"","latin":null},{"id":"651f74994b931b6523055763","type":"dhikir","slug":"evening-dhikir","name":{"id":"Zikir Petang","ms":"Zikir Petang","en":"Evening Dhikr"},"photo":"","latin":null},{"id":"651f74994b931b6523055764","type":"dhikir","slug":"dhikir-after-salah","name":{"id":"Zikir Setelah Salat","ms":"Zikir Selepas Solat","en":"Dhikr After Prayer"},"photo":"","latin":null},{"id":"651f74994b931b6523055767","type":"dhikir","slug":"sleep-dhikir","name":{"id":"Zikir Sebelum Tidur","ms":"Zikir Sebelum Tidur","en":"Dhikr Before Sleep"},"photo":"","latin":null},{"id":"almathurat_kubro","type":"dhikir","slug":"dzikiralmathuratkubro","name":{"id":"Dzikir Al-Mathurat Kubro","ms":"Al-Mathurat (Kubra)","en":"Al-Mathurat (Kubra)"},"photo":"","latin":null},{"id":"almathurat_sugro","type":"dhikir","slug":"dzikiralmathuratsughro","name":{"id":"Dzikir Al-Mathurat Sugro","ms":"Al-Mathurat (Sughra)","en":"Al-Mathurat (Sughra)"},"photo":"","latin":null},{"id":"651f74994b931b6523055765","type":"dua","slug":"daily","name":{"id":"Doa Harian","ms":"Doa Harian","en":"Daily Supplications"},"photo":"","latin":null},{"id":"651f74994b931b6523055766","type":"dua","slug":"selected","name":{"id":"Doa Pilihan","ms":"Doa Pilihan","en":"Selected Supplications"},"photo":"","latin":null},{"id":"66b18aa956f9d2cc8301cd32","type":"dua","slug":"doa-ketika-sakit","name":{"id":"Doa Ketika Sakit","ms":"Doa Ketika Sakit","en":"Supplications When Ill"},"photo":"","latin":null},{"id":"fadhilah_doa","type":"dua","slug":"fadhilahdoa","name":{"id":"Fadhilah Doa","ms":"Fadhilat Doa","en":"Virtues of Supplication"},"photo":"","latin":null}],"latin":null}
+{
+  "success": true,
+  "message": "List all category",
+  "data": [
+    {
+      "id": "651f74994b931b6523055762",
+      "type": "dhikir",
+      "slug": "morning-dhikir",
+      "name": {
+        "id": "Zikir Pagi",
+        "ms": "Zikir Pagi",
+        "en": "Morning Dhikr",
+        "de": "Morgen-Dhikr",
+        "tr": "Sabah Zikri",
+        "fr": "Dhikr du matin",
+        "ja": "朝のズィクル",
+        "ko": "아침 지크르",
+        "pt": "Dhikr da Manhã"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "651f74994b931b6523055763",
+      "type": "dhikir",
+      "slug": "evening-dhikir",
+      "name": {
+        "id": "Zikir Petang",
+        "ms": "Zikir Petang",
+        "en": "Evening Dhikr",
+        "de": "Abend-Dhikr",
+        "tr": "Akşam Zikri",
+        "fr": "Dhikr du soir",
+        "ja": "夕方のズィクル",
+        "ko": "저녁 지크르",
+        "pt": "Dhikr da Tarde"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "651f74994b931b6523055764",
+      "type": "dhikir",
+      "slug": "dhikir-after-salah",
+      "name": {
+        "id": "Zikir Setelah Salat",
+        "ms": "Zikir Selepas Solat",
+        "en": "Dhikr After Prayer",
+        "de": "Dhikr nach dem Gebet",
+        "tr": "Namaz Sonrası Zikir",
+        "fr": "Dhikr après la prière",
+        "ja": "礼拝後のズィクル",
+        "ko": "예배 후 지크르",
+        "pt": "Dhikr Após a Oração"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "651f74994b931b6523055767",
+      "type": "dhikir",
+      "slug": "sleep-dhikir",
+      "name": {
+        "id": "Zikir Sebelum Tidur",
+        "ms": "Zikir Sebelum Tidur",
+        "en": "Dhikr Before Sleep",
+        "de": "Dhikr vor dem Schlafengehen",
+        "tr": "Uyku Öncesi Zikir",
+        "fr": "Dhikr avant de dormir",
+        "ja": "就寝前のズィクル",
+        "ko": "취침 전 지크르",
+        "pt": "Dhikr Antes de Dormir"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "almathurat_kubro",
+      "type": "dhikir",
+      "slug": "dzikiralmathuratkubro",
+      "name": {
+        "id": "Dzikir Al-Mathurat Kubro",
+        "ms": "Al-Mathurat (Kubra)",
+        "en": "Al-Mathurat (Kubra)",
+        "de": "Al-Mathurat (Kubra)",
+        "tr": "El-Me'sûrât (Kübra)",
+        "fr": "Al-Ma'thurat (Kubra)",
+        "ja": "アル＝マスーラート（クブラー）",
+        "ko": "알-마수라트 (쿠브라)",
+        "pt": "Al-Mathurat (Kubra)"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "almathurat_sugro",
+      "type": "dhikir",
+      "slug": "dzikiralmathuratsughro",
+      "name": {
+        "id": "Dzikir Al-Mathurat Sugro",
+        "ms": "Al-Mathurat (Sughra)",
+        "en": "Al-Mathurat (Sughra)",
+        "de": "Al-Mathurat (Sughra)",
+        "tr": "El-Me'sûrât (Suğra)",
+        "fr": "Al-Ma'thurat (Sughra)",
+        "ja": "アル＝マスーラート（スグラー）",
+        "ko": "알-마수라트 (수그라)",
+        "pt": "Al-Mathurat (Sughra)"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "651f74994b931b6523055765",
+      "type": "dua",
+      "slug": "daily",
+      "name": {
+        "id": "Doa Harian",
+        "ms": "Doa Harian",
+        "en": "Daily Supplications",
+        "de": "Tägliche Bittgebete",
+        "tr": "Günlük Dualar",
+        "fr": "Invocations quotidiennes",
+        "ja": "日々のドゥアー",
+        "ko": "매일의 두아",
+        "pt": "Súplicas Diárias"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "651f74994b931b6523055766",
+      "type": "dua",
+      "slug": "selected",
+      "name": {
+        "id": "Doa Pilihan",
+        "ms": "Doa Pilihan",
+        "en": "Selected Supplications",
+        "de": "Ausgewählte Bittgebete",
+        "tr": "Seçme Dualar",
+        "fr": "Invocations choisies",
+        "ja": "選ばれたドゥアー",
+        "ko": "선별된 두아",
+        "pt": "Súplicas Selecionadas"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "66b18aa956f9d2cc8301cd32",
+      "type": "dua",
+      "slug": "doa-ketika-sakit",
+      "name": {
+        "id": "Doa Ketika Sakit",
+        "ms": "Doa Ketika Sakit",
+        "en": "Supplications When Ill",
+        "de": "Bittgebete bei Krankheit",
+        "tr": "Hastalık Anında Dualar",
+        "fr": "Invocations en cas de maladie",
+        "ja": "病気の時のドゥアー",
+        "ko": "아플 때의 두아",
+        "pt": "Súplicas Quando Doente"
+      },
+      "photo": "",
+      "latin": null
+    },
+    {
+      "id": "fadhilah_doa",
+      "type": "dua",
+      "slug": "fadhilahdoa",
+      "name": {
+        "id": "Fadhilah Doa",
+        "ms": "Fadhilat Doa",
+        "en": "Virtues of Supplication",
+        "de": "Vorzüge des Bittgebets",
+        "tr": "Duanın Faziletleri",
+        "fr": "Vertus de l'invocation",
+        "ja": "ドゥアーの徳",
+        "ko": "두아의 미덕",
+        "pt": "Virtudes da Súplica"
+      },
+      "photo": "",
+      "latin": null
+    }
+  ],
+  "latin": null
+}

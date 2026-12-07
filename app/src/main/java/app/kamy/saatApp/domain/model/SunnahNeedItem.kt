@@ -1,6 +1,7 @@
 package app.kamy.saatApp.domain.model
 
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.resolveLocalized
 
 data class SunnahActionStep(
     val stepNumber: Int,
@@ -14,25 +15,24 @@ data class SunnahActionStep(
     val latin: String? = null,
     val targetCountId: String? = null,
     val targetCountMs: String? = null,
-    val targetCountEn: String? = null
+    val targetCountEn: String? = null,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val descByLang: Map<String, String> = emptyMap(),
+    val targetCountByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String =
+        resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> descMs
-        AppLanguage.INDONESIAN -> descId
-        else -> descEn
-    }
+    fun desc(lang: AppLanguage): String =
+        resolveLocalized(lang, descByLang, descId, descMs, descEn)
 
-    fun targetCount(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> targetCountMs ?: targetCountId
-        AppLanguage.INDONESIAN -> targetCountId
-        else -> targetCountEn ?: targetCountId
-    }
+    fun targetCount(lang: AppLanguage): String? =
+        targetCountByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> targetCountMs ?: targetCountId
+                AppLanguage.INDONESIAN -> targetCountId
+                else -> targetCountEn ?: targetCountId
+            }
 }
 
 data class SunnahNeedItem(
@@ -53,29 +53,26 @@ data class SunnahNeedItem(
     val dalilTranslationId: String? = null,
     val dalilTranslationMs: String? = null,
     val dalilTranslationEn: String? = null,
-    val actionSteps: List<SunnahActionStep> = emptyList()
+    val actionSteps: List<SunnahActionStep> = emptyList(),
+    val titleByLang: Map<String, String> = emptyMap(),
+    val subtitleByLang: Map<String, String> = emptyMap(),
+    val descriptionByLang: Map<String, String> = emptyMap(),
+    val dalilTranslationByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String =
+        resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun subtitle(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> subtitleMs
-        AppLanguage.INDONESIAN -> subtitleId
-        else -> subtitleEn
-    }
+    fun subtitle(lang: AppLanguage): String =
+        resolveLocalized(lang, subtitleByLang, subtitleId, subtitleMs, subtitleEn)
 
-    fun description(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> descriptionMs
-        AppLanguage.INDONESIAN -> descriptionId
-        else -> descriptionEn
-    }
+    fun description(lang: AppLanguage): String =
+        resolveLocalized(lang, descriptionByLang, descriptionId, descriptionMs, descriptionEn)
 
-    fun dalilTranslation(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> dalilTranslationMs
-        AppLanguage.INDONESIAN -> dalilTranslationId
-        else -> dalilTranslationEn
-    }
+    fun dalilTranslation(lang: AppLanguage): String? =
+        dalilTranslationByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> dalilTranslationMs
+                AppLanguage.INDONESIAN -> dalilTranslationId
+                else -> dalilTranslationEn
+            }
 }

@@ -71,10 +71,18 @@ object HajjUmrahCatalog {
 
     private fun parseLocalizedText(obj: JSONObject?): LocalizedText {
         if (obj == null) return LocalizedText("", "", "")
+        val byLang = mutableMapOf<String, String>()
+        val keys = obj.keys()
+        while (keys.hasNext()) {
+            val k = keys.next()
+            val v = obj.optString(k)
+            if (v.isNotBlank()) byLang[k.lowercase()] = v
+        }
         return LocalizedText(
             id = obj.optString("id"),
             en = obj.optString("en"),
-            ms = obj.optString("ms")
+            ms = obj.optString("ms"),
+            byLang = byLang
         )
     }
 

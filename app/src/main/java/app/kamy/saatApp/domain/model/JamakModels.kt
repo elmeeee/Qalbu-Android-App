@@ -2,6 +2,7 @@ package app.kamy.saatApp.domain.model
 
 import androidx.compose.runtime.Immutable
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.resolveLocalized
 
 @Immutable
 enum class JamakType(val key: String) {
@@ -26,19 +27,13 @@ data class JamakTypeInfo(
     val titleEn: String,
     val subtitleId: String,
     val subtitleMs: String,
-    val subtitleEn: String
+    val subtitleEn: String,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val subtitleByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun subtitle(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> subtitleMs
-        AppLanguage.INDONESIAN -> subtitleId
-        else -> subtitleEn
-    }
+    fun subtitle(lang: AppLanguage): String = resolveLocalized(lang, subtitleByLang, subtitleId, subtitleMs, subtitleEn)
 }
 
 @Immutable
@@ -57,31 +52,19 @@ data class JamakDalilItem(
     val referenceEn: String,
     val explanationId: String,
     val explanationMs: String,
-    val explanationEn: String
+    val explanationEn: String,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val translationByLang: Map<String, String> = emptyMap(),
+    val referenceByLang: Map<String, String> = emptyMap(),
+    val explanationByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> translationMs
-        AppLanguage.INDONESIAN -> translationId
-        else -> translationEn
-    }
+    fun translation(lang: AppLanguage): String = resolveLocalized(lang, translationByLang, translationId, translationMs, translationEn)
 
-    fun reference(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> referenceMs
-        AppLanguage.INDONESIAN -> referenceId
-        else -> referenceEn
-    }
+    fun reference(lang: AppLanguage): String = resolveLocalized(lang, referenceByLang, referenceId, referenceMs, referenceEn)
 
-    fun explanation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> explanationMs
-        AppLanguage.INDONESIAN -> explanationId
-        else -> explanationEn
-    }
+    fun explanation(lang: AppLanguage): String = resolveLocalized(lang, explanationByLang, explanationId, explanationMs, explanationEn)
 }
 
 @Immutable
@@ -98,31 +81,25 @@ data class JamakRuleItem(
     val detailEn: String,
     val dalilRefId: String? = null,
     val dalilRefMs: String? = null,
-    val dalilRefEn: String? = null
+    val dalilRefEn: String? = null,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val descByLang: Map<String, String> = emptyMap(),
+    val detailByLang: Map<String, String> = emptyMap(),
+    val dalilRefByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> descMs
-        AppLanguage.INDONESIAN -> descId
-        else -> descEn
-    }
+    fun desc(lang: AppLanguage): String = resolveLocalized(lang, descByLang, descId, descMs, descEn)
 
-    fun detail(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> detailMs
-        AppLanguage.INDONESIAN -> detailId
-        else -> detailEn
-    }
+    fun detail(lang: AppLanguage): String = resolveLocalized(lang, detailByLang, detailId, detailMs, detailEn)
 
-    fun dalilRef(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> dalilRefMs
-        AppLanguage.INDONESIAN -> dalilRefId
-        else -> dalilRefEn
-    }
+    fun dalilRef(lang: AppLanguage): String? =
+        dalilRefByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> dalilRefMs
+                AppLanguage.INDONESIAN -> dalilRefId
+                else -> dalilRefEn
+            }
 }
 
 @Immutable
@@ -139,25 +116,22 @@ data class JamakNiatItem(
     val noteId: String? = null,
     val noteMs: String? = null,
     val noteEn: String? = null,
-    val hadithRef: String? = null
+    val hadithRef: String? = null,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val translationByLang: Map<String, String> = emptyMap(),
+    val noteByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> translationMs
-        AppLanguage.INDONESIAN -> translationId
-        else -> translationEn
-    }
+    fun translation(lang: AppLanguage): String = resolveLocalized(lang, translationByLang, translationId, translationMs, translationEn)
 
-    fun note(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> noteMs
-        AppLanguage.INDONESIAN -> noteId
-        else -> noteEn
-    }
+    fun note(lang: AppLanguage): String? =
+        noteByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> noteMs
+                AppLanguage.INDONESIAN -> noteId
+                else -> noteEn
+            }
 }
 
 @Immutable
@@ -176,31 +150,31 @@ data class JamakStepItem(
     val translationEn: String? = null,
     val tipId: String? = null,
     val tipMs: String? = null,
-    val tipEn: String? = null
+    val tipEn: String? = null,
+    val titleByLang: Map<String, String> = emptyMap(),
+    val descByLang: Map<String, String> = emptyMap(),
+    val translationByLang: Map<String, String> = emptyMap(),
+    val tipByLang: Map<String, String> = emptyMap()
 ) {
-    fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> titleMs
-        AppLanguage.INDONESIAN -> titleId
-        else -> titleEn
-    }
+    fun title(lang: AppLanguage): String = resolveLocalized(lang, titleByLang, titleId, titleMs, titleEn)
 
-    fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.MALAY -> descMs
-        AppLanguage.INDONESIAN -> descId
-        else -> descEn
-    }
+    fun desc(lang: AppLanguage): String = resolveLocalized(lang, descByLang, descId, descMs, descEn)
 
-    fun translation(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> translationMs
-        AppLanguage.INDONESIAN -> translationId
-        else -> translationEn
-    }
+    fun translation(lang: AppLanguage): String? =
+        translationByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> translationMs
+                AppLanguage.INDONESIAN -> translationId
+                else -> translationEn
+            }
 
-    fun tip(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.MALAY -> tipMs
-        AppLanguage.INDONESIAN -> tipId
-        else -> tipEn
-    }
+    fun tip(lang: AppLanguage): String? =
+        tipByLang[lang.tag]?.takeIf { it.isNotBlank() }
+            ?: when (lang) {
+                AppLanguage.MALAY -> tipMs
+                AppLanguage.INDONESIAN -> tipId
+                else -> tipEn
+            }
 }
 
 @Immutable

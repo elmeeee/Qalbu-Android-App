@@ -4,7 +4,13 @@
     "title": {
       "en": "Dua for Lailatul Qadr",
       "id": "Doa Lailatul Qadr",
-      "ms": "Doa Lailatul Qadr"
+      "ms": "Doa Lailatul Qadr",
+      "de": "Dua für Lailatul Qadr",
+      "tr": "Kadir Gecesi Duası",
+      "fr": "Doua pour Laylat al-Qadr",
+      "ja": "ライラトゥル・カドルのドゥアー",
+      "ko": "라일라툴 까드르의 두아",
+      "pt": "Dua para Laylat al-Qadr"
     },
     "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
     "transliteration": "Allaahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘annii.",
@@ -12,12 +18,24 @@
     "context": {
       "en": "Aishah asked what to say if she encountered Lailatul Qadr. The Prophet ﷺ taught her this supplication. The wording here follows Sunan Ibn Majah 3850.",
       "id": "Aisyah bertanya apa yang sebaiknya ia baca jika menjumpai Lailatul Qadr. Rasulullah ﷺ mengajarkan doa ini. Lafaz di sini mengikuti Sunan Ibn Majah 3850.",
-      "ms": "Aisyah bertanya apa yang patut dibaca jika menemui Lailatul Qadr. Rasulullah ﷺ mengajarkan doa ini. Lafaz di sini mengikut Sunan Ibn Majah 3850."
+      "ms": "Aisyah bertanya apa yang patut dibaca jika menemui Lailatul Qadr. Rasulullah ﷺ mengajarkan doa ini. Lafaz di sini mengikut Sunan Ibn Majah 3850.",
+      "de": "Aischa fragte, was sie sagen solle, wenn sie die Lailatul Qadr erlebt. Der Prophet ﷺ lehrte sie dieses Bittgebet. Der Wortlaut hier folgt Sunan Ibn Majah 3850.",
+      "tr": "Hz. Aişe, Kadir Gecesi'ne erişirse ne söylemesi gerektiğini sordu. Peygamber ﷺ ona bu duayı öğretti. Buradaki metin Sünen-i İbn Mâce 3850 rivayetine dayanmaktadır.",
+      "fr": "Aïcha demanda quoi dire si elle atteignait Laylat al-Qadr. Le Prophète ﷺ lui enseigna cette invocation. La formulation ici suit Sunan Ibn Majah 3850.",
+      "ja": "アーイシャは、ライラトゥル・カドルに巡り会った際に何を唱えるべきか尋ねました。預言者ﷺは彼女にこのドゥアーを教えられました。ここでの表現は『スナン・イブン・マージャ』3850番に基づいています。",
+      "ko": "아이샤가 라일라툴 까드르를 맞이하면 무엇을 말해야 하는지 여쭈었습니다. 예언자 ﷺ께서는 그녀에게 이 두아를 가르쳐 주셨습니다. 여기의 문구는 수난 이븐 마자 3850편을 따릅니다.",
+      "pt": "Aisha perguntou o que dizer caso encontrasse Laylat al-Qadr. O Profeta ﷺ ensinou-lhe esta súplica. O texto aqui segue Sunan Ibn Majah 3850."
     },
     "translation": {
       "en": "O Allah, You are ever pardoning and love to pardon, so pardon me.",
       "id": "Ya Allah, Engkau Maha Pemaaf dan menyukai pemberian maaf. Maka maafkanlah aku.",
-      "ms": "Ya Allah, Engkau Maha Pemaaf dan menyukai kemaafan. Maka maafkanlah aku."
+      "ms": "Ya Allah, Engkau Maha Pemaaf dan menyukai kemaafan. Maka maafkanlah aku.",
+      "de": "O Allah, Du bist allverzeihend und liebst das Verzeihen, so verzeih mir.",
+      "tr": "Allah'ım! Sen çok affedicisin, affetmeyi seversin, beni de affet.",
+      "fr": "Ô Allah, Tu es certes Pardonneur et Tu aimes pardonner, alors pardonne-moi.",
+      "ja": "おおアッラーよ、あなたは実に寛容であり、赦すことをお好みになります。どうか私をお赦しください。",
+      "ko": "오 알라여, 당신은 진정 용서하시는 분이시며 용서하기를 좋아하시니, 저를 용서하소서.",
+      "pt": "Ó Allah, Tu és Indulgente e amas o perdão, portanto perdoa-me."
     }
   },
   {
@@ -25,7 +43,13 @@
     "title": {
       "en": "Dua for Good in This World and the Hereafter",
       "id": "Doa Kebaikan Dunia dan Akhirat (Sapu Jagat)",
-      "ms": "Doa Kebaikan Dunia dan Akhirat"
+      "ms": "Doa Kebaikan Dunia dan Akhirat",
+      "de": "Dua für das Gute im Diesseits und im Jenseits",
+      "tr": "Dünya ve Ahiret İyiliği İçin Dua",
+      "fr": "Doua pour le bien dans ce monde et dans l'au-delà",
+      "ja": "現世と来世の善を求めるドゥアー",
+      "ko": "현세와 내세의 선을 구하는 두아",
+      "pt": "Dua pelo Bem neste Mundo e na Outra Vida"
     },
     "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
     "transliteration": "Rabbanaa aatinaa fid-dunyaa hasanatan wa fil-aakhirati hasanatan wa qinaa ‘adzaaban-naar.",
@@ -33,12 +57,24 @@
     "context": {
       "en": "This wording comes from the Qur’an. Anas reported that the Prophet ﷺ frequently asked for goodness in both worlds and protection from the Fire.",
       "id": "Lafaz ini berasal dari Al-Qur’an. Anas meriwayatkan bahwa Rasulullah ﷺ sering memohon kebaikan di dunia dan akhirat serta perlindungan dari neraka.",
-      "ms": "Lafaz ini daripada Al-Quran. Anas meriwayatkan bahawa Rasulullah ﷺ sering memohon kebaikan di dunia dan akhirat serta perlindungan daripada neraka."
+      "ms": "Lafaz ini daripada Al-Quran. Anas meriwayatkan bahawa Rasulullah ﷺ sering memohon kebaikan di dunia dan akhirat serta perlindungan daripada neraka.",
+      "de": "Dieser Wortlaut stammt aus dem Koran. Anas berichtete, dass der Prophet ﷺ häufig um das Gute in beiden Welten und um Schutz vor dem Höllenfeuer bat.",
+      "tr": "Bu ifade Kur'an-ı Kerim'den alınmıştır. Enes, Peygamber ﷺ'in her iki dünyada iyilik ve ateşten korunma için sıkça dua ettiğini rivayet etmiştir.",
+      "fr": "Cette formulation provient du Coran. Anas rapporta que le Prophète ﷺ demandait fréquemment le bien dans les deux mondes et la protection contre le Feu.",
+      "ja": "この表現はクルアーンに由来します。アナスは、預言者ﷺが両世界での善と火獄からの保護を頻繁に祈願されていたと伝えています。",
+      "ko": "이 문구는 꾸란에서 유래한 것입니다. 아나스는 예언자 ﷺ께서 양세에서의 선과 불지옥으로부터의 보호를 자주 구하셨다고 전했습니다.",
+      "pt": "Esta formulação vem do Alcorão. Anas relatou que o Profeta ﷺ pedia frequentemente o bem em ambos os mundos e proteção contra o Fogo."
     },
     "translation": {
       "en": "Our Lord, grant us good in this world and in the Hereafter, and protect us from the punishment of the Fire.",
       "id": "Ya Tuhan kami, berilah kami kebaikan di dunia dan di akhirat, serta lindungilah kami dari azab neraka.",
-      "ms": "Wahai Tuhan kami, kurniakanlah kami kebaikan di dunia dan di akhirat, serta peliharalah kami daripada azab neraka."
+      "ms": "Wahai Tuhan kami, kurniakanlah kami kebaikan di dunia dan di akhirat, serta peliharalah kami daripada azab neraka.",
+      "de": "Unser Herr, gib uns im Diesseits Gutes und im Jenseits Gutes, und bewahre uns vor der Strafe des Feuers.",
+      "tr": "Rabbimiz! Bize dünyada da iyilik ver, ahirette de iyilik ver ve bizi ateşin azabından koru.",
+      "fr": "Seigneur, accorde-nous le bien ici-bas et le bien dans l'au-delà, et protège-nous du châtiment du Feu.",
+      "ja": "私たちの主よ、現世において私たちに善きものを与え、来世においても善きものを与え、火獄の懲罰から私たちをお守りください。",
+      "ko": "우리의 주님이시여, 현세에서 우리에게 선을 베푸시고 내세에서도 선을 베푸시며, 불지옥의 형벌로부터 우리를 보호하소서.",
+      "pt": "Nosso Senhor, concede-nos o bem neste mundo e o bem na Outra Vida, e protege-nos do castigo do Fogo."
     }
   },
   {
@@ -46,7 +82,13 @@
     "title": {
       "en": "Sayyidul Istighfar (The Foremost Prayer for Forgiveness)",
       "id": "Sayyidul Istighfar (Doa Utama Memohon Ampun)",
-      "ms": "Sayyidul Istighfar (Penghulu Istighfar)"
+      "ms": "Sayyidul Istighfar (Penghulu Istighfar)",
+      "de": "Sayyidul Istighfar (Das vorzüglichste Bittgebet um Vergebung)",
+      "tr": "Seyyidü'l-İstiğfar (İstiğfarların Efendisi)",
+      "fr": "Sayyid al-Istighfar (La maîtresse des demandes de pardon)",
+      "ja": "サイイドゥル・イスティグファール（赦しを求める最上の祈り）",
+      "ko": "사이이둘 이스티그파르 (용서를 구하는 가장 으뜸인 기도)",
+      "pt": "Sayyidul Istighfar (A Principal Súplica por Perdão)"
     },
     "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
     "transliteration": "Allaahumma anta rabbii laa ilaaha illaa anta, khalaqtanii wa ana ‘abduka, wa ana ‘alaa ‘ahdika wa wa‘dika mastatha‘tu. A‘uudzu bika min syarri maa shana‘tu. Abuu’u laka bini‘matika ‘alayya, wa abuu’u laka bidzanbii. Faghfir lii fa innahu laa yaghfirudz-dzunuuba illaa anta.",
@@ -54,12 +96,24 @@
     "context": {
       "en": "The hadith promises Paradise to those who recite it with conviction in the daytime and die before evening, or at night and die before morning.",
       "id": "Hadis ini menyebutkan bahwa orang yang membacanya dengan penuh keyakinan pada siang hari lalu wafat sebelum petang, atau pada malam hari lalu wafat sebelum pagi, termasuk penghuni surga.",
-      "ms": "Hadis ini menyebut bahawa sesiapa yang membacanya dengan penuh keyakinan pada siang hari lalu meninggal sebelum petang, atau pada malam hari lalu meninggal sebelum pagi, termasuk ahli syurga."
+      "ms": "Hadis ini menyebut bahawa sesiapa yang membacanya dengan penuh keyakinan pada siang hari lalu meninggal sebelum petang, atau pada malam hari lalu meninggal sebelum pagi, termasuk ahli syurga.",
+      "de": "Der Hadith verheißt denen das Paradies, die es am Tag mit voller Überzeugung sprechen und vor dem Abend sterben, oder in der Nacht und vor dem Morgen sterben.",
+      "tr": "Hadis-i şerif, bunu gündüz vakti inanarak okuyup akşam olmadan ölen kimseye ya da gece okuyup sabah olmadan ölen kimseye Cennet'i müjdelemektedir.",
+      "fr": "Le hadith promet le Paradis à quiconque la récite avec conviction durant la journée et meurt avant le soir, ou durant la nuit et meurt avant le matin.",
+      "ja": "このハディースは、日中に確信を持って唱えて夕方までに亡くなった者、あるいは夜に唱えて朝までに亡くなった者に楽園を約束しています。",
+      "ko": "이 하디스는 낮에 확신을 가지고 이를 암송한 후 저녁이 되기 전에 세상을 떠나거나, 밤에 암송한 후 아침이 되기 전에 세상을 떠난 사람에게 낙원을 약속합니다.",
+      "pt": "O hadith promete o Paraíso àqueles que a recitam com convicção durante o dia e morrem antes do anoitecer, ou durante a noite e morrem antes do amanhecer."
     },
     "translation": {
       "en": "O Allah, You are my Lord. None is worthy of worship except You. You created me and I am Your servant. I hold to Your covenant and promise as best I can. I seek refuge in You from the harm of what I have done. I acknowledge Your blessing upon me, and I admit my sin to You. Forgive me, for only You forgive sins.",
       "id": "Ya Allah, Engkaulah Tuhanku. Tiada yang berhak disembah selain Engkau. Engkau menciptakanku dan aku adalah hamba-Mu. Aku berpegang pada perjanjian dan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan perbuatanku. Aku mengakui nikmat-Mu kepadaku dan mengakui dosaku di hadapan-Mu. Ampunilah aku, karena hanya Engkau yang mengampuni dosa.",
-      "ms": "Ya Allah, Engkaulah Tuhanku. Tiada yang berhak disembah melainkan Engkau. Engkau menciptakanku dan aku ialah hamba-Mu. Aku berpegang pada perjanjian dan janji-Mu sedaya upayaku. Aku berlindung kepada-Mu daripada keburukan perbuatanku. Aku mengakui nikmat-Mu kepadaku dan mengakui dosaku di hadapan-Mu. Ampunilah aku, kerana hanya Engkau yang mengampuni dosa."
+      "ms": "Ya Allah, Engkaulah Tuhanku. Tiada yang berhak disembah melainkan Engkau. Engkau menciptakanku dan aku ialah hamba-Mu. Aku berpegang pada perjanjian dan janji-Mu sedaya upayaku. Aku berlindung kepada-Mu daripada keburukan perbuatanku. Aku mengakui nikmat-Mu kepadaku dan mengakui dosaku di hadapan-Mu. Ampunilah aku, kerana hanya Engkau yang mengampuni dosa.",
+      "de": "O Allah, Du bist mein Herr. Es gibt keinen anbetungswürdigen Gott außer Dir. Du hast mich erschaffen und ich bin Dein Diener. Ich halte an Deinem Bund und Deinem Versprechen fest, so gut ich kann. Ich suche Zuflucht bei Dir vor dem Übel dessen, was ich getan habe. Ich erkenne Deine Gnade mir gegenüber an und bekenne Dir meine Sünde. Vergib mir, denn nur Du vergibst Sünden.",
+      "tr": "Allah'ım! Sen benim Rabbimsin. Senden başka ibadete layık ilah yoktur. Beni Sen yarattın ve ben Senin kulunum. Gücüm yettiğince Senin ahdin ve vaadin üzereyim. Yaptıklarımın şerrinden Sana sığınırım. Üzerimdeki nimetini itiraf ederim, günahımı da itiraf ederim. Beni bağışla; çünkü günahları ancak Sen bağışlarsın.",
+      "fr": "Ô Allah, Tu es mon Seigneur. Nul n'est digne d'être adoré si ce n'est Toi. Tu m'as créé et je suis Ton serviteur. Je demeure fidèle à Ton pacte et à Ta promesse autant que je le peux. Je cherche refuge auprès de Toi contre le mal de ce que j'ai commis. Je reconnais Tes bienfaits envers moi et je reconnais mes péchés devant Toi. Pardonne-moi, car nul autre que Toi ne pardonne les péchés.",
+      "ja": "おおアッラーよ、あなたは私の主です。あなたの他に崇拝に値するものはなく、あなたが私をお創りになり、私はあなたの僕です。力の及ぶ限り、あなたの契約と約束を守ります。私が犯した行いの害悪から、あなたに庇護を求めます。私に授けられたあなたの恵みを認め、あなたに私の罪を告白します。私をお赦しください。罪を赦すのはあなただけなのですから。",
+      "ko": "오 알라여, 당신은 나의 주님이십니다. 당신 외에는 경배받을 자가 없나이다. 당신께서 나를 창조하셨으며 나는 당신의 종이옵니다. 내가 할 수 있는 최선을 다해 당신의 언약과 약속을 지키겠나이다. 내가 저지른 일의 해악으로부터 당신께 피난처를 구하옵니다. 내게 베푸신 당신의 은혜를 인정하며, 당신께 나의 죄를 고백하옵니다. 나를 용서하소서. 죄를 용서하시는 분은 오직 당신뿐이시옵니다.",
+      "pt": "Ó Allah, Tu és o meu Senhor. Não há ninguém digno de adoração além de Ti. Tu me criaste e eu sou Teu servo. Mantenho-me fiel ao Teu pacto e à Tua promessa tanto quanto posso. Busco refúgio em Ti contra o mal daquilo que fiz. Reconheço as Tuas bênçãos sobre mim e confesso-Te o meu pecado. Perdoa-me, pois somente Tu perdoas os pecados."
     }
   },
   {
@@ -67,7 +121,13 @@
     "title": {
       "en": "Dua for Steadfast Hearts",
       "id": "Doa agar Hati Tetap dalam Petunjuk",
-      "ms": "Doa agar Hati Tetap dalam Petunjuk"
+      "ms": "Doa agar Hati Tetap dalam Petunjuk",
+      "de": "Dua für standhafte Herzen",
+      "tr": "Kalplerin Sebatı İçin Dua",
+      "fr": "Doua pour des cœurs fermes",
+      "ja": "堅固な心を求めるドゥアー",
+      "ko": "굳건한 마음을 구하는 두아",
+      "pt": "Dua por Corações Firmes"
     },
     "arabic": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ",
     "transliteration": "Rabbanaa laa tuzigh quluubanaa ba‘da idz hadaitanaa, wa hab lanaa min ladunka rahmatan. Innaka antal-wahhaab.",
@@ -75,12 +135,24 @@
     "context": {
       "en": "This dua asks Allah to keep our hearts firm after receiving guidance and to grant us His mercy.",
       "id": "Doa ini memohon agar hati tetap teguh setelah menerima petunjuk dan agar Allah mengaruniakan rahmat-Nya.",
-      "ms": "Doa ini memohon agar hati tetap teguh selepas menerima petunjuk dan agar Allah mengurniakan rahmat-Nya."
+      "ms": "Doa ini memohon agar hati tetap teguh selepas menerima petunjuk dan agar Allah mengurniakan rahmat-Nya.",
+      "de": "Dieses Dua bittet Allah darum, unsere Herzen nach der Rechtleitung standhaft zu halten und uns Seine Barmherzigkeit zu schenken.",
+      "tr": "Bu dua, hidayete erdikten sonra Allah'tan kalplerimizi sabit kılmasını ve bize rahmetini bahşetmesini ister.",
+      "fr": "Cette doua demande à Allah de maintenir nos cœurs fermes après avoir reçu la guidée et de nous accorder Sa miséricorde.",
+      "ja": "このドゥアーは、導きを受けた後に私たちの心を堅固に保ち、その慈悲を授けてくださるようアッラーに祈り求めるものです。",
+      "ko": "이 두아는 인도를 받은 후 우리의 마음을 굳건히 지켜 주시고 그분의 자비를 베풀어 주시기를 알라께 간구하는 기도입니다.",
+      "pt": "Esta dua pede a Allah que mantenha os nossos corações firmes após recebermos a orientação e que nos conceda a Sua misericórdia."
     },
     "translation": {
       "en": "Our Lord, do not let our hearts stray after You have guided us. Grant us mercy from Yourself. You are indeed the Bestower.",
       "id": "Ya Tuhan kami, janganlah Engkau palingkan hati kami setelah Engkau memberi kami petunjuk. Karuniakanlah kepada kami rahmat dari sisi-Mu. Sungguh, Engkaulah Yang Maha Pemberi.",
-      "ms": "Wahai Tuhan kami, janganlah Engkau pesongkan hati kami selepas Engkau memberi kami petunjuk. Kurniakanlah kepada kami rahmat daripada sisi-Mu. Sesungguhnya Engkaulah Yang Maha Pemberi."
+      "ms": "Wahai Tuhan kami, janganlah Engkau pesongkan hati kami selepas Engkau memberi kami petunjuk. Kurniakanlah kepada kami rahmat daripada sisi-Mu. Sesungguhnya Engkaulah Yang Maha Pemberi.",
+      "de": "Unser Herr, lass unsere Herzen nicht abschweifen, nachdem Du uns rechtgeleitet hast, und schenke uns Barmherzigkeit von Dir. Du bist wahrlich der Verleiher.",
+      "tr": "Rabbimiz! Bizi hidayete erdirdikten sonra kalplerimizi eğriltme ve katından bize rahmet bağışla. Şüphesiz Sen çok bağışlayansın.",
+      "fr": "Seigneur, ne fais pas dévier nos cœurs après nous avoir guidés. Accorde-nous une miséricorde de Ta part. Tu es certes le Grand Donateur.",
+      "ja": "私たちの主よ、あなたが私たちを導かれた後に、私たちの心を迷わせないでください。御許から私たちに慈悲をお授けください。まことにあなたは惜しみなく与える御方です。",
+      "ko": "우리의 주님이시여, 당신께서 우리를 인도하신 후에 우리의 마음이 빗나가지 않게 하소서. 당신으로부터 우리에게 자비를 베푸소서. 진정 당신은 한없이 베푸시는 분이시옵니다.",
+      "pt": "Nosso Senhor, não deixes que os nossos corações se desviem depois de nos teres guiado. Concede-nos misericórdia da Tua parte. Tu és verdadeiramente o Doador."
     }
   },
   {
@@ -88,7 +160,13 @@
     "title": {
       "en": "Dua for Forgiveness for Parents and Believers",
       "id": "Doa Memohon Ampun untuk Orang Tua dan Kaum Beriman",
-      "ms": "Doa Memohon Ampun untuk Ibu Bapa dan Kaum Beriman"
+      "ms": "Doa Memohon Ampun untuk Ibu Bapa dan Kaum Beriman",
+      "de": "Dua um Vergebung für Eltern und Gläubige",
+      "tr": "Anne Baba ve Müminler İçin Mağfiret Duası",
+      "fr": "Doua pour le pardon des parents et des croyants",
+      "ja": "両親と信者たちの赦しを求めるドゥアー",
+      "ko": "부모와 신자들을 위한 용서의 두아",
+      "pt": "Dua pelo Perdão dos Pais e dos Crentes"
     },
     "arabic": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
     "transliteration": "Rabbanaghfir lii wa liwaalidayya wa lil-mu’miniina yauma yaquumul-hisaab.",
@@ -96,12 +174,24 @@
     "context": {
       "en": "Prophet Ibrahim asks Allah to forgive him, his parents, and the believers on the Day of Reckoning.",
       "id": "Nabi Ibrahim memohon ampun kepada Allah untuk dirinya, kedua orang tuanya, dan kaum beriman pada hari hisab.",
-      "ms": "Nabi Ibrahim memohon keampunan Allah untuk dirinya, kedua-dua ibu bapanya dan kaum beriman pada hari perhitungan."
+      "ms": "Nabi Ibrahim memohon keampunan Allah untuk dirinya, kedua-dua ibu bapanya dan kaum beriman pada hari perhitungan.",
+      "de": "Der Prophet Ibrahim bittet Allah darum, ihm, seinen Eltern und den Gläubigen am Tag der Abrechnung zu vergeben.",
+      "tr": "Hz. İbrahim, Hesap Günü'nde Allah'tan kendisini, anne babasını ve müminleri bağışlamasını diler.",
+      "fr": "Le Prophète Ibrahim demande à Allah de lui pardonner, ainsi qu'à ses parents et aux croyants, au Jour des Comptes.",
+      "ja": "預言者イブラーヒームは、清算の日に自分と両親、そして信者たちを赦してくださるようアッラーに祈り求めています。",
+      "ko": "예언자 이브라힘은 심판의 날에 자신과 부모님, 그리고 신자들을 용서해 주시기를 알라께 간구합니다.",
+      "pt": "O Profeta Ibrahim pede a Allah que o perdoe, aos seus pais e aos crentes no Dia da Prestação de Contas."
     },
     "translation": {
       "en": "Our Lord, forgive me, my parents, and the believers on the Day of Reckoning.",
       "id": "Ya Tuhan kami, ampunilah aku, kedua orang tuaku, dan kaum beriman pada hari hisab.",
-      "ms": "Wahai Tuhan kami, ampunilah aku, kedua-dua ibu bapaku dan kaum beriman pada hari perhitungan."
+      "ms": "Wahai Tuhan kami, ampunilah aku, kedua-dua ibu bapaku dan kaum beriman pada hari perhitungan.",
+      "de": "Unser Herr, vergib mir, meinen Eltern und den Gläubigen am Tag der Abrechnung.",
+      "tr": "Rabbimiz! Hesap görüleceği gün beni, anne babamı ve müminleri bağışla.",
+      "fr": "Seigneur, pardonne-moi, ainsi qu'à mes parents et aux croyants, au Jour des Comptes.",
+      "ja": "私たちの主よ、清算の日に私と私の両親、そして信者たちをお赦しください。",
+      "ko": "우리의 주님이시여, 심판의 날에 저와 저의 부모님, 그리고 신자들을 용서하소서.",
+      "pt": "Nosso Senhor, perdoa-me, aos meus pais e aos crentes no Dia da Prestação de Contas."
     }
   }
 ]

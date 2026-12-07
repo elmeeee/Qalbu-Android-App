@@ -2,6 +2,8 @@ package app.kamy.saatApp.core.config
 
 import android.content.Context
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.localizedMap
+import app.kamy.saatApp.core.locale.resolveLocalized
 import org.json.JSONArray
 
 import app.kamy.saatApp.R
@@ -36,7 +38,9 @@ data class QuranRadioStation(
     val descriptionId: String,
     val descriptionMs: String,
     val category: RadioCategory,
-    val streamUrl: String
+    val streamUrl: String,
+    val countryByLang: Map<String, String> = emptyMap(),
+    val descriptionByLang: Map<String, String> = emptyMap()
 ) {
     val iconRes: Int
         get() = when (id) {
@@ -53,17 +57,11 @@ data class QuranRadioStation(
             else -> R.drawable.ic_live_mosque
         }
 
-    fun country(language: AppLanguage): String = when (language) {
-        AppLanguage.MALAY -> countryMs
-        AppLanguage.INDONESIAN -> countryId
-        else -> countryEn
-    }
+    fun country(language: AppLanguage): String =
+        resolveLocalized(language, countryByLang, countryId, countryMs, countryEn)
 
-    fun description(language: AppLanguage): String = when (language) {
-        AppLanguage.MALAY -> descriptionMs
-        AppLanguage.INDONESIAN -> descriptionId
-        else -> descriptionEn
-    }
+    fun description(language: AppLanguage): String =
+        resolveLocalized(language, descriptionByLang, descriptionId, descriptionMs, descriptionEn)
 }
 
 object LocalRadioCatalog {
@@ -107,7 +105,9 @@ object LocalRadioCatalog {
                     descriptionId = obj.getString("descriptionId"),
                     descriptionMs = obj.getString("descriptionMs"),
                     category = RadioCategory.fromName(obj.optString("category", "ALL")),
-                    streamUrl = obj.getString("streamUrl")
+                    streamUrl = obj.getString("streamUrl"),
+                    countryByLang = obj.localizedMap("country"),
+                    descriptionByLang = obj.localizedMap("description")
                 )
             )
         }

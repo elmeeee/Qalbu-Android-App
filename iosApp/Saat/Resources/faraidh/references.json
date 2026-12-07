@@ -4,51 +4,123 @@
       "id": "quran_4_7",
       "surah": 4,
       "ayah": 7,
-      "arabic": "لِلرِّجَالِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ وَلِلنِّسَاءِ نَصِيبٌ مِّمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ نَصِيبًا مَّفْرُوضًا",
-      "textEn": "For men is a share of what the parents and close relatives leave, and for women is a share of what the parents and close relatives leave—be it little or much—a mandated share.",
-      "textId": "Bagi laki-laki ada bagian dari harta peninggalan kedua orang tua dan kerabatnya, dan bagi perempuan ada bagian dari harta peninggalan kedua orang tua dan kerabatnya, baik sedikit maupun banyak menurut bagian yang telah ditetapkan.",
-      "textMs": "Bagi lelaki ada bahagian dari harta pusaka ibu bapa dan kerabat, dan bagi perempuan ada bahagian dari harta pusaka ibu bapa dan kerabat, sama ada sedikit atau banyak—bahagian yang ditetapkan.",
-      "topicKeys": ["general", "fixed_shares"]
+      "arabic": "لِلرِّجَالِ نَصِيبٌ مِمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ وَلِلنِّسَاءِ نَصِيبٌ مِمَّا تَرَكَ الْوَالِدَانِ وَالْأَقْرَبُونَ مِمَّا قَلَّ مِنْهُ أَوْ كَثُرَ نَصِيبًا مَفْرُوضًا",
+      "textEn": "Men and women each have a prescribed share in what their parents and close relatives leave, whether the estate is small or large.",
+      "textId": "Laki-laki dan perempuan masing-masing memiliki bagian yang ditetapkan dari harta peninggalan orang tua dan kerabat dekat, baik peninggalannya sedikit maupun banyak.",
+      "textMs": "Lelaki dan wanita masing-masing mendapat bahagian yang ditetapkan daripada harta pusaka ibu bapa dan kerabat terdekat, sama ada sedikit atau banyak.",
+      "topicKeys": [
+        "general",
+        "fixed_shares"
+      ],
+      "textDe": "Männer und Frauen haben jeweils einen festgelegten Anteil an dem, was ihre Eltern und nahen Verwandten hinterlassen, ob der Nachlass klein oder groß ist.",
+      "textTr": "Anne babanın ve yakın akrabaların bıraktıklarından, miras az olsun çok olsun, erkeklerin de kadınların da belirlenmiş bir payı vardır.",
+      "textFr": "Les hommes et les femmes ont chacun une part déterminée de ce que laissent leurs parents et proches parents, que la succession soit modique ou importante.",
+      "textJa": "男性にも女性にも、両親や近親者が残した遺産には、その額の大小にかかわらず、それぞれ定められた取り分があります。",
+      "textKo": "남성과 여성은 부모와 가까운 친족이 남긴 유산에 대해, 그 유산이 적든 많든 각각 정해진 몫을 가집니다.",
+      "textPt": "Homens e mulheres têm, cada um, uma parte prescrita do que deixam os pais e parentes próximos, seja a herança pequena ou grande."
     },
     {
       "id": "quran_4_11",
       "surah": 4,
       "ayah": 11,
-      "arabic": "يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ",
-      "textEn": "Allah instructs you concerning your children: for the male, what is equal to the share of two females.",
-      "textId": "Allah mensyariatkan kepadamu tentang (pembagian pusaka untuk) anak-anakmu: bahagian seorang anak laki-laki sama dengan bagian dua orang anak perempuan.",
-      "textMs": "Allah mewasiatkan kamu tentang anak-anak kamu: bahagian seorang anak lelaki bersamaan dengan bahagian dua orang anak perempuan.",
-      "topicKeys": ["children", "asabah", "ratio_2_1"]
+      "arabic": "يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ۖ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ ۚ فَإِن كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ ۖ وَإِن كَانَتْ وَاحِدَةً فَلَهَا النِّصْفُ ۚ وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ ۚ فَإِن لَّمْ يَكُن لَّهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ ۚ فَإِن كَانَ لَهُ إِخْوَةٌ فَلِأُمِّهِ السُّدُسُ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصِي بِهَا أَوْ دَيْنٍ ۗ آبَاؤُكُمْ وَأَبْنَاؤُكُمْ لَا تَدْرُونَ أَيُّهُمْ أَقْرَبُ لَكُمْ نَفْعًا ۚ فَرِيضَةً مِّنَ اللَّهِ ۗ إِنَّ اللَّهَ كَانَ عَلِيمًا حَكِيمًا",
+      "textEn": "Allah sets out the shares for your children. A son receives as much as two daughters. If there are only daughters and they are more than two, they share two-thirds of the estate. A sole daughter receives half. Each parent receives one-sixth if the deceased has a child. If the deceased has no child and the parents inherit, the mother receives one-third. If the deceased has siblings, the mother receives one-sixth. Distribution follows settlement of any bequest or debt. You do not know whether your parents or your children are nearer to you in benefit. This is an obligation from Allah, who is All-Knowing, All-Wise.",
+      "textId": "Allah menetapkan bagian waris anak-anakmu. Bagian seorang anak laki-laki setara dengan bagian dua anak perempuan. Jika anak-anak itu semuanya perempuan dan jumlahnya lebih dari dua, mereka mendapat dua pertiga peninggalan. Jika hanya seorang anak perempuan, ia mendapat separuh. Jika pewaris mempunyai anak, ayah dan ibunya masing-masing mendapat seperenam. Jika pewaris tidak mempunyai anak dan kedua orang tuanya mewarisi, ibunya mendapat sepertiga. Jika pewaris mempunyai saudara, ibunya mendapat seperenam. Pembagian dilakukan setelah wasiat atau utang diselesaikan. Kamu tidak mengetahui siapa di antara orang tua dan anak-anakmu yang lebih dekat manfaatnya bagimu. Ini ketetapan dari Allah. Sungguh, Allah Maha Mengetahui lagi Mahabijaksana.",
+      "textMs": "Allah menetapkan bahagian pusaka anak-anak kamu. Bahagian seorang anak lelaki menyamai bahagian dua anak perempuan. Jika anak-anak itu semuanya perempuan dan bilangannya melebihi dua, mereka mendapat dua pertiga harta pusaka. Jika hanya seorang anak perempuan, dia mendapat separuh. Jika si mati mempunyai anak, ibu dan bapanya masing-masing mendapat satu perenam. Jika si mati tiada anak dan kedua-dua ibu bapanya mewarisi, ibunya mendapat satu pertiga. Jika si mati mempunyai saudara, ibunya mendapat satu perenam. Pembahagian dibuat selepas wasiat atau hutang diselesaikan. Kamu tidak mengetahui siapa antara ibu bapa dan anak-anak kamu yang lebih dekat manfaatnya kepada kamu. Ini ketetapan daripada Allah. Sesungguhnya Allah Maha Mengetahui lagi Maha Bijaksana.",
+      "topicKeys": [
+        "children",
+        "asabah",
+        "ratio_2_1",
+        "daughters",
+        "father",
+        "mother",
+        "fixed_shares"
+      ],
+      "textDe": "Allah legt die Anteile für eure Kinder fest. Ein Sohn erhält so viel wie zwei Töchter. Wenn es nur Töchter sind und es mehr als zwei sind, teilen sie sich zwei Drittel des Nachlasses. Eine einzige Tochter erhält die Hälfte. Jeder Elternteil erhält ein Sechstel, wenn der Verstorbene ein Kind hat. Wenn der Verstorbene kein Kind hat und die Eltern erben, erhält die Mutter ein Drittel. Wenn der Verstorbene Geschwister hat, erhält die Mutter ein Sechstel. Die Verteilung erfolgt nach Begleichung eines etwaigen Vermächtnisses oder etwaiger Schulden. Ihr wisst nicht, ob eure Eltern oder eure Kinder euch im Nutzen näher stehen. Dies ist eine Verpflichtung von Allah, der Allwissend und Allweise ist.",
+      "textTr": "Allah, çocuklarınız hakkında miras paylarını şöyle belirler: Erkeğe, iki kızın payı kadar vardır. Eğer mirasçılar yalnızca ikiden fazla kız ise, mirasın üçte ikisini paylaşırlar. Tek bir kız varsa yarısını alır. Ölenin çocuğu varsa, anne ve babasından her biri altıda bir alır. Ölenin çocuğu yoksa ve anne babası mirasçı oluyorsa, annesine üçte bir düşer. Eğer ölenin kardeşleri varsa, annesi altıda bir alır. Paylaşım, vasiyetin yerine getirilmesi ve borcun ödenmesinden sonra yapılır. Babalarınızdan ve oğullarınızdan hangisinin size fayda bakımından daha yakın olduğunu bilemezsiniz. Bunlar, her şeyi bilen ve hüküm ve hikmet sahibi olan Allah'tan bir farzdır.",
+      "textFr": "Allah fixe les parts revenant à vos enfants. Un fils reçoit autant que deux filles. S'il n'y a que des filles et qu'elles sont plus de deux, elles se partagent les deux tiers de la succession. Une fille unique en reçoit la moitié. Chacun des père et mère reçoit un sixième si le défunt laisse un enfant. Si le défunt n'a pas d'enfant et que ses père et mère héritent, la mère reçoit un tiers. Si le défunt a des frères et sœurs, la mère reçoit un sixième. Le partage a lieu après exécution de tout testament ou règlement de toute dette. Vous ne savez pas lesquels, de vos parents ou de vos enfants, vous sont plus proches en utilité. C'est là une obligation prescrite par Allah, qui est Omniscient et Sage.",
+      "textJa": "アッラーは、あなたがたの子供たちの相続分を定めておられます。息子は娘二人に相当する取り分を受け取ります。娘ばかりで二人を超える場合は、遺産の三分の二を分け合います。娘が一人の場合は半分を受け取ります。故人に子供がいる場合、両親はそれぞれ六分の一を受け取ります。故人に子供がおらず両親が相続する場合、母親は三分の一を受け取ります。故人に兄弟姉妹がいる場合、母親は六分の一を受け取ります。分配は、遺言や負債の精算の後に行われます。あなたがたは、両親と子供たちのどちらが益において自分に近いかを知りません。これは、全知にして賢明なるアッラーからの義務です。",
+      "textKo": "알라께서 여러분의 자녀들을 위한 상속 몫을 정해 주십니다. 아들은 딸 둘에 해당하는 몫을 받습니다. 딸만 있고 두 명을 초과하는 경우에는 유산의 3분의 2를 나눕니다. 외동딸은 절반을 받습니다. 고인에게 자녀가 있는 경우 부모는 각각 6분의 1을 받습니다. 고인에게 자녀가 없고 부모가 상속하는 경우 어머니는 3분의 1을 받습니다. 고인에게 형제자매가 있는 경우 어머니는 6분의 1을 받습니다. 분배는 유언이나 부채를 정산한 후에 이루어집니다. 여러분은 부모와 자녀 중 누가 여러분에게 유익함에서 더 가까운지 알지 못합니다. 이는 전지하시고 지혜로우신 알라께서 명하신 의무입니다.",
+      "textPt": "Allah estabelece as partes dos vossos filhos. Um filho recebe o equivalente a duas filhas. Se houver apenas filhas e forem mais de duas, elas partilham dois terços da herança. Uma filha única recebe metade. Cada um dos pais recebe um sexto se o falecido tiver um filho. Se o falecido não tiver filhos e os pais herdarem, a mãe recebe um terço. Se o falecido tiver irmãos, a mãe recebe um sexto. A partilha segue após o cumprimento de qualquer testamento ou quitação de dívida. Vós não sabeis quais, dentre vossos pais ou vossos filhos, vos são mais próximos em benefício. Esta é uma obrigação de Allah, que é Onisciente e Sábio."
     },
     {
       "id": "quran_4_12",
       "surah": 4,
       "ayah": 12,
-      "arabic": "وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ",
-      "textEn": "And for you is half of what your wives leave if they have no child. But if they have a child, for you is the fourth of what they leave.",
-      "textId": "Dan bagianmu adalah seperdua dari harta yang ditinggalkan istri-istrimu jika mereka tidak mempunyai anak. Jika mereka mempunyai anak, maka bagianmu seperempat dari harta yang mereka tinggalkan.",
-      "textMs": "Dan bahagian kamu ialah separuh dari harta yang ditinggalkan isteri-isteri kamu jika mereka tiada anak. Jika mereka ada anak, maka bahagian kamu seperempat dari harta yang mereka tinggalkan.",
-      "topicKeys": ["spouse", "husband"]
+      "arabic": "وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصِينَ بِهَا أَوْ دَيْنٍ",
+      "textEn": "You receive half of what your wives leave if they have no child. If they have a child, you receive one-quarter of what they leave, after any bequest or debt is settled.",
+      "textId": "Kamu mendapat separuh dari harta peninggalan istrimu jika ia tidak mempunyai anak. Jika ia mempunyai anak, kamu mendapat seperempat setelah wasiat atau utangnya diselesaikan.",
+      "textMs": "Kamu mendapat separuh daripada harta peninggalan isteri kamu jika dia tidak mempunyai anak. Jika dia mempunyai anak, kamu mendapat satu perempat selepas wasiat atau hutangnya diselesaikan.",
+      "topicKeys": [
+        "spouse",
+        "husband"
+      ],
+      "textDe": "Ihr erhaltet die Hälfte von dem, was eure Ehefrauen hinterlassen, wenn sie kein Kind haben. Wenn sie ein Kind haben, erhaltet ihr ein Viertel von dem, was sie hinterlassen, nachdem ein etwaiges Vermächtnis oder etwaige Schulden beglichen wurden.",
+      "textTr": "Çocukları yoksa eşlerinizin bıraktıklarının yarısı sizindir. Çocukları varsa, bıraktıkları vasiyet yerine getirilip borçları ödendikten sonra geriye kalanın dörtte biri sizindir.",
+      "textFr": "Vous recevez la moitié de ce que laissent vos épouses si elles n'ont pas d'enfant. Si elles ont un enfant, vous recevez un quart de ce qu'elles laissent, après exécution de tout testament ou règlement de toute dette.",
+      "textJa": "妻に子供がいない場合、あなたがたは妻が残した遺産の半分を受け取ります。子供がいる場合は、遺言や負債が精算された後の四分の一を受け取ります。",
+      "textKo": "아내에게 자녀가 없다면 여러분은 아내가 남긴 유산의 절반을 받습니다. 자녀가 있다면 유언이나 부채를 정산한 후 아내가 남긴 유산의 4분의 1을 받습니다.",
+      "textPt": "Vós recebeis metade do que vossas esposas deixarem, se não tiverem filhos. Se tiverem filhos, recebeis um quarto do que deixarem, após cumprido qualquer testamento ou quitada qualquer dívida."
     },
     {
       "id": "quran_4_12b",
       "surah": 4,
       "ayah": 12,
-      "arabic": "وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُم",
-      "textEn": "And for them is the fourth of what you leave if you have no child. But if you have a child, for them is the eighth of what you leave.",
-      "textId": "Dan bagi mereka seperempat dari harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, maka bagi mereka seperdelapan dari harta yang kamu tinggalkan.",
-      "textMs": "Dan bagi mereka seperempat dari harta yang kamu tinggalkan jika kamu tiada anak. Jika kamu ada anak, maka bagi mereka seperlapan dari harta yang kamu tinggalkan.",
-      "topicKeys": ["spouse", "wife"]
+      "arabic": "وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُم ۚ مِّن بَعْدِ وَصِيَّةٍ تُوصُونَ بِهَا أَوْ دَيْنٍ",
+      "textEn": "Your wives receive one-quarter of what you leave if you have no child. If you have a child, they receive one-eighth of what you leave, after any bequest or debt is settled.",
+      "textId": "Para istri mendapat seperempat dari harta peninggalanmu jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, mereka mendapat seperdelapan setelah wasiat atau utangmu diselesaikan.",
+      "textMs": "Para isteri mendapat satu perempat daripada harta peninggalan kamu jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, mereka mendapat satu perlapan selepas wasiat atau hutang kamu diselesaikan.",
+      "topicKeys": [
+        "spouse",
+        "wife"
+      ],
+      "textDe": "Eure Ehefrauen erhalten ein Viertel von dem, was ihr hinterlasst, wenn ihr kein Kind habt. Wenn ihr ein Kind habt, erhalten sie ein Achtel von dem, was ihr hinterlasst, nachdem ein etwaiges Vermächtnis oder etwaige Schulden beglichen wurden.",
+      "textTr": "Çocuğunuz yoksa bıraktıklarınızın dörtte biri eşlerinizindir. Çocuğunuz varsa, yaptığınız vasiyet yerine getirilip borcunuz ödendikten sonra bıraktıklarınızın sekizde biri onlarındır.",
+      "textFr": "Vos épouses reçoivent un quart de ce que vous laissez si vous n'avez pas d'enfant. Si vous avez un enfant, elles reçoivent un huitième de ce que vous laissez, après exécution de tout testament ou règlement de toute dette.",
+      "textJa": "あなたがたに子供がいない場合、妻たちはあなたがたが残した遺産の四分の一を受け取ります。子供がいる場合は、遺言や負債が精算された後の八分の一を受け取ります。",
+      "textKo": "여러분에게 자녀가 없다면 아내들은 여러분이 남긴 유산의 4분의 1을 받습니다. 자녀가 있다면 유언이나 부채를 정산한 후 여러분이 남긴 유산의 8분의 1을 받습니다.",
+      "textPt": "Vossas esposas recebem um quarto do que deixardes, se não tiverdes filhos. Se tiverdes filhos, elas recebem um oitavo do que deixardes, após cumprido qualquer testamento ou quitada qualquer dívida."
     },
     {
       "id": "quran_4_176",
       "surah": 4,
       "ayah": 176,
-      "arabic": "يَسْتَفْتُونَكَ قُلِ اللَّهُ يُفْتِيكُمْ فِي الْكَلَالَةِ",
-      "textEn": "They request from you a legal ruling. Say, 'Allah gives you a ruling concerning al-kalālah (those who leave neither ascendants nor descendants as heirs).'",
-      "textId": "Mereka meminta fatwa kepadamu. Katakanlah: 'Allah memberi fatwa kepadamu tentang kalalah (orang yang meninggal tidak meninggalkan ayah dan tidak pula anak).'",
-      "textMs": "Mereka meminta fatwa kepadamu. Katakanlah: 'Allah memberi fatwa kepada kamu tentang kalalah (orang yang meninggal tidak meninggalkan bapa dan tidak pula anak).'",
-      "topicKeys": ["siblings", "kalalah"]
+      "arabic": "يَسْتَفْتُونَكَ قُلِ اللَّهُ يُفْتِيكُمْ فِي الْكَلَالَةِ ۚ إِنِ امْرُؤٌ هَلَكَ لَيْسَ لَهُ وَلَدٌ وَلَهُ أُخْتٌ فَلَهَا نِصْفُ مَا تَرَكَ ۚ وَهُوَ يَرِثُهَا إِن لَّمْ يَكُن لَّهَا وَلَدٌ ۚ فَإِن كَانَتَا اثْنَتَيْنِ فَلَهُمَا الثُّلُثَانِ مِمَّا تَرَكَ ۚ وَإِن كَانُوا إِخْوَةً رِّجَالًا وَنِسَاءً فَلِلذَّكَرِ مِثْلُ حَظِّ الْأُنثَيَيْنِ ۗ يُبَيِّنُ اللَّهُ لَكُمْ أَن تَضِلُّوا ۗ وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ",
+      "textEn": "They ask for a ruling. Say that Allah gives you a ruling concerning kalalah. If a man dies without a child and leaves a sister, she receives half of what he leaves. He inherits from her if she dies without a child. If there are two sisters, they receive two-thirds of what he leaves. If there are brothers and sisters, each brother receives as much as two sisters. Allah makes this clear so you do not go astray. Allah knows all things.",
+      "textId": "Mereka meminta fatwa kepadamu. Katakanlah bahwa Allah memberi ketetapan tentang kalalah. Jika seseorang meninggal tanpa anak dan mempunyai seorang saudari, saudarinya mendapat separuh peninggalannya. Saudara laki-laki mewarisi saudarinya jika saudari itu meninggal tanpa anak. Jika ada dua saudari, keduanya mendapat dua pertiga peninggalannya. Jika ada saudara laki-laki dan perempuan, bagian seorang laki-laki setara dengan bagian dua perempuan. Allah menjelaskan ini agar kamu tidak tersesat. Allah Maha Mengetahui segala sesuatu.",
+      "textMs": "Mereka meminta fatwa kepadamu. Katakanlah bahawa Allah memberi ketetapan tentang kalalah. Jika seseorang meninggal tanpa anak dan mempunyai seorang saudara perempuan, saudara perempuan itu mendapat separuh peninggalannya. Saudara lelaki mewarisi saudara perempuannya jika dia meninggal tanpa anak. Jika ada dua saudara perempuan, kedua-duanya mendapat dua pertiga peninggalannya. Jika ada saudara lelaki dan perempuan, bahagian seorang lelaki menyamai bahagian dua perempuan. Allah menerangkan perkara ini supaya kamu tidak tersesat. Allah Maha Mengetahui segala sesuatu.",
+      "topicKeys": [
+        "siblings",
+        "kalalah",
+        "asabah"
+      ],
+      "textDe": "Sie bitten um ein Rechtsurteil. Sprich: Allah gibt euch ein Rechtsurteil bezüglich Kalalah. Wenn ein Mann ohne Kind stirbt und eine Schwester hinterlässt, erhält sie die Hälfte dessen, was er hinterlässt. Er erbt von ihr, wenn sie ohne Kind stirbt. Wenn es zwei Schwestern sind, erhalten sie zwei Drittel dessen, was er hinterlässt. Wenn es Brüder und Schwestern gibt, erhält jeder Bruder so viel wie zwei Schwestern. Allah macht dies deutlich, damit ihr nicht in die Irre geht. Allah weiß über alle Dinge Bescheid.",
+      "textTr": "Senden fetva isterler. De ki: Allah size kelâle hakkında hükmünü açıklıyor. Çocuğu olmayan bir kişi ölür ve bir kız kardeşi bulunursa, bıraktığının yarısı onundur. Eğer kız kardeşi çocuksuz ölürse, erkek kardeşi ona mirasçı olur. Eğer iki kız kardeş varsa, bıraktığının üçte ikisi onlarındır. Eğer kardeşler erkekli kızlı iseler, her erkek iki kızın payı kadar alır. Sapmayasınız diye Allah size açıklıyor. Allah her şeyi hakkıyla bilendir.",
+      "textFr": "Ils te demandent une décision juridique. Dis qu'Allah vous donne Sa décision au sujet de la kalâla. Si un homme meurt sans enfant et laisse une sœur, elle reçoit la moitié de ce qu'il laisse. Il hérite d'elle si elle meurt sans enfant. S'il y a deux sœurs, elles reçoivent les deux tiers de ce qu'il laisse. S'il y a des frères et des sœurs, chaque frère reçoit autant que deux sœurs. Allah vous l'explique clairement afin que vous ne vous égariez pas. Allah sait toute chose.",
+      "textJa": "かれらは法判断を求めています。アッラーがカラーラについて判断をお下しになると言いなさい。もし男性が子供を残さずに亡くなり、姉妹が一人いる場合、彼女はその遺産の半分を受け取ります。彼女が子供を残さずに亡くなった場合、彼はその遺産を相続します。姉妹が二人いる場合、彼女たちはその遺産の三分の二を受け取ります。兄弟と姉妹がいる場合、兄弟はそれぞれ姉妹二人分を受け取ります。アッラーは、あなたがたが迷わないようにこれを明らかにされます。アッラーはすべてのことをご存知です。",
+      "textKo": "그들이 판결을 구합니다. 알라께서 칼랄라에 관해 판결을 내리신다고 말하십시오. 남자가 자녀 없이 사망하고 누이 한 명을 남기면, 그녀는 그가 남긴 유산의 절반을 받습니다. 그녀가 자녀 없이 사망하면 그가 그녀로부터 상속받습니다. 누이가 두 명이면 그들은 그가 남긴 유산의 3분의 2를 받습니다. 형제와 자매가 함께 있으면 각 형제는 자매 두 명에 해당하는 몫을 받습니다. 알라께서 여러분이 방황하지 않도록 이를 분명히 밝히십니다. 알라는 모든 것을 아십니다.",
+      "textPt": "Pedem-te um parecer. Dize que Allah vos dá o parecer acerca da kalalah. Se um homem morrer sem filhos e deixar uma irmã, ela recebe metade do que ele deixar. Ele herda dela se ela morrer sem filhos. Se houver duas irmãs, elas recebem dois terços do que ele deixar. Se houver irmãos e irmãs, cada irmão recebe o equivalente a duas irmãs. Allah vos esclarece isto para que não vos desvieis. Allah conhece todas as coisas."
+    },
+    {
+      "id": "quran_4_12c",
+      "surah": 4,
+      "ayah": 12,
+      "arabic": "وَإِن كَانَ رَجُلٌ يُورَثُ كَلَالَةً أَوِ امْرَأَةٌ وَلَهُ أَخٌ أَوْ أُخْتٌ فَلِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ ۚ فَإِن كَانُوا أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَاءُ فِي الثُّلُثِ ۚ مِن بَعْدِ وَصِيَّةٍ يُوصَىٰ بِهَا أَوْ دَيْنٍ غَيْرَ مُضَارٍّ ۚ وَصِيَّةً مِّنَ اللَّهِ ۗ وَاللَّهُ عَلِيمٌ حَلِيمٌ",
+      "textEn": "If a man or woman dies in a case of kalalah and leaves a maternal brother or sister, each is entitled to one-sixth. If there is more than one, they share one-third, after settlement of any bequest or debt without harming the heirs. This is a directive from Allah, who is All-Knowing, Forbearing.",
+      "textId": "Jika seorang laki-laki atau perempuan meninggal dalam keadaan kalalah dan mempunyai seorang saudara laki-laki atau perempuan seibu, bagian masing-masing adalah seperenam. Jika mereka lebih dari satu, mereka berbagi sepertiga, setelah wasiat atau utang diselesaikan tanpa merugikan ahli waris. Ini ketetapan dari Allah. Allah Maha Mengetahui lagi Maha Penyantun.",
+      "textMs": "Jika seorang lelaki atau wanita meninggal dalam keadaan kalalah dan mempunyai seorang saudara lelaki atau perempuan seibu, bahagian masing-masing ialah satu perenam. Jika mereka lebih daripada seorang, mereka berkongsi satu pertiga, selepas wasiat atau hutang diselesaikan tanpa memudaratkan waris. Ini ketetapan daripada Allah. Allah Maha Mengetahui lagi Maha Penyantun.",
+      "topicKeys": [
+        "siblings",
+        "maternal_siblings",
+        "kalalah",
+        "fixed_shares"
+      ],
+      "textDe": "Wenn ein Mann oder eine Frau im Fall von Kalalah stirbt und einen Bruder oder eine Schwester mütterlicherseits hinterlässt, steht jedem von ihnen ein Sechstel zu. Wenn es mehr als einen gibt, teilen sie sich ein Drittel, nach Begleichung eines etwaigen Vermächtnisses oder etwaiger Schulden, ohne die Erben zu benachteiligen. Dies ist eine Weisung von Allah, der Allwissend und Nachsichtig ist.",
+      "textTr": "Eğer bir erkek veya kadın kelâle olarak miras bırakır ve anne bir erkek veya kız kardeşi bulunursa, her birine altıda bir düşer. Birden fazla iseler, mirasçılara zarar vermeksizin yapılan vasiyet ve borç ödendikten sonra üçte bire ortak olurlar. Bu, her şeyi bilen ve halîm olan Allah'ın bir emridir.",
+      "textFr": "Si un homme ou une femme meurt en situation de kalâla et laisse un frère ou une sœur du côté maternel, chacun a droit à un sixième. S'ils sont plus d'un, ils se partagent un tiers, après exécution de tout testament ou règlement de toute dette sans causer de préjudice aux héritiers. Telle est une directive d'Allah, qui est Omniscient et Indulgent.",
+      "textJa": "男性または女性がカラーラの状態で亡くなり、母を同じくする兄弟または姉妹を残した場合、それぞれに六分の一が与えられます。複数いる場合は、相続人に損害を与えることなく遺言や負債が精算された後、三分の一を分け合います。これは、全知にして寛容なるアッラーからの指示です。",
+      "textKo": "남성이나 여성이 칼랄라의 상태로 사망하여 모계 형제나 자매를 남긴 경우, 각자에게는 6분의 1이 주어집니다. 한 명을 초과하는 경우, 상속인에게 해를 끼치지 않고 유언이나 부채를 정산한 후 3분의 1을 나눕니다. 이는 전지하시고 관대하신 알라의 지시입니다.",
+      "textPt": "Se um homem ou uma mulher morrer em caso de kalalah e deixar um irmão ou uma irmã por parte de mãe, cada um tem direito a um sexto. Se houver mais de um, partilham um terço, após cumprido qualquer testamento ou quitada qualquer dívida, sem prejudicar os herdeiros. Esta é uma diretiva de Allah, que é Onisciente e Indulgente."
     }
   ],
   "hadiths": [
@@ -56,49 +128,155 @@
       "id": "hadith_bukhari_6732",
       "collection": "Sahih al-Bukhari",
       "number": 6732,
-      "textEn": "The Prophet (ﷺ) said: 'Learn fara'id (inheritance laws) and teach them to people, for they are half of knowledge.'",
-      "textId": "Nabi ﷺ bersabda: 'Pelajarilah ilmu faraidh dan ajarkanlah kepada manusia, karena sesungguhnya ia adalah separuh ilmu.'",
-      "textMs": "Nabi ﷺ bersabda: 'Pelajarilah ilmu faraidh dan ajarkanlah kepada manusia, kerana sesungguhnya ia adalah separuh ilmu.'",
+      "textEn": "Give the prescribed shares to their rightful recipients. Any remainder goes to the nearest eligible male relative.",
+      "textId": "Berikan bagian yang telah ditetapkan kepada ahli waris yang berhak. Sisanya diberikan kepada kerabat laki-laki terdekat yang berhak.",
+      "textMs": "Berikan bahagian yang ditetapkan kepada waris yang berhak. Bakinya diberikan kepada kerabat lelaki terdekat yang berhak.",
       "externalUrl": "https://sunnah.com/bukhari:6732",
-      "topicKeys": ["general"]
+      "topicKeys": [
+        "general",
+        "fixed_shares",
+        "asabah"
+      ],
+      "textDe": "Gebt die festgelegten Anteile ihren rechtmäßigen Empfängern. Jeder verbleibende Rest geht an den nächststehenden berechtigten männlichen Verwandten.",
+      "textTr": "Belirlenmiş payları hak sahiplerine verin. Geriye kalan ise en yakın hak sahibi erkek akrabaya verilir.",
+      "textFr": "Donnez les parts prescrites à leurs ayants droit. Tout reliquat revient au plus proche parent mâle éligible.",
+      "textJa": "定められた取り分を正当な権利者に与えなさい。残余がある場合は、最も近い相続資格のある男性親族に帰属します。",
+      "textKo": "정해진 몫을 정당한 권리자에게 주십시오. 남은 몫은 가장 가까운 적격 남성 친족에게 돌아갑니다.",
+      "textPt": "Entregai as partes prescritas aos seus legítimos beneficiários. Qualquer remanescente cabe ao parente masculino elegível mais próximo."
     },
     {
       "id": "hadith_muslim_1615",
       "collection": "Sahih Muslim",
       "number": 1615,
-      "textEn": "The Messenger of Allah (ﷺ) decided the share of a daughter as half, and two daughters as two-thirds, and what was left to the male heir.",
-      "textId": "Rasulullah ﷺ menetapkan bagian seorang anak perempuan seperdua, dua orang anak perempuan dua pertiga, dan sisanya untuk ahli waris laki-laki.",
-      "textMs": "Rasulullah ﷺ menetapkan bahagian seorang anak perempuan separuh, dua orang anak perempuan dua pertiga, dan selebihnya untuk waris lelaki.",
-      "externalUrl": "https://sunnah.com/muslim:1615",
-      "topicKeys": ["children", "daughters"]
+      "textEn": "Give the prescribed shares to their rightful recipients. Any remainder goes to the nearest eligible male relative.",
+      "textId": "Berikan bagian yang telah ditetapkan kepada ahli waris yang berhak. Sisanya diberikan kepada kerabat laki-laki terdekat yang berhak.",
+      "textMs": "Berikan bahagian yang ditetapkan kepada waris yang berhak. Bakinya diberikan kepada kerabat lelaki terdekat yang berhak.",
+      "externalUrl": "https://sunnah.com/muslim:1615a",
+      "topicKeys": [
+        "general",
+        "fixed_shares",
+        "asabah"
+      ],
+      "textDe": "Gebt die festgelegten Anteile ihren rechtmäßigen Empfängern. Jeder verbleibende Rest geht an den nächststehenden berechtigten männlichen Verwandten.",
+      "textTr": "Belirlenmiş payları hak sahiplerine verin. Geriye kalan ise en yakın hak sahibi erkek akrabaya verilir.",
+      "textFr": "Donnez les parts prescrites à leurs ayants droit. Tout reliquat revient au plus proche parent mâle éligible.",
+      "textJa": "定められた取り分を正当な権利者に与えなさい。残余がある場合は、最も近い相続資格のある男性親族に帰属します。",
+      "textKo": "정해진 몫을 정당한 권리자에게 주십시오. 남은 몫은 가장 가까운 적격 남성 친족에게 돌아갑니다.",
+      "textPt": "Entregai as partes prescritas aos seus legítimos beneficiários. Qualquer remanescente cabe ao parente masculino elegível mais próximo."
     },
     {
       "id": "hadith_bukhari_2053",
       "collection": "Sahih al-Bukhari",
       "number": 2053,
       "arabic": "الْوَلَدُ لِلْفِرَاشِ وَلِلْعَاهِرِ الْحَجَرُ",
-      "textEn": "The Messenger of Allah (ﷺ) said: 'The child belongs to the bed (i.e. marriage), and for the adulterer is the stone (deprivation).'",
-      "textId": "Rasulullah ﷺ bersabda: 'Anak itu bagi pemilik tempat tidur (suami dari pernikahan yang sah), dan bagi pelaku zina adalah batu (terhalang dari nasab dan waris).'",
-      "textMs": "Rasulullah ﷺ bersabda: 'Anak itu bagi pemilik tempat tidur (suami), dan bagi penzina mendapat kerugian (batu - terhalang dari nasab dan waris).'",
+      "textEn": "The Prophet ﷺ ruled on a dispute over a child’s lineage, saying that the child is attributed to the established marital household and that the man claiming paternity through adultery has no claim.",
+      "textId": "Dalam sengketa nasab, Nabi ﷺ menetapkan bahwa anak dinasabkan kepada pemilik firasy (hubungan yang diakui sebagai dasar nasab), sedangkan laki-laki yang mengaku sebagai ayah melalui zina tidak mendapat hak atas klaim tersebut.",
+      "textMs": "Dalam pertikaian nasab, Nabi ﷺ menetapkan bahawa anak dinasabkan kepada pemilik firasy (hubungan yang diiktiraf sebagai asas nasab), manakala lelaki yang mendakwa sebagai bapa melalui zina tidak berhak atas tuntutan itu.",
       "externalUrl": "https://sunnah.com/bukhari:2053",
-      "topicKeys": ["out_of_wedlock"]
+      "topicKeys": [
+        "out_of_wedlock"
+      ],
+      "textDe": "Der Prophet ﷺ entschied in einem Streit über die Abstammung eines Kindes, dass das Kind dem bestehenden ehelichen Haushalt zugerechnet wird und der Mann, der die Vaterschaft durch Ehebruch beansprucht, keinen Anspruch hat.",
+      "textTr": "Peygamber ﷺ, bir çocuğun nesebi konusundaki bir anlaşmazlıkta, çocuğun mevcut evlilik hanesine nispet edileceğini ve zina yoluyla babalık iddiasında bulunan adamın hiçbir hakkı olmadığını söyleyerek hüküm verdi.",
+      "textFr": "Le Prophète ﷺ a tranché un différend concernant la filiation d’un enfant, déclarant que l’enfant est rattaché au foyer conjugal établi et que l’homme qui revendique la paternité par l’adultère n’a aucun droit.",
+      "textJa": "預言者 ﷺ は子どもの血統をめぐる争いに裁定を下し、その子は確立された婚姻世帯に帰属し、姦通によって父性を主張する男性にはいかなる権利もないと述べられました。",
+      "textKo": "선지자 ﷺ께서 아이의 혈통을 둘러싼 분쟁에 대해 판결하시며, 아이는 확립된 혼인 가정에 귀속되고 간음을 통해 친부임을 주장하는 남자에게는 어떠한 권리도 없다고 말씀하셨습니다.",
+      "textPt": "O Profeta ﷺ decidiu sobre uma disputa a respeito da linhagem de uma criança, dizendo que a criança é atribuída ao lar conjugal estabelecido e que o homem que reivindica a paternidade por meio de adultério não tem direito algum."
+    },
+    {
+      "id": "hadith_bukhari_6736",
+      "collection": "Sahih al-Bukhari",
+      "number": 6736,
+      "textEn": "In a case involving a daughter, a son’s daughter, and a sister, Ibn Mas‘ud applied the Prophet’s ruling: half to the daughter, one-sixth to the son’s daughter to complete two-thirds between them, and the remainder to the sister.",
+      "textId": "Dalam kasus seorang anak perempuan, seorang cucu perempuan dari anak laki-laki, dan seorang saudari, Ibnu Mas‘ud menerapkan putusan Nabi ﷺ: separuh untuk anak perempuan, seperenam untuk cucu perempuan guna melengkapi dua pertiga, dan sisanya untuk saudari.",
+      "textMs": "Dalam kes seorang anak perempuan, seorang cucu perempuan melalui anak lelaki, dan seorang saudara perempuan, Ibnu Mas‘ud menggunakan keputusan Nabi ﷺ: separuh untuk anak perempuan, satu perenam untuk cucu perempuan bagi mencukupkan dua pertiga, dan bakinya untuk saudara perempuan.",
+      "externalUrl": "https://sunnah.com/bukhari:6736",
+      "topicKeys": [
+        "children",
+        "daughters",
+        "grandchildren",
+        "siblings",
+        "asabah"
+      ],
+      "textDe": "In einem Fall, der eine Tochter, eine Tochter des Sohnes und eine Schwester betraf, wandte Ibn Mas‘ud die Entscheidung des Propheten an: die Hälfte für die Tochter, ein Sechstel für die Tochter des Sohnes, um gemeinsam zwei Drittel zu vervollständigen, und der Rest für die Schwester.",
+      "textTr": "Bir kız, oğlun kızı ve kız kardeşin bulunduğu bir davada İbn Mes‘ûd, Peygamber’in hükmünü uyguladı: yarısı kıza, aralarında üçte ikiyi tamamlamak üzere altıda biri oğlun kızına ve kalanı da kız kardeşe.",
+      "textFr": "Dans une affaire impliquant une fille, une fille du fils et une sœur, Ibn Mas‘ûd appliqua le jugement du Prophète : la moitié à la fille, un sixième à la fille du fils pour compléter les deux tiers à elles deux, et le reste à la sœur.",
+      "textJa": "娘、息子の娘、および姉妹が関わる事例において、イブン・マスウードは預言者の裁定を適用しました：娘に2分の1、両者で3分の2を完成させるため息子の娘に6分の1、そして残りを姉妹に。",
+      "textKo": "딸, 아들의 딸, 그리고 누이가 관련된 사례에서 이븐 마스우드는 선지자의 판결을 적용했습니다: 딸에게 2분의 1, 둘이 합쳐 3분의 2를 채우도록 아들의 딸에게 6분의 1, 그리고 나머지는 누이에게.",
+      "textPt": "Em um caso envolvendo uma filha, a filha de um filho e uma irmã, Ibn Mas‘ud aplicou a decisão do Profeta: metade para a filha, um sexto para a filha do filho para completar dois terços entre elas, e o restante para a irmã."
+    },
+    {
+      "id": "hadith_tirmidhi_2092",
+      "collection": "Jami‘ al-Tirmidhi",
+      "number": 2092,
+      "textEn": "In the case of Sa‘d ibn al-Rabi‘, the Prophet ﷺ awarded his two daughters two-thirds together, their mother one-eighth, and the remaining estate to their paternal uncle.",
+      "textId": "Dalam kasus warisan Sa‘d bin Ar-Rabi‘, Nabi ﷺ menetapkan dua pertiga untuk kedua putrinya secara bersama, seperdelapan untuk ibu mereka, dan sisa harta untuk paman mereka dari pihak ayah.",
+      "textMs": "Dalam kes pusaka Sa‘d bin Ar-Rabi‘, Nabi ﷺ menetapkan dua pertiga untuk kedua-dua anak perempuannya secara bersama, satu perlapan untuk ibu mereka, dan baki harta untuk bapa saudara mereka di sebelah bapa.",
+      "externalUrl": "https://sunnah.com/tirmidhi:2092",
+      "topicKeys": [
+        "children",
+        "daughters",
+        "spouse",
+        "wife",
+        "asabah"
+      ],
+      "textDe": "Im Fall von Sa‘d ibn al-Rabi‘ sprach der Prophet ﷺ seinen beiden Töchtern gemeinsam zwei Drittel zu, ihrer Mutter ein Achtel und den verbleibenden Nachlass ihrem Onkel väterlicherseits.",
+      "textTr": "Sa‘d b. er-Rebî‘ davasında Peygamber ﷺ, onun iki kızına birlikte üçte ikiyi, annelerine sekizde biri ve geri kalan mirası da amcalarına verdi.",
+      "textFr": "Dans le cas de Sa‘d ibn al-Rabî‘, le Prophète ﷺ attribua à ses deux filles les deux tiers ensemble, à leur mère un huitième, et le reste de la succession à leur oncle paternel.",
+      "textJa": "サアド・イブン・アル＝ラビーウの事例において、預言者 ﷺ は彼の2人の娘に共同で3分の2を、彼女たちの母に8分の1を、そして残りの遺産を彼女たちの父方の叔父に割り当てられました。",
+      "textKo": "사아드 이븐 알라비의 사례에서 선지자 ﷺ께서는 그의 두 딸에게 합쳐서 3분의 2를, 그들의 어머니에게 8분의 1을, 그리고 남은 유산은 그들의 친삼촌에게 배분하셨습니다.",
+      "textPt": "No caso de Sa‘d ibn al-Rabi‘, o Profeta ﷺ atribuiu às duas filhas dele dois terços em conjunto, à mãe delas um oitavo e o restante da herança ao tio paterno delas."
     }
   ],
   "proofMappings": {
-    "proof_husband_half": ["quran_4_12"],
-    "proof_husband_quarter": ["quran_4_12"],
-    "proof_wife_quarter": ["quran_4_12b"],
-    "proof_wife_eighth": ["quran_4_12b"],
-    "proof_father_sixth": ["quran_4_11", "quran_4_176"],
-    "proof_father_residue": ["quran_4_11"],
-    "proof_mother_third": ["quran_4_11"],
-    "proof_mother_sixth": ["quran_4_11"],
-    "proof_daughter_half": ["quran_4_11", "hadith_muslim_1615"],
-    "proof_daughters_two_thirds": ["quran_4_11", "hadith_muslim_1615"],
-    "proof_maternal_siblings": ["quran_4_176"],
-    "proof_sisters_fixed": ["quran_4_176"],
-    "proof_asabah": ["quran_4_11", "quran_4_7"],
-    "proof_awl_radd": ["quran_4_7", "hadith_bukhari_6732"],
-    "proof_out_of_wedlock": ["hadith_bukhari_2053"]
+    "proof_husband_half": [
+      "quran_4_12"
+    ],
+    "proof_husband_quarter": [
+      "quran_4_12"
+    ],
+    "proof_wife_quarter": [
+      "quran_4_12b"
+    ],
+    "proof_wife_eighth": [
+      "quran_4_12b",
+      "hadith_tirmidhi_2092"
+    ],
+    "proof_father_sixth": [
+      "quran_4_11"
+    ],
+    "proof_father_residue": [
+      "quran_4_11",
+      "hadith_bukhari_6732"
+    ],
+    "proof_mother_third": [
+      "quran_4_11"
+    ],
+    "proof_mother_sixth": [
+      "quran_4_11"
+    ],
+    "proof_daughter_half": [
+      "quran_4_11",
+      "hadith_bukhari_6736"
+    ],
+    "proof_daughters_two_thirds": [
+      "quran_4_11",
+      "hadith_tirmidhi_2092"
+    ],
+    "proof_maternal_siblings": [
+      "quran_4_12c"
+    ],
+    "proof_sisters_fixed": [
+      "quran_4_176"
+    ],
+    "proof_asabah": [
+      "hadith_bukhari_6732",
+      "quran_4_11",
+      "hadith_bukhari_6736"
+    ],
+    "proof_awl_radd": [],
+    "proof_out_of_wedlock": [
+      "hadith_bukhari_2053"
+    ]
   }
 }

@@ -6,17 +6,35 @@
       "title": {
         "en": "Father takes residue",
         "id": "Ayah mengambil sisa",
-        "ms": "Bapa mengambil baki"
+        "ms": "Bapa mengambil baki",
+        "de": "Vater erhält den Restnachlass",
+        "tr": "Baba kalanı alır",
+        "fr": "Le père reçoit le reliquat",
+        "ja": "父は残余を受け取る",
+        "ko": "아버지가 잔여 재산을 받음",
+        "pt": "O pai recebe o remanescente"
       },
       "description": {
         "en": "When the father is present and there are no descendants, he receives the residue as asabah.",
         "id": "Saat ayah hadir dan tidak ada keturunan, ia menerima sisa sebagai asabah.",
-        "ms": "Apabila bapa hadir dan tiada keturunan, dia menerima baki sebagai asabah."
+        "ms": "Apabila bapa hadir dan tiada keturunan, dia menerima baki sebagai asabah.",
+        "de": "Wenn der Vater vorhanden ist und keine Nachkommen existieren, erhält er den Restnachlass als Asaba.",
+        "tr": "Baba mevcut olduğunda ve altsoy bulunmadığında, kalanı asabe olarak alır.",
+        "fr": "Lorsque le père est présent et qu'il n'y a pas de descendants, il reçoit le reliquat en tant qu'asabah.",
+        "ja": "父が存在し、子孫がいない場合、父はアサーバとして残余を受け取ります。",
+        "ko": "아버지가 생존해 있고 후손이 없는 경우, 아버지는 아사바로서 잔여 재산을 받습니다.",
+        "pt": "Quando o pai está presente e não há descendentes, ele recebe o remanescente como asabah."
       },
       "edgeCaseExplanation": {
         "en": "The father sweeps any remaining estate after daughters have taken their fixed shares if no sons are present.",
         "id": "Ayah mengambil sisa setelah anak perempuan menerima bagian tetap jika tidak ada anak laki-laki.",
-        "ms": "Bapa mengambil baki selepas anak perempuan menerima bahagian tetap jika tiada anak lelaki."
+        "ms": "Bapa mengambil baki selepas anak perempuan menerima bahagian tetap jika tiada anak lelaki.",
+        "de": "Sind keine Söhne vorhanden, erhält der Vater den gesamten verbleibenden Nachlass, nachdem die Töchter ihre festgelegten Anteile erhalten haben.",
+        "tr": "Oğullar bulunmadığında, kızlar sabit paylarını aldıktan sonra geriye kalan tüm mirası baba alır.",
+        "fr": "En l'absence de fils, le père recueille tout le reliquat de la succession après que les filles ont pris leurs parts fixes.",
+        "ja": "息子がいない場合、娘たちが所定の相続分を受け取った後の残余財産はすべて父が受け取ります。",
+        "ko": "아들이 없는 경우, 딸들이 정해진 몫을 받은 후 남은 모든 상속 재산은 아버지가 받습니다.",
+        "pt": "Caso não haja filhos homens, o pai recebe todo o espólio remanescente após as filhas receberem suas quotas fixas."
       },
       "citations": [
         {
@@ -25,7 +43,13 @@
           "textAr": "يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ ...",
           "textEn": "Allah instructs you regarding your children...",
           "textId": "Allah memerintahkan tentang anak-anak kalian...",
-          "textMs": "Allah mengarahkan tentang anak-anak kamu..."
+          "textMs": "Allah mengarahkan tentang anak-anak kamu...",
+          "textDe": "Allah gebietet euch hinsichtlich eurer Kinder...",
+          "textTr": "Allah size çocuklarınız hakkında emreder...",
+          "textFr": "Allah vous enjoint au sujet de vos enfants...",
+          "textJa": "アッラーはあなたがたに、子どもたちについて命じられる...",
+          "textKo": "알라께서 너희에게 너희 자녀들에 관하여 명하시나니...",
+          "textPt": "Allah vos instrui acerca de vossos filhos..."
         },
         {
           "type": "HADITH",
@@ -33,10 +57,21 @@
           "textAr": "وَعَنْ أَبِي هُرَيْرَةَ ...",
           "textEn": "Narrated Abu Huraira: ...",
           "textId": "Diriwayatkan dari Abu Hurairah: ...",
-          "textMs": "Dirwayatkan dari Abu Hurairah: ..."
+          "textMs": "Dirwayatkan dari Abu Hurairah: ...",
+          "textDe": "Es berichtete Abu Huraira: ...",
+          "textTr": "Ebû Hüreyre rivayet etti: ...",
+          "textFr": "Rapporté par Abu Hurayra : ...",
+          "textJa": "アブー・フライラは伝えた：...",
+          "textKo": "아부 후라이라가 전하기를: ...",
+          "textPt": "Narrado por Abu Huraira: ..."
         }
       ],
-      "tags": ["asabah", "residue", "father", "radd"],
+      "tags": [
+        "asabah",
+        "residue",
+        "father",
+        "radd"
+      ],
       "applicability": {
         "munasakhat": true,
         "waladZina": true,

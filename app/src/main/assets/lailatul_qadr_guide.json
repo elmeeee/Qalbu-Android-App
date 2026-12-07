@@ -2,12 +2,24 @@
   "title": {
     "en": "About Lailatul Qadr",
     "id": "Tentang Lailatul Qadr",
-    "ms": "Tentang Lailatul Qadr"
+    "ms": "Tentang Lailatul Qadr",
+    "de": "Über Lailat al-Qadr",
+    "tr": "Kadir Gecesi Hakkında",
+    "fr": "À propos de Laylat al-Qadr",
+    "ja": "ライラトゥル・カドルについて",
+    "ko": "라일라툴 까드르에 대하여",
+    "pt": "Sobre a Lailat al-Qadr"
   },
   "subtitle": {
     "en": "Virtues, Signs, and Recommended Deeds",
     "id": "Keutamaan, Tanda, dan Amalan yang Dianjurkan",
-    "ms": "Keutamaan, Tanda dan Amalan yang Dianjurkan"
+    "ms": "Keutamaan, Tanda dan Amalan yang Dianjurkan",
+    "de": "Vorzüge, Zeichen und empfohlene Taten",
+    "tr": "Faziletleri, Alametleri ve Tavsiye Edilen Ameller",
+    "fr": "Mérites, signes et œuvres recommandées",
+    "ja": "美徳、しるし、そして推奨される行い",
+    "ko": "미덕, 징조 및 권장되는 선행",
+    "pt": "Virtudes, Sinais e Ações Recomendadas"
   },
   "sections": [
     {
@@ -15,12 +27,24 @@
       "heading": {
         "en": "What is Lailatul Qadr?",
         "id": "Apa Itu Lailatul Qadr?",
-        "ms": "Apakah Itu Lailatul Qadr?"
+        "ms": "Apakah Itu Lailatul Qadr?",
+        "de": "Was ist Lailat al-Qadr?",
+        "tr": "Kadir Gecesi Nedir?",
+        "fr": "Qu’est-ce que Laylat al-Qadr ?",
+        "ja": "ライラトゥル・カドルとは？",
+        "ko": "라일라툴 까드르란 무엇인가요?",
+        "pt": "O que é a Lailat al-Qadr?"
       },
       "content": {
         "en": "Lailatul Qadr, the Night of Decree, is a night in Ramadan on which Allah sent down the Qur’an. Surah Al-Qadr describes its virtue, the descent of the angels, and its peace until dawn.",
         "id": "Lailatul Qadr atau Malam Kemuliaan adalah malam di bulan Ramadan ketika Allah menurunkan Al-Qur’an. Surah Al-Qadr menjelaskan keutamaannya, turunnya para malaikat, dan kedamaian malam itu hingga fajar.",
-        "ms": "Lailatul Qadr atau Malam Kemuliaan ialah malam dalam bulan Ramadan ketika Allah menurunkan Al-Quran. Surah Al-Qadr menerangkan keutamaannya, turunnya para malaikat dan kedamaian malam itu hingga fajar."
+        "ms": "Lailatul Qadr atau Malam Kemuliaan ialah malam dalam bulan Ramadan ketika Allah menurunkan Al-Quran. Surah Al-Qadr menerangkan keutamaannya, turunnya para malaikat dan kedamaian malam itu hingga fajar.",
+        "de": "Lailat al-Qadr, die Nacht der Bestimmung, ist eine Nacht im Ramadan, in der Allah den Koran herabgesandt hat. Sure Al-Qadr beschreibt ihren Vorzug, das Herabsteigen der Engel und ihren Frieden bis zum Morgengrauen.",
+        "tr": "Kadir Gecesi (Leyletü’l-Kadr), Allah’ın Ramazan ayında Kur’an’ı indirdiği gecedir. Kadir Suresi bu gecenin faziletini, meleklerin inişini ve fecre kadar süren esenliğini anlatır.",
+        "fr": "Laylat al-Qadr, la Nuit du Destin, est une nuit du Ramadan durant laquelle Allah a fait descendre le Coran. La sourate Al-Qadr décrit son mérite, la descente des anges et la paix qui y règne jusqu’à l’aube.",
+        "ja": "ライラトゥル・カドル（みいつの夜）は、アッラーがクルアーンを下されたラマダーンの一夜です。アル・カドル章では、その美徳や天使たちの降臨、そして夜明けまでの平安が語られています。",
+        "ko": "권능의 밤인 라일라툴 까드르는 알라께서 꾸란을 계시하신 라마단의 밤입니다. 수라 알까드르는 이 밤의 미덕과 천사들의 강림, 그리고 새벽까지 이어지는 평안을 묘사합니다.",
+        "pt": "Lailat al-Qadr, a Noite do Decreto, é uma noite no Ramadã na qual Allah revelou o Alcorão. A surata Al-Qadr descreve sua virtude, a descida dos anjos e sua paz até o amanhecer."
       },
       "quran_reference": {
         "verse": "إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",
@@ -28,7 +52,13 @@
         "translation": {
           "en": "“We sent the Qur’an down on the Night of Decree.”",
           "id": "“Sesungguhnya Kami menurunkan Al-Qur’an pada malam kemuliaan.”",
-          "ms": "“Sesungguhnya Kami menurunkan Al-Quran pada malam kemuliaan.”"
+          "ms": "“Sesungguhnya Kami menurunkan Al-Quran pada malam kemuliaan.”",
+          "de": "„Wir haben den Koran in der Nacht der Bestimmung herabgesandt.“",
+          "tr": "“Biz Kur’an’ı Kadir Gecesi’nde indirdik.”",
+          "fr": "« Nous avons fait descendre le Coran durant la Nuit du Destin. »",
+          "ja": "「われはみいつの夜にクルアーンを下した。」",
+          "ko": "“우리는 권능의 밤에 꾸란을 계시하였노라.”",
+          "pt": "“Nós revelamos o Alcorão na Noite do Decreto.”"
         }
       }
     },
@@ -37,19 +67,37 @@
       "heading": {
         "en": "Virtues of Lailatul Qadr",
         "id": "Keutamaan Lailatul Qadr",
-        "ms": "Keutamaan Lailatul Qadr"
+        "ms": "Keutamaan Lailatul Qadr",
+        "de": "Vorzüge von Lailat al-Qadr",
+        "tr": "Kadir Gecesi’nin Faziletleri",
+        "fr": "Les mérites de Laylat al-Qadr",
+        "ja": "ライラトゥル・カドルの美徳",
+        "ko": "라일라툴 까드르의 미덕",
+        "pt": "Virtudes da Lailat al-Qadr"
       },
       "content": {
         "en": "1. Better than a thousand months. The Qur’an describes Lailatul Qadr as better than a thousand months.\n2. Angels descend. The angels and Jibril descend by their Lord’s permission, and the night is peaceful until dawn. (Qur’an 97:3–5)\n3. Forgiveness. The Prophet ﷺ taught that whoever stands in prayer on this night with faith and hope for Allah’s reward will be forgiven for their past sins.",
         "id": "1. Lebih baik dari seribu bulan. Al-Qur’an menyebut Lailatul Qadr lebih baik dari seribu bulan.\n2. Para malaikat turun. Para malaikat dan Jibril turun dengan izin Tuhan mereka, dan malam itu penuh kedamaian hingga fajar. (Qur’an 97:3–5)\n3. Ampunan dosa. Rasulullah ﷺ mengajarkan bahwa orang yang mendirikan salat pada malam itu dengan iman dan mengharap pahala Allah akan diampuni dosa-dosanya yang telah lalu.",
-        "ms": "1. Lebih baik daripada seribu bulan. Al-Quran menyebut Lailatul Qadr lebih baik daripada seribu bulan.\n2. Para malaikat turun. Para malaikat dan Jibril turun dengan izin Tuhan mereka, dan malam itu penuh kedamaian hingga fajar. (Qur’an 97:3–5)\n3. Keampunan dosa. Rasulullah ﷺ mengajar bahawa sesiapa yang mendirikan solat pada malam itu dengan iman dan mengharapkan ganjaran Allah akan diampunkan dosa-dosanya yang lalu."
+        "ms": "1. Lebih baik daripada seribu bulan. Al-Quran menyebut Lailatul Qadr lebih baik daripada seribu bulan.\n2. Para malaikat turun. Para malaikat dan Jibril turun dengan izin Tuhan mereka, dan malam itu penuh kedamaian hingga fajar. (Qur’an 97:3–5)\n3. Keampunan dosa. Rasulullah ﷺ mengajar bahawa sesiapa yang mendirikan solat pada malam itu dengan iman dan mengharapkan ganjaran Allah akan diampunkan dosa-dosanya yang lalu.",
+        "de": "1. Besser als tausend Monate. Der Koran beschreibt Lailat al-Qadr als besser als tausend Monate.\n2. Engel steigen herab. Die Engel und Dschibril steigen mit der Erlaubnis ihres Herrn herab, und die Nacht ist voller Frieden bis zum Morgengrauen. (Koran 97:3–5)\n3. Vergebung. Der Prophet ﷺ lehrte, dass jedem, der in dieser Nacht im Glauben und in der Hoffnung auf Allahs Lohn im Gebet steht, seine vergangenen Sünden vergeben werden.",
+        "tr": "1. Bin aydan daha hayırlıdır. Kur’an, Kadir Gecesi’ni bin aydan daha hayırlı olarak tanımlar.\n2. Melekler iner. Melekler ve Cebrail, Rablerinin izniyle iner ve gece tan yeri ağarıncaya kadar esenlik doludur. (Kur’an 97:3–5)\n3. Bağışlanma. Peygamber ﷺ, kim inanarak ve sevabını Allah’tan umarak bu geceyi ibadetle geçirirse geçmiş günahlarının bağışlanacağını öğretmiştir.",
+        "fr": "1. Meilleure que mille mois. Le Coran décrit Laylat al-Qadr comme étant meilleure que mille mois.\n2. Les anges descendent. Les anges et Jibril descendent avec la permission de leur Seigneur, et la nuit est paix jusqu’à l’aube. (Coran 97:3–5)\n3. Le pardon. Le Prophète ﷺ a enseigné que quiconque prie cette nuit-là avec foi et en espérant la récompense d’Allah se verra pardonner ses péchés passés.",
+        "ja": "1. 千か月よりも優れている。クルアーンはライラトゥル・カドルを千か月よりも優れていると述べています。\n2. 天使たちが降臨する。天使たちとジブリールが主の許しによって降り、その夜は夜明けまで平安に満ちています。（クルアーン 97:3–5）\n3. 赦し。預言者ﷺは、信仰を持ちアッラーの報奨を望んでこの夜に礼拝に立つ者は、過去の罪が赦されると教えられました。",
+        "ko": "1. 천 달보다 낫습니다. 꾸란은 라일라툴 까드르가 천 달보다 낫다고 설명합니다.\n2. 천사들이 내려옵니다. 천사들과 지브릴이 주님의 허락으로 내려오며, 그 밤은 새벽이 올 때까지 평안합니다. (꾸란 97:3–5)\n3. 용서. 선지자 ﷺ께서는 믿음을 가지고 알라의 보상을 바라며 이 밤에 예배를 드리는 자는 과거의 죄를 용서받을 것이라고 가르치셨습니다.",
+        "pt": "1. Melhor do que mil meses. O Alcorão descreve a Lailat al-Qadr como melhor do que mil meses.\n2. Os anjos descem. Os anjos e Jibril descem com a permissão de seu Senhor, e a noite é de paz até o amanhecer. (Alcorão 97:3–5)\n3. Perdão. O Profeta ﷺ ensinou que quem permanecer em oração nesta noite, com fé e esperando a recompensa de Allah, terá seus pecados passados perdoados."
       },
       "hadith_reference": {
         "reference": "Sahih al-Bukhari 1901",
         "text": {
           "en": "“Whoever prays on the Night of Decree with faith and in hope of Allah’s reward will have their past sins forgiven.”",
           "id": "“Siapa yang mendirikan salat pada Lailatul Qadr dengan iman dan mengharap pahala, akan diampuni dosa-dosanya yang telah lalu.”",
-          "ms": "“Sesiapa yang mendirikan solat pada Lailatul Qadr dengan iman dan mengharapkan ganjaran, akan diampunkan dosa-dosanya yang lalu.”"
+          "ms": "“Sesiapa yang mendirikan solat pada Lailatul Qadr dengan iman dan mengharapkan ganjaran, akan diampunkan dosa-dosanya yang lalu.”",
+          "de": "„Wer in der Nacht der Bestimmung im Glauben und in der Hoffnung auf Allahs Lohn betet, dem werden seine vergangenen Sünden vergeben.“",
+          "tr": "“Kim inanarak ve sevabını Allah’tan umarak Kadir Gecesi’nde namaz kılarsa, geçmiş günahları bağışlanır.”",
+          "fr": "« Quiconque prie durant la Nuit du Destin avec foi et en espérant la récompense d’Allah se verra pardonner ses péchés passés. »",
+          "ja": "「信仰を持ち、アッラーの報奨を望んでみいつの夜に礼拝する者は、過去の罪が赦される。」",
+          "ko": "“믿음을 가지고 알라의 보상을 바라며 권능의 밤에 예배하는 자는 과거의 죄를 용서받을 것이다.”",
+          "pt": "“Quem orar na Noite do Decreto com fé e esperando a recompensa de Allah terá seus pecados passados perdoados.”"
         }
       }
     },
@@ -58,19 +106,37 @@
       "heading": {
         "en": "When Does It Occur?",
         "id": "Kapan Lailatul Qadr Terjadi?",
-        "ms": "Bilakah Lailatul Qadr Berlaku?"
+        "ms": "Bilakah Lailatul Qadr Berlaku?",
+        "de": "Wann findet sie statt?",
+        "tr": "Ne Zaman Gerçekleşir?",
+        "fr": "Quand a-t-elle lieu ?",
+        "ja": "いつ訪れますか？",
+        "ko": "언제 찾아오나요?",
+        "pt": "Quando Ela Ocorre?"
       },
       "content": {
         "en": "The Prophet ﷺ encouraged believers to seek Lailatul Qadr on the odd nights of the last ten nights of Ramadan. He also devoted himself to worship and woke his family during the final ten nights. Set aside some time for worship each night if you can. (Sahih Muslim 1174)",
         "id": "Rasulullah ﷺ menganjurkan agar Lailatul Qadr dicari pada malam-malam ganjil di sepuluh malam terakhir Ramadan. Beliau juga menghidupkan malam-malam terakhir dengan ibadah dan membangunkan keluarganya. Jika mampu, luangkan waktu untuk beribadah setiap malam. (Sahih Muslim 1174)",
-        "ms": "Rasulullah ﷺ menganjurkan agar Lailatul Qadr dicari pada malam-malam ganjil dalam sepuluh malam terakhir Ramadan. Baginda juga menghidupkan malam-malam terakhir dengan ibadah dan mengejutkan ahli keluarganya. Jika mampu, luangkan masa untuk beribadah setiap malam. (Sahih Muslim 1174)"
+        "ms": "Rasulullah ﷺ menganjurkan agar Lailatul Qadr dicari pada malam-malam ganjil dalam sepuluh malam terakhir Ramadan. Baginda juga menghidupkan malam-malam terakhir dengan ibadah dan mengejutkan ahli keluarganya. Jika mampu, luangkan masa untuk beribadah setiap malam. (Sahih Muslim 1174)",
+        "de": "Der Prophet ﷺ ermutigte die Gläubigen, Lailat al-Qadr in den ungeraden Nächten der letzten zehn Nächte des Ramadan zu suchen. Er widmete sich zudem intensiv der Anbetung und weckte in den letzten zehn Nächten seine Familie. Nimm dir, wenn möglich, jede Nacht etwas Zeit für die Anbetung. (Sahih Muslim 1174)",
+        "tr": "Peygamber ﷺ, müminleri Kadir Gecesi’ni Ramazan’ın son on gecesinin tek gecelerinde aramaya teşvik etmiştir. Kendisi de son on gecede ibadete yoğunlaşır ve ailesini uyandırırdı. Gücün yetiyorsa her gece ibadet için biraz vakit ayır. (Sahih-i Müslim 1174)",
+        "fr": "Le Prophète ﷺ a encouragé les croyants à rechercher Laylat al-Qadr durant les nuits impaires des dix dernières nuits du Ramadan. Il se consacrait également à l’adoration et réveillait sa famille pendant ces dix dernières nuits. Consacrez si possible un peu de temps à l’adoration chaque nuit. (Sahih Muslim 1174)",
+        "ja": "預言者ﷺは、ラマダーンの最後の10日間のうち奇数の夜にライラトゥル・カドルを求めるよう信者たちに勧められました。また、ご自身も最後の10日間は礼拝に専念され、ご家族を起こされました。可能であれば、毎晩少しでも礼拝のための時間を取りましょう。（サヒーフ・ムスリム 1174）",
+        "ko": "선지자 ﷺ께서는 신도들에게 라마단 마지막 열흘 밤 중 홀수 날 밤에 라일라툴 까드르를 찾도록 권장하셨습니다. 또한 마지막 열흘 밤 동안 예배에 전념하시고 가족들을 깨우셨습니다. 가능하다면 매일 밤 예배를 위한 시간을 조금씩 내어 보세요. (사히 무슬림 1174)",
+        "pt": "O Profeta ﷺ incentivou os crentes a buscarem a Lailat al-Qadr nas noites ímpares das últimas dez noites do Ramadã. Ele também se dedicava à adoração e acordava sua família durante as últimas dez noites. Reserve algum tempo para a adoração todas as noites, se puder. (Sahih Muslim 1174)"
       },
       "hadith_reference": {
         "reference": "Sahih al-Bukhari 2017",
         "text": {
           "en": "“Seek the Night of Decree on the odd nights of the last ten nights of Ramadan.”",
           "id": "“Carilah Lailatul Qadr pada malam-malam ganjil di sepuluh malam terakhir Ramadan.”",
-          "ms": "“Carilah Lailatul Qadr pada malam-malam ganjil dalam sepuluh malam terakhir Ramadan.”"
+          "ms": "“Carilah Lailatul Qadr pada malam-malam ganjil dalam sepuluh malam terakhir Ramadan.”",
+          "de": "„Sucht die Nacht der Bestimmung in den ungeraden Nächten der letzten zehn Nächte des Ramadan.“",
+          "tr": "“Kadir Gecesi’ni Ramazan’ın son on gecesinin tek gecelerinde arayın.”",
+          "fr": "« Recherchez la Nuit du Destin durant les nuits impaires des dix dernières nuits du Ramadan. »",
+          "ja": "「ラマダーンの最後の10日間の奇数の夜にみいつの夜を求めなさい。」",
+          "ko": "“라마단 마지막 열흘 밤 중 홀수 날 밤에 권능의 밤을 찾으라.”",
+          "pt": "“Busquem a Noite do Decreto nas noites ímpares das últimas dez noites do Ramadã.”"
         }
       }
     },
@@ -79,12 +145,24 @@
       "heading": {
         "en": "Signs of Lailatul Qadr",
         "id": "Tanda Lailatul Qadr",
-        "ms": "Tanda Lailatul Qadr"
+        "ms": "Tanda Lailatul Qadr",
+        "de": "Zeichen von Lailat al-Qadr",
+        "tr": "Kadir Gecesi’nin Alametleri",
+        "fr": "Les signes de Laylat al-Qadr",
+        "ja": "ライラトゥル・カドルのしるし",
+        "ko": "라일라툴 까드르의 징조",
+        "pt": "Sinais da Lailat al-Qadr"
       },
       "content": {
         "en": "Ubayy ibn Ka‘b reported a sign seen the following morning: the sun rises without rays. By then the night has already passed, so begin worship without waiting for a sign. (Sahih Muslim 762a)",
         "id": "Ubay bin Ka‘ab meriwayatkan tanda yang terlihat keesokan paginya: matahari terbit tanpa sinar yang memancar. Tanda itu baru terlihat setelah malam berlalu. Mulailah beribadah tanpa menunggu tanda tersebut. (Sahih Muslim 762a)",
-        "ms": "Ubay bin Ka‘ab meriwayatkan tanda yang dapat dilihat pada keesokan paginya: matahari terbit tanpa sinaran yang memancar. Tanda itu hanya kelihatan selepas malam berlalu. Mulakan ibadah tanpa menunggu tanda tersebut. (Sahih Muslim 762a)"
+        "ms": "Ubay bin Ka‘ab meriwayatkan tanda yang dapat dilihat pada keesokan paginya: matahari terbit tanpa sinaran yang memancar. Tanda itu hanya kelihatan selepas malam berlalu. Mulakan ibadah tanpa menunggu tanda tersebut. (Sahih Muslim 762a)",
+        "de": "Ubayy ibn Ka‘b überlieferte ein Zeichen, das am darauffolgenden Morgen zu sehen ist: Die Sonne geht ohne Strahlen auf. Bis dahin ist die Nacht bereits vergangen, beginne also mit der Anbetung, ohne auf ein Zeichen zu warten. (Sahih Muslim 762a)",
+        "tr": "Übey b. Kâ‘b, ertesi sabah görülen bir alameti şöyle rivayet etmiştir: Güneş ışınları olmadan doğar. O ana gelindiğinde gece zaten geçmiş olur; bu yüzden bir alamet beklemeden ibadete başla. (Sahih-i Müslim 762a)",
+        "fr": "Ubayy ibn Ka‘b a rapporté un signe visible le lendemain matin : le soleil se lève sans rayons. À ce moment-là, la nuit est déjà passée ; commencez donc à adorer Allah sans attendre de signe. (Sahih Muslim 762a)",
+        "ja": "ウバイ・イブン・カアブは、翌朝に見られるしるしとして「太陽が光線を出さずに昇る」と伝えています。その頃にはすでに夜は過ぎ去っていますので、しるしを待たずに礼拝を始めましょう。（サヒーフ・ムスリム 762a）",
+        "ko": "우바이 이븐 카아브는 다음 날 아침에 나타나는 징조로 태양이 빛줄기 없이 떠오른다고 전했습니다. 그때가 되면 밤은 이미 지나간 것이므로, 징조를 기다리지 말고 예배를 시작하세요. (사히 무슬림 762a)",
+        "pt": "Ubayy ibn Ka‘b relatou um sinal visto na manhã seguinte: o sol nasce sem raios. Até lá, a noite já terá passado; portanto, comece a adoração sem esperar por um sinal. (Sahih Muslim 762a)"
       }
     },
     {
@@ -92,12 +170,24 @@
       "heading": {
         "en": "Recommended Deeds in the Last Ten Nights",
         "id": "Amalan di Sepuluh Malam Terakhir",
-        "ms": "Amalan pada Sepuluh Malam Terakhir"
+        "ms": "Amalan pada Sepuluh Malam Terakhir",
+        "de": "Empfohlene Taten in den letzten zehn Nächten",
+        "tr": "Son On Gecede Tavsiye Edilen Ameller",
+        "fr": "Œuvres recommandées durant les dix dernières nuits",
+        "ja": "最後の10日間の夜に推奨される行い",
+        "ko": "마지막 열흘 밤에 권장되는 선행",
+        "pt": "Ações Recomendadas nas Últimas Dez Noites"
       },
       "content": {
         "en": "1. Pray at night. Set aside time for Tarawih or other voluntary night prayers.\n2. Observe i‘tikaf in the mosque if able. The Prophet ﷺ observed it in the last ten days of Ramadan. (Sahih al-Bukhari 2026)\n3. Recite the Qur’an and reflect on its meaning.\n4. Recite the supplication taught to Aishah: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\nMeaning: O Allah, You are ever pardoning and love to pardon. Pardon me. (Jami‘ al-Tirmidhi 3513)\n5. Seek forgiveness, remember Allah, and give charity as you are able.",
         "id": "1. Dirikan salat malam. Luangkan waktu untuk tarawih atau salat sunah malam lainnya.\n2. Beriktikaf di masjid jika mampu. Rasulullah ﷺ beriktikaf pada sepuluh hari terakhir Ramadan. (Sahih al-Bukhari 2026)\n3. Baca Al-Qur’an dan renungkan maknanya.\n4. Baca doa yang diajarkan kepada Aisyah: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\nArtinya: Ya Allah, Engkau Maha Pemaaf dan menyukai pemberian maaf. Maka maafkanlah aku. (Jami‘ al-Tirmidhi 3513)\n5. Perbanyak istigfar, zikir, dan sedekah sesuai kemampuan.",
-        "ms": "1. Dirikan solat malam. Luangkan masa untuk solat tarawih atau solat sunat malam yang lain.\n2. Beriktikaf di masjid jika mampu. Rasulullah ﷺ beriktikaf pada sepuluh hari terakhir Ramadan. (Sahih al-Bukhari 2026)\n3. Baca Al-Quran dan renungi maknanya.\n4. Baca doa yang diajarkan kepada Aisyah: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\nMaksudnya: Ya Allah, Engkau Maha Pemaaf dan menyukai kemaafan. Maka maafkanlah aku. (Jami‘ al-Tirmidhi 3513)\n5. Perbanyakkan istighfar, zikir dan sedekah mengikut kemampuan."
+        "ms": "1. Dirikan solat malam. Luangkan masa untuk solat tarawih atau solat sunat malam yang lain.\n2. Beriktikaf di masjid jika mampu. Rasulullah ﷺ beriktikaf pada sepuluh hari terakhir Ramadan. (Sahih al-Bukhari 2026)\n3. Baca Al-Quran dan renungi maknanya.\n4. Baca doa yang diajarkan kepada Aisyah: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\nMaksudnya: Ya Allah, Engkau Maha Pemaaf dan menyukai kemaafan. Maka maafkanlah aku. (Jami‘ al-Tirmidhi 3513)\n5. Perbanyakkan istighfar, zikir dan sedekah mengikut kemampuan.",
+        "de": "1. Bete in der Nacht. Nimm dir Zeit für Tarawih oder andere freiwillige Nachtgebete.\n2. Verrichte nach Möglichkeit den I‘tikaf in der Moschee. Der Prophet ﷺ verrichtete ihn in den letzten zehn Tagen des Ramadan. (Sahih al-Buchari 2026)\n3. Rezitiere den Koran und sinne über seine Bedeutung nach.\n4. Sprich das Bittgebet, das Aischa gelehrt wurde: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\nBedeutung: O Allah, Du bist allverzeihend und liebst das Verzeihen, so verzeihe mir. (Dschami‘ at-Tirmidhi 3513)\n5. Bitte um Vergebung, gedenke Allahs und gib Almosen, soweit es dir möglich ist.",
+        "tr": "1. Gece namaz kıl. Teravih veya diğer nafile gece namazları için vakit ayır.\n2. Gücün yetiyorsa camide itikafa gir. Peygamber ﷺ Ramazan’ın son on gününde itikafa girerdi. (Sahih-i Buhari 2026)\n3. Kur’an oku ve anlamı üzerinde tefekkür et.\n4. Hz. Âişe’ye öğretilen duayı oku: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\nAnlamı: Allah’ım! Sen çok affedicisin, affetmeyi seversin, beni de affet. (Camiu’t-Tirmizi 3513)\n5. İstiğfar et, Allah’ı zikret ve gücün yettiğince sadaka ver.",
+        "fr": "1. Priez la nuit. Consacrez du temps au Tarawih ou à d’autres prières nocturnes surérogatoires.\n2. Observez l’i‘tikaf à la mosquée si vous le pouvez. Le Prophète ﷺ l’observait durant les dix derniers jours du Ramadan. (Sahih al-Bukhari 2026)\n3. Récitez le Coran et méditez sur son sens.\n4. Récitez l’invocation enseignée à Aïcha : اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\nSignification : Ô Allah, Tu es certes Pardonneur et Tu aimes pardonner, alors pardonne-moi. (Jami‘ at-Tirmidhi 3513)\n5. Demandez pardon, invoquez Allah et faites l’aumône selon vos moyens.",
+        "ja": "1. 夜に礼拝する。タラーウィーフやその他の任意の夜間礼拝のための時間を取りましょう。\n2. 可能であればモスクでイウティカーフ（籠居礼拝）を行う。預言者ﷺはラマダーンの最後の10日間にこれを行われました。（サヒーフ・ブハーリー 2026）\n3. クルアーンを朗誦し、その意味を熟考する。\n4. アーイシャに教えられたドゥアーを唱える： اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\n意味：おおアッラーよ、まことにあなたは寛容なるお方であり、お赦しになることをお好みになります。どうか私をお赦しください。（ジャーミウ・アッ＝ティルミズィー 3513）\n5. 赦しを請い、アッラーを念じ、できる範囲で施しをする。",
+        "ko": "1. 밤에 예배하세요. 타라위흐나 그 밖의 자발적인 밤 예배를 위한 시간을 내세요.\n2. 가능하다면 모스크에서 이티카프를 지키세요. 선지자 ﷺ께서는 라마단의 마지막 열흘 동안 이를 행하셨습니다. (사히 알부하리 2026)\n3. 꾸란을 낭송하고 그 의미를 묵상하세요.\n4. 아이샤에게 가르쳐 주신 기도를 낭송하세요: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\n의미: 오 알라여, 당신께서는 참으로 용서하시는 분이시며 용서를 사랑하시니 저를 용서하여 주소서. (자미 알티르미지 3513)\n5. 용서를 구하고, 알라를 기억하며, 형편이 되는 대로 자선을 베푸세요.",
+        "pt": "1. Ore à noite. Reserve tempo para o Tarawih ou outras orações noturnas voluntárias.\n2. Observe o i‘tikaf na mesquita, se puder. O Profeta ﷺ o observava nos últimos dez dias do Ramadã. (Sahih al-Bukhari 2026)\n3. Recite o Alcorão e reflita sobre o seu significado.\n4. Recite a súplica ensinada a Aisha: اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي\nAllahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni.\nSignificado: Ó Allah, Tu és perdoador e amas perdoar; perdoa-me. (Jami‘ al-Tirmidhi 3513)\n5. Peça perdão, lembre-se de Allah e faça caridade conforme puder."
       }
     }
   ]

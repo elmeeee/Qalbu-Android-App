@@ -1,6 +1,7 @@
 package app.kamy.saatApp.core.config
 
 import android.content.Context
+import app.kamy.saatApp.core.locale.localizedMap
 import app.kamy.saatApp.domain.model.JanazahDuaItem
 import app.kamy.saatApp.domain.model.JanazahGuide
 import app.kamy.saatApp.domain.model.JanazahNiatItem
@@ -54,7 +55,11 @@ object LocalJanazahGuideCatalog {
                     translationEn = s.optString("translationEn"),
                     importantNotesId = s.optString("importantNotesId").takeIf { it.isNotBlank() },
                     importantNotesMs = s.optString("importantNotesMs").takeIf { it.isNotBlank() },
-                    importantNotesEn = s.optString("importantNotesEn").takeIf { it.isNotBlank() }
+                    importantNotesEn = s.optString("importantNotesEn").takeIf { it.isNotBlank() },
+                    titleByLang = s.localizedMap("title"),
+                    descByLang = s.localizedMap("desc"),
+                    translationByLang = s.localizedMap("translation"),
+                    importantNotesByLang = s.localizedMap("importantNotes")
                 )
             )
         }
@@ -77,7 +82,10 @@ object LocalJanazahGuideCatalog {
                     latin = n.optString("latin"),
                     translationId = n.optString("translationId"),
                     translationMs = n.optString("translationMs"),
-                    translationEn = n.optString("translationEn")
+                    translationEn = n.optString("translationEn"),
+                    titleByLang = n.localizedMap("title"),
+                    subtitleByLang = n.localizedMap("subtitle"),
+                    translationByLang = n.localizedMap("translation")
                 )
             )
         }
@@ -97,7 +105,10 @@ object LocalJanazahGuideCatalog {
                     descriptionId = p.optString("descriptionId"),
                     descriptionMs = p.optString("descriptionMs"),
                     descriptionEn = p.optString("descriptionEn"),
-                    hadithRef = p.optString("hadithRef")
+                    hadithRef = p.optString("hadithRef"),
+                    titleByLang = p.localizedMap("title"),
+                    imamPositionByLang = p.localizedMap("imamPosition"),
+                    descriptionByLang = p.localizedMap("description")
                 )
             )
         }
@@ -115,10 +126,16 @@ object LocalJanazahGuideCatalog {
                     latin = d.optString("latin"),
                     translationId = d.optString("translationId"),
                     translationMs = d.optString("translationMs"),
-                    translationEn = d.optString("translationEn")
+                    translationEn = d.optString("translationEn"),
+                    titleByLang = d.localizedMap("title"),
+                    translationByLang = d.localizedMap("translation")
                 )
             )
         }
+
+        val langSuffixes = listOf("en" to "En", "id" to "Id", "ms" to "Ms", "de" to "De", "tr" to "Tr", "fr" to "Fr", "ja" to "Ja", "ko" to "Ko", "pt" to "Pt")
+        val pillarsByLang = langSuffixes.associate { (tag, suf) -> tag to root.optJSONArray("pillars$suf").toStringList() }.filterValues { it.isNotEmpty() }
+        val conditionsByLang = langSuffixes.associate { (tag, suf) -> tag to root.optJSONArray("conditions$suf").toStringList() }.filterValues { it.isNotEmpty() }
 
         JanazahGuide(
             principleDescId = root.optString("principleDescId"),
@@ -136,7 +153,11 @@ object LocalJanazahGuideCatalog {
             takbirSteps = takbirSteps,
             niatList = niatList,
             positionGuides = positionGuides,
-            afterDuas = afterDuas
+            afterDuas = afterDuas,
+            principleDescByLang = root.localizedMap("principleDesc"),
+            rewardHadithByLang = root.localizedMap("rewardHadith"),
+            pillarsByLang = pillarsByLang,
+            conditionsByLang = conditionsByLang
         )
     }.getOrElse {
         JanazahGuide(

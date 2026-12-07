@@ -6,12 +6,24 @@
       "display_name": {
         "en": "Husband",
         "id": "Suami",
-        "ms": "Suami"
+        "ms": "Suami",
+        "de": "Ehemann",
+        "tr": "Koca",
+        "fr": "Époux",
+        "ja": "夫",
+        "ko": "남편",
+        "pt": "Marido"
       },
       "glossary_definition": {
-        "en": "Surviving male spouse. Inherits 1/2 if the deceased left no child/descendant, or 1/4 if a child/descendant exists.",
-        "id": "Suami pewaris. Mendapatkan bagian 1/2 jika pewaris tidak memiliki anak/cucu, atau 1/4 jika memiliki anak/cucu.",
-        "ms": "Suami si mati. Mewarisi 1/2 jika si mati tiada anak/cucu, atau 1/4 jika mempunyai anak/cucu."
+        "en": "The surviving husband has a prescribed share of 1/2 if his wife leaves no descendant who qualifies for inheritance, or 1/4 if she does.",
+        "id": "Bagian tetap suami adalah 1/2 jika istrinya tidak meninggalkan keturunan yang diperhitungkan dalam faraidh, atau 1/4 jika ada.",
+        "ms": "Bahagian tetap suami ialah 1/2 jika isterinya tidak meninggalkan keturunan yang diambil kira dalam faraid, atau 1/4 jika ada.",
+        "de": "Der überlebende Ehemann hat einen vorgeschriebenen Erbteil von 1/2, wenn seine Ehefrau keine erbberechtigten Nachkommen hinterlässt, oder von 1/4, wenn dies der Fall ist.",
+        "tr": "Hayatta kalan kocanın belirlenmiş miras payı, eşi mirasa hak kazanan bir altsoy bırakmamışsa 1/2, bırakmışsa 1/4'tür.",
+        "fr": "L’époux survivant a une part prescrite de 1/2 si son épouse ne laisse aucun descendant ayant droit à l’héritage, ou de 1/4 dans le cas contraire.",
+        "ja": "生存する夫の定められた相続分は、妻に相続資格のある子孫がいない場合は1/2、いる場合は1/4です。",
+        "ko": "생존한 남편의 정해진 상속분은 아내가 상속 자격이 있는 후손을 남기지 않은 경우 1/2이며, 남긴 경우에는 1/4입니다.",
+        "pt": "O marido sobrevivente tem uma quota prescrita de 1/2 se sua esposa não deixar nenhum descendente com direito à herança, ou de 1/4 se ela deixar."
       },
       "dalil": [
         {
@@ -19,18 +31,36 @@
           "reference_citation": {
             "en": "Surah An-Nisa (4:12)",
             "id": "Surah An-Nisa (4:12)",
-            "ms": "Surah An-Nisa (4:12)"
+            "ms": "Surah An-Nisa (4:12)",
+            "de": "Sure An-Nisa (4:12)",
+            "tr": "Nisâ Suresi (4:12)",
+            "fr": "Sourate An-Nisa (4:12)",
+            "ja": "スーラ・アン＝ニサー (4:12)",
+            "ko": "수라 안니사 (4:12)",
+            "pt": "Surata An-Nisa (4:12)"
           },
           "arabic_text": "وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَاجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌ ۚ فَإِن كَانَ لَهُنَّ وَلَدٌ فَلَكُمُ الرُّبُعُ مِمَّا تَرَكْنَ",
           "transliteration": {
             "en": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn.",
             "id": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn.",
-            "ms": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn."
+            "ms": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn.",
+            "de": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn.",
+            "tr": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn.",
+            "fr": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn.",
+            "ja": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn.",
+            "ko": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn.",
+            "pt": "Wa lakum nisfu ma taraka azwajukum il-lam yakul-lahunna walad, fa-in kana lahunna waladun fa-lakumur-rubu'u mimma tarakn."
           },
           "translation": {
             "en": "And for you is half of what your wives leave if they have no child. But if they have a child, for you is one-fourth of what they leave.",
             "id": "Dan bagimu (suami-suami) seperdua dari harta yang ditinggalkan oleh istri-istrimu, jika mereka tidak mempunyai anak. Jika mereka mempunyai anak, maka kamu mendapat seperempat dari harta yang ditinggalkannya.",
-            "ms": "Dan bagi kamu setengah daripada harta yang ditinggalkan oleh isteri-isteri kamu jika mereka tidak mempunyai anak. Tetapi jika mereka mempunyai anak maka kamu mendapat seperempat dari harta yang mereka tinggalkan."
+            "ms": "Dan bagi kamu setengah daripada harta yang ditinggalkan oleh isteri-isteri kamu jika mereka tidak mempunyai anak. Tetapi jika mereka mempunyai anak maka kamu mendapat seperempat dari harta yang mereka tinggalkan.",
+            "de": "Und euch steht die Hälfte von dem zu, was eure Ehefrauen hinterlassen, wenn sie kein Kind haben. Wenn sie aber ein Kind haben, steht euch ein Viertel von dem zu, was sie hinterlassen.",
+            "tr": "Eşlerinizin geride bıraktıklarının — eğer çocukları yoksa — yarısı sizindir. Eğer çocukları varsa, bıraktıklarının dörtte biri sizindir.",
+            "fr": "Et à vous la moitié de ce que laissent vos épouses, si elles n’ont pas d’enfant. Mais si elles ont un enfant, alors à vous le quart de ce qu’elles laissent.",
+            "ja": "また、あなたがたの妻に子どもがない場合、彼女たちが遺したものの半分はあなたがたのものである。しかし、彼女たちに子どもがある場合は、彼女たちが遺したものの4分の1があなたがたのものである。",
+            "ko": "너희 아내들에게 자녀가 없을 경우, 그들이 남긴 유산의 절반은 너희의 몫이다. 그러나 그들에게 자녀가 있을 경우에는 그들이 남긴 것의 4분의 1이 너희의 몫이다.",
+            "pt": "E a vós cabe a metade do que deixarem vossas esposas, se não tiverem filho. Mas se tiverem um filho, então a vós cabe um quarto do que elas deixarem."
           }
         }
       ]
@@ -41,12 +71,24 @@
       "display_name": {
         "en": "Wife",
         "id": "Istri",
-        "ms": "Isteri"
+        "ms": "Isteri",
+        "de": "Ehefrau",
+        "tr": "Hanım",
+        "fr": "Épouse",
+        "ja": "妻",
+        "ko": "아내",
+        "pt": "Esposa"
       },
       "glossary_definition": {
-        "en": "Surviving female spouse. Inherits 1/4 if the deceased left no child/descendant, or 1/8 if a child/descendant exists. Shared equally if multiple wives exist.",
-        "id": "Istri pewaris. Mendapatkan bagian 1/4 jika pewaris tidak memiliki anak/cucu, atau 1/8 jika memiliki anak/cucu. Dibagi rata jika istri lebih dari satu.",
-        "ms": "Isteri si mati. Mewarisi 1/4 jika si mati tiada anak/cucu, atau 1/8 jika mempunyai anak/cucu. Dibahagi sama rata jika isteri lebih daripada seorang."
+        "en": "The surviving wife has a prescribed share of 1/4 if her husband leaves no descendant who qualifies for inheritance, or 1/8 if he does. Eligible wives share that fraction equally.",
+        "id": "Bagian tetap istri adalah 1/4 jika suaminya tidak meninggalkan keturunan yang diperhitungkan dalam faraidh, atau 1/8 jika ada. Jika ada lebih dari satu istri yang berhak, bagian tersebut dibagi rata di antara mereka.",
+        "ms": "Bahagian tetap isteri ialah 1/4 jika suaminya tidak meninggalkan keturunan yang diambil kira dalam faraid, atau 1/8 jika ada. Jika lebih daripada seorang isteri berhak, bahagian itu dibahagi sama rata antara mereka.",
+        "de": "Die überlebende Ehefrau hat einen vorgeschriebenen Erbteil von 1/4, wenn ihr Ehemann keine erbberechtigten Nachkommen hinterlässt, oder von 1/8, wenn dies der Fall ist. Mehrere erbberechtigte Ehefrauen teilen sich diesen Bruchteil zu gleichen Teilen.",
+        "tr": "Hayatta kalan hanımın belirlenmiş miras payı, kocası mirasa hak kazanan bir altsoy bırakmamışsa 1/4, bırakmışsa 1/8'dir. Hak sahibi eşler bu payı eşit olarak paylaşır.",
+        "fr": "L’épouse survivante a une part prescrite de 1/4 si son mari ne laisse aucun descendant ayant droit à l’héritage, ou de 1/8 s’il en laisse. Les épouses admissibles se partagent cette fraction à parts égales.",
+        "ja": "生存する妻の定められた相続分は、夫に相続資格のある子孫がいない場合は1/4、いる場合は1/8です。資格のある妻が複数いる場合は、その割合を均等に分け合います。",
+        "ko": "생존한 아내의 정해진 상속분은 남편이 상속 자격이 있는 후손을 남기지 않은 경우 1/4이며, 남긴 경우에는 1/8입니다. 자격이 있는 아내들은 해당 비율을 균등하게 나눕니다.",
+        "pt": "A esposa sobrevivente tem uma quota prescrita de 1/4 se seu marido não deixar nenhum descendente com direito à herança, ou de 1/8 se ele deixar. As esposas elegíveis dividem essa fração igualmente."
       },
       "dalil": [
         {
@@ -54,18 +96,36 @@
           "reference_citation": {
             "en": "Surah An-Nisa (4:12)",
             "id": "Surah An-Nisa (4:12)",
-            "ms": "Surah An-Nisa (4:12)"
+            "ms": "Surah An-Nisa (4:12)",
+            "de": "Sure An-Nisa (4:12)",
+            "tr": "Nisâ Suresi (4:12)",
+            "fr": "Sourate An-Nisa (4:12)",
+            "ja": "スーラ・アン＝ニサー (4:12)",
+            "ko": "수라 안니사 (4:12)",
+            "pt": "Surata An-Nisa (4:12)"
           },
           "arabic_text": "وَلَهُنَّ الرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌ ۚ فَإِن كَانَ لَكُمْ وَلَدٌ فَلَهُنَّ الثُّمُنُ مِمَّا تَرَكْتُم",
           "transliteration": {
             "en": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum.",
             "id": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum.",
-            "ms": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum."
+            "ms": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum.",
+            "de": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum.",
+            "tr": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum.",
+            "fr": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum.",
+            "ja": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum.",
+            "ko": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum.",
+            "pt": "Wa lahunnar-rubu'u mimma taraktum il-lam yakul-lakum walad, fa-in kana lakum waladun fa-lahunnath-thumunu mimma taraktum."
           },
           "translation": {
-            "en": "And for the wives is one-fourth of what you leave if you have no child. But if you have a child, for them is an eighth of what you leave.",
-            "id": "Para istri memperoleh seperempat harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, maka para istri memperoleh sepepan bagian dari harta yang kamu tinggalkan.",
-            "ms": "Dan bagi isteri-isteri kamu seperempat daripada harta yang kamu tinggalkan jika kamu tidak mempunyai anak. Tetapi jika kamu mempunyai anak maka mereka mendapat seperlapan daripada harta yang kamu tinggalkan."
+            "en": "Your wives receive one-quarter of what you leave if you have no child. If you have a child, they receive one-eighth.",
+            "id": "Para istri mendapat seperempat dari harta peninggalanmu jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, mereka mendapat seperdelapan.",
+            "ms": "Para isteri mendapat satu perempat daripada harta peninggalan kamu jika kamu tidak mempunyai anak. Jika kamu mempunyai anak, mereka mendapat satu perlapan.",
+            "de": "Euren Ehefrauen steht ein Viertel von dem zu, was ihr hinterlasst, wenn ihr kein Kind habt. Wenn ihr ein Kind habt, erhalten sie ein Achtel.",
+            "tr": "Eğer çocuğunuz yoksa, bıraktıklarınızın dörtte biri hanımlarınızındır. Eğer çocuğunuz varsa, onlara bıraktıklarınızın sekizde biri düşer.",
+            "fr": "Vos épouses reçoivent le quart de ce que vous laissez si vous n’avez pas d’enfant. Si vous avez un enfant, elles reçoivent le huitième.",
+            "ja": "あなたがたに子どもがない場合、妻たちはあなたがたの遺したものの4分の1を受け取る。あなたがたに子どもがある場合は、8分の1を受け取る。",
+            "ko": "너희에게 자녀가 없을 경우, 너희 아내들은 너희가 남긴 것의 4분의 1을 받는다. 너희에게 자녀가 있을 경우에는 8분의 1을 받는다.",
+            "pt": "Vossas esposas recebem um quarto do que deixardes, se não tiverdes filho. Se tiverdes um filho, elas recebem um oitavo."
           }
         }
       ]
@@ -76,12 +136,24 @@
       "display_name": {
         "en": "Father",
         "id": "Ayah",
-        "ms": "Bapa"
+        "ms": "Bapa",
+        "de": "Vater",
+        "tr": "Baba",
+        "fr": "Père",
+        "ja": "父",
+        "ko": "아버지",
+        "pt": "Pai"
       },
       "glossary_definition": {
-        "en": "Deceased's biological father. Inherits 1/6 if children exist, or acts as Asabah (residuary) if no male descendant exists.",
-        "id": "Ayah kandung pewaris. Mendapat 1/6 jika ada anak/cucu laki-laki, atau menjadi Asabah (penerima sisa) jika tidak ada keturunan laki-laki.",
-        "ms": "Bapa kandung si mati. Mewarisi 1/6 jika ada anak/cucu lelaki, atau menjadi Asabah jika tiada keturunan lelaki."
+        "en": "With an eligible male descendant, the father’s prescribed share is 1/6. With eligible female descendants and no eligible male descendant, he receives 1/6 and any residue that falls to him. With no eligible descendant, he takes the residue after the prescribed shares. See Qur’an 4:11 and Sahih al-Bukhari 6732.",
+        "id": "Jika ada keturunan laki-laki yang diperhitungkan, bagian tetap ayah adalah 1/6. Jika keturunan yang diperhitungkan hanya perempuan, ayah mendapat 1/6 dan sisa yang menjadi haknya jika ada. Tanpa keturunan yang diperhitungkan, ayah menerima sisa setelah bagian tetap dibagikan. Lihat Qur’an 4:11 dan Sahih al-Bukhari 6732.",
+        "ms": "Jika ada keturunan lelaki yang diambil kira, bahagian tetap bapa ialah 1/6. Jika keturunan yang diambil kira hanya perempuan, bapa menerima 1/6 dan baki yang menjadi haknya jika ada. Jika tiada keturunan yang diambil kira, bapa menerima baki selepas bahagian tetap dibahagikan. Lihat Qur’an 4:11 dan Sahih al-Bukhari 6732.",
+        "de": "Bei Vorhandensein eines erbberechtigten männlichen Nachkommens beträgt der vorgeschriebene Erbteil des Vaters 1/6. Bei erbberechtigten weiblichen Nachkommen ohne erbberechtigten männlichen Nachkommen erhält er 1/6 sowie einen ihm gegebenenfalls zufallenden Restnachlass. Ohne erbberechtigte Nachkommen erhält er den Restnachlass nach den vorgeschriebenen Erbteilen. Siehe Koran 4:11 und Sahih al-Bukhari 6732.",
+        "tr": "Mirasa hak kazanan bir erkek altsoy bulunduğunda babanın belirlenmiş payı 1/6'dır. Mirasa hak kazanan kız altsoy bulunup erkek altsoy yoksa, 1/6 payını ve kendisine düşen kalan kısmı alır. Mirasa hak kazanan hiçbir altsoy yoksa, belirlenmiş paylardan arta kalanı alır. Bkz. Kur’an 4:11 ve Sahîh-i Buhârî 6732.",
+        "fr": "En présence d’un descendant masculin admissible, la part prescrite du père est de 1/6. En présence de descendantes admissibles et sans descendant masculin admissible, il reçoit 1/6 ainsi que le reliquat qui lui revient, le cas échéant. Sans descendant admissible, il prend le reliquat après l’attribution des parts prescrites. Voir Coran 4:11 et Sahih al-Bukhari 6732.",
+        "ja": "相続資格のある男性の子孫がいる場合、父の定められた相続分は1/6です。相続資格のある女性の子孫がいて男性の子孫がいない場合、父は1/6と自身に帰属する残余財産を受け取ります。相続資格のある子孫がいない場合は、定められた相続分の配分後の残余を受け取ります。クルアーン 4:11 およびサヒーフ・アル＝ブハーリー 6732 を参照してください。",
+        "ko": "상속 자격이 있는 남성 후손이 있는 경우, 아버지의 정해진 상속분은 1/6입니다. 상속 자격이 있는 여성 후손이 있고 남성 후손이 없는 경우, 아버지는 1/6과 자신에게 돌아가는 잔여 재산을 받습니다. 상속 자격이 있는 후손이 없는 경우에는 정해진 상속분 배분 후 남은 잔여 재산을 받습니다. 꾸란 4:11 및 사히 알부하리 6732를 참조하세요.",
+        "pt": "Havendo um descendente masculino elegível, a quota prescrita do pai é de 1/6. Havendo descendentes femininas elegíveis e nenhum descendente masculino elegível, ele recebe 1/6 e qualquer remanescente que lhe couber. Não havendo descendente elegível, ele recebe o remanescente após as quotas prescritas. Veja Alcorão 4:11 e Sahih al-Bukhari 6732."
       },
       "dalil": [
         {
@@ -89,18 +161,36 @@
           "reference_citation": {
             "en": "Surah An-Nisa (4:11)",
             "id": "Surah An-Nisa (4:11)",
-            "ms": "Surah An-Nisa (4:11)"
+            "ms": "Surah An-Nisa (4:11)",
+            "de": "Sure An-Nisa (4:11)",
+            "tr": "Nisâ Suresi (4:11)",
+            "fr": "Sourate An-Nisa (4:11)",
+            "ja": "スーラ・アン＝ニサー (4:11)",
+            "ko": "수라 안니사 (4:11)",
+            "pt": "Surata An-Nisa (4:11)"
           },
           "arabic_text": "وَلِأَبَوَيْهِ لِكُلِّ وَاحِدٍ مِّنْهُمَا السُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُ وَلَدٌ",
           "transliteration": {
             "en": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad.",
             "id": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad.",
-            "ms": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad."
+            "ms": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad.",
+            "de": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad.",
+            "tr": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad.",
+            "fr": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad.",
+            "ja": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad.",
+            "ko": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad.",
+            "pt": "Wa li abawayhi li kulli wahidim minhumas-sudusu mimma taraka in kana lahu walad."
           },
           "translation": {
             "en": "And for one's parents, to each one of them is a sixth of his estate if he left children.",
             "id": "Dan untuk kedua ibu bapak, bagian masing-masing seperenam dari harta yang ditinggalkan, jika yang meninggal itu mempunyai anak.",
-            "ms": "Dan bagi kedua-dua ibu bapa, bahagian masing-masing seperenam daripada harta yang ditinggalkan, jika si mati mempunyai anak."
+            "ms": "Dan bagi kedua-dua ibu bapa, bahagian masing-masing seperenam daripada harta yang ditinggalkan, jika si mati mempunyai anak.",
+            "de": "Und den Eltern des Verstorbenen steht jedem Einzelnen ein Sechstel seines Nachlasses zu, wenn er Kinder hinterlassen hat.",
+            "tr": "Eğer ölen kişinin çocuğu varsa, anne ve babasından her birine bıraktığı malın altıda biri düşer.",
+            "fr": "Et quant aux père et mère du défunt, à chacun d’eux le sixième de ce qu’il laisse, s’il a laissé des enfants.",
+            "ja": "また、死者に子どもがある場合は、その両親のそれぞれに遺産の6分の1が与えられる。",
+            "ko": "그리고 고인이 자녀를 남긴 경우, 그의 부모 각각에게 유산의 6분의 1이 돌아간다.",
+            "pt": "E para os pais do falecido, a cada um deles cabe um sexto do que ele deixou, se tiver deixado filhos."
           }
         }
       ]
@@ -111,12 +201,24 @@
       "display_name": {
         "en": "Mother",
         "id": "Ibu",
-        "ms": "Ibu"
+        "ms": "Ibu",
+        "de": "Mutter",
+        "tr": "Anne",
+        "fr": "Mère",
+        "ja": "母",
+        "ko": "어머니",
+        "pt": "Mãe"
       },
       "glossary_definition": {
-        "en": "Biological mother of the deceased. Inherits 1/3 if no children/siblings exist, or 1/6 if children or multiple siblings exist. Under Umariyatain, she gets 1/3 of the residue.",
-        "id": "Ibu kandung pewaris. Mendapat 1/3 jika tidak ada anak/cucu atau beberapa saudara, atau 1/6 jika ada anak/cucu atau minimal dua saudara. Berkurang menjadi 1/3 dari sisa pada kasus Umariyatain.",
-        "ms": "Ibu kandung si mati. Mewarisi 1/3 jika tiada anak/cucu mahupun saudara, atau 1/6 jika ada anak/cucu atau beberapa saudara. Berubah kepada 1/3 daripada baki dalam kes Umariyatain."
+        "en": "Under the majority view, the mother’s prescribed share is 1/6 if the deceased leaves an eligible descendant or at least two siblings who count for this rule. In the two Umariyatain cases she receives one-third of the residue after the spouse’s share. In other cases her prescribed share is 1/3.",
+        "id": "Menurut jumhur, bagian tetap ibu adalah 1/6 jika ada keturunan yang diperhitungkan atau sedikitnya dua saudara yang diperhitungkan untuk aturan ini. Pada dua kasus Umariyatain, ibu mendapat sepertiga dari sisa setelah bagian pasangan. Dalam kasus lainnya bagian tetap ibu adalah 1/3.",
+        "ms": "Menurut jumhur, bahagian tetap ibu ialah 1/6 jika ada keturunan yang diambil kira atau sekurang-kurangnya dua saudara yang diambil kira bagi kaedah ini. Dalam dua kes Umariyatain, ibu mendapat satu pertiga daripada baki selepas bahagian pasangan. Dalam kes lain bahagian tetap ibu ialah 1/3.",
+        "de": "Nach der Mehrheitsmeinung beträgt der vorgeschriebene Erbteil der Mutter 1/6, wenn der Verstorbene einen erbberechtigten Nachkommen oder mindestens zwei für diese Regelung maßgebliche Geschwister hinterlässt. In den beiden Umariyatain-Fällen erhält sie ein Drittel des Restnachlasses nach dem Erbteil des Ehepartners. In den übrigen Fällen beträgt ihr vorgeschriebener Erbteil 1/3.",
+        "tr": "Çoğunluk görüşüne göre, vefat eden kişi mirasa hak kazanan bir altsoy veya bu hükümde dikkate alınan en az iki kardeş bırakmışsa annenin belirlenmiş payı 1/6'dır. İki Umariyatain (Ömeriyyeteyn) meselesinde ise eşin payından sonra kalanın üçte birini alır. Diğer durumlarda belirlenmiş payı 1/3'tür.",
+        "fr": "Selon l’avis majoritaire, la part prescrite de la mère est de 1/6 si le défunt laisse un descendant admissible ou au moins deux frères ou sœurs pris en compte pour cette règle. Dans les deux cas d’Umariyatain, elle reçoit un tiers du reliquat après la part du conjoint. Dans les autres cas, sa part prescrite est de 1/3.",
+        "ja": "多数派の見解では、被相続人に相続資格のある子孫がいる場合、またはこの規定の対象となる兄弟姉妹が2人以上いる場合、母の定められた相続分は1/6です。2つのウマリーヤタイン（Umariyatain）の事例では、配偶者の取り分を除いた残余の3分の1を受け取ります。その他の場合、母の定められた相続分は1/3です。",
+        "ko": "다수설에 따르면, 고인이 상속 자격이 있는 후손을 남겼거나 이 규정에 포함되는 형제자매가 최소 두 명 이상인 경우 어머니의 정해진 상속분은 1/6입니다. 두 가지 우마리야타인(Umariyatain) 사례에서는 배우자의 몫을 제한 잔여 유산의 3분의 1을 받습니다. 그 밖의 경우 어머니의 정해진 상속분은 1/3입니다.",
+        "pt": "Segundo a opinião da maioria, a quota prescrita da mãe é de 1/6 se o falecido deixar um descendente elegível ou pelo menos dois irmãos considerados para esta regra. Nos dois casos de Umariyatain, ela recebe um terço do remanescente após a quota do cônjuge. Nos demais casos, sua quota prescrita é de 1/3."
       },
       "dalil": [
         {
@@ -124,18 +226,36 @@
           "reference_citation": {
             "en": "Surah An-Nisa (4:11)",
             "id": "Surah An-Nisa (4:11)",
-            "ms": "Surah An-Nisa (4:11)"
+            "ms": "Surah An-Nisa (4:11)",
+            "de": "Sure An-Nisa (4:11)",
+            "tr": "Nisâ Suresi (4:11)",
+            "fr": "Sourate An-Nisa (4:11)",
+            "ja": "スーラ・アン＝ニサー (4:11)",
+            "ko": "수라 안니사 (4:11)",
+            "pt": "Surata An-Nisa (4:11)"
           },
           "arabic_text": "فَإِن لَّمْ يَكُن لَّهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ ۚ فَإِن كَانَ لَهُ إِخْوَةٌ فَلِأُمِّهِ السُّدُسُ",
           "transliteration": {
             "en": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
             "id": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
-            "ms": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus."
+            "ms": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
+            "de": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
+            "tr": "Fe in lem yekun lehû veledun ve verisehû ebevâhu fe li ummihis-sulus, fe in kâne lehû ihvetun fe li ummihis-sudus.",
+            "fr": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
+            "ja": "ファ・イッラム・ヤクッラフ・ワラドゥン・ワ・ワリサフ・アバワーフ・ファ・リウンミヒッ・スルス、ファ・イン・カーナ・ラフ・イフワトゥン・ファ・リウンミヒッ・スドゥス。",
+            "ko": "파 일람 야쿨라후 왈라둔 와 와리사후 아바와후 팔리움미히쓰 툴루쓰, 파 인 카나 라후 이흐와툰 팔리움미히쓰 수두쓰.",
+            "pt": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus."
           },
           "translation": {
             "en": "And if he had no children and the parents alone inherit from him, then for his mother is one-third. But if he had brothers (or sisters), for his mother is a sixth.",
             "id": "Jika orang yang meninggal tidak mempunyai anak dan ia diwarisi oleh kedua ibu-bapaknya (saja), maka ibunya mendapat sepertiga; jika yang meninggal itu mempunyai beberapa saudara, maka ibunya mendapat seperenam.",
-            "ms": "Jika si mati tidak mempunyai anak dan dia diwarisi oleh kedua-dua ibu bapanya sahaja, maka ibunya mendapat sepertiga. Jika dia mempunyai beberapa saudara, maka ibunya mendapat seperenam."
+            "ms": "Jika si mati tidak mempunyai anak dan dia diwarisi oleh kedua-dua ibu bapanya sahaja, maka ibunya mendapat sepertiga. Jika dia mempunyai beberapa saudara, maka ibunya mendapat seperenam.",
+            "de": "Und wenn er keine Kinder hat und allein die Eltern ihn beerben, dann erhält seine Mutter ein Drittel. Wenn er aber Brüder (oder Schwestern) hat, erhält seine Mutter ein Sechstel.",
+            "tr": "Eğer çocuğu yoksa ve ona yalnızca anne babası mirasçı oluyorsa, annesine üçte bir düşer. Eğer kardeşleri (erkek veya kız kardeşleri) varsa, annesine altıda bir düşer.",
+            "fr": "Et s'il n'a pas d'enfants et que ses père et mère seuls héritent de lui, alors à sa mère revient le tiers. Mais s'il a des frères (ou des sœurs), alors à sa mère revient le sixième.",
+            "ja": "もし彼に子がおらず、両親のみが彼から相続する場合、母親には3分の1が与えられる。しかし彼に兄弟（または姉妹）がいる場合、母親には6分の1が与えられる。",
+            "ko": "만약 그에게 자녀가 없고 부모만이 그를 상속한다면, 그의 어머니에게는 3분의 1이 돌아간다. 그러나 그에게 형제(또는 자매)가 있다면, 그의 어머니에게는 6분의 1이 돌아간다.",
+            "pt": "E se ele não tiver filhos e apenas os pais herdarem dele, então à sua mãe cabe um terço. Mas se ele tiver irmãos (ou irmãs), à sua mãe cabe um sexto."
           }
         }
       ]
@@ -148,31 +268,61 @@
       "display_name": {
         "en": "Al-Gharrawain (Umariyatain)",
         "id": "Al-Gharrawain (Umariyatain)",
-        "ms": "Al-Gharrawain (Umariyatain)"
+        "ms": "Al-Gharrawain (Umariyatain)",
+        "de": "Al-Gharrawain (Umariyatain)",
+        "tr": "El-Garrâveyn (Ömeriyyeteyn)",
+        "fr": "Al-Gharrawayn (Umariyatayn)",
+        "ja": "アル＝ガッラーワイン（ウマリーヤタイン）",
+        "ko": "알가라와인(우마리야타인)",
+        "pt": "Al-Gharrawain (Umariyatain)"
       },
       "glossary_definition": {
-        "en": "Occurs when heirs are Husband + Mother + Father, or Wife + Mother + Father. To protect the rule 'male gets twice female portion', the Mother receives 1/3 of the RESIDUE (Thuluth al-Baqi) rather than 1/3 of the total estate.",
-        "id": "Terjadi jika ahli waris hanya terdiri dari (Suami + Ibu + Ayah) atau (Istri + Ibu + Ayah). Ibu mendapatkan 1/3 dari SISA (Thuluth al-Baqi) setelah diambil bagian pasangan, agar bagian Ayah tetap 2 kali lipat bagian Ibu.",
-        "ms": "Berlaku apabila waris hanya terdiri daripada (Suami + Ibu + Bapa) atau (Isteri + Ibu + Bapa). Ibu menerima 1/3 daripada BAKI (Thuluth al-Baqi) selepas ditolak bahagian pasangan."
+        "en": "When the only heirs are a spouse and both parents, the majority gives the mother one-third of the residue after the spouse’s share and the father takes what remains. With a husband, the shares are 1/2, 1/6, and 1/3. With a wife, they are 1/4, 1/4, and 1/2. Ibn Abbas held that the mother receives a third of the whole estate.",
+        "id": "Jika ahli waris hanya pasangan, ibu, dan ayah, menurut jumhur ibu mendapat sepertiga dari sisa setelah bagian pasangan, lalu ayah menerima sisanya. Jika pasangannya suami, urutan bagiannya 1/2, 1/6, dan 1/3. Jika pasangannya istri, urutannya 1/4, 1/4, dan 1/2. Ibnu Abbas berpendapat bahwa ibu mendapat sepertiga dari seluruh harta waris.",
+        "ms": "Jika waris hanya pasangan, ibu dan bapa, menurut jumhur ibu mendapat satu pertiga daripada baki selepas bahagian pasangan, kemudian bapa menerima bakinya. Jika pasangannya suami, bahagian masing-masing ialah 1/2, 1/6 dan 1/3. Jika pasangannya isteri, bahagiannya ialah 1/4, 1/4 dan 1/2. Ibn Abbas berpendapat bahawa ibu menerima satu pertiga daripada seluruh harta pusaka.",
+        "de": "Wenn die einzigen Erben ein Ehepartner und beide Elternteile sind, spricht die Mehrheit der Gelehrten der Mutter ein Drittel des Restnachlasses nach dem Anteil des Ehepartners zu, und der Vater erhält den Rest. Bei einem Ehemann betragen die Anteile 1/2, 1/6 und 1/3. Bei einer Ehefrau betragen sie 1/4, 1/4 und 1/2. Ibn Abbas vertrat die Ansicht, dass die Mutter ein Drittel des gesamten Nachlasses erhält.",
+        "tr": "Mirasçılar yalnızca eş ile anne ve babadan ibaret olduğunda, cumhur (çoğunluk) eşin payı verildikten sonra kalan terekenin üçte birini anneye verir, geri kalanını ise baba alır. Eş koca ise paylar 1/2, 1/6 ve 1/3 olur. Eş hanım ise paylar 1/4, 1/4 ve 1/2 olur. İbn Abbas, annenin tüm terekenin üçte birini alacağı görüşündedir.",
+        "fr": "Lorsque les seuls héritiers sont un conjoint et les deux parents, la majorité accorde à la mère un tiers du reliquat après la part du conjoint, et le père prend ce qui reste. Avec un mari, les parts sont de 1/2, 1/6 et 1/3. Avec une épouse, elles sont de 1/4, 1/4 et 1/2. Ibn Abbas estimait que la mère reçoit un tiers de l’ensemble de la succession.",
+        "ja": "相続人が配偶者と両親のみの場合、多数派の見解では、配偶者の取り分を差し引いた残余の3分の1を母親に与え、父親が残りを取得します。配偶者が夫の場合、取り分は1/2、1/6、1/3となります。妻の場合は1/4、1/4、1/2となります。イブン・アッバースは、母親は遺産全体の3分の1を受け取ると見解を示しました。",
+        "ko": "상속인이 배우자와 양부모뿐일 때, 다수설은 배우자의 몫을 제외한 잔여분의 3분의 1을 어머니에게 주고 아버지가 나머지를 취하도록 합니다. 남편이 있는 경우 몫은 1/2, 1/6, 1/3입니다. 아내가 있는 경우는 1/4, 1/4, 1/2입니다. 이븐 압바스는 어머니가 전체 유산의 3분의 1을 받는다고 보았습니다.",
+        "pt": "Quando os únicos herdeiros são um cônjuge e ambos os pais, a maioria atribui à mãe um terço do remanescente após a parte do cônjuge, e o pai fica com o que resta. Com um marido, as partes são 1/2, 1/6 e 1/3. Com uma esposa, são 1/4, 1/4 e 1/2. Ibn Abbas sustentava que a mãe recebe um terço de toda a herança."
       },
       "dalil": [
         {
-          "source": "IJMA",
+          "source": "QURAN",
           "reference_citation": {
-            "en": "Ruling of Umar bin Al-Khattab, endorsed by Zeid bin Thabit and the Sahabah",
-            "id": "Fatwa Umar bin Khattab ra. disetujui Zaid bin Tsabit dan Ijma Sahabat",
-            "ms": "Ketetapan Umar bin Al-Khattab r.a. yang dipersetujui oleh Zaid bin Thabit dan Ijma Sahabat"
+            "en": "Qur’an 4:11",
+            "id": "Qur’an 4:11",
+            "ms": "Qur’an 4:11",
+            "de": "Koran 4:11",
+            "tr": "Kur'an 4:11",
+            "fr": "Coran 4:11",
+            "ja": "クルアーン 4:11",
+            "ko": "꾸란 4:11",
+            "pt": "Alcorão 4:11"
           },
-          "arabic_text": "قضاء عمر رضي الله عنه في زوج وأم وأب أن للأم ثلث ما بقي بعد فرض الزوج",
+          "arabic_text": "فَإِن لَّمْ يَكُن لَّهُ وَلَدٌ وَوَرِثَهُ أَبَوَاهُ فَلِأُمِّهِ الثُّلُثُ ۚ فَإِن كَانَ لَهُ إِخْوَةٌ فَلِأُمِّهِ السُّدُسُ",
           "transliteration": {
-            "en": "Qada Umar radiyallahu anhu fi zawj wa umm wa ab anna lil-ummi thulutha ma baqiya ba'da fardiz-zawj.",
-            "id": "Qada Umar radiyallahu anhu fi zawj wa umm wa ab anna lil-ummi thulutha ma baqiya ba'da fardiz-zawj.",
-            "ms": "Qada Umar radiyallahu anhu fi zawj wa umm wa ab anna lil-ummi thulutha ma baqiya ba'da fardiz-zawj."
+            "en": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
+            "id": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
+            "ms": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
+            "de": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
+            "tr": "Fe in lem yekun lehû veledun ve verisehû ebevâhu fe li ummihis-sulus, fe in kâne lehû ihvetun fe li ummihis-sudus.",
+            "fr": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus.",
+            "ja": "ファ・イッラム・ヤクッラフ・ワラドゥン・ワ・ワリサフ・アバワーフ・ファ・リウンミヒッ・スルス、ファ・イン・カーナ・ラフ・イフワトゥン・ファ・リウンミヒッ・スドゥス。",
+            "ko": "파 일람 야쿨라후 왈라둔 와 와리사후 아바와후 팔리움미히쓰 툴루쓰, 파 인 카나 라후 이흐와툰 팔리움미히쓰 수두쓰.",
+            "pt": "Fa-il-lam yakul-lahu waladun wa warithahu abawahu fa-li-ummihith-thuluth, fa-in kana lahu ikhwatun fa-li-ummihis-sudus."
           },
           "translation": {
-            "en": "Umar ruled in the case of husband, mother, and father that the mother gets one-third of the residue remaining after the husband's fixed share.",
-            "id": "Umar memutuskan pada kasus suami, ibu, dan ayah bahwa bagian ibu adalah sepertiga dari sisa setelah diambil bagian fardhu milik suami.",
-            "ms": "Umar menetapkan dalam kes suami, ibu, dan bapa bahawa ibu mendapat sepertiga daripada baki selepas dikeluarkan bahagian fardhu suami."
+            "en": "And if he had no children and the parents alone inherit from him, then for his mother is one-third. But if he had brothers (or sisters), for his mother is a sixth.",
+            "id": "Jika orang yang meninggal tidak mempunyai anak dan ia diwarisi oleh kedua ibu-bapaknya (saja), maka ibunya mendapat sepertiga; jika yang meninggal itu mempunyai beberapa saudara, maka ibunya mendapat seperenam.",
+            "ms": "Jika si mati tidak mempunyai anak dan dia diwarisi oleh kedua-dua ibu bapanya sahaja, maka ibunya mendapat sepertiga. Jika dia mempunyai beberapa saudara, maka ibunya mendapat seperenam.",
+            "de": "Und wenn er keine Kinder hat und allein die Eltern ihn beerben, dann erhält seine Mutter ein Drittel. Wenn er aber Brüder (oder Schwestern) hat, erhält seine Mutter ein Sechstel.",
+            "tr": "Eğer çocuğu yoksa ve ona yalnızca anne babası mirasçı oluyorsa, annesine üçte bir düşer. Eğer kardeşleri (erkek veya kız kardeşleri) varsa, annesine altıda bir düşer.",
+            "fr": "Et s'il n'a pas d'enfants et que ses père et mère seuls héritent de lui, alors à sa mère revient le tiers. Mais s'il a des frères (ou des sœurs), alors à sa mère revient le sixième.",
+            "ja": "もし彼に子がおらず、両親のみが彼から相続する場合、母親には3分の1が与えられる。しかし彼に兄弟（または姉妹）がいる場合、母親には6分の1が与えられる。",
+            "ko": "만약 그에게 자녀가 없고 부모만이 그를 상속한다면, 그의 어머니에게는 3분의 1이 돌아간다. 그러나 그에게 형제(또는 자매)가 있다면, 그의 어머니에게는 6분의 1이 돌아간다.",
+            "pt": "E se ele não tiver filhos e apenas os pais herdarem dele, então à sua mãe cabe um terço. Mas se ele tiver irmãos (ou irmãs), à sua mãe cabe um sexto."
           }
         }
       ]
@@ -183,31 +333,61 @@
       "display_name": {
         "en": "Al-Akdariyah Case",
         "id": "Kasus Al-Akdariyah",
-        "ms": "Kes Al-Akdariyah"
+        "ms": "Kes Al-Akdariyah",
+        "de": "Al-Akdariyah-Fall",
+        "tr": "Ekderiyye Meselesi",
+        "fr": "Cas d’Al-Akdariyah",
+        "ja": "アル＝アクダリーヤの事例",
+        "ko": "알아크다리야 사례",
+        "pt": "Caso Al-Akdariyah"
       },
       "glossary_definition": {
-        "en": "The only case where a Grandfather forces a sister to register shares then they merge portions. Heirs: Husband (1/2), Mother (1/3), Sister (1/2), Grandfather (1/6). Sums to 9/6 (Awl). Grandfather and Sister's shares (1/6 + 1/2 = 4/6) are combined and re-distributed in a 2:1 ratio.",
-        "id": "Satu-satunya kasus di mana Kakek membagi waris bersama Saudari lalu menggabungkan bagian mereka. Ahli waris: Suami (1/2), Ibu (1/3), Saudari K. (1/2), Kakek (1/6). Masalah mengalami Aul menjadi 9/6. Bagian Kakek dan Saudari digabung lalu dibagi dengan rasio 2:1.",
-        "ms": "Satu-satunya kes di mana Datuk mewarisi bersama Saudari perempuan kemudian menggabungkan bahagian mereka. Ahli waris: Suami (1/2), Ibu (1/3), Saudari K. (1/2), Datuk (1/6). Mengalami Aul menjadi 9/6. Bahagian Datuk dan Saudari digabungkan lalu dibahagi dengan nisbah 2:1."
+        "en": "In the method attributed to Zayd ibn Thabit, the heirs are the husband, mother, paternal grandfather, and one full or paternal half-sister. Apply ‘awl to change the denominator from 6 to 9. Combine the grandfather’s and sister’s shares, then divide them 2:1. Final shares: husband 9/27, mother 6/27, grandfather 8/27, sister 4/27. The schools differ on a grandfather inheriting alongside siblings.",
+        "id": "Dalam metode yang dinisbatkan kepada Zaid bin Tsabit, ahli warisnya ialah suami, ibu, kakek dari pihak ayah, dan seorang saudari kandung atau seayah. Terapkan aul sehingga asal masalah naik dari 6 ke 9. Gabungkan bagian kakek dan saudari, lalu bagi dengan perbandingan 2:1. Bagian akhir: suami 9/27, ibu 6/27, kakek 8/27, saudari 4/27. Mazhab berbeda pendapat tentang waris kakek bersama saudara.",
+        "ms": "Dalam kaedah yang dinisbahkan kepada Zaid bin Thabit, warisnya ialah suami, ibu, datuk sebelah bapa, dan seorang saudara perempuan kandung atau sebapa. Gunakan aul sehingga asal masalah meningkat daripada 6 kepada 9. Gabungkan bahagian datuk dan saudara perempuan, kemudian bahagikan dengan nisbah 2:1. Bahagian akhir: suami 9/27, ibu 6/27, datuk 8/27, saudara perempuan 4/27. Mazhab berbeza pendapat tentang pewarisan datuk bersama saudara.",
+        "de": "Bei der Zaid ibn Thabit zugeschriebenen Methode sind die Erben der Ehemann, die Mutter, der Großvater väterlicherseits und eine vollbürtige oder väterliche Halbschwester. Wende ‘Awl an, um den Nenner von 6 auf 9 zu erhöhen. Lege die Anteile des Großvaters und der Schwester zusammen und teile sie im Verhältnis 2:1. Endgültige Anteile: Ehemann 9/27, Mutter 6/27, Großvater 8/27, Schwester 4/27. Die Rechtsschulen unterscheiden sich hinsichtlich des Erbrechts des Großvaters neben Geschwistern.",
+        "tr": "Zeyd bin Sâbit’e nispet edilen yöntemde mirasçılar koca, anne, baba tarafından dede ve bir öz ya da baba bir kız kardeştir. Paydayı 6’dan 9’a çıkarmak için avl uygulanır. Dedenin ve kız kardeşin payları birleştirilip 2:1 oranında bölüştürülür. Nihai paylar: koca 9/27, anne 6/27, dede 8/27, kız kardeş 4/27. Mezhepler, dedenin kardeşlerle birlikte mirasçı olması konusunda farklı görüşlere sahiptir.",
+        "fr": "Selon la méthode attribuée à Zayd ibn Thabit, les héritiers sont le mari, la mère, le grand-père paternel et une sœur germaine ou consanguine. Appliquez le ‘awl pour faire passer le dénominateur de 6 à 9. Réunissez les parts du grand-père et de la sœur, puis répartissez-les selon un ratio de 2:1. Parts finales : mari 9/27, mère 6/27, grand-père 8/27, sœur 4/27. Les écoles juridiques divergent sur l’héritage du grand-père en présence de frères et sœurs.",
+        "ja": "ザイド・イブン・サービトに帰される方法では、相続人は夫、母、父方の祖父、および全血姉妹または父方異母姉妹1人です。アウル（‘awl）を適用して分母を6から9に変更します。祖父と姉妹の取り分を合算し、2:1の比率で配分します。最終的な取り分は、夫 9/27、母 6/27、祖父 8/27、姉妹 4/27です。兄弟姉妹と並ぶ場合の祖父の相続については、法学派によって見解が異なります。",
+        "ko": "자이드 이븐 타비트에게 전해지는 방식에서 상속인은 남편, 어머니, 친조부, 그리고 친자매 또는 부계 이복자매 1명입니다. 아울(‘awl)을 적용하여 분모를 6에서 9로 바꿉니다. 조부와 자매의 몫을 합친 뒤 2:1 비율로 나눕니다. 최종 몫은 남편 9/27, 어머니 6/27, 조부 8/27, 자매 4/27입니다. 형제자매와 함께 있을 때 조부의 상속에 대해서는 법학파마다 견해가 다릅니다.",
+        "pt": "No método atribuído a Zayd ibn Thabit, os herdeiros são o marido, a mãe, o avô paterno e uma irmã germana ou consanguínea. Aplica-se o ‘awl para alterar o denominador de 6 para 9. Somam-se as partes do avô e da irmã e depois dividem-se na proporção de 2:1. Partes finais: marido 9/27, mãe 6/27, avô 8/27, irmã 4/27. As escolas jurídicas divergem quanto ao avô herdar juntamente com irmãos."
       },
       "dalil": [
         {
           "source": "QIYAS",
           "reference_citation": {
-            "en": "Zeid bin Thabit's resolution to reconcile the conflicting rules of Grandfather and Sister inheritance",
-            "id": "Metode Zaid bin Tsabit untuk menyelaraskan hak waris Kakek bersama Saudari",
-            "ms": "Metodologi Zaid bin Thabit bagi menyelaraskan hak pewarisan Datuk bersama Saudari"
+            "en": "Juristic summary of Zayd ibn Thabit’s method, discussed in Ibn Baz, Majmu‘ al-Fatawa, vol. 20, Al-Akdariyyah.",
+            "id": "Ringkasan fikih metode Zaid bin Tsabit, dibahas dalam Majmu‘ al-Fatawa karya Ibnu Baz, jilid 20, pembahasan Al-Akdariyah.",
+            "ms": "Ringkasan fikah kaedah Zaid bin Thabit, dibincangkan dalam Majmu‘ al-Fatawa karya Ibn Baz, jilid 20, perbahasan Al-Akdariyah.",
+            "de": "Rechtswissenschaftliche Zusammenfassung der Methode von Zaid ibn Thabit, erörtert in Ibn Baz, Majmu‘ al-Fatawa, Bd. 20, Al-Akdariyyah.",
+            "tr": "Zeyd bin Sâbit’in yönteminin fıkhi özeti; İbn Bâz, Mecmûu’l-Fetâvâ, c. 20, Ekderiyye bahsinde ele alınmıştır.",
+            "fr": "Résumé juridique de la méthode de Zayd ibn Thabit, examiné dans Ibn Baz, Majmu‘ al-Fatawa, vol. 20, Al-Akdariyyah.",
+            "ja": "ザイド・イブン・サービトの方法に関する法学的要約（イブン・バーズ『マジュムー・アル＝ファターワー』第20巻「アル＝アクダリーヤ」で論じられている）。",
+            "ko": "자이드 이븐 타비트의 방식에 대한 법학적 요약으로, 이븐 바즈의 『마즈무 알파타와(Majmu‘ al-Fatawa)』 제20권 알아크다리야(Al-Akdariyyah) 편에서 다루어집니다.",
+            "pt": "Resumo jurídico do método de Zayd ibn Thabit, discutido em Ibn Baz, Majmu‘ al-Fatawa, vol. 20, Al-Akdariyyah."
           },
           "arabic_text": "يضم فرض الجد إلى فرض الأخت فيقسم بينهما للذكر مثل حظ الأنثيين",
           "transliteration": {
             "en": "Yudammu fardul-jaddi ila fardil-ukhti fa-yuqsamu baynahuma lid-dhakari mithlu hazzil-unthayayn.",
             "id": "Yudammu fardul-jaddi ila fardil-ukhti fa-yuqsamu baynahuma lid-dhakari mithlu hazzil-unthayayn.",
-            "ms": "Yudammu fardul-jaddi ila fardil-ukhti fa-yuqsamu baynahuma lid-dhakari mithlu hazzil-unthayayn."
+            "ms": "Yudammu fardul-jaddi ila fardil-ukhti fa-yuqsamu baynahuma lid-dhakari mithlu hazzil-unthayayn.",
+            "de": "Yudammu fardul-jaddi ila fardil-ukhti fa-yuqsamu baynahuma lid-dhakari mithlu hazzil-unthayayn.",
+            "tr": "Yudammu fardul-ceddi ilâ fardil-uhti fe yuksemu beynehuma liz-zekeri mislu hazzil-unseyeyn.",
+            "fr": "Yudammu fardul-jaddi ila fardil-ukhti fa-yuqsamu baynahuma lid-dhakari mithlu hazzil-unthayayn.",
+            "ja": "ユダンム・ファルドゥル＝ジャッディ・イラー・ファルディル＝ウフティ・ファ・ユクサム・バイナフマー・リッザカリ・ミスル・ハッズィル＝ウンサヤイン。",
+            "ko": "유담무 파르둘 자디 일라 파르딜 우흐티 파육사무 바이나후마 릿다카리 미슬루 핫질 운사야인.",
+            "pt": "Yudammu fardul-jaddi ila fardil-ukhti fa-yuqsamu baynahuma lid-dhakari mithlu hazzil-unthayayn."
           },
           "translation": {
             "en": "The grandfather's share is added to the sister's share, and the sum is distributed between them such that the male receives the portion of two females.",
-            "id": "Jatah fardhu kakek digabung dengan jatah fardhu saudari lalu dibagi rata di antara keduanya dengan ketentuan laki-laki mendapat dua kali bagian perempuan.",
-            "ms": "Bahagian fardhu datuk digabungkan dengan bahagian fardhu saudari lalu dibahagikan di antara mereka dengan formula lelaki mendapat bahagian dua perempuan."
+            "id": "Bagian kakek dan saudari digabung, lalu dibagi sehingga kakek menerima dua kali bagian saudari.",
+            "ms": "Bahagian fardhu datuk digabungkan dengan bahagian fardhu saudari lalu dibahagikan di antara mereka dengan formula lelaki mendapat bahagian dua perempuan.",
+            "de": "Der Anteil des Großvaters wird zum Anteil der Schwester hinzugefügt, und die Summe wird zwischen ihnen so verteilt, dass der Mann den Anteil von zwei Frauen erhält.",
+            "tr": "Dedenin payı kız kardeşin payına eklenir ve toplam, erkeğe iki kadının payı düşecek şekilde aralarında paylaştırılır.",
+            "fr": "La part du grand-père est ajoutée à celle de la sœur, et la somme est répartie entre eux de sorte que l'homme reçoive la part de deux femmes.",
+            "ja": "祖父の取り分と姉妹の取り分を合算し、男性が女性2人分の取り分を受け取るように両者の間で配分します。",
+            "ko": "조부의 몫을 자매의 몫에 더한 뒤, 남성이 여성 두 명분의 몫을 받도록 그 합계를 두 사람 사이에 분배합니다.",
+            "pt": "A parte do avô é somada à parte da irmã, e o total é distribuído entre eles de modo que o homem receba a porção de duas mulheres."
           }
         }
       ]
@@ -220,31 +400,61 @@
       "display_name": {
         "en": "Child Born Out of Wedlock",
         "id": "Anak Luar Nikah",
-        "ms": "Anak Luar Nikah"
+        "ms": "Anak Luar Nikah",
+        "de": "Außerehelich geborenes Kind",
+        "tr": "Evlilik Dışı Doğan Çocuk",
+        "fr": "Enfant né hors mariage",
+        "ja": "婚姻外で生まれた子",
+        "ko": "혼외 출생 자녀",
+        "pt": "Filho nascido fora do casamento"
       },
       "glossary_definition": {
-        "en": "A child born out of wedlock has no legal lineage to the biological father. Lineage and inheritance are established solely with the mother and her relatives.",
-        "id": "Anak yang lahir di luar pernikahan sah tidak memiliki hubungan nasab dan hak waris dengan ayah biologisnya. Hubungan nasab dan waris hanya tersambung ke ibu dan kerabat ibunya.",
-        "ms": "Anak yang lahir di luar nikah tiada hubungan nasab dan hak waris dengan bapa biologikal. Hubungan nasab dan waris hanya wujud dengan ibu dan keluarga ibunya."
+        "en": "In classical faraidh, the maternal line provides inheritance rights. A claim of biological paternity alone does not establish paternal inheritance under the majority view. A disputed case requires determination of lineage under the applicable law.",
+        "id": "Dalam faraidh klasik, hubungan waris berlaku melalui ibu dan kerabat ibu. Menurut jumhur, klaim hubungan biologis saja tidak menetapkan hak waris melalui pihak ayah. Jika nasab diperselisihkan, penetapannya mengikuti hukum yang berlaku.",
+        "ms": "Dalam faraid klasik, hubungan pusaka berlaku melalui ibu dan kerabat ibu. Menurut jumhur, dakwaan hubungan biologi sahaja tidak menetapkan hak pusaka melalui pihak bapa. Jika nasab dipertikaikan, penetapannya mengikut undang-undang yang terpakai.",
+        "de": "Im klassischen Faraidh-Erbrecht begründet die mütterliche Linie Erbrechte. Ein Anspruch aufgrund rein biologischer Vaterschaft begründet nach Mehrheitsmeinung kein väterliches Erbrecht. Ein strittiger Fall erfordert eine Abstammungsfeststellung nach dem geltenden Recht.",
+        "tr": "Klasik ferâiz hukukunda miras hakkı anne tarafından sabit olur. Çoğunluk görüşüne göre yalnızca biyolojik babalık iddiası baba tarafından miras hakkı doğurmaz. İhtilaflı bir durumda yürürlükteki hukuka göre nesep tespiti gerekir.",
+        "fr": "Dans le faraidh classique, la lignée maternelle ouvre des droits successoraux. Selon l'avis majoritaire, la seule revendication de paternité biologique n'établit pas d'héritage paternel. Un cas litigieux nécessite la détermination de la filiation selon le droit applicable.",
+        "ja": "古典的なファラーイド（イスラーム相続法）では、母方の血統によって相続権が認められます。多数派の見解によれば、生物学上の父性の主張のみでは父方の相続権は成立しません。係争中の事案では、適用される法律に基づく血統（ナサブ）の確定が必要です。",
+        "ko": "고전 파라아드(이슬람 상속법)에서는 모계를 통해 상속권이 인정됩니다. 다수설에 따르면 생물학적 친부 주장만으로는 부계 상속이 성립하지 않습니다. 분쟁이 있는 사안은 적용 법률에 따른 혈통(나사브) 확정이 필요합니다.",
+        "pt": "No faraidh clássico, a linha materna confere direitos sucessórios. A alegação de paternidade biológica por si só não estabelece herança paterna segundo a opinião majoritária. Um caso contestado exige a determinação da linhagem nos termos da lei aplicável."
       },
       "dalil": [
         {
           "source": "HADITH",
           "reference_citation": {
-            "en": "Sahih al-Bukhari No. 6749, Sahih Muslim No. 1457",
-            "id": "Sahih al-Bukhari No. 6749, Sahih Muslim No. 1457",
-            "ms": "Sahih al-Bukhari No. 6749, Sahih Muslim No. 1457"
+            "en": "Sahih al-Bukhari 2053",
+            "id": "Sahih al-Bukhari 2053",
+            "ms": "Sahih al-Bukhari 2053",
+            "de": "Sahih al-Bukhari 2053",
+            "tr": "Sahîh-i Buhârî 2053",
+            "fr": "Sahih al-Boukhari 2053",
+            "ja": "サヒーフ・アル＝ブハーリー 2053",
+            "ko": "사히 알부하리 2053",
+            "pt": "Sahih al-Bukhari 2053"
           },
           "arabic_text": "الْوَلَدُ لِلْفِرَاشِ وَلِلْعَاهِرِ الْحَجَرُ",
           "transliteration": {
             "en": "Al-waladu lil-firashi wa lil-'ahiril-hajar.",
             "id": "Al-waladu lil-firashi wa lil-'ahiril-hajar.",
-            "ms": "Al-waladu lil-firashi wa lil-'ahiril-hajar."
+            "ms": "Al-waladu lil-firashi wa lil-'ahiril-hajar.",
+            "de": "Al-waladu lil-firashi wa lil-'ahiril-hajar.",
+            "tr": "El-veledu lil-firâşi ve lil-âhiril-hacer.",
+            "fr": "Al-waladu lil-firashi wa lil-'ahiril-hajar.",
+            "ja": "アル＝ワラドゥ・リル＝フィラーシ・ワ・リル＝アーヒリル＝ハジャル。",
+            "ko": "알왈라두 릴피라시 와 릴아히릴 하자르.",
+            "pt": "Al-waladu lil-firashi wa lil-'ahiril-hajar."
           },
           "translation": {
-            "en": "The child belongs to the bed (marital union), and for the adulterer is deprivation.",
-            "id": "Anak itu dinasabkan kepada pemilik tempat tidur (suami sah), sedangkan bagi pelaku zina adalah batu (penghalangan/rajam).",
-            "ms": "Anak itu dinasabkan kepada pemilik hamparan (suami sah), manakala bagi penzina pula adalah kerugian (halangan mewarisi/rejam)."
+            "en": "The child is attributed to the established marital household. The man claiming paternity through adultery has no claim in that dispute.",
+            "id": "Anak dinasabkan kepada pemilik firasy. Dalam sengketa itu, laki-laki yang mengaku ayah melalui zina tidak berhak atas klaim nasab.",
+            "ms": "Anak dinasabkan kepada pemilik firasy. Dalam pertikaian itu, lelaki yang mendakwa sebagai bapa melalui zina tidak berhak atas tuntutan nasab.",
+            "de": "Das Kind wird dem bestehenden ehelichen Haushalt zugerechnet. Der Mann, der aufgrund von Ehebruch die Vaterschaft beansprucht, hat in diesem Streitfall keinen Anspruch.",
+            "tr": "Çocuk, kurulu evlilik birliğine (nikâhlı aileye) nispet edilir. Zina yoluyla babalık iddiasında bulunan erkeğin bu ihtilafta hiçbir hakkı yoktur.",
+            "fr": "L'enfant est rattaché au foyer conjugal établi. L'homme qui revendique la paternité à la suite d'un adultère n'a aucun droit dans ce litige.",
+            "ja": "子は確立された婚姻関係のある家庭に帰属します。姦通を通じて父性を主張する男性には、その紛争における請求権はありません。",
+            "ko": "아이는 확립된 혼인 가정에 귀속됩니다. 간통을 통해 친부임을 주장하는 남성에게는 해당 분쟁에서 어떠한 권리도 없습니다.",
+            "pt": "A criança é atribuída ao lar conjugal estabelecido. O homem que reivindica a paternidade por meio de adultério não tem direito algum nessa disputa."
           }
         }
       ]
@@ -256,32 +466,62 @@
       "arabic_term": "Al-Qatl (القتل)",
       "display_name": {
         "en": "Homicide (The Killer)",
-        "id": "Pembunuhan (Slayer)",
-        "ms": "Pembunuhan"
+        "id": "Pembunuhan",
+        "ms": "Pembunuhan",
+        "de": "Tötung (Der Täter)",
+        "tr": "Öldürme (Katil)",
+        "fr": "Homicide (Le meurtrier)",
+        "ja": "殺人（殺害者）",
+        "ko": "살인(살해자)",
+        "pt": "Homicídio (O assassino)"
       },
       "glossary_definition": {
-        "en": "A person who kills the deceased, whether intentionally or unintentionally, is disqualified from inheriting.",
-        "id": "Ahli waris yang membunuh pewaris (baik sengaja maupun tidak sengaja) gugur hak mewarisinya.",
-        "ms": "Waris yang membunuh si mati (secara sengaja mahupun tidak sengaja) terhalang daripada mendapat harta warisan."
+        "en": "Killing the deceased can bar an heir from inheriting. The schools differ on which acts count, particularly accidental killing.",
+        "id": "Pembunuhan terhadap pewaris dapat menggugurkan hak waris. Mazhab berbeda pendapat mengenai jenis pembunuhan yang menjadi penghalang, terutama karena tidak sengaja.",
+        "ms": "Pembunuhan terhadap si mati boleh menggugurkan hak pusaka. Mazhab berbeza pendapat tentang jenis pembunuhan yang menjadi penghalang, khususnya yang tidak disengajakan.",
+        "de": "Die Tötung des Verstorbenen kann einen Erben vom Erbe ausschließen. Die Rechtsschulen unterscheiden sich darin, welche Handlungen zählen, insbesondere bei versehentlicher Tötung.",
+        "tr": "Ölen kişiyi öldürmek, bir mirasçının miras almasına engel olabilir. Mezhepler, özellikle kazaen öldürme olmak üzere hangi fiillerin bu kapsama girdiği konusunda farklı görüşlere sahiptir.",
+        "fr": "Tuer le défunt peut empêcher un héritier d’hériter. Les écoles juridiques divergent sur les actes pris en compte, en particulier l’homicide involontaire.",
+        "ja": "故人を殺害することは、相続人の相続を妨げる要因となり得ます。どの行為が該当するかについては、特に過失による殺害に関して法学派の間で見解が異なります。",
+        "ko": "고인을 살해하는 행위는 상속인의 상속을 막을 수 있습니다. 특히 과실에 의한 살해와 관련하여 어떤 행위가 이에 해당하는지에 대해서는 법학파마다 견해가 다릅니다.",
+        "pt": "Matar o falecido pode impedir um herdeiro de herdar. As escolas jurídicas divergem sobre quais atos contam, especialmente o homicídio acidental."
       },
       "dalil": [
         {
           "source": "HADITH",
           "reference_citation": {
-            "en": "Sunan At-Tirmidhi No. 2109, graded Sahih by Al-Albani",
-            "id": "Sunan At-Tirmidhi No. 2109, dishahihkan Al-Albani",
-            "ms": "Sunan At-Tirmidhi No. 2109, disahihkan oleh Al-Albani"
+            "en": "Jami‘ al-Tirmidhi 2109 (al-Tirmidhi questioned the soundness of this chain).",
+            "id": "Jami‘ al-Tirmidhi 2109 (al-Tirmidhi menilai sanad riwayat ini tidak sahih).",
+            "ms": "Jami‘ al-Tirmidhi 2109 (al-Tirmidhi menilai sanad riwayat ini tidak sahih).",
+            "de": "Jami‘ al-Tirmidhi 2109 (al-Tirmidhi stellte die Authentizität dieser Überlieferungskette infrage).",
+            "tr": "Câmi‘u’t-Tirmizî 2109 (Tirmizî bu senedin sıhhatini sorgulamıştır).",
+            "fr": "Jami‘ al-Tirmidhi 2109 (al-Tirmidhi a remis en question l’authenticité de cette chaîne de transmission).",
+            "ja": "『ジャーミウ・アッ＝ティルミズィー』2109（ティルミズィーはこの伝承経路の健全性に疑問を呈した）。",
+            "ko": "자미 알티르미디 2109(알티르미디는 이 전승 경로의 신빙성에 의문을 제기했습니다).",
+            "pt": "Jami‘ al-Tirmidhi 2109 (al-Tirmidhi questionou a autenticidade desta cadeia de transmissão)."
           },
-          "arabic_text": "لَيْسَ لِلْقَاتِلِ مِنَ الْمِيرَاثِ شَيْءٌ",
+          "arabic_text": "الْقَاتِلُ لَا يَرِثُ",
           "transliteration": {
-            "en": "Laysa lil-qatili minal-mirathi shay'.",
-            "id": "Laysa lil-qatili minal-mirathi shay'.",
-            "ms": "Laysa lil-qatili minal-mirathi shay'."
+            "en": "Al-qaatilu laa yaritsu.",
+            "id": "Al-qaatilu laa yaritsu.",
+            "ms": "Al-qaatilu laa yaritsu.",
+            "de": "Al-qaatilu laa yaritsu.",
+            "tr": "El-kâtilu lâ yerisu.",
+            "fr": "Al-qaatilu laa yaritsu.",
+            "ja": "アル＝カーティル・ラー・ヤリス。",
+            "ko": "알카틸루 라 야리쓰.",
+            "pt": "Al-qaatilu laa yaritsu."
           },
           "translation": {
             "en": "The killer does not inherit anything.",
             "id": "Pembunuh tidak berhak mendapatkan harta warisan sedikit pun.",
-            "ms": "Pembunuh tidak berhak mendapat apa-apa bahagian daripada harta pusaka."
+            "ms": "Pembunuh tidak berhak mendapat apa-apa bahagian daripada harta pusaka.",
+            "de": "Wer tötet, erbt nichts.",
+            "tr": "Öldüren kimse hiçbir şey miras alamaz.",
+            "fr": "Celui qui tue n’hérite de rien.",
+            "ja": "殺害者は何も相続しない。",
+            "ko": "살해한 자는 아무것도 상속받지 못한다.",
+            "pt": "Quem mata não herda nada."
           }
         }
       ]

@@ -1,6 +1,7 @@
 package app.kamy.saatApp.core.config
 
 import android.content.Context
+import app.kamy.saatApp.core.locale.localizedMap
 import app.kamy.saatApp.domain.model.SunnahActionStep
 import app.kamy.saatApp.domain.model.SunnahNeedItem
 import org.json.JSONArray
@@ -45,7 +46,10 @@ object LocalSunnahNeedsCatalog {
                         latin = s.optString("latin").takeIf { it.isNotBlank() },
                         targetCountId = s.optString("targetCountId").ifBlank { s.optString("targetCount") }.takeIf { it.isNotBlank() },
                         targetCountMs = s.optString("targetCountMs").ifBlank { s.optString("targetCount") }.takeIf { it.isNotBlank() },
-                        targetCountEn = s.optString("targetCountEn").ifBlank { s.optString("targetCount") }.takeIf { it.isNotBlank() }
+                        targetCountEn = s.optString("targetCountEn").ifBlank { s.optString("targetCount") }.takeIf { it.isNotBlank() },
+                        titleByLang = s.localizedMap("title"),
+                        descByLang = s.localizedMap("desc"),
+                        targetCountByLang = s.localizedMap("targetCount")
                     )
                 )
             }
@@ -69,7 +73,11 @@ object LocalSunnahNeedsCatalog {
                     dalilTranslationId = obj.optString("dalilTranslationId").takeIf { it.isNotBlank() },
                     dalilTranslationMs = obj.optString("dalilTranslationMs").takeIf { it.isNotBlank() },
                     dalilTranslationEn = obj.optString("dalilTranslationEn").takeIf { it.isNotBlank() },
-                    actionSteps = steps
+                    actionSteps = steps,
+                    titleByLang = obj.localizedMap("title"),
+                    subtitleByLang = obj.localizedMap("subtitle"),
+                    descriptionByLang = obj.localizedMap("description"),
+                    dalilTranslationByLang = obj.localizedMap("dalilTranslation")
                 )
             )
         }
