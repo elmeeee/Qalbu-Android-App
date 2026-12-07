@@ -1,22 +1,25 @@
 package app.kamy.saatApp.core.locale
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import app.kamy.saatApp.R
 
 enum class AppLanguage(
     val tag: String,
     val apiCode: String,
-    @StringRes val labelRes: Int
+    @StringRes val labelRes: Int,
+    @DrawableRes val flagRes: Int,
+    val shortLabel: String
 ) {
-    ENGLISH("en", "en", R.string.language_english),
-    INDONESIAN("id", "id", R.string.language_indonesian),
-    MALAY("ms", "ms", R.string.language_malay),
-    GERMAN("de", "de", R.string.language_german),
-    TURKISH("tr", "tr", R.string.language_turkish),
-    FRENCH("fr", "fr", R.string.language_french),
-    JAPANESE("ja", "ja", R.string.language_japanese),
-    KOREAN("ko", "ko", R.string.language_korean),
-    PORTUGUESE("pt", "pt", R.string.language_portuguese);
+    ENGLISH("en", "en", R.string.language_english, R.drawable.ic_flag_en, "English"),
+    INDONESIAN("id", "id", R.string.language_indonesian, R.drawable.ic_flag_id, "Indonesia"),
+    MALAY("ms", "ms", R.string.language_malay, R.drawable.ic_flag_ms, "Melayu"),
+    GERMAN("de", "de", R.string.language_german, R.drawable.ic_flag_de, "Deutsch"),
+    TURKISH("tr", "tr", R.string.language_turkish, R.drawable.ic_flag_tr, "Türkçe"),
+    FRENCH("fr", "fr", R.string.language_french, R.drawable.ic_flag_fr, "Français"),
+    JAPANESE("ja", "ja", R.string.language_japanese, R.drawable.ic_flag_ja, "日本語"),
+    KOREAN("ko", "ko", R.string.language_korean, R.drawable.ic_flag_ko, "한국어"),
+    PORTUGUESE("pt", "pt", R.string.language_portuguese, R.drawable.ic_flag_pt, "Português");
 
     /** Language name for AI prompts (English output instruction). */
     val aiPromptLanguage: String

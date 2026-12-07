@@ -1239,100 +1239,116 @@ private fun LanguageSheet(
                 color = MaterialTheme.colorScheme.primary
             )
             Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                AppLanguage.entries.forEach { lang ->
-                    val isSelected = lang == (applyingLang ?: selected)
-                    val isApplying = lang == applyingLang
-                    val flagRes = when (lang) {
-                        AppLanguage.INDONESIAN -> R.drawable.ic_flag_id
-                        AppLanguage.MALAY -> R.drawable.ic_flag_ms
-                        else -> R.drawable.ic_flag_en
-                    }
-                    Surface(
-                        onClick = {
-                            if (lang != selected && applyingLang == null) {
-                                applyingLang = lang
-                                scope.launch {
-                                    kotlinx.coroutines.delay(200)
-                                    onSelect(lang)
-                                    kotlinx.coroutines.delay(100)
-                                    sheetState.hide()
-                                    onDismiss()
-                                }
-                            } else if (lang == selected && applyingLang == null) {
-                                scope.launch {
-                                    sheetState.hide()
-                                    onDismiss()
-                                }
-                            }
-                        },
+                AppLanguage.entries.chunked(2).forEach { rowLangs ->
+                    Row(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
-                        color = if (isSelected) {
-                            SaatColors.DeepEmerald.copy(alpha = 0.08f)
-                        } else {
-                            SaatColors.LightGrey.copy(alpha = 0.4f)
-                        },
-                        border = if (isSelected) {
-                            BorderStroke(1.5.dp, SaatColors.DeepEmerald)
-                        } else {
-                            BorderStroke(1.dp, SaatColors.SoftGrey.copy(alpha = 0.6f))
-                        }
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(32.dp)
-                                    .clip(CircleShape)
-                                    .background(Color(0xFFF8F4F7)),
-                                contentAlignment = Alignment.Center
+                        rowLangs.forEach { lang ->
+                            val isSelected = lang == (applyingLang ?: selected)
+                            val isApplying = lang == applyingLang
+                            Surface(
+                                onClick = {
+                                    if (lang != selected && applyingLang == null) {
+                                        applyingLang = lang
+                                        scope.launch {
+                                            kotlinx.coroutines.delay(200)
+                                            onSelect(lang)
+                                            kotlinx.coroutines.delay(100)
+                                            sheetState.hide()
+                                            onDismiss()
+                                        }
+                                    } else if (lang == selected && applyingLang == null) {
+                                        scope.launch {
+                                            sheetState.hide()
+                                            onDismiss()
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.weight(1f),
+                                shape = RoundedCornerShape(16.dp),
+                                color = if (isSelected) {
+                                    SaatColors.DeepEmerald.copy(alpha = 0.08f)
+                                } else {
+                                    SaatColors.LightGrey.copy(alpha = 0.45f)
+                                },
+                                border = if (isSelected) {
+                                    BorderStroke(1.5.dp, SaatColors.DeepEmerald)
+                                } else {
+                                    BorderStroke(1.dp, SaatColors.SoftGrey.copy(alpha = 0.6f))
+                                }
                             ) {
-                                androidx.compose.foundation.Image(
-                                    painter = painterResource(flagRes),
-                                    contentDescription = null,
-                                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                Row(
                                     modifier = Modifier
-                                        .size(32.dp)
-                                        .clip(CircleShape)
-                                )
-                            }
-                            Spacer(Modifier.width(14.dp))
-                            Text(
-                                text = stringResource(lang.labelRes),
-                                style = MaterialTheme.typography.bodyLarge,
-                                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                                color = if (isSelected) SaatColors.DeepEmerald else MaterialTheme.colorScheme.onBackground,
-                                modifier = Modifier.weight(1f)
-                            )
-                            if (isApplying) {
-                                androidx.compose.material3.CircularProgressIndicator(
-                                    modifier = Modifier.size(20.dp),
-                                    color = SaatColors.DeepEmerald,
-                                    strokeWidth = 2.dp
-                                )
-                            } else if (isSelected) {
-                                Box(
-                                    modifier = Modifier
-                                        .size(22.dp)
-                                        .clip(CircleShape)
-                                        .background(SaatColors.DeepEmerald),
-                                    contentAlignment = Alignment.Center
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_check_custom),
-                                        contentDescription = null,
-                                        tint = Color.White,
-                                        modifier = Modifier.size(13.dp)
+                                    Box(
+                                        modifier = Modifier
+                                            .size(30.dp)
+                                            .clip(CircleShape)
+                                            .border(
+                                                width = 1.dp,
+                                                color = if (isSelected) SaatColors.DeepEmerald.copy(alpha = 0.35f) else SaatColors.SoftGrey,
+                                                shape = CircleShape
+                                            )
+                                            .background(Color(0xFFF8F4F7)),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        androidx.compose.foundation.Image(
+                                            painter = painterResource(lang.flagRes),
+                                            contentDescription = null,
+                                            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                                            modifier = Modifier
+                                                .size(30.dp)
+                                                .clip(CircleShape)
+                                        )
+                                    }
+                                    Spacer(Modifier.width(10.dp))
+                                    Text(
+                                        text = stringResource(lang.labelRes),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium,
+                                        color = if (isSelected) SaatColors.DeepEmerald else MaterialTheme.colorScheme.onBackground,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.weight(1f)
                                     )
+                                    if (isApplying) {
+                                        Spacer(Modifier.width(4.dp))
+                                        androidx.compose.material3.CircularProgressIndicator(
+                                            modifier = Modifier.size(16.dp),
+                                            color = SaatColors.DeepEmerald,
+                                            strokeWidth = 2.dp
+                                        )
+                                    } else if (isSelected) {
+                                        Spacer(Modifier.width(4.dp))
+                                        Box(
+                                            modifier = Modifier
+                                                .size(18.dp)
+                                                .clip(CircleShape)
+                                                .background(SaatColors.DeepEmerald),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Icon(
+                                                painter = painterResource(R.drawable.ic_check_custom),
+                                                contentDescription = null,
+                                                tint = Color.White,
+                                                modifier = Modifier.size(11.dp)
+                                            )
+                                        }
+                                    }
                                 }
                             }
+                        }
+                        if (rowLangs.size == 1) {
+                            Spacer(Modifier.weight(1f))
                         }
                     }
                 }

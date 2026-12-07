@@ -12,6 +12,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -401,76 +402,80 @@ private fun LanguageStepScreen(
 
                     Spacer(Modifier.height(14.dp))
 
-                    // 3 Language Selector Chips (Row) with localized spelling
-                    val languages = listOf(
-                        Triple(
-                            AppLanguage.INDONESIAN,
-                            when (selected) {
-                                AppLanguage.ENGLISH -> "Indonesian"
-                                else -> "Indonesia"
-                            },
-                            R.drawable.ic_flag_id
-                        ),
-                        Triple(
-                            AppLanguage.MALAY,
-                            when (selected) {
-                                AppLanguage.ENGLISH -> "Malay"
-                                else -> "Melayu"
-                            },
-                            R.drawable.ic_flag_ms
-                        ),
-                        Triple(
-                            AppLanguage.ENGLISH,
-                            when (selected) {
-                                AppLanguage.INDONESIAN -> "Inggris"
-                                AppLanguage.MALAY -> "Inggeris"
-                                else -> "English"
-                            },
-                            R.drawable.ic_flag_en
-                        )
+                    // 3x3 Language Selector Grid with flag icons
+                    val orderedLanguages = listOf(
+                        AppLanguage.INDONESIAN,
+                        AppLanguage.MALAY,
+                        AppLanguage.ENGLISH,
+                        AppLanguage.GERMAN,
+                        AppLanguage.TURKISH,
+                        AppLanguage.FRENCH,
+                        AppLanguage.JAPANESE,
+                        AppLanguage.KOREAN,
+                        AppLanguage.PORTUGUESE
                     )
 
-                    Row(
+                    Column(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        languages.forEach { (lang, label, flagRes) ->
-                            val isSelected = lang == selected
-                            Surface(
-                                onClick = { onSelect(lang) },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .height(48.dp),
-                                shape = RoundedCornerShape(12.dp),
-                                color = if (isSelected) OnboardingDarkGreen else Color(0xFFFBF9F4),
-                                border = if (isSelected) null else BorderStroke(1.dp, Color(0xFFE5DFD3))
+                        orderedLanguages.chunked(3).forEach { rowLangs ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxSize()
-                                        .padding(horizontal = 6.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.Center
-                                ) {
-                                    // Circular flag badge
-                                    Image(
-                                        painter = painterResource(flagRes),
-                                        contentDescription = null,
-                                        contentScale = ContentScale.Crop,
+                                rowLangs.forEach { lang ->
+                                    val isSelected = lang == selected
+                                    Surface(
+                                        onClick = { onSelect(lang) },
                                         modifier = Modifier
-                                            .size(20.dp)
-                                            .clip(CircleShape)
-                                    )
-                                    Spacer(Modifier.width(6.dp))
-                                    Text(
-                                        text = label,
-                                        style = MaterialTheme.typography.bodySmall.copy(
-                                            fontSize = if (label.length > 9) 11.sp else 12.sp
-                                        ),
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                                        color = if (isSelected) Color.White else Color(0xFF334155),
-                                        maxLines = 1
-                                    )
+                                            .weight(1f)
+                                            .height(46.dp),
+                                        shape = RoundedCornerShape(14.dp),
+                                        color = if (isSelected) OnboardingDarkGreen else Color(0xFFFBF9F4),
+                                        border = if (isSelected) null else BorderStroke(1.dp, Color(0xFFE5DFD3)),
+                                        shadowElevation = if (isSelected) 3.dp else 0.dp
+                                    ) {
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxSize()
+                                                .padding(horizontal = 8.dp),
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.Center
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(20.dp)
+                                                    .clip(CircleShape)
+                                                    .border(
+                                                        width = 0.75.dp,
+                                                        color = if (isSelected) Color.White.copy(alpha = 0.45f) else Color(0xFFD6CFC2),
+                                                        shape = CircleShape
+                                                    ),
+                                                contentAlignment = Alignment.Center
+                                            ) {
+                                                Image(
+                                                    painter = painterResource(lang.flagRes),
+                                                    contentDescription = null,
+                                                    contentScale = ContentScale.Crop,
+                                                    modifier = Modifier
+                                                        .fillMaxSize()
+                                                        .clip(CircleShape)
+                                                )
+                                            }
+                                            Spacer(Modifier.width(6.dp))
+                                            Text(
+                                                text = lang.shortLabel,
+                                                style = MaterialTheme.typography.bodySmall.copy(
+                                                    fontSize = if (lang.shortLabel.length > 8) 11.sp else 12.sp
+                                                ),
+                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                                color = if (isSelected) Color.White else Color(0xFF334155),
+                                                maxLines = 1,
+                                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
