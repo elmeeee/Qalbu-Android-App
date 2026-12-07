@@ -27,6 +27,22 @@ enum ChapterReaderPreferences {
         String(selectedTranslationId(defaults: defaults))
     }
 
+    /// Keeps the reading translation in the app language, the same rule as Android's
+    /// TranslationPreferencesStore: a saved translation stays only when its language
+    /// matches the app language. Otherwise the app language's translation is used.
+    static func reconcileTranslation(for language: AppLanguage, defaults: UserDefaults = .standard) {
+        let saved = defaults.integer(forKey: translationIdKey)
+        if saved > 0, QuranTranslationCatalog.isKnown(saved) {
+            let savedLanguage = QuranTranslationCatalog.appLanguage(forTranslationId: saved)
+            if savedLanguage == language { return }
+        }
+        let target = QuranTranslationCatalog.translationId(for: language)
+        guard saved != target else { return }
+        defaults.set(target, forKey: translationIdKey)
+        defaults.set(QuranTranslationCatalog.displayName(for: target), forKey: translationNameKey)
+        notifyTranslationDidChange()
+    }
+
     static func notifyTranslationDidChange() {
         NotificationCenter.default.post(name: translationDidChangeNotification, object: nil)
     }

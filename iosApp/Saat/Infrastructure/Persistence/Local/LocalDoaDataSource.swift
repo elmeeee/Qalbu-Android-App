@@ -18,37 +18,37 @@ internal final class LocalDoaDataSource: Sendable {
 
     internal init() {}
 
-    internal func getCatalog() async throws -> [DoaCatalogEntry] {
+    internal func getCatalog(language: AppLanguage) async throws -> [DoaCatalogEntry] {
         let categories = loadCategories().data ?? []
         return categories.compactMap { cat in
             guard let slug = cat.slug, !slug.isEmpty else { return nil }
-            let title = (cat.name != nil && !cat.name!.isEmpty) ? cat.name! : slug
+            let name = cat.name?.resolve(language).flatMap { $0.isEmpty ? nil : $0 }
             let kind: DoaCatalogKind = dhikrSlugs.contains(slug) ? .dhikr : .doa
-            return DoaCatalogEntry(slug: slug, title: title, kind: kind)
+            return DoaCatalogEntry(slug: slug, title: name ?? slug, kind: kind)
         }
     }
 
-    internal func getDailyDoas() async throws -> [DoaItem] {
-        return loadDoaResponse(fileName: "daily.json").data ?? []
+    internal func getDailyDoas(language: AppLanguage) async throws -> [DoaItem] {
+        return loadDoaResponse(fileName: "daily.json").data?.map { $0.localized(language) } ?? []
     }
 
-    internal func getDoasBySlug(slug: String) async throws -> [DoaItem] {
+    internal func getDoasBySlug(slug: String, language: AppLanguage) async throws -> [DoaItem] {
         let file = "duas_\(slug).json"
         if assetExists(path: "Resources/doa/\(file)") || assetExists(path: file) {
-            return loadDoaResponse(fileName: file).data ?? []
+            return loadDoaResponse(fileName: file).data?.map { $0.localized(language) } ?? []
         } else if slug == "daily" {
-            return try await getDailyDoas()
+            return try await getDailyDoas(language: language)
         } else {
             return []
         }
     }
 
-    internal func getDhikrBySlug(slug: String) async throws -> [DhikrBundle] {
+    internal func getDhikrBySlug(slug: String, language: AppLanguage) async throws -> [DhikrBundle] {
         let file = "dhikir_\(slug).json"
         guard let data = readAsset(path: file) else { return [] }
         do {
             let response = try JSONDecoder().decode(DhikrListResponse.self, from: data)
-            return response.data ?? []
+            return response.data?.map { $0.localized(language) } ?? []
         } catch {
             print("Failed to decode Dhikr response for \(slug): \(error)")
             return []

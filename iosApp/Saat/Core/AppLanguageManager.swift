@@ -79,6 +79,7 @@ class AppLanguageManager: ObservableObject {
     @Published var currentLanguage: AppLanguage = .indonesian {
         didSet {
             UserDefaults.standard.set(currentLanguage.rawValue, forKey: Self.storageKey)
+            ChapterReaderPreferences.reconcileTranslation(for: currentLanguage)
             NotificationCenter.default.post(name: .appLanguageDidChange, object: nil)
         }
     }
@@ -109,6 +110,7 @@ class AppLanguageManager: ObservableObject {
                 currentLanguage = .english
             }
         }
+        ChapterReaderPreferences.reconcileTranslation(for: currentLanguage)
     }
     
     func localize(_ key: String) -> String {

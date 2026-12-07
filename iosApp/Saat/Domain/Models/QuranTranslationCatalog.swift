@@ -80,6 +80,42 @@ enum QuranTranslationCatalog {
         }
     }
 
+    /// Translation the reader uses for an app language (matches Android translationForAppLanguage).
+    static func translationId(for language: AppLanguage) -> Int {
+        switch language {
+        case .indonesian: return 33
+        case .malay: return 3
+        case .english: return 2
+        case .german: return 5
+        case .turkish: return 6
+        case .french: return 7
+        case .japanese: return 8
+        case .korean: return 9
+        case .portuguese: return 10
+        }
+    }
+
+    /// App language a translation id belongs to. Ids 1 and 4 are the older Indonesian ids.
+    static func appLanguage(forTranslationId id: Int) -> AppLanguage? {
+        switch id {
+        case 1, 4, 22, 33, 39: return .indonesian
+        case 2, 20, 84, 131: return .english
+        case 3: return .malay
+        case 5: return .german
+        case 6: return .turkish
+        case 7: return .french
+        case 8: return .japanese
+        case 9: return .korean
+        case 10: return .portuguese
+        default: return nil
+        }
+    }
+
+    /// Name shown in the translator sheet and stored for the profile subtitle.
+    static func displayName(for id: Int) -> String {
+        entries.first { $0.id == id }?.authorName ?? "Kementerian Agama RI"
+    }
+
     /// Native display language for a list language name.
     static func appLanguage(for languageName: String) -> AppLanguage {
         switch languageName.lowercased() {

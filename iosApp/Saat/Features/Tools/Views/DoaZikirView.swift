@@ -27,10 +27,6 @@ struct DoaZikirView: View {
     
     @ObservedObject private var languageManager = AppLanguageManager.shared
 
-    private var language: String {
-        let raw = languageManager.currentLanguage.rawValue
-        return (raw == "id" || raw == "ms") ? "id" : "en"
-    }
 
     private var selectedCategory: DoaCatalogEntry? {
         guard let slug = viewModel.selectedSlug else { return nil }
@@ -46,7 +42,7 @@ struct DoaZikirView: View {
             // Custom Top Bar
             DoaZikirTopBar(
                 inDetail: viewModel.selectedSlug != nil,
-                title: viewModel.selectedSlug != nil ? (viewModel.selectedTitle ?? "") : (language == "id" ? "Doa & Zikir" : "Doa & Zikir"),
+                title: viewModel.selectedSlug != nil ? (viewModel.selectedTitle ?? "") : AppCopy.t("doa_zikir_title"),
                 onBack: {
                     handleBack()
                 }
@@ -65,7 +61,6 @@ struct DoaZikirView: View {
                 ZikirSessionContainer(
                     bundles: viewModel.dhikrBundles,
                     selectedTitle: viewModel.selectedTitle,
-                    language: language,
                     onClose: {
                         viewModel.clearSelection()
                         activeTab = "daftar"
@@ -80,7 +75,7 @@ struct DoaZikirView: View {
                                 ForEach(viewModel.catalog) { entry in
                                     CatalogRow(
                                         title: entry.title,
-                                        kindLabel: entry.kind == .dhikr ? (language == "id" ? "Zikir" : "Dhikr") : "Doa",
+                                        kindLabel: entry.kind == .dhikr ? AppCopy.t("doa_zikir_kind_dhikr") : AppCopy.t("doa_zikir_kind_doa"),
                                         isDhikr: entry.kind == .dhikr,
                                         onClick: {
                                             Task {
@@ -152,7 +147,7 @@ struct DoaZikirView: View {
                             HStack(spacing: 8) {
                                 Image(systemName: "play.fill")
                                     .font(.system(size: 14, weight: .bold))
-                                Text(language == "id" ? "Mulai Zikir" : "Start Dhikr")
+                                Text(AppCopy.t("dhikr_start_button"))
                                     .font(.system(size: 15, weight: .bold))
                             }
                             .foregroundColor(SaatTokens.Colors.pureWhite)
@@ -178,6 +173,9 @@ struct DoaZikirView: View {
         .navigationBarBackButtonHidden(true)
         .navigationBarHidden(true)
         .toolbar(.hidden, for: .tabBar)
+        .onChange(of: languageManager.currentLanguage) { _, _ in
+            Task { await viewModel.reloadForLanguageChange() }
+        }
         .onAppear {
             Task {
                 await viewModel.loadCatalog()
@@ -377,7 +375,6 @@ struct PremiumDoaCard: View {
 struct ZikirSessionContainer: View {
     let bundles: [DhikrBundle]
     let selectedTitle: String?
-    let language: String
     let onClose: () -> Void
 
     @State private var currentItemIndex = 0
@@ -410,7 +407,7 @@ struct ZikirSessionContainer: View {
     var body: some View {
         if sessionItems.isEmpty {
             VStack {
-                Text(language == "id" ? "Zikir kosong" : "Dhikr is empty")
+                Text(AppCopy.t("dhikr_session_empty"))
                     .font(.system(size: 16))
                     .foregroundColor(SaatTokens.Colors.slate500)
             }
@@ -423,8 +420,7 @@ struct ZikirSessionContainer: View {
                     currentCount = 0
                     isCompleted = false
                 },
-                onClose: onClose,
-                language: language
+                onClose: onClose
             )
         } else {
             let activeItem = sessionItems[currentItemIndex]
@@ -433,7 +429,7 @@ struct ZikirSessionContainer: View {
                 // Progress view
                 VStack(spacing: 8) {
                     HStack {
-                        Text(language == "id" ? "Dzikir \(currentItemIndex + 1) dari \(sessionItems.count)" : "Dhikr \(currentItemIndex + 1) of \(sessionItems.count)")
+                        Text(AppCopy.format("dhikr_session_counter_format", currentItemIndex + 1, sessionItems.count))
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundColor(SaatTokens.Colors.deepEmerald)
                         
@@ -661,7 +657,6 @@ struct ZikirSessionContainer: View {
 struct ZikirCompletionView: View {
     let onReset: () -> Void
     let onClose: () -> Void
-    let language: String
 
     var body: some View {
         VStack(spacing: 0) {
@@ -679,11 +674,11 @@ struct ZikirCompletionView: View {
                         .foregroundColor(SaatTokens.Colors.deepEmerald)
                 }
                 
-                Text("Alhamdulillah")
+                Text(AppCopy.t("dhikr_session_finish_title"))
                     .font(.system(size: 26, weight: .bold))
                     .foregroundColor(SaatTokens.Colors.deepEmerald)
                 
-                Text(language == "id" ? "Anda telah menyelesaikan seluruh rangkaian zikir dengan baik. Semoga Allah menerima amal ibadah Anda." : "You have successfully completed the entire dhikr series. May Allah accept your worship.")
+                Text(AppCopy.t("dhikr_session_finish_desc"))
                     .font(.system(size: 15, weight: .regular))
                     .foregroundColor(SaatTokens.Colors.slate800)
                     .multilineTextAlignment(.center)
@@ -696,7 +691,7 @@ struct ZikirCompletionView: View {
             VStack(spacing: 12) {
                 // Repeat Button
                 Button(action: onReset) {
-                    Text(language == "id" ? "Ulangi Zikir" : "Repeat Dhikr")
+                    Text(AppCopy.t("dhikr_session_repeat_button"))
                         .font(.system(size: 16, weight: .bold))
                         .foregroundColor(SaatTokens.Colors.pureWhite)
                         .frame(maxWidth: .infinity)
@@ -707,7 +702,7 @@ struct ZikirCompletionView: View {
                 
                 // Back to Menu Button
                 Button(action: onClose) {
-                    Text(language == "id" ? "Kembali ke Menu" : "Back to Menu")
+                    Text(AppCopy.t("dhikr_session_menu_button"))
                         .font(.system(size: 16, weight: .bold))
                         .foregroundColor(SaatTokens.Colors.deepEmerald)
                         .frame(maxWidth: .infinity)

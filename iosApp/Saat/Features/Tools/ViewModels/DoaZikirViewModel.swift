@@ -24,6 +24,8 @@ final class DoaZikirViewModel {
 
     init() {}
 
+    private var language: AppLanguage { AppLanguageManager.shared.currentLanguage }
+
     func loadCatalog() async {
         if isLoading { return }
         isLoading = true
@@ -31,7 +33,7 @@ final class DoaZikirViewModel {
         defer { isLoading = false }
 
         do {
-            catalog = try await dataSource.getCatalog()
+            catalog = try await dataSource.getCatalog(language: language)
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -48,13 +50,20 @@ final class DoaZikirViewModel {
 
         do {
             if entry.kind == .dhikr {
-                dhikrBundles = try await dataSource.getDhikrBySlug(slug: entry.slug)
+                dhikrBundles = try await dataSource.getDhikrBySlug(slug: entry.slug, language: language)
             } else {
-                doaItems = try await dataSource.getDoasBySlug(slug: entry.slug)
+                doaItems = try await dataSource.getDoasBySlug(slug: entry.slug, language: language)
             }
         } catch {
             errorMessage = error.localizedDescription
         }
+    }
+
+    /// Reloads titles and content after the app language changes, keeping the open category.
+    func reloadForLanguageChange() async {
+        await loadCatalog()
+        guard let slug = selectedSlug, let entry = catalog.first(where: { $0.slug == slug }) else { return }
+        await selectCategory(entry)
     }
 
     func clearSelection() {
