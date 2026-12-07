@@ -22,6 +22,7 @@ struct ChapterVersesView: View {
     @AppStorage("chapterReaderShowTransliteration") private var showTransliteration = true
     @AppStorage("chapterReaderMemorizationMode") private var isMemorizationMode = false
     @AppStorage("chapterReaderShowTajweed") private var showTajweed = true
+    @AppStorage(ChapterReadingStyle.storageKey) private var readingStyleRaw = ChapterReadingStyle.pager.rawValue
     @AppStorage(ChapterReaderPreferences.translationIdKey) private var chapterTranslationId = ChapterReaderPreferences.defaultTranslationId
 
     @StateObject private var audio = AudioPlayerController()
@@ -111,7 +112,7 @@ struct ChapterVersesView: View {
                     verseNumber: verse.resolvedVerseNumber ?? 1,
                     verseKey: key,
                     onSave: {
-                        showToast(languageManager.currentLanguage == .english ? "Note saved" : "Catatan disimpan")
+                        showToast(AppCopy.t("note_saved"))
                     }
                 )
             }
@@ -132,10 +133,10 @@ struct ChapterVersesView: View {
             Button(languageManager.localize("ai_reflection")) {
                 showAISheet = true
             }
-            Button(languageManager.currentLanguage == .english ? "Notes" : "Catatan") {
+            Button(AppCopy.t("notes")) {
                 showNoteSheet = true
             }
-            Button(isCurrentVerseBookmarked ? (languageManager.currentLanguage == .english ? "Remove Bookmark" : "Hapus Bookmark") : (languageManager.currentLanguage == .english ? "Add Bookmark" : "Simpan Bookmark")) {
+            Button(isCurrentVerseBookmarked ? (AppCopy.t("remove_bookmark")) : (AppCopy.t("add_bookmark"))) {
                 toggleCurrentBookmark()
             }
             Button(languageManager.localize("cancel"), role: .cancel) {}
@@ -249,7 +250,7 @@ struct ChapterVersesView: View {
 
         if let currentVerse = readerCoordinator?.currentVerse(in: vm) {
             let verseNum = currentVerse.resolvedVerseNumber
-            let label = languageManager.currentLanguage == .english ? "Verse" : "Ayat"
+            let label = AppCopy.t("verse")
             if let verseNum {
                 if let juz = currentVerse.juzNumber {
                     return "\(label) \(verseNum) · \(languageManager.localize("juz")) \(juz)"
@@ -260,7 +261,7 @@ struct ChapterVersesView: View {
 
         if let firstVerse = vm.verses.first,
            let verseNum = firstVerse.resolvedVerseNumber {
-            let label = languageManager.currentLanguage == .english ? "Verse" : "Ayat"
+            let label = AppCopy.t("verse")
             if let juz = firstVerse.juzNumber {
                 return "\(label) \(verseNum) · \(languageManager.localize("juz")) \(juz)"
             }
@@ -284,17 +285,17 @@ struct ChapterVersesView: View {
         UIImpactFeedbackGenerator(style: .medium).impactOccurred()
         if bookmarked.contains(key) {
             bookmarked.removeAll(where: { $0 == key })
-            showToast(languageManager.currentLanguage == .english ? "Removed bookmark" : "Bookmark dihapus")
+            showToast(AppCopy.t("bookmark_removed"))
         } else {
             bookmarked.append(key)
-            showToast(languageManager.currentLanguage == .english ? "Bookmarked successfully" : "Bookmark disimpan")
+            showToast(AppCopy.t("bookmark_added"))
         }
         UserDefaults.standard.set(bookmarked, forKey: "bookmarked_verses")
     }
 
     private var topChrome: some View {
         HStack(alignment: .center, spacing: 12) {
-            chromeButton(label: languageManager.currentLanguage == .english ? "Back" : "Kembali") {
+            chromeButton(label: AppCopy.t("back")) {
                 audio.stop()
                 dismiss()
             } icon: {
@@ -393,7 +394,7 @@ struct ChapterVersesView: View {
     private var audioTrackTitle: String {
         guard let vm else { return "" }
         if let currentVerse = readerCoordinator?.currentVerse(in: vm), let num = currentVerse.resolvedVerseNumber {
-            return "\(currentSurahName) · \(languageManager.currentLanguage == .english ? "Verse" : "Ayat") \(num)"
+            return "\(currentSurahName) · \(AppCopy.t("verse")) \(num)"
         }
         return currentSurahName
     }
@@ -493,27 +494,47 @@ struct ChapterVersesView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let readerCoordinator {
             @Bindable var readerCoordinator = readerCoordinator
+            let onMore: () -> Void = { isMenuExpanded = true }
+            let onPlayAll: () -> Void = {
+                Task { await readerCoordinator.playEntireSurah(vm: bindable) }
+            }
+            let isVersePlaying: (RandomAyahPayload) -> Bool = { verse in
+                audio.isPlayingURL(verse.audio?.url) && audio.isPlaying
+            }
 
-            ChapterContinuousReader(
-                vm: bindable,
-                coordinator: readerCoordinator,
-                chapter: chapter,
-                chromeInsets: chromeInsets,
-                showTranslation: showTranslation,
-                showTransliteration: showTransliteration,
-                showTajweed: showTajweed,
-                isMemorizationMode: isMemorizationMode,
-                fontScale: fontScale,
-                isVersePlaying: { verse in
-                    audio.isPlayingURL(verse.audio?.url) && audio.isPlaying
-                },
-                onMore: {
-                    isMenuExpanded = true
-                },
-                onPlayAll: {
-                    Task { await readerCoordinator.playEntireSurah(vm: bindable) }
+            Group {
+                if ChapterReadingStyle(rawValue: readingStyleRaw) == .scroll {
+                    ChapterContinuousReader(
+                        vm: bindable,
+                        coordinator: readerCoordinator,
+                        chapter: chapter,
+                        chromeInsets: chromeInsets,
+                        showTranslation: showTranslation,
+                        showTransliteration: showTransliteration,
+                        showTajweed: showTajweed,
+                        isMemorizationMode: isMemorizationMode,
+                        fontScale: fontScale,
+                        isVersePlaying: isVersePlaying,
+                        onMore: onMore,
+                        onPlayAll: onPlayAll
+                    )
+                } else {
+                    ChapterPagedReader(
+                        vm: bindable,
+                        coordinator: readerCoordinator,
+                        chapter: chapter,
+                        chromeInsets: chromeInsets,
+                        showTranslation: showTranslation,
+                        showTransliteration: showTransliteration,
+                        showTajweed: showTajweed,
+                        isMemorizationMode: isMemorizationMode,
+                        fontScale: fontScale,
+                        isVersePlaying: isVersePlaying,
+                        onMore: onMore,
+                        onPlayAll: onPlayAll
+                    )
                 }
-            )
+            }
             .onChange(of: readerCoordinator.scrollPosition) { _, newID in
                 readerCoordinator.onScrollPositionChanged(newID, vm: bindable)
             }

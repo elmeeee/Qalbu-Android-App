@@ -391,13 +391,11 @@ final class PrayerTimesController: NSObject, ObservableObject, CLLocationManager
         let adhanEntries = window.prayers
         let schedule = PrayerCountdownLiveActivityManager.makeSchedule(from: adhanEntries)
         let locationName = cityName
-        let isEnglish = AppLanguageManager.shared.currentLanguage == .english
         lastSyncedNextPrayerDate = nextPrayer?.date
         Task {
             await PrayerCountdownLiveActivityManager.shared.startOrUpdate(
                 schedule: schedule,
-                locationName: locationName,
-                isEnglish: isEnglish
+                locationName: locationName
             )
         }
     }

@@ -84,7 +84,7 @@ struct DhikrTasbihView: View {
                     count: count,
                     pulseKey: pulseKey,
                     target: currentPreset.target,
-                    subtitle: language == "id" ? "Putaran \(count > 0 ? ((count - 1) / 33) + 1 : 1)" : "Round \(count > 0 ? ((count - 1) / 33) + 1 : 1)",
+                    subtitle: "\(AppCopy.t("round_label")) \(count > 0 ? ((count - 1) / 33) + 1 : 1)",
                     onTap: {
                         count = DhikrStore.increment(for: currentPreset.id)
                         pulseKey += 1
@@ -218,11 +218,11 @@ struct DhikrStatsRow: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text((language == "id" || language == "ms") ? "\(progressPercent)% dari target" : "\(progressPercent)% of target")
+                Text(AppCopy.format("progress_of_target", "\(progressPercent)%"))
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundColor(Color.Token.deepEmerald)
                 
-                Text((language == "id" || language == "ms") ? "Total: \(lifetime)" : "Lifetime: \(lifetime)")
+                Text(AppCopy.format("lifetime_total", "\(lifetime)"))
                     .font(.system(size: 11, weight: .regular))
                     .foregroundColor(Color.Token.slate500)
             }
@@ -388,7 +388,7 @@ struct TasbeehCounterWidget: View {
                             .padding(.top, 2)
                     }
                     
-                    Text(AppLanguageManager.shared.currentLanguage == .english ? "Tap anywhere to count" : "Ketuk di mana saja untuk menghitung")
+                    Text(AppCopy.t("tap_anywhere_to_count"))
                         .font(.system(size: 10, weight: .medium))
                         .foregroundColor(Color.Token.slate500.opacity(0.7))
                         .padding(.top, 4)

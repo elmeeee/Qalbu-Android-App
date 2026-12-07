@@ -136,12 +136,12 @@ struct PrayerPhaseCopy {
     let countdown: ClosedRange<Date>?
     let progress: ClosedRange<Date>?
 
-    init(phase: PrayerCountdownPhase, isEnglish: Bool, now: Date) {
+    init(phase: PrayerCountdownPhase, labels: PrayerActivityLabels, now: Date) {
         switch phase {
         case let .upcoming(next, previous):
-            title = isEnglish ? "Next prayer" : "Menuju shalat"
+            title = labels.nextTitle
             headline = next.name
-            subtitle = (isEnglish ? "At " : "Pukul ") + next.timeFormatted
+            subtitle = "\(labels.atLabel) \(next.timeFormatted)"
             symbol = PrayerCountdownPhase.symbol(for: next.key)
             countdown = now...max(now, next.time)
             if let previous, next.time > previous.time {
@@ -151,17 +151,17 @@ struct PrayerPhaseCopy {
             }
 
         case let .arrived(current, _):
-            title = isEnglish ? "Time for prayer" : "Saatnya shalat"
+            title = labels.arrivedTitle
             headline = current.name
-            subtitle = (isEnglish ? "Now · " : "Sekarang · ") + current.timeFormatted
+            subtitle = "\(labels.nowLabel) · \(current.timeFormatted)"
             symbol = "bell.fill"
             countdown = nil
             progress = nil
 
         case let .finished(finished, next):
-            title = isEnglish ? "\(finished.name) completed" : "Shalat \(finished.name) selesai"
+            title = labels.finishedFormat.replacingOccurrences(of: "%1$s", with: finished.name)
             headline = next?.name ?? finished.name
-            subtitle = (isEnglish ? "Next · " : "Berikutnya · ") + (next?.timeFormatted ?? "--:--")
+            subtitle = "\(labels.nextLabel) · \(next?.timeFormatted ?? "--:--")"
             symbol = "checkmark.seal.fill"
             countdown = next.map { now...max(now, $0.time) }
             if let next, next.time > finished.time {
@@ -171,7 +171,7 @@ struct PrayerPhaseCopy {
             }
 
         case .idle:
-            title = "Sāat"
+            title = "SĀAT"
             headline = "—"
             subtitle = ""
             symbol = "moon.stars.fill"
@@ -181,17 +181,34 @@ struct PrayerPhaseCopy {
     }
 }
 
-/// Re-renders its content at every phase transition.
+/// Re-renders its content at every phase transition. Falls back to a minute tick
+/// when no transition is left, so the card can never freeze on a finished prayer.
 private struct PrayerPhaseReader<Content: View>: View {
     let state: PrayerCountdownAttributes.ContentState
     @ViewBuilder let content: (PrayerPhaseCopy) -> Content
 
     var body: some View {
-        TimelineView(.explicit(PrayerCountdownPhase.transitions(schedule: state.schedule))) { timeline in
+        let now = Date()
+        let transitions = PrayerCountdownPhase.transitions(schedule: state.schedule, after: now)
+        if transitions.isEmpty {
+            PhaseTimeline(state: state, schedule: .periodic(from: now, by: 60), content: content)
+        } else {
+            PhaseTimeline(state: state, schedule: .explicit(transitions), content: content)
+        }
+    }
+}
+
+private struct PhaseTimeline<Schedule: TimelineSchedule, Content: View>: View {
+    let state: PrayerCountdownAttributes.ContentState
+    let schedule: Schedule
+    @ViewBuilder let content: (PrayerPhaseCopy) -> Content
+
+    var body: some View {
+        TimelineView(schedule) { timeline in
             content(
                 PrayerPhaseCopy(
                     phase: PrayerCountdownPhase.resolve(schedule: state.schedule, at: timeline.date),
-                    isEnglish: state.isEnglish,
+                    labels: state.labels,
                     now: timeline.date
                 )
             )

@@ -55,8 +55,8 @@ struct TranslatorSelectionSheetView: View {
                         .tint(Color.Token.teal)
                 }
             }
-            .task {
-                await viewModel.loadTranslations()
+            .task(id: languageManager.currentLanguage) {
+                await viewModel.loadTranslations(language: languageManager.currentLanguage.rawValue)
             }
         }
     }
@@ -131,7 +131,7 @@ struct TranslatorSelectionSheetView: View {
                     .padding(.horizontal, 24)
 
                 Button(languageManager.localize("try_again")) {
-                    Task { await viewModel.loadTranslations() }
+                    Task { await viewModel.loadTranslations(language: languageManager.currentLanguage.rawValue) }
                 }
                 .tint(Color.Token.teal)
                 .buttonStyle(.borderedProminent)

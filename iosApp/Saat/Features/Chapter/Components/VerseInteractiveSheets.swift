@@ -93,11 +93,11 @@ struct VerseReflectionSheet: View {
             }
             
             VStack(spacing: 8) {
-                Text(AppLanguageManager.shared.currentLanguage == .english ? "Analyzing Verse..." : "Menganalisis Ayat...")
+                Text(AppCopy.t("analyzing_verse"))
                     .font(.headline.weight(.semibold))
                     .foregroundColor(.white)
                 
-                Text(AppLanguageManager.shared.currentLanguage == .english ? "Generating AI Spiritual Reflection" : "Membuat Renungan Spiritual AI")
+                Text(AppCopy.t("generating_reflection"))
                     .font(.subheadline)
                     .foregroundColor(.white.opacity(0.6))
             }
@@ -116,7 +116,7 @@ struct VerseReflectionSheet: View {
                         .foregroundColor(Color.Token.goldBright)
                         
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(surahName) • \(AppLanguageManager.shared.currentLanguage == .english ? "Ayah" : "Ayat") \(verseNumber)")
+                        Text("\(surahName) • \(AppCopy.t("verse")) \(verseNumber)")
                             .font(.headline.weight(.bold))
                             .foregroundColor(.white)
                         Text(AppLanguageManager.shared.localize("ai_reflection"))
@@ -156,7 +156,7 @@ struct VerseReflectionSheet: View {
                 
                 // AI Reflection Result
                 VStack(alignment: .leading, spacing: 12) {
-                    Text(AppLanguageManager.shared.currentLanguage == .english ? "AI Spiritual Reflection" : "Renungan Spiritual AI")
+                    Text(AppCopy.t("ai_spiritual_reflection"))
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(Color.Token.goldBright)
                         .textCase(.uppercase)
@@ -181,12 +181,12 @@ struct VerseReflectionSheet: View {
                 // Share to WhatsApp/Other Apps
                 ShareLink(
                     item: shareText,
-                    subject: Text(AppLanguageManager.shared.currentLanguage == .english ? "Saat AI Reflection" : "Renungan AI Saat"),
+                    subject: Text(AppCopy.t("ai_spiritual_reflection")),
                     message: Text(shareText)
                 ) {
                     HStack(spacing: 8) {
                         Image(systemName: "square.and.arrow.up")
-                        Text(AppLanguageManager.shared.currentLanguage == .english ? "Share Reflection" : "Bagikan Renungan")
+                        Text(AppCopy.t("share_reflection"))
                     }
                     .font(.headline)
                     .foregroundColor(.white)
@@ -211,8 +211,8 @@ struct VerseReflectionSheet: View {
     private var shareText: String {
         let lang = AppLanguageManager.shared.currentLanguage
         let appName = "Saat"
-        let title = lang == .english ? "✨ AI Spiritual Reflection - \(appName) ✨" : "✨ Renungan Spiritual AI - \(appName) ✨"
-        let header = "\(surahName) • \(lang == .english ? "Ayah" : "Ayat") \(verseNumber)"
+        let title = "✨ \(AppCopy.text("ai_spiritual_reflection", language: lang)) - \(appName) ✨"
+        let header = "\(surahName) • \(AppCopy.t("verse")) \(verseNumber)"
         
         return """
         \(title)
@@ -222,7 +222,7 @@ struct VerseReflectionSheet: View {
         
         \(reflectionText)
         
-        \(lang == .english ? "Shared via Saat App" : "Dibagikan via Aplikasi Saat")
+        \(AppCopy.t("shared_via_app"))
         """
     }
     
@@ -352,10 +352,10 @@ struct VerseNoteSheet: View {
                 
                 VStack(spacing: 20) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("\(surahName) • \(AppLanguageManager.shared.currentLanguage == .english ? "Ayah" : "Ayat") \(verseNumber)")
+                        Text("\(surahName) • \(AppCopy.t("verse")) \(verseNumber)")
                             .font(.headline)
                             .foregroundColor(.white)
-                        Text(AppLanguageManager.shared.currentLanguage == .english ? "Write your personal reflection or note below" : "Tulis catatan atau renungan pribadi Anda")
+                        Text(AppCopy.t("write_reflection"))
                             .font(.caption)
                             .foregroundColor(.white.opacity(0.6))
                     }
@@ -387,7 +387,7 @@ struct VerseNoteSheet: View {
                         onSave()
                         dismiss()
                     } label: {
-                        Text(AppLanguageManager.shared.currentLanguage == .english ? "Save Note" : "Simpan Catatan")
+                        Text(AppCopy.t("save_note"))
                             .font(.headline)
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
@@ -399,11 +399,11 @@ struct VerseNoteSheet: View {
                     .padding(.bottom, 30)
                 }
             }
-            .navigationTitle(AppLanguageManager.shared.currentLanguage == .english ? "Personal Notes" : "Catatan Pribadi")
+            .navigationTitle(AppCopy.t("personal_notes"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(AppLanguageManager.shared.currentLanguage == .english ? "Cancel" : "Batal") { dismiss() }
+                    Button(AppCopy.t("cancel")) { dismiss() }
                         .foregroundColor(.white.opacity(0.8))
                 }
             }

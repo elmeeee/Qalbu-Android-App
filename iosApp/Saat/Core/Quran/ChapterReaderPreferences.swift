@@ -31,3 +31,13 @@ enum ChapterReaderPreferences {
         NotificationCenter.default.post(name: translationDidChangeNotification, object: nil)
     }
 }
+
+/// The two reading styles offered on Android: one ayah per page, or a continuous scroll.
+enum ChapterReadingStyle: String, CaseIterable, Identifiable {
+    case pager
+    case scroll
+
+    static let storageKey = "chapterReaderStyle"
+
+    var id: String { rawValue }
+}

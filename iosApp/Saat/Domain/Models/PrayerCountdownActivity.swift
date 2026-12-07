@@ -29,7 +29,7 @@ public struct PrayerCountdownAttributes: ActivityAttributes {
         public let isApproaching: Bool
         public let locationName: String?
         public let schedule: [PrayerScheduleSlot]
-        public let isEnglish: Bool
+        public let labels: PrayerActivityLabels
 
         public init(
             nextPrayerName: String,
@@ -39,7 +39,7 @@ public struct PrayerCountdownAttributes: ActivityAttributes {
             isApproaching: Bool = false,
             locationName: String? = nil,
             schedule: [PrayerScheduleSlot] = [],
-            isEnglish: Bool = false
+            labels: PrayerActivityLabels
         ) {
             self.nextPrayerName = nextPrayerName
             self.nextPrayerTimeFormatted = nextPrayerTimeFormatted
@@ -48,8 +48,29 @@ public struct PrayerCountdownAttributes: ActivityAttributes {
             self.isApproaching = isApproaching
             self.locationName = locationName
             self.schedule = schedule
-            self.isEnglish = isEnglish
+            self.labels = labels
         }
+    }
+}
+
+/// Localized words the widget needs. Computed in the app, because the widget
+/// extension does not ship the shared strings module.
+public struct PrayerActivityLabels: Codable, Hashable, Sendable {
+    public let nextTitle: String
+    public let arrivedTitle: String
+    /// Contains "%1$s" where the prayer name goes.
+    public let finishedFormat: String
+    public let nextLabel: String
+    public let nowLabel: String
+    public let atLabel: String
+
+    public init(nextTitle: String, arrivedTitle: String, finishedFormat: String, nextLabel: String, nowLabel: String, atLabel: String) {
+        self.nextTitle = nextTitle
+        self.arrivedTitle = arrivedTitle
+        self.finishedFormat = finishedFormat
+        self.nextLabel = nextLabel
+        self.nowLabel = nowLabel
+        self.atLabel = atLabel
     }
 }
 

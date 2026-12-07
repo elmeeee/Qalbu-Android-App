@@ -33,12 +33,13 @@ final class TranslatorSelectionViewModel {
         }
     }
 
-    func loadTranslations() async {
+    func loadTranslations(language: String = AppLanguageManager.shared.currentLanguage.rawValue) async {
         isLoading = true
         errorMessage = nil
         do {
-            let res = try await contentRepository.getTranslations()
-            translations = Self.sorted(res.translations)
+            // Ordering depends on the app language, so reload whenever it changes.
+            let res = try await contentRepository.getTranslations(language: language)
+            translations = res.translations
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -50,15 +51,7 @@ final class TranslatorSelectionViewModel {
     }
 
     func subtitle(for translation: QuranTranslation) -> String {
-        "\(translation.languageName.capitalized) · \(translation.name)"
-    }
-
-    private static func sorted(_ items: [QuranTranslation]) -> [QuranTranslation] {
-        items.sorted { a, b in
-            if a.languageName == "english" && b.languageName != "english" { return true }
-            if b.languageName == "english" && a.languageName != "english" { return false }
-            if a.languageName == b.languageName { return a.authorName < b.authorName }
-            return a.languageName < b.languageName
-        }
+        let language = QuranTranslationCatalog.appLanguage(for: translation.languageName)
+        return "\(language.displayName) · \(translation.name)"
     }
 }

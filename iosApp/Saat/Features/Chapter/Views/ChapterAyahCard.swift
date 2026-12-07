@@ -164,7 +164,7 @@ struct ChapterAyahCard: View {
             HStack(spacing: 6) {
                 Image(systemName: "eye.slash.fill")
                     .font(.system(size: 12))
-                Text(AppLanguageManager.shared.currentLanguage == .english ? "Tap to reveal" : "Ketuk untuk melihat")
+                Text(AppCopy.t("tap_to_reveal"))
                     .font(.caption.weight(.bold))
             }
             .foregroundStyle(Color.Token.deepEmerald)

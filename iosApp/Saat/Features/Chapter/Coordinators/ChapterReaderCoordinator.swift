@@ -132,7 +132,7 @@ final class ChapterReaderCoordinator {
         if let index = vm.verses.firstIndex(where: { $0.listIdentity == scrollPosition }) {
             let verse = vm.verses[index]
             let verseNumber = verse.resolvedVerseNumber ?? (index + 1)
-            let label = AppLanguageManager.shared.currentLanguage == .english ? "Verse" : "Ayah"
+            let label = AppCopy.t("verse")
             if let juz = verse.juzNumber {
                 return "\(label) (\(verseNumber)) • \(AppLanguageManager.shared.localize("juz")) \(juz)"
             }

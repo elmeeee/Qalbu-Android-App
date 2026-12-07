@@ -55,6 +55,7 @@ struct ChapterReadingSettingsSheet: View {
     @AppStorage("chapterReaderMemorizationMode") private var isMemorizationMode = false
     @AppStorage("chapterReaderContinuousPlay") private var isContinuousPlay = true
     @AppStorage("chapterReaderShowTajweed") private var showTajweed = true
+    @AppStorage(ChapterReadingStyle.storageKey) private var readingStyleRaw = ChapterReadingStyle.pager.rawValue
 
     private let fontScaleRange: ClosedRange<Double> = 0.85 ... 1.35
 
@@ -87,6 +88,23 @@ struct ChapterReadingSettingsSheet: View {
                     }
                 } header: {
                     Text(languageManager.localize("reciter"))
+                }
+
+                Section {
+                    Picker(selection: $readingStyleRaw) {
+                        Text(languageManager.localize("reading_style_pager")).tag(ChapterReadingStyle.pager.rawValue)
+                        Text(languageManager.localize("reading_style_scroll")).tag(ChapterReadingStyle.scroll.rawValue)
+                    } label: {
+                        EmptyView()
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                } header: {
+                    Text(languageManager.localize("reading_style_title"))
+                } footer: {
+                    Text(languageManager.localize(readingStyleRaw == ChapterReadingStyle.pager.rawValue
+                        ? "reading_style_pager_desc"
+                        : "reading_style_scroll_desc"))
                 }
 
                 Section {

@@ -682,9 +682,9 @@ struct TajweedInfoSheet: View {
         let langCode = AppLanguageManager.shared.currentLanguage.rawValue
         let detail = TajweedDetailProvider.getDetail(type: rule, languageCode: langCode)
         
-        let lettersHeader = AppLanguageManager.shared.currentLanguage == .english ? "Letters" : "Huruf"
-        let howToReadHeader = AppLanguageManager.shared.currentLanguage == .english ? "How to Read" : "Cara Membaca"
-        let examplesHeader = AppLanguageManager.shared.currentLanguage == .english ? "Examples" : "Contoh"
+        let lettersHeader = AppCopy.t("letters")
+        let howToReadHeader = AppCopy.t("how_to_read")
+        let examplesHeader = AppCopy.t("examples")
         
         VStack(spacing: 0) {
             // Drag indicator and close button header
