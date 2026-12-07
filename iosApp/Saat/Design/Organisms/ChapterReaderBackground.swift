@@ -10,7 +10,7 @@ import SwiftUI
 
 struct ChapterReaderBackground: View {
     var body: some View {
-        Color.Token.screenBackground
+        ChapterReaderPalette.paper
             .ignoresSafeArea()
     }
 }

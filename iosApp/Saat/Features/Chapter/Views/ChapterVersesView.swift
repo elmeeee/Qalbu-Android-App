@@ -21,6 +21,7 @@ struct ChapterVersesView: View {
     @AppStorage("chapterReaderShowTranslation") private var showTranslation = true
     @AppStorage("chapterReaderShowTransliteration") private var showTransliteration = true
     @AppStorage("chapterReaderMemorizationMode") private var isMemorizationMode = false
+    @AppStorage("chapterReaderShowTajweed") private var showTajweed = true
     @AppStorage(ChapterReaderPreferences.translationIdKey) private var chapterTranslationId = ChapterReaderPreferences.defaultTranslationId
 
     @StateObject private var audio = AudioPlayerController()
@@ -157,7 +158,7 @@ struct ChapterVersesView: View {
         ZStack {
             Group {
                 if let vm {
-                    versePager(vm)
+                    versePager(vm, chromeInsets: chromeInsets)
                 } else {
                     ChapterReaderBackground()
                 }
@@ -292,22 +293,19 @@ struct ChapterVersesView: View {
     }
 
     private var topChrome: some View {
-        HStack(alignment: .center) {
-            Button(action: {
+        HStack(alignment: .center, spacing: 12) {
+            chromeButton(label: languageManager.currentLanguage == .english ? "Back" : "Kembali") {
                 audio.stop()
                 dismiss()
-            }) {
-                Image(systemName: "arrow.left")
-                    .font(.system(size: 20, weight: .semibold))
+            } icon: {
+                Image(systemName: "chevron.left")
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(Color.Token.slate900)
-                    .frame(width: 44, height: 44)
             }
-
-            Spacer()
 
             VStack(spacing: 2) {
                 Text(currentSurahName)
-                    .font(.system(size: 17, weight: .bold))
+                    .font(.system(size: 16, weight: .bold))
                     .foregroundColor(Color.Token.slate900)
                     .lineLimit(1)
 
@@ -318,80 +316,78 @@ struct ChapterVersesView: View {
                         .lineLimit(1)
                 }
             }
+            .frame(maxWidth: .infinity)
 
-            Spacer()
-
-            Button(action: toggleCurrentBookmark) {
+            chromeButton(label: "Bookmark", action: toggleCurrentBookmark) {
                 Image(systemName: isCurrentVerseBookmarked ? "bookmark.fill" : "bookmark")
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(.system(size: 16, weight: .semibold))
                     .foregroundColor(isCurrentVerseBookmarked ? Color.Token.deepEmerald : Color.Token.slate900)
-                    .frame(width: 44, height: 44)
             }
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 14)
         .safeAreaPadding(.top, 4)
-        .background(
+        .background(alignment: .top) {
             LinearGradient(
-                colors: [Color.Token.screenBackground.opacity(0.98), Color.Token.screenBackground.opacity(0.85), Color.clear],
+                colors: [
+                    ChapterReaderPalette.paper,
+                    ChapterReaderPalette.paper.opacity(0.94),
+                    ChapterReaderPalette.paper.opacity(0)
+                ],
                 startPoint: .top,
                 endPoint: .bottom
             )
-        )
+            .ignoresSafeArea(edges: .top)
+        }
     }
 
     private var bottomFloatingControls: some View {
         HStack(alignment: .center, spacing: 12) {
-            // Left: Action Menu (Tafsir & More)
-            Button(action: {
+            chromeButton(label: languageManager.localize("quran_ayah_options"), action: {
                 isMenuExpanded = true
             }) {
-                ZStack {
-                    Circle()
-                        .fill(Color.white.opacity(0.85))
-                        .frame(width: 48, height: 48)
-                        .overlay(Circle().stroke(Color.white.opacity(0.9), lineWidth: 1))
-                        .shadow(color: .black.opacity(0.08), radius: 8, y: 3)
-
-                    Image("ic_tafsir")
-                        .resizable()
-                        .renderingMode(.template)
-                        .scaledToFit()
-                        .frame(width: 22, height: 22)
-                        .foregroundColor(Color.Token.slate800)
-                }
+                Image("ic_tafsir")
+                    .resizable()
+                    .renderingMode(.template)
+                    .scaledToFit()
+                    .frame(width: 20, height: 20)
+                    .foregroundColor(Color.Token.slate800)
             }
-            .buttonStyle(.plain)
 
-            Spacer()
+            Spacer(minLength: 0)
 
-            // Center: Audio Player Capsule (Liquid Glass)
             if showsNowPlaying || audio.isPlaying {
                 audioCapsule
             }
 
-            Spacer()
+            Spacer(minLength: 0)
 
-            // Right: Reading Settings (Aa)
-            Button(action: {
+            chromeButton(label: languageManager.localize("reading_settings"), action: {
                 showReadingSettings = true
             }) {
-                ZStack {
-                    Circle()
-                        .fill(Color.white.opacity(0.85))
-                        .frame(width: 48, height: 48)
-                        .overlay(Circle().stroke(Color.white.opacity(0.9), lineWidth: 1))
-                        .shadow(color: .black.opacity(0.08), radius: 8, y: 3)
-
-                    Text("Aa")
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(Color.Token.slate800)
-                }
+                Text("Aa")
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundColor(Color.Token.slate800)
             }
-            .buttonStyle(.plain)
         }
         .padding(.horizontal, 20)
-        .padding(.bottom, 20)
+        .padding(.bottom, 16)
+    }
+
+    private func chromeButton<Icon: View>(
+        label: String,
+        action: @escaping () -> Void,
+        @ViewBuilder icon: () -> Icon
+    ) -> some View {
+        Button(action: action) {
+            icon()
+                .frame(width: 42, height: 42)
+                .background(.regularMaterial, in: Circle())
+                .overlay(Circle().strokeBorder(Color.white.opacity(0.6), lineWidth: 0.5))
+                .shadow(color: .black.opacity(0.06), radius: 8, y: 3)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
     }
 
     private var audioTrackTitle: String {
@@ -407,7 +403,7 @@ struct ChapterVersesView: View {
     }
 
     private var audioCapsule: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 10) {
             Button(action: {
                 if audio.isPlaying {
                     audio.pause()
@@ -415,46 +411,44 @@ struct ChapterVersesView: View {
                     audio.toggle()
                 }
             }) {
-                ZStack {
-                    Circle()
-                        .fill(Color.Token.deepEmerald)
-                        .frame(width: 36, height: 36)
-
-                    Image(systemName: audio.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundColor(.white)
-                }
+                Image(systemName: audio.isPlaying ? "pause.fill" : "play.fill")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundColor(.white)
+                    .frame(width: 34, height: 34)
+                    .background(Circle().fill(Color.Token.deepEmerald))
             }
+            .buttonStyle(.plain)
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 1) {
                 Text(audioTrackTitle)
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: 13, weight: .bold))
                     .foregroundColor(Color.Token.slate900)
                     .lineLimit(1)
 
                 if !audioReciterName.isEmpty {
                     Text(audioReciterName)
-                        .font(.system(size: 10, weight: .regular))
+                        .font(.system(size: 11, weight: .medium))
                         .foregroundColor(Color.Token.slate500)
                         .lineLimit(1)
                 }
             }
+            .frame(maxWidth: 170, alignment: .leading)
 
             Button(action: { audio.stop() }) {
                 Image(systemName: "xmark")
                     .font(.system(size: 11, weight: .bold))
                     .foregroundColor(Color.Token.slate500)
-                    .frame(width: 24, height: 24)
+                    .frame(width: 26, height: 26)
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Stop audio")
         }
-        .padding(.horizontal, 8)
+        .padding(.leading, 6)
+        .padding(.trailing, 6)
         .padding(.vertical, 6)
-        .background(
-            Capsule()
-                .fill(Color.white.opacity(0.92))
-                .overlay(Capsule().stroke(Color.white, lineWidth: 1))
-                .shadow(color: .black.opacity(0.12), radius: 8, y: 4)
-        )
+        .background(.regularMaterial, in: Capsule())
+        .overlay(Capsule().strokeBorder(Color.white.opacity(0.6), lineWidth: 0.5))
+        .shadow(color: .black.opacity(0.1), radius: 10, y: 4)
     }
 
     private func showToast(_ message: String) {
@@ -483,35 +477,8 @@ struct ChapterVersesView: View {
         )
     }
 
-    private func activePageBinding(_ vm: ChapterVersesViewModel, _ readerCoordinator: ChapterReaderCoordinator) -> Binding<Int> {
-        Binding(
-            get: {
-                let hasIntro = chapter != nil
-                if readerCoordinator.scrollPosition == ChapterReaderCoordinator.ScrollID.intro {
-                    return 0
-                }
-                if let pos = readerCoordinator.scrollPosition,
-                   let idx = vm.verses.firstIndex(where: { $0.listIdentity == pos }) {
-                    return idx + (hasIntro ? 1 : 0)
-                }
-                return 0
-            },
-            set: { newIndex in
-                let hasIntro = chapter != nil
-                if hasIntro && newIndex == 0 {
-                    readerCoordinator.scrollPosition = ChapterReaderCoordinator.ScrollID.intro
-                } else {
-                    let verseIdx = newIndex - (hasIntro ? 1 : 0)
-                    if verseIdx >= 0 && verseIdx < vm.verses.count {
-                        readerCoordinator.scrollPosition = vm.verses[verseIdx].listIdentity
-                    }
-                }
-            }
-        )
-    }
-
     @ViewBuilder
-    private func versePager(_ vm: ChapterVersesViewModel) -> some View {
+    private func versePager(_ vm: ChapterVersesViewModel, chromeInsets: ChapterReaderChromeInsets) -> some View {
         @Bindable var bindable = vm
 
         if bindable.isLoading && bindable.verses.isEmpty {
@@ -522,53 +489,31 @@ struct ChapterVersesView: View {
             }
         } else if bindable.verses.isEmpty {
             Text(languageManager.localize("search_no_results"))
-                .foregroundColor(.white)
+                .foregroundColor(Color.Token.slate500)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let readerCoordinator {
             @Bindable var readerCoordinator = readerCoordinator
-            let hasIntro = chapter != nil
-            let totalPages = (hasIntro ? 1 : 0) + bindable.verses.count
 
-            BookPageCurlPager(
-                pageCount: max(1, totalPages),
-                currentPage: activePageBinding(bindable, readerCoordinator),
-                onPageChanged: { newPage in
-                    let hasIntro = chapter != nil
-                    if hasIntro && newPage == 0 {
-                        readerCoordinator.onScrollPositionChanged(ChapterReaderCoordinator.ScrollID.intro, vm: bindable)
-                    } else {
-                        let verseIdx = newPage - (hasIntro ? 1 : 0)
-                        if verseIdx >= 0 && verseIdx < bindable.verses.count {
-                            let verse = bindable.verses[verseIdx]
-                            readerCoordinator.onScrollPositionChanged(verse.listIdentity, vm: bindable)
-                        }
-                    }
+            ChapterContinuousReader(
+                vm: bindable,
+                coordinator: readerCoordinator,
+                chapter: chapter,
+                chromeInsets: chromeInsets,
+                showTranslation: showTranslation,
+                showTransliteration: showTransliteration,
+                showTajweed: showTajweed,
+                isMemorizationMode: isMemorizationMode,
+                fontScale: fontScale,
+                isVersePlaying: { verse in
+                    audio.isPlayingURL(verse.audio?.url) && audio.isPlaying
+                },
+                onMore: {
+                    isMenuExpanded = true
+                },
+                onPlayAll: {
+                    Task { await readerCoordinator.playEntireSurah(vm: bindable) }
                 }
-            ) { pageIndex in
-                if hasIntro && pageIndex == 0, let ch = chapter {
-                    ChapterIntroPage(
-                        chapter: ch,
-                        isPreparingPlayAll: bindable.isPreparingPlayAll,
-                        onPlayAll: { Task { await readerCoordinator.playEntireSurah(vm: bindable) } },
-                        onTapScreen: { Task { await readerCoordinator.playEntireSurah(vm: bindable) } }
-                    )
-                } else {
-                    let verseIdx = pageIndex - (hasIntro ? 1 : 0)
-                    if verseIdx >= 0 && verseIdx < bindable.verses.count {
-                        let verse = bindable.verses[verseIdx]
-                        ChapterAyahPage(
-                            verse: verse,
-                            showTranslation: showTranslation,
-                            showTransliteration: showTransliteration,
-                            isMemorizationMode: isMemorizationMode,
-                            fontScale: fontScale,
-                            isPlaying: audio.isPlayingURL(verse.audio?.url) && audio.isPlaying,
-                            onTapScreen: { readerCoordinator.handleTap(for: verse, vm: bindable) }
-                        )
-                    }
-                }
-            }
-            .ignoresSafeArea()
+            )
             .onChange(of: readerCoordinator.scrollPosition) { _, newID in
                 readerCoordinator.onScrollPositionChanged(newID, vm: bindable)
             }

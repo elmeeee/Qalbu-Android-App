@@ -10,33 +10,70 @@ import ActivityKit
 import Foundation
 import OSLog
 
-/// Manages the lifecycle of the Live Prayer Countdown Activity on iOS.
+/// Owns the Live Prayer Countdown activity.
+///
+/// The activity carries the full prayer schedule (today and tomorrow). The widget
+/// advances through the phases itself, so this manager only needs to push an
+/// update when the schedule changes: a new day, a new location, or a new
+/// calculation method.
 @MainActor
 final class PrayerCountdownLiveActivityManager {
     static let shared = PrayerCountdownLiveActivityManager()
     static let enabledKey = "live_prayer_countdown_enabled"
 
+    /// How long after the last prayer time the activity stays marked as current.
+    private static let tailAfterLastPrayer: TimeInterval = 45 * 60
+
     private let logger = Logger(subsystem: "co.kamy.Saat", category: "PrayerCountdownLiveActivity")
-    private var currentActivity: Activity<PrayerCountdownAttributes>?
+    private var lastSchedule: [PrayerScheduleSlot] = []
+    private var lastLocationName: String?
+    private var lastIsEnglish = false
 
     private init() {}
 
     func setEnabled(_ enabled: Bool) async {
         UserDefaults.standard.set(enabled, forKey: Self.enabledKey)
-        if !enabled {
+        if enabled {
+            await startOrUpdate(schedule: lastSchedule, locationName: lastLocationName, isEnglish: lastIsEnglish)
+        } else {
             await endActivity()
         }
     }
 
-    /// Starts or updates the Live Activity for prayer countdown.
-    func startOrUpdateActivity(
-        nextPrayerName: String,
-        nextPrayerTimeFormatted: String,
-        targetDate: Date,
-        currentPrayerName: String,
-        locationName: String? = nil,
-        calculationMethod: String = "Saat"
+    /// Builds schedule slots from prayer entries, sorted, with localized names.
+    static func makeSchedule(from entries: [PrayerEntry], now: Date = Date()) -> [PrayerScheduleSlot] {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "HH:mm"
+        formatter.timeZone = .current
+
+        let lang = AppLanguageManager.shared
+        return entries
+            .filter { $0.date > now.addingTimeInterval(-tailAfterLastPrayer) }
+            .sorted { $0.date < $1.date }
+            .prefix(10)
+            .map { entry in
+                let key = "prayer_" + entry.name.lowercased()
+                let localized = lang.localize(key)
+                return PrayerScheduleSlot(
+                    key: entry.name,
+                    name: localized == key ? entry.name : localized,
+                    time: entry.date,
+                    timeFormatted: formatter.string(from: entry.date)
+                )
+            }
+    }
+
+    /// Starts the activity, or updates it when the schedule differs from the running one.
+    func startOrUpdate(
+        schedule: [PrayerScheduleSlot],
+        locationName: String?,
+        isEnglish: Bool
     ) async {
+        lastSchedule = schedule
+        lastLocationName = locationName
+        lastIsEnglish = isEnglish
+
         if UserDefaults.standard.object(forKey: Self.enabledKey) == nil {
             UserDefaults.standard.set(true, forKey: Self.enabledKey)
         }
@@ -46,55 +83,53 @@ final class PrayerCountdownLiveActivityManager {
             return
         }
 
+        guard let last = schedule.last, last.time.addingTimeInterval(Self.tailAfterLastPrayer) > Date() else {
+            await endActivity()
+            return
+        }
+
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
 
-        let state = PrayerCountdownAttributes.ContentState(
-            nextPrayerName: nextPrayerName,
-            nextPrayerTimeFormatted: nextPrayerTimeFormatted,
-            targetDate: targetDate,
-            currentPrayerName: currentPrayerName,
-            isApproaching: targetDate.timeIntervalSinceNow < 1800,
-            locationName: locationName
-        )
-        let content = ActivityContent(state: state, staleDate: targetDate.addingTimeInterval(900))
+        let now = Date()
+        let next = schedule.first { $0.time > now } ?? schedule[0]
+        let current = schedule.last { $0.time <= now }
 
-        if let activity = currentActivity ?? Activity<PrayerCountdownAttributes>.activities.first {
-            currentActivity = activity
+        let state = PrayerCountdownAttributes.ContentState(
+            nextPrayerName: next.name,
+            nextPrayerTimeFormatted: next.timeFormatted,
+            targetDate: next.time,
+            currentPrayerName: current?.name ?? next.name,
+            isApproaching: next.time.timeIntervalSince(now) < 1800,
+            locationName: locationName,
+            schedule: schedule,
+            isEnglish: isEnglish
+        )
+        let content = ActivityContent(
+            state: state,
+            staleDate: last.time.addingTimeInterval(Self.tailAfterLastPrayer)
+        )
+
+        if let activity = Activity<PrayerCountdownAttributes>.activities.first {
             guard activity.content.state != state else { return }
-            let activityID = activity.id
-            let staleDate = targetDate.addingTimeInterval(900)
-            Task.detached {
-                guard let activity = Activity<PrayerCountdownAttributes>.activities.first(where: { $0.id == activityID }) else {
-                    return
-                }
-                await activity.update(ActivityContent(state: state, staleDate: staleDate))
-            }
-        } else {
-            let attributes = PrayerCountdownAttributes(calculationMethod: calculationMethod)
-            do {
-                currentActivity = try Activity.request(
-                    attributes: attributes,
-                    content: content,
-                    pushType: nil
-                )
-            } catch {
-                currentActivity = nil
-                logger.error("Failed to start prayer Live Activity: \(error.localizedDescription, privacy: .public)")
-            }
+            await activity.update(content)
+            return
+        }
+
+        do {
+            _ = try Activity.request(
+                attributes: PrayerCountdownAttributes(),
+                content: content,
+                pushType: nil
+            )
+        } catch {
+            logger.error("Failed to start prayer Live Activity: \(error.localizedDescription, privacy: .public)")
         }
     }
 
     /// End the Live Activity.
     func endActivity() async {
-        let activityIDs = Activity<PrayerCountdownAttributes>.activities.map(\.id)
-        currentActivity = nil
-        await Task.detached {
-            for activityID in activityIDs {
-                guard let activity = Activity<PrayerCountdownAttributes>.activities.first(where: { $0.id == activityID }) else {
-                    continue
-                }
-                await activity.end(nil, dismissalPolicy: .immediate)
-            }
-        }.value
+        for activity in Activity<PrayerCountdownAttributes>.activities {
+            await activity.end(nil, dismissalPolicy: .immediate)
+        }
     }
 }

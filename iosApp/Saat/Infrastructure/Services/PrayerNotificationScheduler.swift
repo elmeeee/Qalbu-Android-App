@@ -137,9 +137,7 @@ final class PrayerNotificationScheduler {
     // MARK: - Schedule
 
     func schedule(
-        prayers: [PrayerEntry],
-        imsakEntry: PrayerEntry?,
-        nightDivisions: [NightDivisionEntry],
+        window: PrayerNotificationWindow,
         options: PrayerNotificationPreferences.ScheduleOptions
     ) async {
         let myID = UUID()
@@ -153,37 +151,34 @@ final class PrayerNotificationScheduler {
                 return
             }
             
-            await performSchedule(
-                prayers: prayers,
-                imsakEntry: imsakEntry,
-                nightDivisions: nightDivisions,
-                options: options
-            )
+            await performSchedule(window: window, options: options)
         }
         lastTask = newTask
         await newTask.value
     }
 
     private func performSchedule(
-        prayers: [PrayerEntry],
-        imsakEntry: PrayerEntry?,
-        nightDivisions: [NightDivisionEntry],
+        window: PrayerNotificationWindow,
         options: PrayerNotificationPreferences.ScheduleOptions
     ) async {
         guard await requestAuthorizationIfNeeded() else {
             return
         }
 
-        // Cancel previously scheduled notifications
         await cancelPreviousNotifications()
 
         let now = Date()
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = TimeZone.current
+        var soundCache: [String: UNNotificationSound] = [:]
 
-        // Schedule prayer notifications
+        func adhanSound(_ name: String) async -> UNNotificationSound {
+            if let cached = soundCache[name] { return cached }
+            let resolved = await PrayerNotificationSoundProvider.sound(forAdhanNamed: name)
+            soundCache[name] = resolved
+            return resolved
+        }
+
         if options.adzanEnabled {
-            for prayer in prayers {
+            for prayer in window.prayers where prayer.date > now {
                 let enabledForThisPrayer: Bool = switch prayer.name {
                 case "Fajr": options.fajrEnabled
                 case "Dhuhr": options.dhuhrEnabled
@@ -195,41 +190,37 @@ final class PrayerNotificationScheduler {
                 guard enabledForThisPrayer else { continue }
 
                 let soundName: String
-                if prayer.name.lowercased() == "fajr" {
+                if prayer.name == "Fajr" {
                     soundName = UserDefaults.standard.string(forKey: "selected_adhan_fajr_sound") ?? "adhan_fajr_ust_bilal_attaki"
                 } else {
                     soundName = UserDefaults.standard.string(forKey: "selected_adhan_sound") ?? "adhan_ust_daeng_syawal_indonesia"
                 }
 
-                for fireDate in Self.upcomingOccurrences(of: prayer.date, from: now, calendar: calendar) {
-                    let notifId = "\(prayerPrefix).\(prayer.name).\(Int(fireDate.timeIntervalSince1970))"
-                    await addLocalNotification(
-                        identifier: notifId,
-                        fireDate: fireDate,
-                        title: PrayerNotificationCopy.title(for: prayer.name, at: fireDate),
-                        body: PrayerNotificationCopy.body(for: prayer.name),
-                        soundName: soundName
-                    )
-                }
-            }
-        }
-
-        // Imsak notification
-        if options.imsakEnabled, let imsak = imsakEntry {
-            for fireDate in Self.upcomingOccurrences(of: imsak.date, from: now, calendar: calendar) {
-                let notifId = "\(prayerPrefix).Imsak.\(Int(fireDate.timeIntervalSince1970))"
+                let notifId = "\(prayerPrefix).\(prayer.name).\(Int(prayer.date.timeIntervalSince1970))"
                 await addLocalNotification(
                     identifier: notifId,
-                    fireDate: fireDate,
-                    title: PrayerNotificationCopy.title(for: "Imsak", at: fireDate),
-                    body: PrayerNotificationCopy.body(for: "Imsak"),
-                    soundName: "default"
+                    fireDate: prayer.date,
+                    title: PrayerNotificationCopy.title(for: prayer.name, at: prayer.date),
+                    body: PrayerNotificationCopy.body(for: prayer.name),
+                    sound: await adhanSound(soundName)
                 )
             }
         }
 
-        // Night divisions
-        for division in nightDivisions {
+        if options.imsakEnabled {
+            for imsak in window.imsak where imsak.date > now {
+                let notifId = "\(prayerPrefix).Imsak.\(Int(imsak.date.timeIntervalSince1970))"
+                await addLocalNotification(
+                    identifier: notifId,
+                    fireDate: imsak.date,
+                    title: PrayerNotificationCopy.title(for: "Imsak", at: imsak.date),
+                    body: PrayerNotificationCopy.body(for: "Imsak"),
+                    sound: .default
+                )
+            }
+        }
+
+        for division in window.nights where division.date > now {
             let enabled: Bool = switch division.kind {
             case .midnight: options.midnightEnabled
             case .firstThird: options.firstThirdEnabled
@@ -237,16 +228,14 @@ final class PrayerNotificationScheduler {
             }
             guard enabled else { continue }
 
-            for fireDate in Self.upcomingOccurrences(of: division.date, from: now, calendar: calendar) {
-                let id = "\(nightPrefix).\(division.kind.rawValue).\(Int(fireDate.timeIntervalSince1970))"
-                await addLocalNotification(
-                    identifier: id,
-                    fireDate: fireDate,
-                    title: division.kind.notificationTitle,
-                    body: division.kind.notificationBody,
-                    soundName: "default"
-                )
-            }
+            let id = "\(nightPrefix).\(division.kind.rawValue).\(Int(division.date.timeIntervalSince1970))"
+            await addLocalNotification(
+                identifier: id,
+                fireDate: division.date,
+                title: division.kind.notificationTitle,
+                body: division.kind.notificationBody,
+                sound: .default
+            )
         }
     }
 
@@ -269,16 +258,13 @@ final class PrayerNotificationScheduler {
         fireDate: Date,
         title: String,
         body: String,
-        soundName: String = "default"
+        sound: UNNotificationSound
     ) async {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
-        if soundName == "default" {
-            content.sound = .default
-        } else {
-            content.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: "\(soundName).mp3"))
-        }
+        content.sound = sound
+        content.threadIdentifier = "prayer"
 
         var comps = Calendar.current.dateComponents(
             [.year, .month, .day, .hour, .minute],
@@ -297,17 +283,5 @@ final class PrayerNotificationScheduler {
         } catch {
             prayerNotifLog.error("Failed scheduling \(identifier, privacy: .public): \(error.localizedDescription, privacy: .public)")
         }
-    }
-
-    // MARK: - Helpers
-
-    private static func upcomingOccurrences(of date: Date, from now: Date, calendar: Calendar) -> [Date] {
-        if date > now {
-            return [date]
-        }
-        guard let tomorrow = calendar.date(byAdding: .day, value: 1, to: date), tomorrow > now else {
-            return []
-        }
-        return [tomorrow]
     }
 }

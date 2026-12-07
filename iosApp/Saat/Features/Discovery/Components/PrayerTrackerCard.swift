@@ -102,12 +102,12 @@ struct PrayerTrackerCard: View {
                     .frame(width: 80, height: 80)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("\"Dan sembahlah Tuhanmu sampai yakin (ajal) datang kepadamu.\"")
+                    Text(HomeQuote.text(for: languageManager.currentLanguage))
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundColor(Color(hex: 0xFF1E_293B))
                         .lineSpacing(3)
 
-                    Text("Qur'an 15:99")
+                    Text(HomeQuote.reference(for: languageManager.currentLanguage))
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundColor(Color(hex: 0xFF64_748B))
                 }
@@ -176,5 +176,36 @@ private struct JourneyBadgeView: View {
             .padding(4)
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// Q.S. Al-Hijr 15:99 in each supported language. Kept here because the shared
+/// strings module does not carry this line.
+enum HomeQuote {
+    static func text(for language: AppLanguage) -> String {
+        switch language {
+        case .english: return "\"And worship your Lord until there comes to you the certainty.\""
+        case .indonesian: return "\"Dan sembahlah Tuhanmu sampai yakin (ajal) datang kepadamu.\""
+        case .malay: return "\"Dan sembahlah Tuhanmu sehingga datang kepadamu yang diyakini (maut).\""
+        case .german: return "\"Und diene deinem Herrn, bis dir die Gewissheit kommt.\""
+        case .turkish: return "\"Ve sana kesin olan (ölüm) gelinceye kadar Rabbine ibadet et.\""
+        case .french: return "\"Et adore ton Seigneur jusqu'à ce que te vienne la certitude.\""
+        case .japanese: return "「確実なこと（死）が訪れるまで、主に仕えなさい。」"
+        case .korean: return "\"확실한 것(죽음)이 너에게 올 때까지 너의 주님을 경배하라.\""
+        case .portuguese: return "\"E adore o seu Senhor até que te chegue a certeza.\""
+        }
+    }
+
+    static func reference(for language: AppLanguage) -> String {
+        switch language {
+        case .indonesian, .malay: return "Al-Hijr 15:99"
+        case .german: return "Sure Al-Hidschr 15:99"
+        case .turkish: return "Hicr 15:99"
+        case .french: return "Al-Hijr 15:99"
+        case .japanese: return "アル＝ヒジュル 15:99"
+        case .korean: return "알히즈르 15:99"
+        case .portuguese: return "Al-Hijr 15:99"
+        case .english: return "Al-Hijr 15:99"
+        }
     }
 }

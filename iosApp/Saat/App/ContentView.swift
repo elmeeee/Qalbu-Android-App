@@ -42,6 +42,9 @@ struct ContentView: View {
             _ = await DailyVerseNotificationCoordinator.refreshIfNeeded(container: container)
         }
         .onChange(of: scenePhase) { _, phase in
+            if phase == .background {
+                PrayerBackgroundRefresh.scheduleNext()
+            }
             guard phase == .active, hasCompletedOnboarding else { return }
             Task {
                 _ = await DailyVerseNotificationCoordinator.refreshIfNeeded(container: container)

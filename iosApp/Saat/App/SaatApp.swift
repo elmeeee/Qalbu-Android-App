@@ -15,6 +15,7 @@ struct SaatApp: App {
 
     init() {
         UNUserNotificationCenter.current().delegate = PrayerNotificationCenterDelegate.shared
+        PrayerBackgroundRefresh.register()
         self.appContainer = AppContainer()
         _ = SaatTypography.verseArabicHTMLBaseDirectory()
         Task { @MainActor in

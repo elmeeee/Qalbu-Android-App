@@ -89,8 +89,8 @@ final class PrayerTimesController: NSObject, ObservableObject, CLLocationManager
         return max(0, min(1, now.timeIntervalSince(start) / end.timeIntervalSince(start)))
     }
 
-    private var cachedNightDivisions: [NightDivisionEntry] = []
-    private var cachedImsakEntry: PrayerEntry? = nil
+    private var cachedWindow: PrayerNotificationWindow?
+    private var lastSyncedNextPrayerDate: Date?
 
     private var notificationOptions: PrayerNotificationPreferences.ScheduleOptions {
         PrayerNotificationPreferences.scheduleOptions()
@@ -135,18 +135,10 @@ final class PrayerTimesController: NSObject, ObservableObject, CLLocationManager
     }
 
     private func rescheduleNotificationsFromCache() {
-        guard !todaySchedule.isEmpty else { return }
-        let prayers = todaySchedule
-        let imsak = cachedImsakEntry
-        let night = cachedNightDivisions
+        guard let window = cachedWindow else { return }
         let options = notificationOptions
         Task {
-            await notificationScheduler.schedule(
-                prayers: prayers,
-                imsakEntry: imsak,
-                nightDivisions: night,
-                options: options
-            )
+            await notificationScheduler.schedule(window: window, options: options)
         }
     }
 
@@ -363,32 +355,51 @@ final class PrayerTimesController: NSObject, ObservableObject, CLLocationManager
         lastSuccessfulTimingsKey = key
         lastSuccessfulTimingsAt = now
 
-        let nightDivisions = NightDivisionEntry.Kind.allCases.compactMap { kind -> NightDivisionEntry? in
-            guard let date = localTimings[kind.aladhanKey] else { return nil }
-            return NightDivisionEntry(kind: kind, date: date)
-        }
-
         scheduleAnchorDate = calendar.startOfDay(for: now)
         refreshPublishedPrayerState(at: now)
 
-        cachedNightDivisions = nightDivisions
-        cachedImsakEntry = localTimings["Imsak"].map { PrayerEntry(name: "Imsak", date: $0) }
+        // Notifications and the Live Activity cover several days, so they keep working
+        // when the app stays closed. Each day is computed from its own date.
+        let window = PrayerNotificationWindow.build(
+            from: now,
+            latitude: lat,
+            longitude: lon,
+            timezoneOffset: tzOffset,
+            method: calculationMethod
+        )
+        cachedWindow = window
+        PrayerScheduleSource(
+            latitude: lat,
+            longitude: lon,
+            timezoneOffset: tzOffset,
+            method: calculationMethod,
+            savedAt: now
+        )
+        .save()
 
-        let prayerSnapshot = todaySchedule
-        let imsakSnapshot = cachedImsakEntry
-        let nightSnapshot = cachedNightDivisions
         let options = notificationOptions
-
         Task {
-            await notificationScheduler.schedule(
-                prayers: prayerSnapshot,
-                imsakEntry: imsakSnapshot,
-                nightDivisions: nightSnapshot,
-                options: options
-            )
+            await notificationScheduler.schedule(window: window, options: options)
         }
+        syncLiveActivity(window: window)
 
         isLoading = false
+    }
+
+    private func syncLiveActivity(window: PrayerNotificationWindow? = nil) {
+        guard let window = window ?? cachedWindow else { return }
+        let adhanEntries = window.prayers
+        let schedule = PrayerCountdownLiveActivityManager.makeSchedule(from: adhanEntries)
+        let locationName = cityName
+        let isEnglish = AppLanguageManager.shared.currentLanguage == .english
+        lastSyncedNextPrayerDate = nextPrayer?.date
+        Task {
+            await PrayerCountdownLiveActivityManager.shared.startOrUpdate(
+                schedule: schedule,
+                locationName: locationName,
+                isEnglish: isEnglish
+            )
+        }
     }
 
     private func handleTick(at now: Date) {
@@ -442,6 +453,12 @@ final class PrayerTimesController: NSObject, ObservableObject, CLLocationManager
         nextPrayer = upcoming
         followingPrayer = following
         windowStartDate = previous?.date ?? now
+
+        // Keep the Live Activity's fallback fields current when the foreground app
+        // crosses a prayer boundary. The widget advances on its own in the background.
+        if lastSyncedNextPrayerDate != upcoming.date {
+            syncLiveActivity()
+        }
     }
 
     private func shortTime(_ date: Date) -> String {

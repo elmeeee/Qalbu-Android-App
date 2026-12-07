@@ -111,15 +111,6 @@ final class PrayerDashboardViewModel: ObservableObject {
         if let next = controller.nextPrayer {
             self.nextPrayerDisplayName = mapToSoutheastAsianName(next.name)
             self.nextPrayerTime = formatter.string(from: next.date)
-            
-            // Sync Live Activity countdown on Lock Screen & Dynamic Island
-            await PrayerCountdownLiveActivityManager.shared.startOrUpdateActivity(
-                nextPrayerName: self.nextPrayerDisplayName,
-                nextPrayerTimeFormatted: self.nextPrayerTime,
-                targetDate: next.date,
-                currentPrayerName: mapToSoutheastAsianName(activeName),
-                locationName: controller.cityName
-            )
         } else {
             self.nextPrayerDisplayName = "--"
             self.nextPrayerTime = "--:--"
