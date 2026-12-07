@@ -133,29 +133,13 @@ object AppNotificationCopy {
 
     fun importantDayTitle(context: Context, eventTitle: String): String {
         val ctx = localized(context)
-        val languageCode = ctx.resources.configuration.locales[0].language
-        val language = when (languageCode) {
-            "in", "id" -> AppLanguage.INDONESIAN
-            "ms" -> AppLanguage.MALAY
-            else -> AppLanguage.ENGLISH
-        }
-        val localizedTitle = ImportantDayRegistry.getLocalizedEventName(eventTitle, language)
-        return when (language) {
-            AppLanguage.ENGLISH -> "Tomorrow: $localizedTitle"
-            AppLanguage.INDONESIAN -> "Besok: $localizedTitle"
-            AppLanguage.MALAY -> "Esok: $localizedTitle"
-        }
+        val localizedTitle = ImportantDayRegistry.getLocalizedEventName(ctx, eventTitle)
+        return ctx.getString(R.string.important_day_tomorrow_title, localizedTitle)
     }
 
     fun importantDayBody(context: Context, eventTitle: String): String {
         val ctx = localized(context)
-        val languageCode = ctx.resources.configuration.locales[0].language
-        val language = when (languageCode) {
-            "in", "id" -> AppLanguage.INDONESIAN
-            "ms" -> AppLanguage.MALAY
-            else -> AppLanguage.ENGLISH
-        }
-        val detail = ImportantDayRegistry.getImportantDayDetail(eventTitle, language) ?: return eventTitle
+        val detail = ImportantDayRegistry.getImportantDayDetail(ctx, eventTitle) ?: return eventTitle
         return detail.sunnah
     }
 

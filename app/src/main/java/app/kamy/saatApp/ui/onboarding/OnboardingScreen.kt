@@ -250,7 +250,13 @@ fun OnboardingScreen(
                         text = when (state.selectedLanguage) {
                             AppLanguage.INDONESIAN -> "Menyiapkan aplikasi Anda..."
                             AppLanguage.MALAY -> "Menyediakan aplikasi anda..."
-                            AppLanguage.ENGLISH -> "Preparing your experience..."
+                            AppLanguage.GERMAN -> "Dein Erlebnis wird vorbereitet..."
+                            AppLanguage.TURKISH -> "Deneyiminiz hazırlanıyor..."
+                            AppLanguage.FRENCH -> "Préparation de votre expérience..."
+                            AppLanguage.JAPANESE -> "体験を準備しています..."
+                            AppLanguage.KOREAN -> "경험을 준비하는 중..."
+                            AppLanguage.PORTUGUESE -> "Preparando sua experiência..."
+                            else -> "Preparing your experience..."
                         },
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
@@ -418,7 +424,7 @@ private fun LanguageStepScreen(
                             when (selected) {
                                 AppLanguage.INDONESIAN -> "Inggris"
                                 AppLanguage.MALAY -> "Inggeris"
-                                AppLanguage.ENGLISH -> "English"
+                                else -> "English"
                             },
                             R.drawable.ic_flag_en
                         )
@@ -533,7 +539,7 @@ private fun WelcomeStepScreen(
     val bgRes = when (language) {
         AppLanguage.INDONESIAN -> R.drawable.bg_onboarding_2_id
         AppLanguage.MALAY -> R.drawable.bg_onboarding_2_ms
-        AppLanguage.ENGLISH -> R.drawable.bg_onboarding_2_en
+        else -> R.drawable.bg_onboarding_2_en
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

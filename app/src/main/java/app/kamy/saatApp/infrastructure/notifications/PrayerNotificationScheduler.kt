@@ -566,9 +566,10 @@ object PrayerNotificationScheduler {
     private fun getLocalizedContext(context: Context): Context {
         val lang = app.kamy.saatApp.infrastructure.preferences.AppLanguageStore.from(context).current()
         val locale = when (lang) {
-            app.kamy.saatApp.core.locale.AppLanguage.ENGLISH -> java.util.Locale.US
             app.kamy.saatApp.core.locale.AppLanguage.INDONESIAN -> java.util.Locale.forLanguageTag("id-ID")
             app.kamy.saatApp.core.locale.AppLanguage.MALAY -> java.util.Locale.forLanguageTag("ms-MY")
+            app.kamy.saatApp.core.locale.AppLanguage.ENGLISH -> java.util.Locale.US
+            else -> java.util.Locale.forLanguageTag(lang.tag)
         }
         val config = android.content.res.Configuration(context.resources.configuration).apply {
             setLocale(locale)

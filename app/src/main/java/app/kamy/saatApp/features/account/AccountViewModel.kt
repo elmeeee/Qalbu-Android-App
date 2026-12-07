@@ -731,9 +731,8 @@ class AccountViewModel @Inject constructor(
     private fun preferredTranslationLanguageName(): String = when (appLanguageStore.current()) {
         AppLanguage.INDONESIAN -> "indonesian"
         AppLanguage.MALAY -> "malay"
-        AppLanguage.ENGLISH -> "english"
+        else -> "english"
     }
-
     private fun prayerNameRes(type: PrayerType): Int = when (type) {
         PrayerType.FAJR -> R.string.prayer_fajr
         PrayerType.DHUHR -> R.string.prayer_dhuhr

@@ -601,7 +601,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = co.kamy.Saat;
+				PRODUCT_BUNDLE_IDENTIFIER = my.elmee.Saat;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -665,7 +665,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = co.kamy.Saat;
+				PRODUCT_BUNDLE_IDENTIFIER = my.elmee.Saat;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -779,11 +779,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = NF3JRRP69D;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Config/SaatLiveActivity-Info.plist;
+				INFOPLIST_FILE = "Config/SaatLiveActivity-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Saat Live Activity";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = co.kamy.Saat.LiveActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = my.elmee.Saat.LiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
@@ -803,11 +803,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = NF3JRRP69D;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = Config/SaatLiveActivity-Info.plist;
+				INFOPLIST_FILE = "Config/SaatLiveActivity-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Saat Live Activity";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = co.kamy.Saat.LiveActivity;
+				PRODUCT_BUNDLE_IDENTIFIER = my.elmee.Saat.LiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;

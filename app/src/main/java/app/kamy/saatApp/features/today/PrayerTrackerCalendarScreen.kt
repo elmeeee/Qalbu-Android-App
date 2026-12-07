@@ -726,23 +726,6 @@ private data class TrackerCalendarStrings(
 ) {
     companion object {
         fun forLanguage(lang: AppLanguage): TrackerCalendarStrings = when (lang) {
-            AppLanguage.ENGLISH -> TrackerCalendarStrings(
-                title = "Worship Journal & Calendar",
-                subtitle = "Track your daily worship streak & progress",
-                currentStreak = "Current streak",
-                bestStreak = "Best streak",
-                perfectDays = "Perfect days",
-                completion = "Completion",
-                days = "days",
-                legendPerfect = "Complete",
-                legendPartial = "Partial",
-                legendNone = "Empty",
-                today = "Today",
-                done = "Completed",
-                notYet = "Not yet",
-                open = "Open",
-                activeDaysFormat = { n -> "$n active ${if (n == 1) "day" else "days"} this month" }
-            )
             AppLanguage.MALAY -> TrackerCalendarStrings(
                 title = "Jurnal & Kalendar Ibadah",
                 subtitle = "Rekod streak & pencapaian ibadah harian",
@@ -776,6 +759,23 @@ private data class TrackerCalendarStrings(
                 notYet = "Belum",
                 open = "Buka",
                 activeDaysFormat = { n -> "$n hari aktif bulan ini" }
+            )
+            else -> TrackerCalendarStrings(
+                title = "Worship Journal & Calendar",
+                subtitle = "Track your daily worship streak & progress",
+                currentStreak = "Current streak",
+                bestStreak = "Best streak",
+                perfectDays = "Perfect days",
+                completion = "Completion",
+                days = "days",
+                legendPerfect = "Complete",
+                legendPartial = "Partial",
+                legendNone = "Empty",
+                today = "Today",
+                done = "Completed",
+                notYet = "Not yet",
+                open = "Open",
+                activeDaysFormat = { n -> "$n active ${if (n == 1) "day" else "days"} this month" }
             )
         }
     }

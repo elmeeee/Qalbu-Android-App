@@ -13,15 +13,15 @@ data class NiatItem(
     val translationEn: String
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> translationEn
         AppLanguage.MALAY -> translationMs
         AppLanguage.INDONESIAN -> translationId
+        else -> translationEn
     }
 }
 
@@ -37,15 +37,15 @@ data class PrayerStepItem(
     val latin: String? = null
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> descEn
         AppLanguage.MALAY -> descMs
         AppLanguage.INDONESIAN -> descId
+        else -> descEn
     }
 }
 
@@ -83,50 +83,50 @@ data class SunnahPrayerItem(
     val doaTranslationEn: String? = null
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun summary(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> summaryEn
         AppLanguage.MALAY -> summaryMs
         AppLanguage.INDONESIAN -> summaryId
+        else -> summaryEn
     }
 
     fun waktu(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> waktuEn
         AppLanguage.MALAY -> waktuMs
         AppLanguage.INDONESIAN -> waktuId
+        else -> waktuEn
     }
 
     fun rakaatInfo(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> rakaatInfoEn
         AppLanguage.MALAY -> rakaatInfoMs
         AppLanguage.INDONESIAN -> rakaatInfoId
+        else -> rakaatInfoEn
     }
 
     fun fadhilah(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> fadhilahEn
         AppLanguage.MALAY -> fadhilahMs
         AppLanguage.INDONESIAN -> fadhilahId
+        else -> fadhilahEn
     }
 
     fun dalilHadith(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> dalilHadithEn
         AppLanguage.MALAY -> dalilHadithMs
         AppLanguage.INDONESIAN -> dalilHadithId
+        else -> dalilHadithEn
     }
 
     fun recommendedSurahs(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> recommendedSurahsEn
         AppLanguage.MALAY -> recommendedSurahsMs
         AppLanguage.INDONESIAN -> recommendedSurahsId
+        else -> recommendedSurahsEn
     }
 
     fun doaTranslation(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> doaTranslationEn
         AppLanguage.MALAY -> doaTranslationMs
         AppLanguage.INDONESIAN -> doaTranslationId
+        else -> doaTranslationEn
     }
 }

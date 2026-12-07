@@ -8,7 +8,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import app.kamy.saatApp.MainActivity
 import app.kamy.saatApp.R
-import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.locale.AppLocale
 import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
 import app.kamy.saatApp.infrastructure.preferences.FidyahStore
 import java.util.Calendar
@@ -79,22 +79,11 @@ object FidyahReminderScheduler {
         if (unpaid.isEmpty()) return
 
         val lang = AppLanguageStore.from(context).current()
+        val localizedCtx = AppLocale.wrap(context, lang)
         val totalUnpaidDays = unpaid.sumOf { it.missedDays }
 
-        val title = when (lang) {
-            AppLanguage.MALAY -> "Peringatan Fidyah & Qada Puasa"
-            AppLanguage.ENGLISH -> "Fidyah & Qadha Fasting Reminder"
-            else -> "Pengingat Fidyah & Qadha Puasa"
-        }
-
-        val content = when (lang) {
-            AppLanguage.MALAY ->
-                "Kīmi mengingatkan, anda masih mempunyai $totalUnpaidDays hari fidyah & qada yang belum diselesaikan. Ketik untuk menyemak."
-            AppLanguage.ENGLISH ->
-                "Kīmi’s reminder: You still have $totalUnpaidDays days of fidyah & missed fasts to complete. Tap to review."
-            else ->
-                "Kīmi mengingatkan, kamu masih memiliki $totalUnpaidDays hari fidyah & qadha yang belum diselesaikan. Ketuk untuk memeriksa."
-        }
+        val title = localizedCtx.getString(R.string.fidyah_notif_title)
+        val content = localizedCtx.getString(R.string.fidyah_notif_body, totalUnpaidDays)
 
         NotificationChannels.ensureAll(context)
 

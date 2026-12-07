@@ -93,9 +93,9 @@ private enum class JamakTab(val titleId: String, val titleMs: String, val titleE
     NIAT("Lafaz Niat", "Lafaz Niat", "Intentions");
 
     fun label(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 }
 
@@ -365,9 +365,9 @@ private fun RulesTabContent(
                     Column {
                         Text(
                             text = when (currentLang) {
-                                AppLanguage.ENGLISH -> "Rukshah (Ease) for Travelers"
                                 AppLanguage.MALAY -> "Ruhsah (Keringanan) Solat Musafir"
                                 AppLanguage.INDONESIAN -> "Rukhsah (Keringanan) Shalat Musafir"
+                                else -> "Rukshah (Ease) for Travelers"
                             },
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
@@ -376,9 +376,9 @@ private fun RulesTabContent(
                         Spacer(Modifier.height(2.dp))
                         Text(
                             text = when (currentLang) {
-                                AppLanguage.ENGLISH -> "Allah loves that His concessions are taken just as He hates that His prohibitions are committed."
                                 AppLanguage.MALAY -> "Allah menyukai bahawa keringanan-Nya diambil sebagaimana Dia membenci kemaksiatan."
                                 AppLanguage.INDONESIAN -> "Allah menyukai jika keringanan-Nya (rukhsah) dilaksanakan sebagaimana Dia benci kemaksiatan."
+                                else -> "Allah loves that His concessions are taken just as He hates that His prohibitions are committed."
                             },
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, fontStyle = FontStyle.Italic),
                             color = SaatColors.Slate700

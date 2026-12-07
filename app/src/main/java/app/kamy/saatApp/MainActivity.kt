@@ -208,8 +208,14 @@ private fun LanguageChangingLoadingOverlay(
 ) {
     val loadingText = when (language) {
         app.kamy.saatApp.core.locale.AppLanguage.INDONESIAN -> "Menerapkan bahasa & memuat konten..."
-        app.kamy.saatApp.core.locale.AppLanguage.ENGLISH -> "Applying language & loading content..."
         app.kamy.saatApp.core.locale.AppLanguage.MALAY -> "Menetapkan bahasa & memuatkan kandungan..."
+        app.kamy.saatApp.core.locale.AppLanguage.GERMAN -> "Sprache wird angewendet & Inhalte werden geladen..."
+        app.kamy.saatApp.core.locale.AppLanguage.TURKISH -> "Dil uygulanıyor ve içerik yükleniyor..."
+        app.kamy.saatApp.core.locale.AppLanguage.FRENCH -> "Application de la langue et chargement du contenu..."
+        app.kamy.saatApp.core.locale.AppLanguage.JAPANESE -> "言語を適用してコンテンツを読み込んでいます..."
+        app.kamy.saatApp.core.locale.AppLanguage.KOREAN -> "언어를 적용하고 콘텐츠를 불러오는 중..."
+        app.kamy.saatApp.core.locale.AppLanguage.PORTUGUESE -> "Aplicando idioma e carregando conteúdo..."
+        else -> "Applying language & loading content..."
     }
 
     Box(

@@ -91,9 +91,9 @@ private enum class SunnahCategoryFilter(val labelId: String, val labelMs: String
     KEBUTUHAN("Hajat, Taubat & Khusus", "Hajat, Taubat & Khusus", "Needs & Occasions");
 
     fun label(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> labelEn
         AppLanguage.MALAY -> labelMs
         AppLanguage.INDONESIAN -> labelId
+        else -> labelEn
     }
 }
 
@@ -108,9 +108,9 @@ private enum class NeedCategoryFilter(val labelId: String, val labelMs: String, 
     TAUBAT_AMPUNAN("Taubat & Ampunan", "Taubat & Keampunan", "Repentance");
 
     fun label(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> labelEn
         AppLanguage.MALAY -> labelMs
         AppLanguage.INDONESIAN -> labelId
+        else -> labelEn
     }
 }
 

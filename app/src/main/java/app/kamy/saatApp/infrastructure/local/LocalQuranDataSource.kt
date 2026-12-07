@@ -31,6 +31,7 @@ class LocalQuranDataSource @Inject constructor(
     private companion object {
         const val AYAH_SELECT = """
             a.sura, a.aya, a.text, a.text_indopak, a.indonesian, a.malay, a.translation_en, a.kemenag,
+            a.translation_de, a.translation_tr, a.translation_fr, a.translation_japan, a.translation_korea, a.translation_portugis,
             a.jalalayn, a.transliteration_id, a.transliteration_en,
             a.page, a.juz, a."index", CAST(s.start AS INTEGER) + a.aya AS global_ayah
         """
@@ -524,13 +525,13 @@ class LocalQuranDataSource @Inject constructor(
         val enameId = getStringOrNull("ename").orEmpty()
         val enameEnglish = getStringOrNull("ename_english").orEmpty()
         val meaning = when (language) {
-            AppLanguage.ENGLISH -> enameEnglish.ifBlank { enameId }
             AppLanguage.MALAY, AppLanguage.INDONESIAN -> enameId.ifBlank { enameEnglish }
+            else -> enameEnglish.ifBlank { enameId }
         }
         val meaningLanguage = when (language) {
-            AppLanguage.ENGLISH -> "english"
             AppLanguage.MALAY -> "malay"
             AppLanguage.INDONESIAN -> "indonesian"
+            else -> language.name.lowercase()
         }
         val ayas = getIntOrNull("ayas") ?: 0
         val type = getStringOrNull("type").orEmpty()
@@ -597,26 +598,28 @@ class LocalQuranDataSource @Inject constructor(
         )
     }
 
-    private fun Cursor.translationText(translationId: Int): String? {
-        val column = when (translationId) {
-            LocalQuranConfig.TRANSLATION_ENGLISH -> "translation_en"
-            LocalQuranConfig.TRANSLATION_MALAY -> "malay"
-            else -> "indonesian"
-        }
-        return getStringOrNull(column)?.takeIf { it.isNotBlank() }
+    private data class TranslationSpec(val column: String, val resourceName: String)
+
+    private fun translationSpec(translationId: Int): TranslationSpec = when (translationId) {
+        LocalQuranConfig.TRANSLATION_ENGLISH -> TranslationSpec("translation_en", "English")
+        LocalQuranConfig.TRANSLATION_MALAY -> TranslationSpec("malay", "Malay")
+        LocalQuranConfig.TRANSLATION_GERMAN -> TranslationSpec("translation_de", "German")
+        LocalQuranConfig.TRANSLATION_TURKISH -> TranslationSpec("translation_tr", "Turkish")
+        LocalQuranConfig.TRANSLATION_FRENCH -> TranslationSpec("translation_fr", "French")
+        LocalQuranConfig.TRANSLATION_JAPANESE -> TranslationSpec("translation_japan", "Japanese")
+        LocalQuranConfig.TRANSLATION_KOREAN -> TranslationSpec("translation_korea", "Korean")
+        LocalQuranConfig.TRANSLATION_PORTUGUESE -> TranslationSpec("translation_portugis", "Portuguese")
+        else -> TranslationSpec("indonesian", "Indonesian")
     }
 
-    private fun translationResourceName(translationId: Int): String = when (translationId) {
-        LocalQuranConfig.TRANSLATION_ENGLISH -> "English"
-        LocalQuranConfig.TRANSLATION_MALAY -> "Malay"
-        else -> "Indonesian"
-    }
+    private fun Cursor.translationText(translationId: Int): String? =
+        getStringOrNull(translationSpec(translationId).column)?.takeIf { it.isNotBlank() }
 
-    private fun translationColumn(translationId: Int): String = when (translationId) {
-        LocalQuranConfig.TRANSLATION_ENGLISH -> "a.translation_en"
-        LocalQuranConfig.TRANSLATION_MALAY -> "a.malay"
-        else -> "a.indonesian"
-    }
+    private fun translationResourceName(translationId: Int): String =
+        translationSpec(translationId).resourceName
+
+    private fun translationColumn(translationId: Int): String =
+        "a.${translationSpec(translationId).column}"
 
     private fun SQLiteDatabase.stringQuery(sql: String, args: Array<String>?): String? =
         rawQuery(sql, args).use { cursor ->

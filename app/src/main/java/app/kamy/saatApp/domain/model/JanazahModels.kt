@@ -20,27 +20,27 @@ data class JanazahTakbirStep(
     val importantNotesEn: String? = null
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> descEn
         AppLanguage.MALAY -> descMs
         AppLanguage.INDONESIAN -> descId
+        else -> descEn
     }
 
     fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> translationEn
         AppLanguage.MALAY -> translationMs
         AppLanguage.INDONESIAN -> translationId
+        else -> translationEn
     }
 
     fun importantNotes(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> importantNotesEn
         AppLanguage.MALAY -> importantNotesMs
         AppLanguage.INDONESIAN -> importantNotesId
+        else -> importantNotesEn
     }
 }
 
@@ -60,21 +60,21 @@ data class JanazahNiatItem(
     val translationEn: String
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun subtitle(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> subtitleEn
         AppLanguage.MALAY -> subtitleMs
         AppLanguage.INDONESIAN -> subtitleId
+        else -> subtitleEn
     }
 
     fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> translationEn
         AppLanguage.MALAY -> translationMs
         AppLanguage.INDONESIAN -> translationId
+        else -> translationEn
     }
 }
 
@@ -91,21 +91,21 @@ data class JanazahPositionGuide(
     val hadithRef: String
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun imamPosition(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> imamPositionEn
         AppLanguage.MALAY -> imamPositionMs
         AppLanguage.INDONESIAN -> imamPositionId
+        else -> imamPositionEn
     }
 
     fun description(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> descriptionEn
         AppLanguage.MALAY -> descriptionMs
         AppLanguage.INDONESIAN -> descriptionId
+        else -> descriptionEn
     }
 }
 
@@ -120,15 +120,15 @@ data class JanazahDuaItem(
     val translationEn: String
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> translationEn
         AppLanguage.MALAY -> translationMs
         AppLanguage.INDONESIAN -> translationId
+        else -> translationEn
     }
 }
 
@@ -151,26 +151,26 @@ data class JanazahGuide(
     val afterDuas: List<JanazahDuaItem>
 ) {
     fun principleDesc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> principleDescEn
         AppLanguage.MALAY -> principleDescMs
         AppLanguage.INDONESIAN -> principleDescId
+        else -> principleDescEn
     }
 
     fun rewardHadith(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> rewardHadithEn
         AppLanguage.MALAY -> rewardHadithMs
         AppLanguage.INDONESIAN -> rewardHadithId
+        else -> rewardHadithEn
     }
 
     fun pillars(lang: AppLanguage): List<String> = when (lang) {
-        AppLanguage.ENGLISH -> pillarsEn
         AppLanguage.MALAY -> pillarsMs
         AppLanguage.INDONESIAN -> pillarsId
+        else -> pillarsEn
     }
 
     fun conditions(lang: AppLanguage): List<String> = when (lang) {
-        AppLanguage.ENGLISH -> conditionsEn
         AppLanguage.MALAY -> conditionsMs
         AppLanguage.INDONESIAN -> conditionsId
+        else -> conditionsEn
     }
 }

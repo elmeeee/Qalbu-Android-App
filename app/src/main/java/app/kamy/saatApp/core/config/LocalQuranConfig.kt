@@ -10,6 +10,12 @@ object LocalQuranConfig {
     const val TRANSLATION_INDONESIAN = 1
     const val TRANSLATION_ENGLISH = 2
     const val TRANSLATION_MALAY = 3
+    const val TRANSLATION_GERMAN = 5
+    const val TRANSLATION_TURKISH = 6
+    const val TRANSLATION_FRENCH = 7
+    const val TRANSLATION_JAPANESE = 8
+    const val TRANSLATION_KOREAN = 9
+    const val TRANSLATION_PORTUGUESE = 10
 
     const val DEFAULT_TRANSLATION_ID = TRANSLATION_INDONESIAN
 
@@ -51,6 +57,54 @@ object LocalQuranConfig {
             slug = "my",
             languageName = "malay",
             translatedName = TranslatedSubName("Malay", "malay")
+        ),
+        QuranTranslation(
+            id = TRANSLATION_GERMAN,
+            name = "German",
+            authorName = "Bubenheim & Elyas",
+            slug = "de",
+            languageName = "german",
+            translatedName = TranslatedSubName("German", "german")
+        ),
+        QuranTranslation(
+            id = TRANSLATION_TURKISH,
+            name = "Turkish",
+            authorName = "Diyanet İşleri",
+            slug = "tr",
+            languageName = "turkish",
+            translatedName = TranslatedSubName("Turkish", "turkish")
+        ),
+        QuranTranslation(
+            id = TRANSLATION_FRENCH,
+            name = "French",
+            authorName = "Muhammad Hamidullah",
+            slug = "fr",
+            languageName = "french",
+            translatedName = TranslatedSubName("French", "french")
+        ),
+        QuranTranslation(
+            id = TRANSLATION_JAPANESE,
+            name = "Japanese",
+            authorName = "Japanese",
+            slug = "ja",
+            languageName = "japanese",
+            translatedName = TranslatedSubName("Japanese", "japanese")
+        ),
+        QuranTranslation(
+            id = TRANSLATION_KOREAN,
+            name = "Korean",
+            authorName = "Korean",
+            slug = "ko",
+            languageName = "korean",
+            translatedName = TranslatedSubName("Korean", "korean")
+        ),
+        QuranTranslation(
+            id = TRANSLATION_PORTUGUESE,
+            name = "Portuguese",
+            authorName = "Samir El-Hayek",
+            slug = "pt",
+            languageName = "portuguese",
+            translatedName = TranslatedSubName("Portuguese", "portuguese")
         )
     )
 
@@ -98,7 +152,15 @@ object LocalQuranConfig {
 
     /** Map legacy QF translation IDs saved in prefs to local IDs. */
     fun normalizeTranslationId(savedId: Int): Int = when (savedId) {
-        TRANSLATION_INDONESIAN, TRANSLATION_ENGLISH, TRANSLATION_MALAY -> savedId
+        TRANSLATION_INDONESIAN,
+        TRANSLATION_ENGLISH,
+        TRANSLATION_MALAY,
+        TRANSLATION_GERMAN,
+        TRANSLATION_TURKISH,
+        TRANSLATION_FRENCH,
+        TRANSLATION_JAPANESE,
+        TRANSLATION_KOREAN,
+        TRANSLATION_PORTUGUESE -> savedId
         4 -> TRANSLATION_INDONESIAN
         22, 131, 33 -> TRANSLATION_INDONESIAN
         20, 84 -> TRANSLATION_ENGLISH
@@ -119,20 +181,26 @@ object LocalQuranConfig {
         transliterationEn: String?
     ): String? {
         val text = when (translationId) {
-            TRANSLATION_ENGLISH -> transliterationEn
-            else -> transliterationId ?: transliterationEn
+            TRANSLATION_INDONESIAN, TRANSLATION_MALAY -> transliterationId ?: transliterationEn
+            else -> transliterationEn ?: transliterationId
         }
         return text?.trim()?.takeIf { it.isNotBlank() }
     }
 
     fun transliterationUsesHtml(translationId: Int): Boolean =
-        translationId == TRANSLATION_ENGLISH
+        translationId != TRANSLATION_INDONESIAN && translationId != TRANSLATION_MALAY
 
     fun translationForAppLanguage(language: AppLanguage): QuranTranslation =
         when (language) {
             AppLanguage.ENGLISH -> translations.first { it.id == TRANSLATION_ENGLISH }
             AppLanguage.MALAY -> translations.first { it.id == TRANSLATION_MALAY }
             AppLanguage.INDONESIAN -> translations.first { it.id == TRANSLATION_INDONESIAN }
+            AppLanguage.GERMAN -> translations.first { it.id == TRANSLATION_GERMAN }
+            AppLanguage.TURKISH -> translations.first { it.id == TRANSLATION_TURKISH }
+            AppLanguage.FRENCH -> translations.first { it.id == TRANSLATION_FRENCH }
+            AppLanguage.JAPANESE -> translations.first { it.id == TRANSLATION_JAPANESE }
+            AppLanguage.KOREAN -> translations.first { it.id == TRANSLATION_KOREAN }
+            AppLanguage.PORTUGUESE -> translations.first { it.id == TRANSLATION_PORTUGUESE }
         }
 
     fun appLanguageForTranslationId(translationId: Int): AppLanguage? =
@@ -140,6 +208,12 @@ object LocalQuranConfig {
             TRANSLATION_ENGLISH -> AppLanguage.ENGLISH
             TRANSLATION_MALAY -> AppLanguage.MALAY
             TRANSLATION_INDONESIAN -> AppLanguage.INDONESIAN
+            TRANSLATION_GERMAN -> AppLanguage.GERMAN
+            TRANSLATION_TURKISH -> AppLanguage.TURKISH
+            TRANSLATION_FRENCH -> AppLanguage.FRENCH
+            TRANSLATION_JAPANESE -> AppLanguage.JAPANESE
+            TRANSLATION_KOREAN -> AppLanguage.KOREAN
+            TRANSLATION_PORTUGUESE -> AppLanguage.PORTUGUESE
             else -> null
         }
 

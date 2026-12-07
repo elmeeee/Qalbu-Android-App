@@ -1247,8 +1247,8 @@ private fun LanguageSheet(
                     val isApplying = lang == applyingLang
                     val flagRes = when (lang) {
                         AppLanguage.INDONESIAN -> R.drawable.ic_flag_id
-                        AppLanguage.ENGLISH -> R.drawable.ic_flag_en
                         AppLanguage.MALAY -> R.drawable.ic_flag_ms
+                        else -> R.drawable.ic_flag_en
                     }
                     Surface(
                         onClick = {

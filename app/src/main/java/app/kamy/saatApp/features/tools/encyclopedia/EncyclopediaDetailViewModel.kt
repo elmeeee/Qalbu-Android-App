@@ -391,8 +391,8 @@ class EncyclopediaDetailViewModel @Inject constructor(
 
     private fun defaultChapterTitle(language: AppLanguage, index: Int): String =
         when (language) {
-            AppLanguage.ENGLISH -> "Chapter $index"
             AppLanguage.MALAY, AppLanguage.INDONESIAN -> "Bab $index"
+            else -> "Chapter $index"
         }
 
     private data class Quadruple<A, B, C, D>(

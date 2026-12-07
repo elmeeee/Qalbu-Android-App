@@ -44,7 +44,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.kamy.saatApp.R
-import app.kamy.saatApp.core.locale.AppLanguage
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.domain.model.KhgtTodayInfo
 import app.kamy.saatApp.infrastructure.local.ImportantDayRegistry
@@ -58,16 +57,7 @@ fun TodayImportantDayBanner(
 ) {
     val event = info?.eventTitle ?: return
     val context = LocalContext.current
-    
-    // Resolve language from configuration
-    val languageCode = context.resources.configuration.locales[0].language
-    val language = when (languageCode) {
-        "in", "id" -> AppLanguage.INDONESIAN
-        "ms" -> AppLanguage.MALAY
-        else -> AppLanguage.ENGLISH
-    }
-    
-    val localizedTitle = ImportantDayRegistry.getLocalizedEventName(event, language)
+    val localizedTitle = ImportantDayRegistry.getLocalizedEventName(context, event)
     var showDetailSheet by remember { mutableStateOf(false) }
 
     Row(
@@ -161,7 +151,7 @@ fun TodayImportantDayBanner(
                 .padding(horizontal = 10.dp, vertical = 6.dp)
         ) {
             Text(
-                text = if (language == AppLanguage.ENGLISH) "Details ›" else "Detail ›",
+                text = stringResource(R.string.important_day_details_cta),
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = SaatColors.DeepEmerald
@@ -172,7 +162,6 @@ fun TodayImportantDayBanner(
     if (showDetailSheet) {
         ImportantDayDetailSheet(
             rawEvent = event,
-            language = language,
             onDismiss = { showDetailSheet = false }
         )
     }
@@ -183,13 +172,13 @@ fun TodayImportantDayBanner(
 @Composable
 private fun ImportantDayDetailSheet(
     rawEvent: String,
-    language: AppLanguage,
     onDismiss: () -> Unit
 ) {
+    val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val localizedTitle = ImportantDayRegistry.getLocalizedEventName(rawEvent, language)
-    val detail = ImportantDayRegistry.getImportantDayDetail(rawEvent, language)
-    val headers = ImportantDayRegistry.getLocalizedSectionHeaders(language)
+    val localizedTitle = ImportantDayRegistry.getLocalizedEventName(context, rawEvent)
+    val detail = ImportantDayRegistry.getImportantDayDetail(context, rawEvent)
+    val headers = ImportantDayRegistry.getLocalizedSectionHeaders(context)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -301,8 +290,7 @@ private fun ImportantDayDetailSheet(
                 }
             } else {
                 Text(
-                    text = if (language == AppLanguage.ENGLISH) "No additional information available."
-                           else "Informasi tambahan tidak tersedia.",
+                    text = stringResource(R.string.important_day_no_info),
                     style = MaterialTheme.typography.bodyMedium,
                     color = SaatColors.Slate500
                 )

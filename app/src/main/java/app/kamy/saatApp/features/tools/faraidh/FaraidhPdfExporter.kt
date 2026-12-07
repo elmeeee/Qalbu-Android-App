@@ -686,7 +686,7 @@ object FaraidhPdfExporter {
         val scaled = value.setScale(1, RoundingMode.HALF_UP).stripTrailingZeros()
         val sep = when (language) {
             AppLanguage.INDONESIAN, AppLanguage.MALAY -> ','
-            AppLanguage.ENGLISH -> '.'
+            else -> '.'
         }
         return "${scaled.toPlainString().replace('.', sep)}%"
     }
@@ -703,12 +703,13 @@ object FaraidhPdfExporter {
         AppLanguage.INDONESIAN -> Locale.forLanguageTag("id-ID")
         AppLanguage.MALAY -> Locale.forLanguageTag("ms-MY")
         AppLanguage.ENGLISH -> Locale.US
+        else -> Locale.forLanguageTag(language.tag)
     }
 
     private fun t(language: AppLanguage, id: String, ms: String, en: String) = when (language) {
         AppLanguage.INDONESIAN -> id
         AppLanguage.MALAY -> ms
-        AppLanguage.ENGLISH -> en
+        else -> en
     }
 
     private fun blockReason(reason: BlockingReasonKey, language: AppLanguage): String = when (reason) {
@@ -730,7 +731,7 @@ object FaraidhPdfExporter {
         FaraidhMadhhab.MALIKI -> "Maliki"
         FaraidhMadhhab.SHAFII -> when (language) {
             AppLanguage.INDONESIAN, AppLanguage.MALAY -> "Syafi'i"
-            AppLanguage.ENGLISH -> "Shafi'i"
+            else -> "Shafi'i"
         }
         FaraidhMadhhab.HANBALI -> "Hanbali"
     }

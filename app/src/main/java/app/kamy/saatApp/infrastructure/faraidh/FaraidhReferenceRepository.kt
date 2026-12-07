@@ -84,7 +84,7 @@ class FaraidhReferenceRepository @Inject constructor(
                     val label = when (language) {
                         AppLanguage.INDONESIAN -> "\nRujukan Syariah (Dalil):"
                         AppLanguage.MALAY -> "\nRujukan Syariah (Dalil):"
-                        AppLanguage.ENGLISH -> "\nScriptural Proofs (Dalil):"
+                        else -> "\nScriptural Proofs (Dalil):"
                     }
                     val list = item.dalil.map { d ->
                         val citation = d.reference_citation[language.tag] ?: d.reference_citation["en"].orEmpty()
@@ -119,59 +119,46 @@ class FaraidhReferenceRepository @Inject constructor(
             title = when (language) {
                 AppLanguage.INDONESIAN -> titleId
                 AppLanguage.MALAY -> titleMs
-                AppLanguage.ENGLISH -> titleEn
+                else -> titleEn
             },
             body = when (language) {
                 AppLanguage.INDONESIAN -> bodyId
                 AppLanguage.MALAY -> bodyMs
-                AppLanguage.ENGLISH -> bodyEn
+                else -> bodyEn
             },
             arabic = arabic
         )
 
     fun madhhabLabel(madhhab: FaraidhMadhhab, language: AppLanguage): String = when (madhhab) {
-        FaraidhMadhhab.HANAFI -> when (language) {
-            AppLanguage.INDONESIAN -> "Hanafi"
-            AppLanguage.MALAY -> "Hanafi"
-            AppLanguage.ENGLISH -> "Hanafi"
-        }
-        FaraidhMadhhab.MALIKI -> when (language) {
-            AppLanguage.INDONESIAN -> "Maliki"
-            AppLanguage.MALAY -> "Maliki"
-            AppLanguage.ENGLISH -> "Maliki"
-        }
+        FaraidhMadhhab.HANAFI -> "Hanafi"
+        FaraidhMadhhab.MALIKI -> "Maliki"
         FaraidhMadhhab.SHAFII -> when (language) {
-            AppLanguage.INDONESIAN -> "Syafi'i"
-            AppLanguage.MALAY -> "Syafi'i"
-            AppLanguage.ENGLISH -> "Shafi'i"
+            AppLanguage.INDONESIAN, AppLanguage.MALAY -> "Syafi'i"
+            else -> "Shafi'i"
         }
-        FaraidhMadhhab.HANBALI -> when (language) {
-            AppLanguage.INDONESIAN -> "Hanbali"
-            AppLanguage.MALAY -> "Hanbali"
-            AppLanguage.ENGLISH -> "Hanbali"
-        }
+        FaraidhMadhhab.HANBALI -> "Hanbali"
     }
 
     fun madhhabNote(madhhab: FaraidhMadhhab, language: AppLanguage): String = when (madhhab) {
         FaraidhMadhhab.HANAFI -> when (language) {
             AppLanguage.INDONESIAN -> "Mazhab Hanafi: radd mencakup pasangan (suami/istri); saudara perempuan dapat asabah bil-ghayr bersama anak perempuan; beberapa kasus kakek dan saudara berbeda dari jumhur."
             AppLanguage.MALAY -> "Mazhab Hanafi: radd merangkumi pasangan; saudara perempuan boleh asabah bil-ghayr bersama anak perempuan; beberapa kes datuk dan saudara berbeza daripada jumhur."
-            AppLanguage.ENGLISH -> "Hanafi madhhab: radd includes spouses; full sister may be asabah bil-ghayr with daughter; grandfather/sibling cases differ from jumhur in some scenarios."
+            else -> "Hanafi madhhab: radd includes spouses; full sister may be asabah bil-ghayr with daughter; grandfather/sibling cases differ from jumhur in some scenarios."
         }
         FaraidhMadhhab.MALIKI -> when (language) {
             AppLanguage.INDONESIAN -> "Mazhab Maliki: radd mengecualikan pasangan (seperti Syafi'i/Hanbali); beberapa aturan residu dan kalalah mengikuti riwayat Malik."
             AppLanguage.MALAY -> "Mazhab Maliki: radd mengecualikan pasangan; beberapa peraturan residu dan kalalah mengikut riwayat Malik."
-            AppLanguage.ENGLISH -> "Maliki madhhab: radd excludes spouses; certain residue and kalalah rules follow Malik's transmission."
+            else -> "Maliki madhhab: radd excludes spouses; certain residue and kalalah rules follow Malik's transmission."
         }
         FaraidhMadhhab.SHAFII -> when (language) {
             AppLanguage.INDONESIAN -> "Mazhab Syafi'i: radd mengecualikan pasangan; pembagian furud dan asabah mengikuti kitab Syafi'i yang digunakan di Nusantara."
             AppLanguage.MALAY -> "Mazhab Syafi'i: radd mengecualikan pasangan; pembahagian furud dan asabah mengikut kitab Syafi'i yang digunakan di rantau ini."
-            AppLanguage.ENGLISH -> "Shafi'i madhhab: radd excludes spouses; furud and asabah follow the Shafi'i manuals widely used in Southeast Asia."
+            else -> "Shafi'i madhhab: radd excludes spouses; furud and asabah follow the Shafi'i manuals widely used in Southeast Asia."
         }
         FaraidhMadhhab.HANBALI -> when (language) {
             AppLanguage.INDONESIAN -> "Mazhab Hanbali: radd mengecualikan pasangan; aturan hajb dan asabah mengikuti pandangan Ahmad bin Hanbal dan murid-muridnya."
             AppLanguage.MALAY -> "Mazhab Hanbali: radd mengecualikan pasangan; peraturan hajb dan asabah mengikut pandangan Ahmad bin Hanbal."
-            AppLanguage.ENGLISH -> "Hanbali madhhab: radd excludes spouses; blocking and asabah rules follow Ahmad ibn Hanbal's school."
+            else -> "Hanbali madhhab: radd excludes spouses; blocking and asabah rules follow Ahmad ibn Hanbal's school."
         }
     }
 
@@ -193,7 +180,7 @@ class FaraidhReferenceRepository @Inject constructor(
                     title = when (language) {
                         AppLanguage.INDONESIAN -> "Catatan mazhab ${madhhabLabel(madhhab, language)}"
                         AppLanguage.MALAY -> "Nota mazhab ${madhhabLabel(madhhab, language)}"
-                        AppLanguage.ENGLISH -> "${madhhabLabel(madhhab, language)} madhhab note"
+                        else -> "${madhhabLabel(madhhab, language)} madhhab note"
                     },
                     body = madhhabNote(madhhab, language),
                     arabic = null,
@@ -242,31 +229,31 @@ class FaraidhReferenceRepository @Inject constructor(
         when (language) {
             AppLanguage.INDONESIAN -> verse.textId
             AppLanguage.MALAY -> verse.textMs
-            AppLanguage.ENGLISH -> verse.textEn
+            else -> verse.textEn
         }
 
     private fun localizedHadithText(hadith: app.kamy.saatApp.domain.faraidh.FaraidhHadithRef, language: AppLanguage): String =
         when (language) {
             AppLanguage.INDONESIAN -> hadith.textId
             AppLanguage.MALAY -> hadith.textMs
-            AppLanguage.ENGLISH -> hadith.textEn
+            else -> hadith.textEn
         }
 
     private fun localizedNoteTitle(key: String, language: AppLanguage): String = when (key) {
         "faraidh_awl_note" -> when (language) {
             AppLanguage.INDONESIAN -> "Aul (defisit pembagian)"
             AppLanguage.MALAY -> "Aul (kekurangan bahagian)"
-            AppLanguage.ENGLISH -> "ʿAwl (deficit adjustment)"
+            else -> "ʿAwl (deficit adjustment)"
         }
         "proof_out_of_wedlock_note" -> when (language) {
             AppLanguage.INDONESIAN -> "Nasab & Waris Anak luar nikah / Anak li'an"
             AppLanguage.MALAY -> "Nasab & Waris Anak luar nikah / Anak li'an"
-            AppLanguage.ENGLISH -> "Lineage & Inheritance of Illegitimate/Li'an Children"
+            else -> "Lineage & Inheritance of Illegitimate/Li'an Children"
         }
         else -> when (language) {
             AppLanguage.INDONESIAN -> "Radd (surplus pembagian)"
             AppLanguage.MALAY -> "Radd (lebihan bahagian)"
-            AppLanguage.ENGLISH -> "Radd (surplus redistribution)"
+            else -> "Radd (surplus redistribution)"
         }
     }
 
@@ -274,22 +261,22 @@ class FaraidhReferenceRepository @Inject constructor(
         "faraidh_awl_note" -> when (language) {
             AppLanguage.INDONESIAN -> "Jika jumlah bagian tetap melebihi harta, semua porsi dikurangi proporsional dengan menaikkan penyebut (qismah musytarakah)."
             AppLanguage.MALAY -> "Jika jumlah bahagian tetap melebihi harta, semua bahagian dikurangkan secara proporsional dengan menaikkan penyebut."
-            AppLanguage.ENGLISH -> "When fixed shares exceed the estate, all portions are reduced proportionally by increasing the common denominator."
+            else -> "When fixed shares exceed the estate, all portions are reduced proportionally by increasing the common denominator."
         }
         "proof_out_of_wedlock_note" -> when (language) {
             AppLanguage.INDONESIAN -> "Berdasarkan syariat Islam, anak yang lahir di luar pernikahan yang sah atau anak li'an hanya dinasabkan kepada ibu kandungnya. Oleh karena itu, ia tidak mewarisi dari ayah biologis atau kerabat ayahnya, dan sebaliknya. Hubungan waris hanya berlaku dengan ibu dan kerabat ibunya."
             AppLanguage.MALAY -> "Berdasarkan syariat Islam, anak yang lahir di luar pernikahan yang sah atau anak li'an hanya dinasabkan kepada ibu kandungnya. Oleh itu, dia tidak mewarisi daripada bapa biologi atau kerabat bapanya, dan sebaliknya. Hubungan waris hanya terpakai dengan ibu dan kerabat ibunya."
-            AppLanguage.ENGLISH -> "Under Islamic Shariah, a child born out of wedlock or a child of li'an is legally attributed only to the biological mother. Therefore, there is no mutual inheritance between the child and the biological father or his paternal relatives. Inheritance relations exist solely with the mother and her relatives."
+            else -> "Under Islamic Shariah, a child born out of wedlock or a child of li'an is legally attributed only to the biological mother. Therefore, there is no mutual inheritance between the child and the biological father or his paternal relatives. Inheritance relations exist solely with the mother and her relatives."
         }
         "faraidh_radd_note_hanafi" -> when (language) {
             AppLanguage.INDONESIAN -> "Kelebihan harta dikembalikan (radd) kepada semua ahli waris yang berhak secara proporsional—termasuk suami/istri menurut mazhab Hanafi."
             AppLanguage.MALAY -> "Lebihan harta dikembalikan (radd) kepada semua waris yang layak secara proporsional—termasuk pasangan mengikut mazhab Hanafi."
-            AppLanguage.ENGLISH -> "Surplus is redistributed (radd) proportionally among all eligible heirs—including spouses per the Hanafi madhhab."
+            else -> "Surplus is redistributed (radd) proportionally among all eligible heirs—including spouses per the Hanafi madhhab."
         }
         else -> when (language) {
             AppLanguage.INDONESIAN -> "Kelebihan harta dikembalikan (radd) kepada ahli waris nasab secara proporsional—suami/istri dikecualikan menurut Maliki, Syafi'i, dan Hanbali."
             AppLanguage.MALAY -> "Lebihan harta dikembalikan (radd) kepada waris nasab secara proporsional—pasangan dikecualikan mengikut Maliki, Syafi'i, dan Hanbali."
-            AppLanguage.ENGLISH -> "Surplus is redistributed (radd) proportionally among blood heirs—spouses excluded per Maliki, Shafi'i, and Hanbali."
+            else -> "Surplus is redistributed (radd) proportionally among blood heirs—spouses excluded per Maliki, Shafi'i, and Hanbali."
         }
     }
 }

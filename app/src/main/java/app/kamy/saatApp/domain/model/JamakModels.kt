@@ -29,15 +29,15 @@ data class JamakTypeInfo(
     val subtitleEn: String
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun subtitle(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> subtitleEn
         AppLanguage.MALAY -> subtitleMs
         AppLanguage.INDONESIAN -> subtitleId
+        else -> subtitleEn
     }
 }
 
@@ -60,27 +60,27 @@ data class JamakDalilItem(
     val explanationEn: String
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> translationEn
         AppLanguage.MALAY -> translationMs
         AppLanguage.INDONESIAN -> translationId
+        else -> translationEn
     }
 
     fun reference(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> referenceEn
         AppLanguage.MALAY -> referenceMs
         AppLanguage.INDONESIAN -> referenceId
+        else -> referenceEn
     }
 
     fun explanation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> explanationEn
         AppLanguage.MALAY -> explanationMs
         AppLanguage.INDONESIAN -> explanationId
+        else -> explanationEn
     }
 }
 
@@ -101,27 +101,27 @@ data class JamakRuleItem(
     val dalilRefEn: String? = null
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> descEn
         AppLanguage.MALAY -> descMs
         AppLanguage.INDONESIAN -> descId
+        else -> descEn
     }
 
     fun detail(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> detailEn
         AppLanguage.MALAY -> detailMs
         AppLanguage.INDONESIAN -> detailId
+        else -> detailEn
     }
 
     fun dalilRef(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> dalilRefEn
         AppLanguage.MALAY -> dalilRefMs
         AppLanguage.INDONESIAN -> dalilRefId
+        else -> dalilRefEn
     }
 }
 
@@ -142,21 +142,21 @@ data class JamakNiatItem(
     val hadithRef: String? = null
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun translation(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> translationEn
         AppLanguage.MALAY -> translationMs
         AppLanguage.INDONESIAN -> translationId
+        else -> translationEn
     }
 
     fun note(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> noteEn
         AppLanguage.MALAY -> noteMs
         AppLanguage.INDONESIAN -> noteId
+        else -> noteEn
     }
 }
 
@@ -179,27 +179,27 @@ data class JamakStepItem(
     val tipEn: String? = null
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> descEn
         AppLanguage.MALAY -> descMs
         AppLanguage.INDONESIAN -> descId
+        else -> descEn
     }
 
     fun translation(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> translationEn
         AppLanguage.MALAY -> translationMs
         AppLanguage.INDONESIAN -> translationId
+        else -> translationEn
     }
 
     fun tip(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> tipEn
         AppLanguage.MALAY -> tipMs
         AppLanguage.INDONESIAN -> tipId
+        else -> tipEn
     }
 }
 

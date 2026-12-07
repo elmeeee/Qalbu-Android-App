@@ -162,9 +162,9 @@ object QuranLastReadReminderScheduler {
     private fun getLocalizedContext(context: Context): Context {
         val lang = AppLanguageStore.from(context).current()
         val locale = when (lang) {
-            AppLanguage.ENGLISH -> Locale.US
             AppLanguage.INDONESIAN -> Locale.forLanguageTag("id-ID")
             AppLanguage.MALAY -> Locale.forLanguageTag("ms-MY")
+            else -> Locale.US
         }
         val config = android.content.res.Configuration(context.resources.configuration).apply {
             setLocale(locale)

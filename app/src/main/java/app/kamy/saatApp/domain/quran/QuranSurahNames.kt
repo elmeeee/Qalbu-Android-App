@@ -54,8 +54,8 @@ object QuranSurahNames {
     )
 
     fun allNames(language: AppLanguage): List<String> = when (language) {
-        AppLanguage.ENGLISH -> englishNames
         AppLanguage.INDONESIAN, AppLanguage.MALAY -> indonesianMalayNames
+        else -> englishNames
     }
 
     fun localizedName(chapterId: Int, language: AppLanguage, fallback: String): String {

@@ -65,11 +65,7 @@ class RamadanQuoteRepository @Inject constructor(
         internal fun resolveQuote(quotes: List<RawRamadanQuoteDto>, dayNumber: Int, language: AppLanguage): RamadanQuoteItem {
             val targetDay = dayNumber.coerceIn(1, 30)
             val raw = quotes.firstOrNull { it.day == targetDay } ?: quotes.firstOrNull()
-            val langKey = when (language) {
-                AppLanguage.INDONESIAN -> "id"
-                AppLanguage.MALAY -> "ms"
-                AppLanguage.ENGLISH -> "en"
-            }
+            val langKey = language.tag
             return RamadanQuoteItem(
                 day = raw?.day ?: targetDay,
                 sourceType = raw?.sourceType ?: "QURAN",

@@ -24,11 +24,7 @@ data class FlexibleTranslationData(
 ) {
     fun resolve(language: AppLanguage): String? {
         if (map.isNullOrEmpty()) return defaultTranslation
-        return when (language) {
-            AppLanguage.ENGLISH -> map["en"] ?: map["id"] ?: map["ms"] ?: defaultTranslation
-            AppLanguage.MALAY -> map["ms"] ?: map["id"] ?: map["en"] ?: defaultTranslation
-            AppLanguage.INDONESIAN -> map["id"] ?: map["ms"] ?: map["en"] ?: defaultTranslation
-        }
+        return map[language.tag] ?: map["en"] ?: map["id"] ?: map["ms"] ?: defaultTranslation
     }
 }
 

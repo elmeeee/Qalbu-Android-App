@@ -198,9 +198,9 @@ class TanyaSaatViewModel @Inject constructor(
     private fun fallbackErrorMessage(): String = when (appLanguageStore.current()) {
         AppLanguage.INDONESIAN ->
             "Balasan Kīmi belum berhasil dimuat. Coba kirim lagi dalam beberapa saat."
-        AppLanguage.ENGLISH ->
-            "Kīmi could not load a reply yet. Please try sending your message again shortly."
         AppLanguage.MALAY ->
             "Balasan Kīmi belum berjaya dimuat. Cuba hantar semula sebentar lagi."
+        else ->
+            "Kīmi could not load a reply yet. Please try sending your message again shortly."
     }
 }

@@ -92,7 +92,7 @@ class ZakatViewModel @Inject constructor(
         return when (appLanguageStore.current()) {
             AppLanguage.INDONESIAN -> "ID"
             AppLanguage.MALAY -> "MY"
-            AppLanguage.ENGLISH -> {
+            else -> {
                 val sysCC = Locale.getDefault().country.uppercase()
                 if (sysCC in listOf("ID", "MY", "SG", "BN", "US", "GB")) {
                     sysCC
@@ -100,8 +100,7 @@ class ZakatViewModel @Inject constructor(
                     "ID"
                 }
             }
-        }
-    }
+        }    }
 
     private fun resolveCountryFromCoordinates(lat: Double, lon: Double): String? {
         if (lat in 1.15..1.48 && lon in 103.6..104.1) return "SG"

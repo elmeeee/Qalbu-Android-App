@@ -15,9 +15,9 @@ enum class RadioCategory(val labelEn: String, val labelId: String, val labelMs: 
     MUROTTAL_GLOBAL("Murottal 24/7", "Murottal 24/7", "Murottal 24/7");
 
     fun label(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> labelEn
         AppLanguage.MALAY -> labelMs
         AppLanguage.INDONESIAN -> labelId
+        else -> labelEn
     }
 
     companion object {
@@ -54,15 +54,15 @@ data class QuranRadioStation(
         }
 
     fun country(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> countryEn
         AppLanguage.MALAY -> countryMs
         AppLanguage.INDONESIAN -> countryId
+        else -> countryEn
     }
 
     fun description(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> descriptionEn
         AppLanguage.MALAY -> descriptionMs
         AppLanguage.INDONESIAN -> descriptionId
+        else -> descriptionEn
     }
 }
 

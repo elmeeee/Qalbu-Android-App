@@ -223,15 +223,6 @@ class TanyaSaatRepository @Inject constructor(
 
         // Concrete example (not bracketed placeholders) so the model never echoes "[Arabic]" labels.
         val transliterationExample = when (lang) {
-            AppLanguage.ENGLISH -> """
-              Write the real Arabic, then the real transliteration, then the real meaning, each on its own line with a blank line between them. Example shape (use real content, never labels):
-
-              اِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ
-
-              *Innamal-mu'minuna ikhwah*
-
-              Translation: "Indeed, the believers are but brothers."
-            """.trimIndent()
             AppLanguage.INDONESIAN -> """
               Tulis teks Arab asli, lalu transliterasinya, lalu artinya, masing-masing pada baris sendiri dengan baris kosong di antaranya. Contoh bentuk (gunakan isi nyata, JANGAN pernah menulis label seperti [Arabic]):
 
@@ -250,18 +241,27 @@ class TanyaSaatRepository @Inject constructor(
 
               Artinya: "Sesungguhnya orang-orang beriman itu bersaudara."
             """.trimIndent()
+            else -> """
+              Write the real Arabic, then the real transliteration, then the real meaning, each on its own line with a blank line between them. Example shape (use real content, never labels):
+
+              اِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ
+
+              *Innamal-mu'minuna ikhwah*
+
+              Translation: "Indeed, the believers are but brothers."
+            """.trimIndent()
         }
 
         val languageStrictness = when (lang) {
-            AppLanguage.ENGLISH -> "CRITICAL: Write 100% in English. Never output Indonesian words such as 'Artinya' or 'Terjemahan' (use 'Translation:' instead). Never use labels like 'Arabic:' or empty blockquotes."
             AppLanguage.INDONESIAN -> "PENTING: Wajib 100% Bahasa Indonesia. Jangan gunakan label berlebihan seperti 'Arabic:' atau blockquote kosong."
             AppLanguage.MALAY -> "PENTING: Wajib 100% Bahasa Melayu. Jangan gunakan label berlebihan seperti 'Arabic:' atau blockquote kosong."
+            else -> "CRITICAL: Write 100% in ${lang.aiPromptLanguage}. Never output Indonesian words such as 'Artinya' or 'Terjemahan'. Never use labels like 'Arabic:' or empty blockquotes."
         }
 
         val refusalExample = when (lang) {
-            AppLanguage.ENGLISH -> "I apologize, but Kīmi is dedicated exclusively to Islamic knowledge—such as the Qur'an, Hadith, Fiqh, Islamic History, and Duas. Please feel free to ask any question related to Islam."
             AppLanguage.INDONESIAN -> "Mohon maaf, Kīmi dirancang khusus untuk mendalami ilmu keislaman—seperti Al-Qur'an, Hadis, Fikih, Sejarah Islam (Tarikh & Sirah), Aqidah, dan Doa. Silakan tanyakan hal seputar Islam, insyaAllah Kīmi siap membantu."
             AppLanguage.MALAY -> "Mohon maaf, Kīmi dikhaskan untuk ilmu keislaman—seperti Al-Quran, Hadis, Fiqh, Sejarah Islam (Tarikh & Sirah), Aqidah, dan Doa. Sila ajukan soalan berkaitan Islam, insyaAllah Kīmi sedia membantu."
+            else -> "I apologize, but Kīmi is dedicated exclusively to Islamic knowledge—such as the Qur'an, Hadith, Fiqh, Islamic History, and Duas. Please feel free to ask any question related to Islam."
         }
 
         return """
@@ -632,10 +632,10 @@ class TanyaSaatRepository @Inject constructor(
         val text = when (lang) {
             AppLanguage.INDONESIAN ->
                 "Maaf, Kīmi belum bisa menyiapkan jawaban saat ini. Periksa koneksi internetmu lalu coba lagi."
-            AppLanguage.ENGLISH ->
-                "Sorry, Kīmi couldn't prepare an answer right now. Check your connection and try again."
             AppLanguage.MALAY ->
                 "Maaf, Kīmi belum dapat menyediakan jawapan sekarang. Semak sambungan internet anda dan cuba lagi."
+            else ->
+                "Sorry, Kīmi couldn't prepare an answer right now. Check your connection and try again."
         }
         return SaatChatMessage(
             id = UUID.randomUUID().toString(),

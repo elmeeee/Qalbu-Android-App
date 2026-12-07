@@ -17,21 +17,21 @@ data class SunnahActionStep(
     val targetCountEn: String? = null
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun desc(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> descEn
         AppLanguage.MALAY -> descMs
         AppLanguage.INDONESIAN -> descId
+        else -> descEn
     }
 
     fun targetCount(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> targetCountEn ?: targetCountId
         AppLanguage.MALAY -> targetCountMs ?: targetCountId
         AppLanguage.INDONESIAN -> targetCountId
+        else -> targetCountEn ?: targetCountId
     }
 }
 
@@ -56,26 +56,26 @@ data class SunnahNeedItem(
     val actionSteps: List<SunnahActionStep> = emptyList()
 ) {
     fun title(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> titleEn
         AppLanguage.MALAY -> titleMs
         AppLanguage.INDONESIAN -> titleId
+        else -> titleEn
     }
 
     fun subtitle(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> subtitleEn
         AppLanguage.MALAY -> subtitleMs
         AppLanguage.INDONESIAN -> subtitleId
+        else -> subtitleEn
     }
 
     fun description(lang: AppLanguage): String = when (lang) {
-        AppLanguage.ENGLISH -> descriptionEn
         AppLanguage.MALAY -> descriptionMs
         AppLanguage.INDONESIAN -> descriptionId
+        else -> descriptionEn
     }
 
     fun dalilTranslation(lang: AppLanguage): String? = when (lang) {
-        AppLanguage.ENGLISH -> dalilTranslationEn
         AppLanguage.MALAY -> dalilTranslationMs
         AppLanguage.INDONESIAN -> dalilTranslationId
+        else -> dalilTranslationEn
     }
 }

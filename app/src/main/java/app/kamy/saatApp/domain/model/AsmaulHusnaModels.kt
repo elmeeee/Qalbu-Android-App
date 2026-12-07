@@ -19,21 +19,21 @@ data class AsmaulHusnaItem(
     val recommendedCount: Int = 100
 ) {
     fun meaning(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> meaningEn
         AppLanguage.MALAY -> meaningMs
         AppLanguage.INDONESIAN -> meaningId
+        else -> meaningEn
     }
 
     fun dalil(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> dalilEn
         AppLanguage.MALAY -> dalilMs
         AppLanguage.INDONESIAN -> dalilId
+        else -> dalilEn
     }
 
     fun fadhilah(language: AppLanguage): String = when (language) {
-        AppLanguage.ENGLISH -> fadhilahEn
         AppLanguage.MALAY -> fadhilahMs
         AppLanguage.INDONESIAN -> fadhilahId
+        else -> fadhilahEn
     }
 
     val actualTargetCount: Int
