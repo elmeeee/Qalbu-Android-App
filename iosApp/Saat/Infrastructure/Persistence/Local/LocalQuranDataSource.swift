@@ -14,6 +14,7 @@ internal final class LocalQuranDataSource: Sendable {
 
     private static let AYAH_SELECT = """
         a.sura, a.aya, a.text, a.indonesian, a.malay, a.translation_en, a.kemenag,
+        a.translation_de, a.translation_tr, a.translation_fr, a.translation_japan, a.translation_korea, a.translation_portugis,
         a.jalalayn, a.transliteration_id, a.transliteration_en,
         a.page, a.juz, a."index", CAST(s.start AS INTEGER) + a.aya AS global_ayah
     """
@@ -451,19 +452,8 @@ internal final class LocalQuranDataSource: Sendable {
         let audioUrl = localMurottalUrl(recitationId: recitationId, globalAyah: globalAyah, sura: sura, aya: aya)
 
         // Map translation
-        var translationText = ""
-        switch translationId {
-        case 2, 131, 20, 84: // English (Sahih International)
-            translationText = row["translation_en"] as? String ?? ""
-        case 3, 39: // Malay
-            translationText = row["malay"] as? String ?? ""
-        case 4, 33: // Kemenag Latin / kemenag
-            translationText = row["kemenag"] as? String ?? ""
-        case 1, 22: // Indonesian
-            translationText = row["indonesian"] as? String ?? ""
-        default: // Default to Indonesian
-            translationText = row["indonesian"] as? String ?? ""
-        }
+        let spec = translationSpec(translationId)
+        let translationText = row[spec.column] as? String ?? ""
 
         let inlineTranslation = InlineTranslation(
             id: translationId,
@@ -473,8 +463,8 @@ internal final class LocalQuranDataSource: Sendable {
         )
 
         // Map transliteration
-        let isEnglish = (translationId == 2 || translationId == 20 || translationId == 84)
-        let translit = isEnglish ?
+        let isIdOrMs = (translationId == 1 || translationId == 3 || translationId == 4 || translationId == 22 || translationId == 33 || translationId == 39)
+        let translit = !isIdOrMs ?
             (row["transliteration_en"] as? String ?? row["transliteration_id"] as? String) :
             (row["transliteration_id"] as? String ?? row["transliteration_en"] as? String)
 
@@ -527,22 +517,27 @@ internal final class LocalQuranDataSource: Sendable {
         return "Alafasy_128kbps"
     }
 
-    private func translationResourceName(_ id: Int) -> String {
+    private func translationSpec(_ id: Int) -> (column: String, name: String) {
         switch id {
-        case 131: return "English"
-        case 39: return "Malay"
-        case 33: return "Kemenag"
-        default: return "Indonesian"
+        case 2, 131, 20, 84: return ("translation_en", "English")
+        case 3, 39: return ("malay", "Malay")
+        case 4, 33: return ("kemenag", "Kemenag")
+        case 5: return ("translation_de", "German")
+        case 6: return ("translation_tr", "Turkish")
+        case 7: return ("translation_fr", "French")
+        case 8: return ("translation_japan", "Japanese")
+        case 9: return ("translation_korea", "Korean")
+        case 10: return ("translation_portugis", "Portuguese")
+        default: return ("indonesian", "Indonesian")
         }
     }
 
+    private func translationResourceName(_ id: Int) -> String {
+        translationSpec(id).name
+    }
+
     private func translationColumn(_ id: Int) -> String {
-        switch id {
-        case 131: return "a.translation_en"
-        case 39: return "a.malay"
-        case 33: return "a.kemenag"
-        default: return "a.indonesian"
-        }
+        "a.\(translationSpec(id).column)"
     }
 
     private func paginatedResponse(

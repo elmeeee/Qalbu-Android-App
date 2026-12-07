@@ -48,7 +48,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -56,7 +56,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return summaryId
         case .malay: return summaryMs.isEmpty ? summaryId : summaryMs
-        case .english: return summaryEn.isEmpty ? summaryId : summaryEn
+        default: return summaryEn.isEmpty ? summaryId : summaryEn
         }
     }
 
@@ -64,7 +64,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return waktuId
         case .malay: return waktuMs.isEmpty ? waktuId : waktuMs
-        case .english: return waktuEn.isEmpty ? waktuId : waktuEn
+        default: return waktuEn.isEmpty ? waktuId : waktuEn
         }
     }
 
@@ -72,7 +72,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return rakaatInfoId
         case .malay: return rakaatInfoMs.isEmpty ? rakaatInfoId : rakaatInfoMs
-        case .english: return rakaatInfoEn.isEmpty ? rakaatInfoId : rakaatInfoEn
+        default: return rakaatInfoEn.isEmpty ? rakaatInfoId : rakaatInfoEn
         }
     }
 
@@ -80,7 +80,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return fadhilahId
         case .malay: return fadhilahMs.isEmpty ? fadhilahId : fadhilahMs
-        case .english: return fadhilahEn.isEmpty ? fadhilahId : fadhilahEn
+        default: return fadhilahEn.isEmpty ? fadhilahId : fadhilahEn
         }
     }
 
@@ -88,7 +88,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return dalilHadithId
         case .malay: return dalilHadithMs ?? dalilHadithId
-        case .english: return dalilHadithEn ?? dalilHadithId
+        default: return dalilHadithEn ?? dalilHadithId
         }
     }
 
@@ -96,7 +96,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return recommendedSurahsId
         case .malay: return recommendedSurahsMs ?? recommendedSurahsId
-        case .english: return recommendedSurahsEn ?? recommendedSurahsId
+        default: return recommendedSurahsEn ?? recommendedSurahsId
         }
     }
 
@@ -104,7 +104,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return doaTitleId
         case .malay: return doaTitleMs ?? doaTitleId
-        case .english: return doaTitleEn ?? doaTitleId
+        default: return doaTitleEn ?? doaTitleId
         }
     }
 
@@ -112,7 +112,7 @@ struct SunnahPrayerItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return doaTranslationId
         case .malay: return doaTranslationMs ?? doaTranslationId
-        case .english: return doaTranslationEn ?? doaTranslationId
+        default: return doaTranslationEn ?? doaTranslationId
         }
     }
 }
@@ -132,7 +132,7 @@ struct SunnahNiatItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -140,7 +140,7 @@ struct SunnahNiatItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return translationId
         case .malay: return translationMs.isEmpty ? translationId : translationMs
-        case .english: return translationEn.isEmpty ? translationId : translationEn
+        default: return translationEn.isEmpty ? translationId : translationEn
         }
     }
 }
@@ -159,7 +159,7 @@ struct SunnahStepItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -167,7 +167,7 @@ struct SunnahStepItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return descId
         case .malay: return descMs.isEmpty ? descId : descMs
-        case .english: return descEn.isEmpty ? descId : descEn
+        default: return descEn.isEmpty ? descId : descEn
         }
     }
 }

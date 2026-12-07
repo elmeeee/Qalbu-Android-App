@@ -22,7 +22,7 @@ struct JamakTypeItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -30,7 +30,7 @@ struct JamakTypeItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return subtitleId
         case .malay: return subtitleMs.isEmpty ? subtitleId : subtitleMs
-        case .english: return subtitleEn.isEmpty ? subtitleId : subtitleEn
+        default: return subtitleEn.isEmpty ? subtitleId : subtitleEn
         }
     }
 }
@@ -54,7 +54,7 @@ struct JamakRuleItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -62,7 +62,7 @@ struct JamakRuleItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return descId ?? ""
         case .malay: return descMs ?? descId ?? ""
-        case .english: return descEn ?? descId ?? ""
+        default: return descEn ?? descId ?? ""
         }
     }
 
@@ -70,7 +70,7 @@ struct JamakRuleItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return detailId ?? ""
         case .malay: return detailMs ?? detailId ?? ""
-        case .english: return detailEn ?? detailId ?? ""
+        default: return detailEn ?? detailId ?? ""
         }
     }
 }
@@ -94,7 +94,7 @@ struct JamakNiatItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -102,7 +102,7 @@ struct JamakNiatItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return translationId
         case .malay: return translationMs.isEmpty ? translationId : translationMs
-        case .english: return translationEn.isEmpty ? translationId : translationEn
+        default: return translationEn.isEmpty ? translationId : translationEn
         }
     }
 
@@ -110,7 +110,7 @@ struct JamakNiatItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return noteId
         case .malay: return noteMs ?? noteId
-        case .english: return noteEn ?? noteId
+        default: return noteEn ?? noteId
         }
     }
 }
@@ -137,7 +137,7 @@ struct JamakStepItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -145,7 +145,7 @@ struct JamakStepItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return descId
         case .malay: return descMs.isEmpty ? descId : descMs
-        case .english: return descEn.isEmpty ? descId : descEn
+        default: return descEn.isEmpty ? descId : descEn
         }
     }
 
@@ -153,7 +153,7 @@ struct JamakStepItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return tipId
         case .malay: return tipMs ?? tipId
-        case .english: return tipEn ?? tipId
+        default: return tipEn ?? tipId
         }
     }
 }

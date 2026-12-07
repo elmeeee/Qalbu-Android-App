@@ -49,7 +49,7 @@ struct JanazahTakbirStep: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -57,7 +57,7 @@ struct JanazahTakbirStep: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return descId
         case .malay: return descMs.isEmpty ? descId : descMs
-        case .english: return descEn.isEmpty ? descId : descEn
+        default: return descEn.isEmpty ? descId : descEn
         }
     }
 
@@ -65,7 +65,7 @@ struct JanazahTakbirStep: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return translationId
         case .malay: return translationMs.isEmpty ? translationId : translationMs
-        case .english: return translationEn.isEmpty ? translationId : translationEn
+        default: return translationEn.isEmpty ? translationId : translationEn
         }
     }
 }
@@ -89,7 +89,7 @@ struct JanazahNiat: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -97,7 +97,7 @@ struct JanazahNiat: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return subtitleId
         case .malay: return subtitleMs ?? subtitleId
-        case .english: return subtitleEn ?? subtitleId
+        default: return subtitleEn ?? subtitleId
         }
     }
 
@@ -105,7 +105,7 @@ struct JanazahNiat: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return translationId
         case .malay: return translationMs.isEmpty ? translationId : translationMs
-        case .english: return translationEn.isEmpty ? translationId : translationEn
+        default: return translationEn.isEmpty ? translationId : translationEn
         }
     }
 }
@@ -127,7 +127,7 @@ struct JanazahPosition: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -135,7 +135,7 @@ struct JanazahPosition: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return imamPositionId
         case .malay: return imamPositionMs.isEmpty ? imamPositionId : imamPositionMs
-        case .english: return imamPositionEn.isEmpty ? imamPositionId : imamPositionEn
+        default: return imamPositionEn.isEmpty ? imamPositionId : imamPositionEn
         }
     }
 
@@ -143,7 +143,7 @@ struct JanazahPosition: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return descriptionId
         case .malay: return descriptionMs.isEmpty ? descriptionId : descriptionMs
-        case .english: return descriptionEn.isEmpty ? descriptionId : descriptionEn
+        default: return descriptionEn.isEmpty ? descriptionId : descriptionEn
         }
     }
 }
@@ -163,7 +163,7 @@ struct JanazahAfterDua: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return titleId
         case .malay: return titleMs.isEmpty ? titleId : titleMs
-        case .english: return titleEn.isEmpty ? titleId : titleEn
+        default: return titleEn.isEmpty ? titleId : titleEn
         }
     }
 
@@ -171,7 +171,7 @@ struct JanazahAfterDua: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return translationId
         case .malay: return translationMs.isEmpty ? translationId : translationMs
-        case .english: return translationEn.isEmpty ? translationId : translationEn
+        default: return translationEn.isEmpty ? translationId : translationEn
         }
     }
 }

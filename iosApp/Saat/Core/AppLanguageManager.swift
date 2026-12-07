@@ -14,6 +14,12 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case english = "en"
     case indonesian = "id"
     case malay = "ms"
+    case german = "de"
+    case turkish = "tr"
+    case french = "fr"
+    case japanese = "ja"
+    case korean = "ko"
+    case portuguese = "pt"
     
     var id: String { rawValue }
     var localeIdentifier: String { rawValue }
@@ -23,6 +29,40 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .english: return "English"
         case .indonesian: return "Bahasa Indonesia"
         case .malay: return "Bahasa Melayu"
+        case .german: return "Deutsch"
+        case .turkish: return "Türkçe"
+        case .french: return "Français"
+        case .japanese: return "日本語"
+        case .korean: return "한국어"
+        case .portuguese: return "Português"
+        }
+    }
+    
+    var shortLabel: String {
+        switch self {
+        case .english: return "English"
+        case .indonesian: return "Indonesia"
+        case .malay: return "Melayu"
+        case .german: return "Deutsch"
+        case .turkish: return "Türkçe"
+        case .french: return "Français"
+        case .japanese: return "日本語"
+        case .korean: return "한국어"
+        case .portuguese: return "Português"
+        }
+    }
+    
+    var flagImageName: String {
+        switch self {
+        case .english: return "ic_flag_en"
+        case .indonesian: return "ic_flag_id"
+        case .malay: return "ic_flag_ms"
+        case .german: return "ic_flag_de"
+        case .turkish: return "ic_flag_tr"
+        case .french: return "ic_flag_fr"
+        case .japanese: return "ic_flag_ja"
+        case .korean: return "ic_flag_ko"
+        case .portuguese: return "ic_flag_pt"
         }
     }
 }
@@ -51,10 +91,22 @@ class AppLanguageManager: ObservableObject {
             let localeLang = Locale.preferredLanguages.first ?? "id"
             if localeLang.hasPrefix("ms") {
                 currentLanguage = .malay
-            } else if localeLang.hasPrefix("en") {
-                currentLanguage = .english
-            } else {
+            } else if localeLang.hasPrefix("id") || localeLang.hasPrefix("in") {
                 currentLanguage = .indonesian
+            } else if localeLang.hasPrefix("de") {
+                currentLanguage = .german
+            } else if localeLang.hasPrefix("tr") {
+                currentLanguage = .turkish
+            } else if localeLang.hasPrefix("fr") {
+                currentLanguage = .french
+            } else if localeLang.hasPrefix("ja") {
+                currentLanguage = .japanese
+            } else if localeLang.hasPrefix("ko") {
+                currentLanguage = .korean
+            } else if localeLang.hasPrefix("pt") {
+                currentLanguage = .portuguese
+            } else {
+                currentLanguage = .english
             }
         }
     }

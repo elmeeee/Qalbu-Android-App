@@ -29,7 +29,7 @@ struct AsmaulHusnaItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return meaningId
         case .malay: return meaningMs.isEmpty ? meaningId : meaningMs
-        case .english: return meaningEn.isEmpty ? meaningId : meaningEn
+        default: return meaningEn.isEmpty ? meaningId : meaningEn
         }
     }
 
@@ -37,7 +37,7 @@ struct AsmaulHusnaItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return dalilId
         case .malay: return dalilMs ?? dalilId
-        case .english: return dalilEn ?? dalilId
+        default: return dalilEn ?? dalilId
         }
     }
 
@@ -45,7 +45,7 @@ struct AsmaulHusnaItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return fadhilahId
         case .malay: return fadhilahMs ?? fadhilahId
-        case .english: return fadhilahEn ?? fadhilahId
+        default: return fadhilahEn ?? fadhilahId
         }
     }
 }

@@ -32,7 +32,7 @@ struct LocalizedStringMap: Codable, Equatable {
         switch lang {
         case .indonesian: return id ?? ms ?? en ?? ""
         case .malay: return ms ?? id ?? en ?? ""
-        case .english: return en ?? id ?? ms ?? ""
+        default: return en ?? id ?? ms ?? ""
         }
     }
 }

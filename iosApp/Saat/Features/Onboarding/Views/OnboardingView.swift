@@ -189,7 +189,7 @@ struct OnboardingView: View {
             return "Menyiapkan aplikasi Anda..."
         case .malay:
             return "Menyediakan aplikasi anda..."
-        case .english:
+        default:
             return "Preparing your experience..."
         }
     }
@@ -332,32 +332,8 @@ private struct LanguageStepView: View {
                         .foregroundColor(OnboardingSubtext)
                 }
                 
-                // 3 Language Selector Chips
-                HStack(spacing: 8) {
-                    LanguageChip(
-                        title: selected == .english ? "Indonesian" : "Indonesia",
-                        flagImage: "ic_flag_id",
-                        isSelected: selected == .indonesian
-                    ) {
-                        onSelect(.indonesian)
-                    }
-                    
-                    LanguageChip(
-                        title: selected == .english ? "Malay" : "Melayu",
-                        flagImage: "ic_flag_ms",
-                        isSelected: selected == .malay
-                    ) {
-                        onSelect(.malay)
-                    }
-                    
-                    LanguageChip(
-                        title: selected == .indonesian ? "Inggris" : (selected == .malay ? "Inggeris" : "English"),
-                        flagImage: "ic_flag_en",
-                        isSelected: selected == .english
-                    ) {
-                        onSelect(.english)
-                    }
-                }
+                // 3x3 Language Selector Grid
+                LanguageSelectorGrid(selected: selected, onSelect: onSelect)
                 
                 // "Mulai ->" Action Button
                 Button(action: onStart) {
@@ -458,31 +434,7 @@ private struct LanguageStepView: View {
                             .foregroundColor(OnboardingSubtext)
                     }
                     
-                    VStack(spacing: 8) {
-                        LanguageChip(
-                            title: selected == .english ? "Indonesian" : "Indonesia",
-                            flagImage: "ic_flag_id",
-                            isSelected: selected == .indonesian
-                        ) {
-                            onSelect(.indonesian)
-                        }
-                        
-                        LanguageChip(
-                            title: selected == .english ? "Malay" : "Melayu",
-                            flagImage: "ic_flag_ms",
-                            isSelected: selected == .malay
-                        ) {
-                            onSelect(.malay)
-                        }
-                        
-                        LanguageChip(
-                            title: selected == .indonesian ? "Inggris" : (selected == .malay ? "Inggeris" : "English"),
-                            flagImage: "ic_flag_en",
-                            isSelected: selected == .english
-                        ) {
-                            onSelect(.english)
-                        }
-                    }
+                    LanguageSelectorGrid(selected: selected, onSelect: onSelect)
                     
                     Button(action: onStart) {
                         HStack(spacing: 8) {
@@ -540,6 +492,37 @@ private struct TopRoundedCorner: Shape {
     }
 }
 
+private struct LanguageSelectorGrid: View {
+    let selected: AppLanguage
+    let onSelect: (AppLanguage) -> Void
+
+    private let orderedLanguages: [AppLanguage] = [
+        .indonesian, .malay, .english,
+        .german, .turkish, .french,
+        .japanese, .korean, .portuguese
+    ]
+
+    private let columns = [
+        GridItem(.flexible(), spacing: 8),
+        GridItem(.flexible(), spacing: 8),
+        GridItem(.flexible(), spacing: 8)
+    ]
+
+    var body: some View {
+        LazyVGrid(columns: columns, spacing: 8) {
+            ForEach(orderedLanguages) { lang in
+                LanguageChip(
+                    title: lang.shortLabel,
+                    flagImage: lang.flagImageName,
+                    isSelected: selected == lang
+                ) {
+                    onSelect(lang)
+                }
+            }
+        }
+    }
+}
+
 private struct LanguageChip: View {
     let title: String
     let flagImage: String
@@ -548,26 +531,33 @@ private struct LanguageChip: View {
     
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 5) {
+            HStack(spacing: 6) {
                 Image(flagImage)
                     .resizable()
                     .scaledToFill()
-                    .frame(width: 18, height: 18)
+                    .frame(width: 20, height: 20)
                     .clipShape(Circle())
+                    .overlay(
+                        Circle()
+                            .stroke(isSelected ? Color.white.opacity(0.45) : Color(hex: "#D6CFC2"), lineWidth: 0.75)
+                    )
                 
                 Text(title)
-                    .font(.system(size: title.count > 9 ? 11 : 12, weight: isSelected ? .bold : .medium))
+                    .font(.system(size: title.count > 8 ? 11 : 12, weight: isSelected ? .bold : .medium))
                     .foregroundColor(isSelected ? .white : Color(hex: "#334155"))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
+            .padding(.horizontal, 8)
             .frame(maxWidth: .infinity)
-            .frame(height: 44)
+            .frame(height: 46)
             .background(isSelected ? OnboardingDarkGreen : Color(hex: "#FBF9F4"))
-            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .stroke(isSelected ? Color.clear : Color(hex: "#E5DFD3"), lineWidth: 1)
             )
+            .shadow(color: isSelected ? OnboardingDarkGreen.opacity(0.18) : .clear, radius: 4, x: 0, y: 2)
         }
         .buttonStyle(.plain)
     }
@@ -587,7 +577,7 @@ private struct WelcomeStepView: View {
         switch language {
         case .indonesian: return "bg_onboarding_2_id"
         case .malay: return "bg_onboarding_2_ms"
-        case .english: return "bg_onboarding_2_en"
+        default: return "bg_onboarding_2_en"
         }
     }
     

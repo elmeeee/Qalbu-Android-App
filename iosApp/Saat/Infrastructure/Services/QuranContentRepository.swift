@@ -120,7 +120,13 @@ struct QuranContentRepository: Sendable {
             QuranTranslation(id: 1, name: "Indonesian", authorName: "Kementerian Agama RI", slug: "id", languageName: "indonesian", translatedName: QuranTranslation.TranslatedName(name: "Indonesian", languageName: "indonesian")),
             QuranTranslation(id: 2, name: "Sahih International", authorName: "Sahih International", slug: "en", languageName: "english", translatedName: QuranTranslation.TranslatedName(name: "Sahih International", languageName: "english")),
             QuranTranslation(id: 3, name: "Malay", authorName: "DBP", slug: "my", languageName: "malay", translatedName: QuranTranslation.TranslatedName(name: "Malay", languageName: "malay")),
-            QuranTranslation(id: 4, name: "Kemenag (Arab Latin)", authorName: "Kementerian Agama RI", slug: "kemenag", languageName: "indonesian", translatedName: QuranTranslation.TranslatedName(name: "Kemenag", languageName: "indonesian"))
+            QuranTranslation(id: 4, name: "Kemenag (Arab Latin)", authorName: "Kementerian Agama RI", slug: "kemenag", languageName: "indonesian", translatedName: QuranTranslation.TranslatedName(name: "Kemenag", languageName: "indonesian")),
+            QuranTranslation(id: 5, name: "German", authorName: "Bubenheim & Elyas", slug: "de", languageName: "german", translatedName: QuranTranslation.TranslatedName(name: "German", languageName: "german")),
+            QuranTranslation(id: 6, name: "Turkish", authorName: "Diyanet İşleri", slug: "tr", languageName: "turkish", translatedName: QuranTranslation.TranslatedName(name: "Turkish", languageName: "turkish")),
+            QuranTranslation(id: 7, name: "French", authorName: "Muhammad Hamidullah", slug: "fr", languageName: "french", translatedName: QuranTranslation.TranslatedName(name: "French", languageName: "french")),
+            QuranTranslation(id: 8, name: "Japanese", authorName: "Japanese", slug: "ja", languageName: "japanese", translatedName: QuranTranslation.TranslatedName(name: "Japanese", languageName: "japanese")),
+            QuranTranslation(id: 9, name: "Korean", authorName: "Korean", slug: "ko", languageName: "korean", translatedName: QuranTranslation.TranslatedName(name: "Korean", languageName: "korean")),
+            QuranTranslation(id: 10, name: "Portuguese", authorName: "Samir El-Hayek", slug: "pt", languageName: "portuguese", translatedName: QuranTranslation.TranslatedName(name: "Portuguese", languageName: "portuguese"))
         ]
         return TranslationsResponse(translations: trans)
     }
@@ -129,7 +135,7 @@ struct QuranContentRepository: Sendable {
     // Normalizers
     private func normalizeTranslationId(_ savedId: Int) -> Int {
         switch savedId {
-        case 1, 2, 3, 4: return savedId
+        case 1, 2, 3, 4, 5, 6, 7, 8, 9, 10: return savedId
         case 22, 131, 33: return 1 // Indonesian
         case 20, 84: return 2 // English
         default: return 1

@@ -185,7 +185,7 @@ struct ProfileView: View {
         .navigationBarHidden(true)
         .sheet(isPresented: $showingAppLanguageSheet) {
             LanguageSelectionSheet(selectedLanguage: $languageManager.currentLanguage)
-                .presentationDetents([.height(380)])
+                .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showingTranslatorSheet) {
@@ -667,65 +667,80 @@ private struct ToggleRow: View {
     }
 }
 
-// MARK: - Language Selection Sheet (Matching Android with flags & card style)
+// MARK: - Language Selection Sheet (Matching Android 2-column grid with flags & card style)
 struct LanguageSelectionSheet: View {
     @Binding var selectedLanguage: AppLanguage
     @Environment(\.dismiss) private var dismiss
 
+    private let columns = [
+        GridItem(.flexible(), spacing: 10),
+        GridItem(.flexible(), spacing: 10)
+    ]
+
     var body: some View {
         NavigationStack {
-            VStack(spacing: 12) {
-                ForEach(AppLanguage.allCases) { lang in
-                    let isSelected = selectedLanguage == lang
-                    Button {
-                        selectedLanguage = lang
-                        dismiss()
-                    } label: {
-                        HStack(spacing: 14) {
-                            Circle()
-                                .fill(Color(hex: "#F8F4F7"))
-                                .frame(width: 34, height: 34)
-                                .overlay(
-                                    Image(flagIconName(for: lang))
-                                        .resizable()
-                                        .scaledToFill()
-                                        .frame(width: 34, height: 34)
-                                        .clipShape(Circle())
-                                )
+            ScrollView {
+                LazyVGrid(columns: columns, spacing: 10) {
+                    ForEach(AppLanguage.allCases) { lang in
+                        let isSelected = selectedLanguage == lang
+                        Button {
+                            selectedLanguage = lang
+                            dismiss()
+                        } label: {
+                            HStack(spacing: 10) {
+                                Circle()
+                                    .fill(Color(hex: "#F8F4F7"))
+                                    .frame(width: 30, height: 30)
+                                    .overlay(
+                                        Image(lang.flagImageName)
+                                            .resizable()
+                                            .scaledToFill()
+                                            .frame(width: 30, height: 30)
+                                            .clipShape(Circle())
+                                    )
+                                    .overlay(
+                                        Circle()
+                                            .stroke(
+                                                isSelected ? Color(hex: "#085E43").opacity(0.35) : Color(hex: "#D6CFC2"),
+                                                lineWidth: 1
+                                            )
+                                    )
 
-                            Text(lang.displayName)
-                                .font(.system(size: 16, weight: isSelected ? .bold : .medium))
-                                .foregroundColor(isSelected ? Color(hex: "#085E43") : Color(hex: "#1C1C1E"))
+                                Text(lang.displayName)
+                                    .font(.system(size: 14, weight: isSelected ? .semibold : .medium))
+                                    .foregroundColor(isSelected ? Color(hex: "#085E43") : Color(hex: "#1C1C1E"))
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
 
-                            Spacer()
+                                Spacer(minLength: 2)
 
-                            if isSelected {
-                                ZStack {
-                                    Circle()
-                                        .fill(Color(hex: "#085E43"))
-                                        .frame(width: 22, height: 22)
-                                    Image(systemName: "checkmark")
-                                        .font(.system(size: 11, weight: .bold))
-                                        .foregroundColor(.white)
+                                if isSelected {
+                                    ZStack {
+                                        Circle()
+                                            .fill(Color(hex: "#085E43"))
+                                            .frame(width: 18, height: 18)
+                                        Image(systemName: "checkmark")
+                                            .font(.system(size: 10, weight: .bold))
+                                            .foregroundColor(.white)
+                                    }
                                 }
                             }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 12)
+                            .background(isSelected ? Color(hex: "#085E43").opacity(0.08) : Color.white)
+                            .cornerRadius(16)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 16)
+                                    .stroke(isSelected ? Color(hex: "#085E43") : Color(hex: "#EAE4D6"), lineWidth: isSelected ? 1.5 : 1)
+                            )
                         }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 14)
-                        .background(isSelected ? Color(hex: "#085E43").opacity(0.08) : Color.white)
-                        .cornerRadius(14)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 14)
-                                .stroke(isSelected ? Color(hex: "#085E43") : Color(hex: "#EAE4D6"), lineWidth: isSelected ? 1.5 : 1)
-                        )
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
-
-                Spacer()
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 20)
             .background(Color(hex: "#F9F7F2").ignoresSafeArea())
             .navigationTitle(AppLanguageManager.shared.localize("language_settings_title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -737,14 +752,6 @@ struct LanguageSelectionSheet: View {
                     .foregroundColor(Color(hex: "#085E43"))
                 }
             }
-        }
-    }
-
-    private func flagIconName(for lang: AppLanguage) -> String {
-        switch lang {
-        case .indonesian: return "ic_flag_id"
-        case .english: return "ic_flag_en"
-        case .malay: return "ic_flag_ms"
         }
     }
 }

@@ -24,15 +24,15 @@ enum RadioCategory: String, CaseIterable, Identifiable {
         switch self {
         case .all:
             switch lang {
-            case .english: return "All"
             case .indonesian, .malay: return "Semua"
+            default: return "All"
             }
         case .malaysia: return "Malaysia"
         case .indonesia: return "Indonesia"
         case .singapore:
             switch lang {
-            case .english: return "Singapore"
             case .indonesian, .malay: return "Singapura"
+            default: return "Singapore"
             }
         case .brunei: return "Brunei"
         case .murottalGlobal: return "Murottal 24/7"
@@ -73,7 +73,7 @@ struct RadioStationItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return countryId
         case .malay: return countryMs.isEmpty ? countryId : countryMs
-        case .english: return countryEn.isEmpty ? countryId : countryEn
+        default: return countryEn.isEmpty ? countryId : countryEn
         }
     }
 
@@ -81,7 +81,7 @@ struct RadioStationItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return descriptionId
         case .malay: return descriptionMs.isEmpty ? descriptionId : descriptionMs
-        case .english: return descriptionEn.isEmpty ? descriptionId : descriptionEn
+        default: return descriptionEn.isEmpty ? descriptionId : descriptionEn
         }
     }
 }

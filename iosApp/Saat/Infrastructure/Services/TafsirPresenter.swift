@@ -87,12 +87,12 @@ final class TafsirPresenter {
         
         let resource: String
         switch selectedLanguage {
-        case .english:
-            resource = "169" // Tafsir Ibn Kathir (English)
         case .indonesian:
             resource = "16"  // Tafsir Jalalayn (Indonesian)
         case .malay:
             resource = "local" // Local Indonesian/Malay fallback
+        default:
+            resource = "169" // Tafsir Ibn Kathir (English)
         }
         
         let response = try await content.getTafsirByAyah(resourceId: resource, ayahKey: ayahKey)
@@ -101,12 +101,12 @@ final class TafsirPresenter {
         
         let defaultName: String
         switch selectedLanguage {
-        case .english:
-            defaultName = "Tafsir Ibn Kathir (English)"
         case .indonesian:
             defaultName = "Tafsir Jalalayn"
         case .malay:
             defaultName = "Tafsir Indonesia (lokal)"
+        default:
+            defaultName = "Tafsir Ibn Kathir (English)"
         }
         let sourceName = response.tafsir?.resourceName ?? defaultName
         

@@ -304,6 +304,20 @@ for sec_id in range(1, 8):
 
 
 
+# Additional languages (values-de, values-tr, values-fr, values-ja, values-ko, values-pt)
+extra_locales = {
+    'de': parse_xml(os.path.join(base_dir, 'values-de/strings.xml')),
+    'tr': parse_xml(os.path.join(base_dir, 'values-tr/strings.xml')),
+    'fr': parse_xml(os.path.join(base_dir, 'values-fr/strings.xml')),
+    'ja': parse_xml(os.path.join(base_dir, 'values-ja/strings.xml')),
+    'ko': parse_xml(os.path.join(base_dir, 'values-ko/strings.xml')),
+    'pt': parse_xml(os.path.join(base_dir, 'values-pt/strings.xml')),
+}
+for code, m in extra_locales.items():
+    m.setdefault('revelation_place_makkah', 'Makkah')
+    m.setdefault('relevation_place_makah', 'Makkah')
+    m.setdefault('revelation_place_madinah', 'Madinah')
+
 all_keys = sorted(list(set(list(en_strings.keys()) + list(id_strings.keys()) + list(ms_strings.keys()))))
 print(f"Total unique keys: {len(all_keys)}")
 print(f"EN: {len(en_strings)}, ID: {len(id_strings)}, MS: {len(ms_strings)}")
@@ -317,12 +331,24 @@ lang_kt = """package app.kamy.saatApp.shared.localization
 enum class SharedLanguage(val code: String, val displayName: String) {
     INDONESIAN("id", "Bahasa Indonesia"),
     MALAY("ms", "Bahasa Melayu"),
-    ENGLISH("en", "English");
+    ENGLISH("en", "English"),
+    GERMAN("de", "Deutsch"),
+    TURKISH("tr", "Türkçe"),
+    FRENCH("fr", "Français"),
+    JAPANESE("ja", "日本語"),
+    KOREAN("ko", "한국어"),
+    PORTUGUESE("pt", "Português");
 
     companion object {
         fun fromCode(code: String): SharedLanguage = when (code.lowercase()) {
             "id", "in", "indonesia", "indonesian" -> INDONESIAN
             "ms", "my", "melayu", "malay" -> MALAY
+            "de", "german", "deutsch" -> GERMAN
+            "tr", "turkish", "türkçe" -> TURKISH
+            "fr", "french", "français" -> FRENCH
+            "ja", "jp", "japanese" -> JAPANESE
+            "ko", "kr", "korean" -> KOREAN
+            "pt", "portuguese", "português" -> PORTUGUESE
             else -> ENGLISH
         }
     }
@@ -341,57 +367,46 @@ object SharedStrings {
             SharedLanguage.INDONESIAN -> idStrings
             SharedLanguage.MALAY -> msStrings
             SharedLanguage.ENGLISH -> enStrings
+            SharedLanguage.GERMAN -> deStrings
+            SharedLanguage.TURKISH -> trStrings
+            SharedLanguage.FRENCH -> frStrings
+            SharedLanguage.JAPANESE -> jaStrings
+            SharedLanguage.KOREAN -> koStrings
+            SharedLanguage.PORTUGUESE -> ptStrings
         }
-        return langMap[key] ?: idStrings[key] ?: enStrings[key] ?: key
+        return langMap[key] ?: enStrings[key] ?: idStrings[key] ?: key
     }
 
     fun get(key: String, langCode: String): String {
         return get(key, SharedLanguage.fromCode(langCode))
     }
-
-    private val idStrings: Map<String, String> by lazy {
-        val map = HashMap<String, String>(""" + str(len(all_keys)) + """)\n"""
-
-for k in all_keys:
-    val = id_strings.get(k, en_strings.get(k, ""))
-    if val:
-        kt_content += f'        map["{k}"] = "{escape_kotlin(val)}"\n'
-
-kt_content += """        map
-    }
-
-    private val msStrings: Map<String, String> by lazy {
-        val map = HashMap<String, String>(""" + str(len(all_keys)) + """)\n"""
-
-for k in all_keys:
-    val = ms_strings.get(k, id_strings.get(k, en_strings.get(k, "")))
-    if val:
-        kt_content += f'        map["{k}"] = "{escape_kotlin(val)}"\n'
-
-kt_content += """        map
-    }
-
-    private val enStrings: Map<String, String> by lazy {
-        val map = HashMap<String, String>(""" + str(len(all_keys)) + """)\n"""
-
-for k in all_keys:
-    val = en_strings.get(k, id_strings.get(k, ""))
-    if val:
-        kt_content += f'        map["{k}"] = "{escape_kotlin(val)}"\n'
-
-kt_content += """        map
-    }
-}
 """
+
+def append_kt_map(kt_buf, var_name, primary, fallback):
+    kt_buf += f"\n    private val {var_name}: Map<String, String> by lazy {{\n"
+    kt_buf += f"        val map = HashMap<String, String>({len(all_keys)})\n"
+    for k in all_keys:
+        val = primary.get(k, fallback.get(k, ""))
+        if val:
+            kt_buf += f'        map["{k}"] = "{escape_kotlin(val)}"\n'
+    kt_buf += "        map\n    }\n"
+    return kt_buf
+
+kt_content = append_kt_map(kt_content, "idStrings", id_strings, en_strings)
+kt_content = append_kt_map(kt_content, "msStrings", ms_strings, id_strings)
+kt_content = append_kt_map(kt_content, "enStrings", en_strings, id_strings)
+for code, var_name in [("de", "deStrings"), ("tr", "trStrings"), ("fr", "frStrings"), ("ja", "jaStrings"), ("ko", "koStrings"), ("pt", "ptStrings")]:
+    kt_content = append_kt_map(kt_content, var_name, extra_locales[code], en_strings)
+
+kt_content += "}\n"
 
 with open(os.path.join(out_kmp_dir, 'SharedStrings.kt'), 'w', encoding='utf-8') as f:
     f.write(kt_content)
 
 # 2. iOS Localizable.strings
 ios_res_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../iosApp/Saat/Resources'))
-os.makedirs(os.path.join(ios_res_dir, 'en.lproj'), exist_ok=True)
-os.makedirs(os.path.join(ios_res_dir, 'id.lproj'), exist_ok=True)
-os.makedirs(os.path.join(ios_res_dir, 'ms.lproj'), exist_ok=True)
+for code in ['en', 'id', 'ms', 'de', 'tr', 'fr', 'ja', 'ko', 'pt']:
+    os.makedirs(os.path.join(ios_res_dir, f'{code}.lproj'), exist_ok=True)
 
 def write_strings_file(path, data, fallback):
     with open(path, 'w', encoding='utf-8') as f:
@@ -402,6 +417,8 @@ def write_strings_file(path, data, fallback):
 write_strings_file(os.path.join(ios_res_dir, 'id.lproj/Localizable.strings'), id_strings, en_strings)
 write_strings_file(os.path.join(ios_res_dir, 'ms.lproj/Localizable.strings'), ms_strings, id_strings)
 write_strings_file(os.path.join(ios_res_dir, 'en.lproj/Localizable.strings'), en_strings, id_strings)
+for code in ['de', 'tr', 'fr', 'ja', 'ko', 'pt']:
+    write_strings_file(os.path.join(ios_res_dir, f'{code}.lproj/Localizable.strings'), extra_locales[code], en_strings)
 
 # 3. iOS AppLanguageManager.swift
 swift_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '../iosApp/Saat/Core/AppLanguageManager.swift'))
@@ -421,6 +438,12 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case english = "en"
     case indonesian = "id"
     case malay = "ms"
+    case german = "de"
+    case turkish = "tr"
+    case french = "fr"
+    case japanese = "ja"
+    case korean = "ko"
+    case portuguese = "pt"
     
     var id: String { rawValue }
     var localeIdentifier: String { rawValue }
@@ -430,6 +453,40 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .english: return "English"
         case .indonesian: return "Bahasa Indonesia"
         case .malay: return "Bahasa Melayu"
+        case .german: return "Deutsch"
+        case .turkish: return "Türkçe"
+        case .french: return "Français"
+        case .japanese: return "日本語"
+        case .korean: return "한국어"
+        case .portuguese: return "Português"
+        }
+    }
+    
+    var shortLabel: String {
+        switch self {
+        case .english: return "English"
+        case .indonesian: return "Indonesia"
+        case .malay: return "Melayu"
+        case .german: return "Deutsch"
+        case .turkish: return "Türkçe"
+        case .french: return "Français"
+        case .japanese: return "日本語"
+        case .korean: return "한국어"
+        case .portuguese: return "Português"
+        }
+    }
+    
+    var flagImageName: String {
+        switch self {
+        case .english: return "ic_flag_en"
+        case .indonesian: return "ic_flag_id"
+        case .malay: return "ic_flag_ms"
+        case .german: return "ic_flag_de"
+        case .turkish: return "ic_flag_tr"
+        case .french: return "ic_flag_fr"
+        case .japanese: return "ic_flag_ja"
+        case .korean: return "ic_flag_ko"
+        case .portuguese: return "ic_flag_pt"
         }
     }
 }
@@ -458,10 +515,22 @@ class AppLanguageManager: ObservableObject {
             let localeLang = Locale.preferredLanguages.first ?? "id"
             if localeLang.hasPrefix("ms") {
                 currentLanguage = .malay
-            } else if localeLang.hasPrefix("en") {
-                currentLanguage = .english
-            } else {
+            } else if localeLang.hasPrefix("id") || localeLang.hasPrefix("in") {
                 currentLanguage = .indonesian
+            } else if localeLang.hasPrefix("de") {
+                currentLanguage = .german
+            } else if localeLang.hasPrefix("tr") {
+                currentLanguage = .turkish
+            } else if localeLang.hasPrefix("fr") {
+                currentLanguage = .french
+            } else if localeLang.hasPrefix("ja") {
+                currentLanguage = .japanese
+            } else if localeLang.hasPrefix("ko") {
+                currentLanguage = .korean
+            } else if localeLang.hasPrefix("pt") {
+                currentLanguage = .portuguese
+            } else {
+                currentLanguage = .english
             }
         }
     }
