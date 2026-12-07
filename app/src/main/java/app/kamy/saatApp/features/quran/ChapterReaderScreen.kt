@@ -417,6 +417,7 @@ fun ChapterReaderScreen(
     }
 
     val scrollAnchor = remember { ScrollTapTracker() }
+    var lastSyncedVerseIndex by remember { mutableStateOf<Int?>(null) }
 
     // Reset scroll to the top (header, then ayat 1) once a NEW surah/juz list has actually been
     // loaded. Keyed on the first verse key so it fires after the list is composed again,
@@ -425,19 +426,36 @@ fun ChapterReaderScreen(
     LaunchedEffect(firstLoadedVerseKey) {
         if (state.readingStyle == QuranReadingStyle.SCROLL && firstLoadedVerseKey != null) {
             scrollAnchor.reported = null
+            lastSyncedVerseIndex = if (state.currentVerseIndex == 0) 0 else null
             scrollListState.scrollToItem(0)
         }
     }
 
-    // Sync scroll list when target verse index changes (e.g. from bookmark, last read, or switching mode)
-    LaunchedEffect(state.currentVerseIndex, state.verses.size) {
-        // Index that came from the user's own scrolling must not pull the list back.
-        if (state.currentVerseIndex == scrollAnchor.reported) return@LaunchedEffect
-        if (state.readingStyle == QuranReadingStyle.SCROLL && state.verses.isNotEmpty()) {
-            val targetIndex = (state.currentVerseIndex + 1).coerceIn(0, state.verses.size)
-            if (kotlin.math.abs(scrollListState.firstVisibleItemIndex - targetIndex) > 1) {
-                scrollListState.scrollToItem(targetIndex)
-            }
+    // Re-sync scroll position when switching into SCROLL mode.
+    LaunchedEffect(state.readingStyle) {
+        if (state.readingStyle == QuranReadingStyle.SCROLL) {
+            lastSyncedVerseIndex = null
+        }
+    }
+
+    // Sync scroll list only when target verse index actually changes (e.g. from bookmark, last read,
+    // or switching mode), NOT when pagination appends more verses to the list.
+    LaunchedEffect(state.currentVerseIndex, state.verses.size, state.readingStyle) {
+        if (state.readingStyle != QuranReadingStyle.SCROLL || state.verses.isEmpty()) return@LaunchedEffect
+        val targetVerseIdx = state.currentVerseIndex
+        // Index that came from the user's own scrolling/tap must not pull the list back.
+        if (targetVerseIdx == scrollAnchor.reported) {
+            lastSyncedVerseIndex = targetVerseIdx
+            return@LaunchedEffect
+        }
+        // Already synced for this verse index; pagination (verses.size growing) must not reset scroll.
+        if (lastSyncedVerseIndex == targetVerseIdx) return@LaunchedEffect
+        if (targetVerseIdx !in state.verses.indices) return@LaunchedEffect
+
+        lastSyncedVerseIndex = targetVerseIdx
+        val targetIndex = (targetVerseIdx + 1).coerceIn(0, state.verses.size)
+        if (kotlin.math.abs(scrollListState.firstVisibleItemIndex - targetIndex) > 1) {
+            scrollListState.scrollToItem(targetIndex)
         }
     }
 
