@@ -19,8 +19,7 @@ struct TodayDiscoveryHeaderView: View {
     let onLocationClick: () -> Void
     let onCalendarClick: () -> Void
 
-    @State private var showHijri = false
-    @State private var timer: Timer?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject private var languageManager = AppLanguageManager.shared
 
     private var displayLocation: String {
@@ -55,9 +54,7 @@ struct TodayDiscoveryHeaderView: View {
 
     private var dateDisplayText: String {
         let prefix = localDayName.isEmpty ? "" : "\(localDayName), "
-        if showHijri, let formattedHijri {
-            return "\(prefix)\(formattedHijri)"
-        } else if let gregorian = gregorianDate, !gregorian.isEmpty {
+        if let gregorian = gregorianDate, !gregorian.isEmpty {
             return "\(prefix)\(gregorian)"
         } else {
             let formatter = DateFormatter()
@@ -110,7 +107,11 @@ struct TodayDiscoveryHeaderView: View {
                         .font(.system(size: 15, weight: .bold))
                         .foregroundColor(textColor)
                         .lineLimit(1)
-                        .contentTransition(.numericText())
+                        if let formattedHijri {
+                            Text(formattedHijri)
+                                .font(.caption)
+                                .foregroundColor(textColor)
+                        }
                 }
                 .buttonStyle(.plain)
             }
@@ -165,20 +166,6 @@ struct TodayDiscoveryHeaderView: View {
             }
         }
         .zIndex(1)
-        .animation(.easeInOut(duration: 0.25), value: isScrolled)
-        .onAppear {
-            timer?.invalidate()
-            timer = Timer.scheduledTimer(withTimeInterval: 5.0, repeats: true) { _ in
-                Task { @MainActor in
-                    withAnimation(.easeInOut(duration: 0.35)) {
-                        showHijri.toggle()
-                    }
-                }
-            }
-        }
-        .onDisappear {
-            timer?.invalidate()
-            timer = nil
-        }
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: isScrolled)
     }
 }

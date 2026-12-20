@@ -9,6 +9,7 @@ object WidgetCoordinator {
     fun refreshAll(context: Context) {
         val appContext = context.applicationContext
         PrayerWidgetUpdater.updateAll(appContext)
+        WidgetRefreshScheduler.schedule(appContext)
     }
 
     fun hasAnyWidgets(context: Context): Boolean {

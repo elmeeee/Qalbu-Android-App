@@ -26,6 +26,13 @@ fun JSONObject.localizedMap(prefix: String): Map<String, String> {
             result[tag] = value
         }
     }
+    val explicit = optJSONObject("${prefix}ByLang")
+    if (explicit != null) {
+        for ((tag, _) in ALL_LANG_SUFFIXES) {
+            val value = explicit.optString(tag).takeIf { it.isNotBlank() }
+            if (value != null) result[tag] = value
+        }
+    }
     return result
 }
 

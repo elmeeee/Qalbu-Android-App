@@ -59,6 +59,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
@@ -84,6 +86,8 @@ class FirestoreUserDataSyncRepository @Inject constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val changeTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     private var isApplyingCloudUpdate = false
+    private val uploadMutex = Mutex()
+    @Volatile private var deletingUserId: String? = null
 
     /** Tracks the currently active user to prevent account cross-contamination. */
     private var activeUserId: String? = auth.currentUser?.uid
@@ -579,7 +583,14 @@ class FirestoreUserDataSyncRepository @Inject constructor(
         }
     }
 
-    private suspend fun uploadLocalToCloudInternal(userId: String) {
+    private suspend fun uploadLocalToCloudInternal(userId: String) = uploadMutex.withLock {
+        check(deletingUserId != userId && auth.currentUser?.uid == userId) {
+            "Account sync is unavailable during deletion or after sign-out."
+        }
+        uploadLocalToCloudLocked(userId)
+    }
+
+    private suspend fun uploadLocalToCloudLocked(userId: String) {
         val userDocRef = firestore.collection("users").document(userId)
 
         // 1. Upload Quran Personal Data
@@ -772,22 +783,35 @@ class FirestoreUserDataSyncRepository @Inject constructor(
 
     override suspend fun deleteCloudUserData(userId: String): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
-            val userDocRef = firestore.collection("users").document(userId)
-            val docsToDelete = listOf(
-                userDocRef.collection("quran").document("personal"),
-                userDocRef.collection("tracker").document("prayer"),
-                userDocRef.collection("tasbih").document("dhikr"),
-                userDocRef.collection("preferences").document("settings"),
-                userDocRef.collection("encyclopedia").document("reading")
-            )
-            for (doc in docsToDelete) {
-                runCatching { doc.delete().await() }
+            uploadMutex.withLock {
+                require(userId.isNotBlank() && auth.currentUser?.uid == userId)
+                deletingUserId = userId
+                try {
+                    val userDocRef = firestore.collection("users").document(userId)
+                    val docsToDelete = listOf(
+                        userDocRef.collection("quran").document("personal"),
+                        userDocRef.collection("tracker").document("prayer"),
+                        userDocRef.collection("tasbih").document("dhikr"),
+                        userDocRef.collection("preferences").document("settings"),
+                        userDocRef.collection("encyclopedia").document("reading"),
+                        userDocRef
+                    )
+                    val batch = firestore.batch()
+                    docsToDelete.forEach { batch.delete(it) }
+                    batch.commit().await()
+                } catch (error: Exception) {
+                    deletingUserId = null
+                    throw error
+                }
             }
-            runCatching { userDocRef.delete().await() }
             prefs.edit().remove("last_sync_time_millis_$userId").apply()
             _syncState.value = SyncState(status = SyncStatus.IDLE)
             Unit
         }
+    }
+
+    override fun finishAccountDeletion(userId: String) {
+        if (deletingUserId == userId) deletingUserId = null
     }
 
     companion object {

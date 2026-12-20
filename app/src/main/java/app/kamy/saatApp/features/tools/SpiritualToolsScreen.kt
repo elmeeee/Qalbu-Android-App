@@ -169,6 +169,13 @@ fun SpiritualToolsScreen(
 
             // Fiqh & Guides
             SpiritualToolItem(
+                R.drawable.ic_sunnah_3d,
+                R.string.worship_support_title,
+                R.string.worship_support_desc,
+                "worship-support",
+                ToolCategory.PRAYER
+            ),
+            SpiritualToolItem(
                 R.drawable.ic_zakat_3d,
                 R.string.tool_zakah_title,
                 R.string.tool_zakah_desc,

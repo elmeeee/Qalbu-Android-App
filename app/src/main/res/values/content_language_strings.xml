@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_verse_translation">Verse translation (%1$s)</string>
+    <string name="content_commentary">Commentary</string>
+    <string name="story_lessons">Lessons &amp; Reflection</string>
+    <string name="story_beginning">Beginning of the Journey &amp; Calling</string>
+    <string name="story_trials">Trials &amp; Steadfast Struggle</string>
+    <string name="story_triumph">Divine Help &amp; Triumph</string>
+    <string name="story_journey">Story &amp; Journey</string>
+    <string name="story_chapter">Chapter %1$d</string>
+</resources>

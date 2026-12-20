@@ -11,6 +11,8 @@ import SwiftUI
 struct PrayerDashboardCard: View {
     @ObservedObject var viewModel: PrayerDashboardViewModel
     let onOpenCalendar: () -> Void
+    let onLocation: () -> Void
+    let onRetry: () -> Void
     @ObservedObject private var languageManager = AppLanguageManager.shared
 
     private var targetPrayerName: String {
@@ -18,7 +20,7 @@ struct PrayerDashboardCard: View {
     }
 
     private var targetPrayerIcon: String {
-        let name = targetPrayerName.lowercased()
+        let name = viewModel.nextPrayerOriginalName.lowercased()
         if name.contains("fajr") || name.contains("subuh") {
             return "ic_onboarding_fajr"
         } else if name.contains("sunrise") || name.contains("terbit") {
@@ -35,7 +37,7 @@ struct PrayerDashboardCard: View {
     }
 
     private var prayerThemeColor: Color {
-        let name = targetPrayerName.lowercased()
+        let name = viewModel.nextPrayerOriginalName.lowercased()
         if name.contains("fajr") || name.contains("subuh") {
             return Color(hex: 0xFF3B_82F6)
         } else if name.contains("sunrise") || name.contains("terbit") {
@@ -57,12 +59,29 @@ struct PrayerDashboardCard: View {
     }
 
     private var timelineProgress: CGFloat {
-        let base = CGFloat(activeIndex)
-        // Add small fractional progress towards next slot
-        return min(5.0, base + 0.45)
+        min(5.0, CGFloat(activeIndex) + CGFloat(viewModel.prayerProgress))
     }
 
     var body: some View {
+        if viewModel.mappedPrayers.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                if viewModel.isLoading {
+                    ProgressView(AppCopy.t("prayer_schedule"))
+                } else {
+                    Text(AppCopy.t("error_prayer_fetch_title"))
+                        .font(.headline)
+                    HStack {
+                        Button(AppCopy.t("retry"), action: onRetry)
+                        Spacer()
+                        Button(AppCopy.t("location_settings_title"), action: onLocation)
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24))
+        } else {
         Button(action: onOpenCalendar) {
             VStack(alignment: .leading, spacing: 16) {
                 // Top Row: Next Prayer Name & Circular Arc Countdown
@@ -82,11 +101,11 @@ struct PrayerDashboardCard: View {
 
                     // Circular Arc Countdown Widget
                     PrayerArcCountdownView(
-                        countdown: viewModel.countdownString.isEmpty ? "00:00:00" : viewModel.countdownString,
+                        countdown: viewModel.countdownString,
                         targetPrayerName: targetPrayerName,
                         prayerColor: prayerThemeColor,
                         iconName: targetPrayerIcon,
-                        progress: 0.55
+                        progress: CGFloat(viewModel.prayerProgress)
                     )
                 }
 
@@ -120,6 +139,7 @@ struct PrayerDashboardCard: View {
             .shadow(color: Color.black.opacity(0.04), radius: 10, x: 0, y: 4)
         }
         .buttonStyle(.plain)
+        }
     }
 }
 

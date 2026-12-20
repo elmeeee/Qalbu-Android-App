@@ -24,7 +24,10 @@ data class PrayerWidgetSlotData(
 )
 
 data class PrayerWidgetSnapshot(
+    val isAvailable: Boolean,
+    val hasNextPrayer: Boolean,
     val isRamadan: Boolean,
+    val isIftarNext: Boolean,
     val streakCount: Int,
     val isArrived: Boolean,
     val isFinished: Boolean,
@@ -36,6 +39,7 @@ data class PrayerWidgetSnapshot(
     val chronometerBase: Long,
     val iftarTimeStr: String,
     val imsakTimeStr: String,
+    val iftarImsakLabel: String,
     val slots: List<PrayerWidgetSlotData>
 )
 
@@ -55,14 +59,15 @@ object PrayerWidgetRenderer {
             appContext.createConfigurationContext(config)
         }.getOrDefault(appContext)
 
-        val bundle = PrayerScheduleCache.load(appContext)
-        val meta = PrayerScheduleCache.loadMeta(appContext)
-        val cachedDay = PrayerDayCache.load(appContext)
+        val todayKey = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
+        val bundle = PrayerScheduleCache.load(appContext)?.takeIf { it.dayKey == todayKey }
+        val meta = PrayerScheduleCache.loadMeta(appContext).takeIf { bundle != null }
+        val cachedDay = PrayerDayCache.load(appContext, requireToday = true)
 
         val rawPrayers: List<PrayerNotificationItem> = when {
             bundle != null && bundle.adzanPrayers.isNotEmpty() -> bundle.adzanPrayers
             cachedDay != null && cachedDay.timings.isNotEmpty() -> {
-                cachedDay.timings.map { entry ->
+                cachedDay.timings.filter { it.type != PrayerType.SUNRISE }.map { entry ->
                     PrayerNotificationItem(entry.type.aladhanKey, entry.date.time)
                 }
             }
@@ -92,16 +97,14 @@ object PrayerWidgetRenderer {
             }
         } else null
 
+        if (prayers.isEmpty()) return unavailableSnapshot(localizedContext)
         val nextPrayer = prayers.firstOrNull { it.fireAtMillis > now }
-            ?: prayers.firstOrNull()?.let { first ->
-                first.copy(fireAtMillis = first.fireAtMillis + 24 * 60 * 60 * 1000L)
-            } ?: PrayerNotificationItem("Fajr", now + 3600000L)
 
-        val nextPrayerType = PrayerType.fromAladhanKey(nextPrayer.name) ?: PrayerType.FAJR
-        val nextPrayerName = prayerLabel(localizedContext, nextPrayerType)
-        val nextPrayerTimeStr = timeFormat.format(Date(nextPrayer.fireAtMillis))
+        val nextPrayerType = nextPrayer?.let { PrayerType.fromAladhanKey(it.name) }
+        val nextPrayerName = nextPrayerType?.let { prayerLabel(localizedContext, it) }.orEmpty()
+        val nextPrayerTimeStr = nextPrayer?.let { timeFormat.format(Date(it.fireAtMillis)) }.orEmpty()
 
-        val timeRemainingMs = (nextPrayer.fireAtMillis - now).coerceAtLeast(0L)
+        val timeRemainingMs = nextPrayer?.let { (it.fireAtMillis - now).coerceAtLeast(0L) } ?: 0L
         val chronometerBase = android.os.SystemClock.elapsedRealtime() + timeRemainingMs
 
         val arrivedType = arrivedPrayer?.let { PrayerType.fromAladhanKey(it.name) } ?: PrayerType.FAJR
@@ -120,12 +123,12 @@ object PrayerWidgetRenderer {
             arrivedPrayer != null -> localizedContext.getString(R.string.live_countdown_prayer_time_arrived)
             finishedPrayer != null -> finishedTitle
             isRamadan && nextPrayerType == PrayerType.MAGHRIB -> localizedContext.getString(R.string.live_countdown_towards_iftar)
-            else -> nextPrayerName
+            else -> nextPrayerName.ifEmpty { localizedContext.getString(R.string.prayer_schedule) }
         }
 
         val statePrayerName = when {
             arrivedPrayer != null -> arrivedName
-            finishedPrayer != null -> "$nextPrayerName • $nextPrayerTimeStr"
+            finishedPrayer != null -> if (nextPrayer != null) "$nextPrayerName • $nextPrayerTimeStr" else ""
             isRamadan && nextPrayerType == PrayerType.MAGHRIB -> localizedContext.getString(R.string.live_countdown_towards_iftar)
             else -> nextPrayerName
         }
@@ -140,21 +143,12 @@ object PrayerWidgetRenderer {
             ?: cachedDay?.timings?.associate { it.type.aladhanKey to it.rawTime }
             ?: emptyMap()
 
-        val fajrTime = timingsMap["Fajr"] ?: "04:45"
-        val dhuhrTime = timingsMap["Dhuhr"] ?: "11:54"
-        val asrTime = timingsMap["Asr"] ?: "15:12"
-        val maghribTime = timingsMap["Maghrib"] ?: "18:11"
-        val ishaTime = timingsMap["Isha"] ?: "19:23"
-
-        val imsakTime = timingsMap["Imsak"] ?: run {
-            val parts = fajrTime.split(":")
-            if (parts.size == 2) {
-                val h = parts[0].toIntOrNull() ?: 4
-                val m = parts[1].toIntOrNull() ?: 45
-                val totalM = (h * 60 + m - 10 + 1440) % 1440
-                String.format(Locale.US, "%02d:%02d", totalM / 60, totalM % 60)
-            } else "04:35"
-        }
+        val fajrTime = timingsMap["Fajr"] ?: "—"
+        val dhuhrTime = timingsMap["Dhuhr"] ?: "—"
+        val asrTime = timingsMap["Asr"] ?: "—"
+        val maghribTime = timingsMap["Maghrib"] ?: "—"
+        val ishaTime = timingsMap["Isha"] ?: "—"
+        val imsakTime = timingsMap["Imsak"] ?: "—"
 
         val activeType = when {
             arrivedPrayer != null -> arrivedType
@@ -171,7 +165,10 @@ object PrayerWidgetRenderer {
         )
 
         return PrayerWidgetSnapshot(
+            isAvailable = true,
+            hasNextPrayer = nextPrayer != null,
             isRamadan = isRamadan,
+            isIftarNext = isRamadan && nextPrayerType == PrayerType.MAGHRIB,
             streakCount = streakCount,
             isArrived = arrivedPrayer != null,
             isFinished = finishedPrayer != null,
@@ -183,7 +180,19 @@ object PrayerWidgetRenderer {
             chronometerBase = chronometerBase,
             iftarTimeStr = maghribTime,
             imsakTimeStr = imsakTime,
+            iftarImsakLabel = localizedContext.getString(R.string.live_countdown_iftar_imsak_format, maghribTime, imsakTime),
             slots = slots
+        )
+    }
+
+    private fun unavailableSnapshot(context: Context): PrayerWidgetSnapshot {
+        val title = context.getString(R.string.error_prayer_fetch_title)
+        return PrayerWidgetSnapshot(
+            isAvailable = false, hasNextPrayer = false, isRamadan = false, isIftarNext = false, streakCount = 0,
+            isArrived = false, isFinished = false, stateTitle = title,
+            statePrayerName = "—", stateTimeStr = "—", nextPrayerName = "—",
+            nextPrayerTimeStr = "—", chronometerBase = 0L, iftarTimeStr = "—",
+            imsakTimeStr = "—", iftarImsakLabel = "", slots = emptyList()
         )
     }
 

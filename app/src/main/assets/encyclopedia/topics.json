@@ -69,7 +69,18 @@
         "verseTextLatin": "fa akalâ min-hâ fa badat lahumâ sau'âtuhumâ wa thafiqâ yakhshifâni ‘alaihimâ miw waraqil jannah, wa ‘ashâ âdamu rabbahû fa ghawâ tsummajtabâhu rabbuhû fa tâba ‘alaihi wa hadâ qâlahbithâ min-hâ jamî‘am ba‘dlukum liba‘dlin ‘aduww, fa immâ ya'tiyannakum minnî hudan fa manittaba‘a hudâya fa lâ yadlillu wa lâ yasyqâ",
         "verseTextLatinEn": "fa akalâ min-hâ fa badat lahumâ sau'âtuhumâ wa thafiqâ yakhshifâni ‘alaihimâ miw waraqil jannah, wa ‘ashâ âdamu rabbahû fa ghawâ tsummajtabâhu rabbuhû fa tâba ‘alaihi wa hadâ qâlahbithâ min-hâ jamî‘am ba‘dlukum liba‘dlin ‘aduww, fa immâ ya'tiyannakum minnî hudan fa manittaba‘a hudâya fa lâ yadlillu wa lâ yasyqâ"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Adam A.S.",
+      "en": "Prophet Adam (PBUH)",
+      "ms": "Nabi Adam A.S.",
+      "de": "Prophet Adam (A.S.)",
+      "tr": "Peygamber Âdem (A.S.)",
+      "fr": "Prophète Adam (A.S.)",
+      "pt": "Profeta Adam (A.S.)",
+      "ja": "預言者 アダム (A.S.)",
+      "ko": "예언자 아담 (A.S.)"
+    }
   },
   {
     "id": "nabi-idris",
@@ -115,7 +126,18 @@
         "verseTextLatin": "wa ismâ‘îla wa idrîsa wa dzal-kifl, kullum minash-shâbirîn wa adkhalnâhum fî raḫmatinâ, innahum minash-shâliḫîn",
         "verseTextLatinEn": "wa ismâ‘îla wa idrîsa wa dzal-kifl, kullum minash-shâbirîn wa adkhalnâhum fî raḫmatinâ, innahum minash-shâliḫîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Idris A.S.",
+      "en": "Prophet Idris (Enoch PBUH)",
+      "ms": "Nabi Idris A.S.",
+      "de": "Prophet Idris (A.S.)",
+      "tr": "Peygamber İdris (A.S.)",
+      "fr": "Prophète Idris (A.S.)",
+      "pt": "Profeta Idris (A.S.)",
+      "ja": "預言者 イドリース (A.S.)",
+      "ko": "예언자 이드리스 (A.S.)"
+    }
   },
   {
     "id": "nabi-nuh",
@@ -174,7 +196,18 @@
         "verseTextLatin": "qâla rabbinshurnî bimâ kadzdzabûn fa auḫainâ ilaihi anishna‘il-fulka bi'a‘yuninâ wa waḫyinâ fa idzâ jâ'a amrunâ wa fârat-tannûru fasluk fîhâ ming kullin zaujainitsnaini wa ahlaka illâ man sabaqa ‘alaihil-qaulu min-hum, wa lâ tukhâthibnî filladzîna dhalamû, innahum mughraqûn fa idzastawaita anta wa mam ma‘aka ‘alal-fulki fa qulil-ḫamdu lillâhilladzî najjânâ minal-qaumidh-dhâlimîn wa qur rabbi anzilnî munzalam mubârakaw wa anta khairul-munzilîn",
         "verseTextLatinEn": "qâla rabbinshurnî bimâ kadzdzabûn fa auḫainâ ilaihi anishna‘il-fulka bi'a‘yuninâ wa waḫyinâ fa idzâ jâ'a amrunâ wa fârat-tannûru fasluk fîhâ ming kullin zaujainitsnaini wa ahlaka illâ man sabaqa ‘alaihil-qaulu min-hum, wa lâ tukhâthibnî filladzîna dhalamû, innahum mughraqûn fa idzastawaita anta wa mam ma‘aka ‘alal-fulki fa qulil-ḫamdu lillâhilladzî najjânâ minal-qaumidh-dhâlimîn wa qur rabbi anzilnî munzalam mubârakaw wa anta khairul-munzilîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Nuh A.S.",
+      "en": "Prophet Nuh (Noah PBUH)",
+      "ms": "Nabi Nuh A.S.",
+      "de": "Prophet Nuh (A.S.)",
+      "tr": "Peygamber Nuh (A.S.)",
+      "fr": "Prophète Nuh (A.S.)",
+      "pt": "Profeta Nuh (A.S.)",
+      "ja": "預言者 ヌーフ (A.S.)",
+      "ko": "예언자 누흐 (A.S.)"
+    }
   },
   {
     "id": "nabi-hud",
@@ -233,7 +266,18 @@
         "verseTextLatin": "wadzkur akhâ ‘âd, idz andzara qaumahû bil-aḫqâfi wa qad khalatin-nudzuru mim baini yadaihi wa min khalfihî allâ ta‘budû illallâh, innî akhâfu ‘alaikum ‘adzâba yaumin ‘adhîm qâlû a ji'tanâ lita'fikanâ ‘an âlihatinâ, fa'tinâ bimâ ta‘idunâ ing kunta minash-shâdiqîn qâla innamal-‘ilmu ‘indallâhi wa uballighukum mâ ursiltu bihî wa lâkinnî arâkum qauman taj-halûn fa lammâ ra'auhu ‘âridlam mustaqbila audiyatihim qâlû hâdzâ ‘âridlum mumthirunâ, bal huwa masta‘jaltum bih, rîḫun fîhâ ‘adzâbun alîm tudammiru kulla syai'im bi'amri rabbihâ fa'ashbaḫû lâ yurâ illâ masâkinuhum, kadzâlika najzil-qaumal-mujrimîn",
         "verseTextLatinEn": "wadzkur akhâ ‘âd, idz andzara qaumahû bil-aḫqâfi wa qad khalatin-nudzuru mim baini yadaihi wa min khalfihî allâ ta‘budû illallâh, innî akhâfu ‘alaikum ‘adzâba yaumin ‘adhîm qâlû a ji'tanâ lita'fikanâ ‘an âlihatinâ, fa'tinâ bimâ ta‘idunâ ing kunta minash-shâdiqîn qâla innamal-‘ilmu ‘indallâhi wa uballighukum mâ ursiltu bihî wa lâkinnî arâkum qauman taj-halûn fa lammâ ra'auhu ‘âridlam mustaqbila audiyatihim qâlû hâdzâ ‘âridlum mumthirunâ, bal huwa masta‘jaltum bih, rîḫun fîhâ ‘adzâbun alîm tudammiru kulla syai'im bi'amri rabbihâ fa'ashbaḫû lâ yurâ illâ masâkinuhum, kadzâlika najzil-qaumal-mujrimîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Hud A.S.",
+      "en": "Prophet Hud (PBUH)",
+      "ms": "Nabi Hud A.S.",
+      "de": "Prophet Hud (A.S.)",
+      "tr": "Peygamber Hûd (A.S.)",
+      "fr": "Prophète Hud (A.S.)",
+      "pt": "Profeta Hud (A.S.)",
+      "ja": "預言者 フード (A.S.)",
+      "ko": "예언자 후드 (A.S.)"
+    }
   },
   {
     "id": "nabi-shaleh",
@@ -292,7 +336,18 @@
         "verseTextLatin": "kadzdzabats tsamûdu bithaghwâhâ idzimba‘atsa asyqâhâ fa qâla lahum rasûlullâhi nâqatallâhi wa suqyâhâ fa kadzdzabûhu fa ‘aqarûhâ fa damdama ‘alaihim rabbuhum bidzambihim fa sawwâhâ wa lâ yakhâfu ‘uqbâhâ",
         "verseTextLatinEn": "kadzdzabats tsamûdu bithaghwâhâ idzimba‘atsa asyqâhâ fa qâla lahum rasûlullâhi nâqatallâhi wa suqyâhâ fa kadzdzabûhu fa ‘aqarûhâ fa damdama ‘alaihim rabbuhum bidzambihim fa sawwâhâ wa lâ yakhâfu ‘uqbâhâ"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Sholeh A.S.",
+      "en": "Prophet Salih (PBUH)",
+      "ms": "Nabi Shaleh A.S.",
+      "de": "Prophet Salih (A.S.)",
+      "tr": "Peygamber Salih (A.S.)",
+      "fr": "Prophète Salih (A.S.)",
+      "pt": "Profeta Salih (A.S.)",
+      "ja": "預言者 サーリフ (A.S.)",
+      "ko": "예언자 살리흐 (A.S.)"
+    }
   },
   {
     "id": "nabi-ibrahim",
@@ -364,7 +419,18 @@
         "verseTextLatin": "rabbi hab lî minash-shâliḫîn fa basysyarnâhu bighulâmin ḫalîm fa lammâ balagha ma‘ahus-sa‘ya qâla yâ bunayya innî arâ fil-manâmi annî adzbaḫuka fandhur mâdzâ tarâ, qâla yâ abatif‘al mâ tu'maru satajidunî in syâ'allâhu minash-shâbirîn fa lammâ aslamâ wa tallahû lil-jabîn wa nâdainâhu ay yâ ibrâhîm qad shaddaqtar-ru'yâ, innâ kadzâlika najzil-muḫsinîn inna hâdzâ lahuwal-balâ'ul mubîn wa fadainâhu bidzib-ḫin ‘adhîm",
         "verseTextLatinEn": "rabbi hab lî minash-shâliḫîn fa basysyarnâhu bighulâmin ḫalîm fa lammâ balagha ma‘ahus-sa‘ya qâla yâ bunayya innî arâ fil-manâmi annî adzbaḫuka fandhur mâdzâ tarâ, qâla yâ abatif‘al mâ tu'maru satajidunî in syâ'allâhu minash-shâbirîn fa lammâ aslamâ wa tallahû lil-jabîn wa nâdainâhu ay yâ ibrâhîm qad shaddaqtar-ru'yâ, innâ kadzâlika najzil-muḫsinîn inna hâdzâ lahuwal-balâ'ul mubîn wa fadainâhu bidzib-ḫin ‘adhîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Ibrahim A.S.",
+      "en": "Prophet Ibrahim (Abraham PBUH)",
+      "ms": "Nabi Ibrahim A.S.",
+      "de": "Prophet Ibrahim (A.S.)",
+      "tr": "Peygamber İbrahim (A.S.)",
+      "fr": "Prophète Ibrahim (A.S.)",
+      "pt": "Profeta Ibrahim (A.S.)",
+      "ja": "預言者 イブラーヒーム (A.S.)",
+      "ko": "예언자 이브라힘 (A.S.)"
+    }
   },
   {
     "id": "nabi-ismail",
@@ -410,7 +476,18 @@
         "verseTextLatin": "wa idz yarfa‘u ibrâhîmul-qawâ‘ida minal-baiti wa ismâ‘îl, rabbanâ taqabbal minnâ, innaka antas-samî‘ul-‘alîm rabbanâ waj‘alnâ muslimaini laka wa min dzurriyyatinâ ummatam muslimatal laka wa arinâ manâsikanâ wa tub ‘alainâ, innaka antat-tawwâbur-raḫîm",
         "verseTextLatinEn": "wa idz yarfa‘u ibrâhîmul-qawâ‘ida minal-baiti wa ismâ‘îl, rabbanâ taqabbal minnâ, innaka antas-samî‘ul-‘alîm rabbanâ waj‘alnâ muslimaini laka wa min dzurriyyatinâ ummatam muslimatal laka wa arinâ manâsikanâ wa tub ‘alainâ, innaka antat-tawwâbur-raḫîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Ismail A.S.",
+      "en": "Prophet Ismail (Ishmael PBUH)",
+      "ms": "Nabi Ismail A.S.",
+      "de": "Prophet Ismail (A.S.)",
+      "tr": "Peygamber İsmail (A.S.)",
+      "fr": "Prophète Ismail (A.S.)",
+      "pt": "Profeta Ismail (A.S.)",
+      "ja": "預言者 イスマーイール (A.S.)",
+      "ko": "예언자 이스마일 (A.S.)"
+    }
   },
   {
     "id": "nabi-luth",
@@ -456,7 +533,18 @@
         "verseTextLatin": "wa lammâ jâ'at rusulunâ lûthan sî'a bihim wa dlâqa bihim dzar‘aw wa qâla hâdzâ yaumun ‘ashîb wa jâ'ahû qaumuhû yuhra‘ûna ilaîh, wa ming qablu kânû ya‘malûnas-sayyi'ât, qâla yâ qaumi hâ'ulâ'i banatî hunna ath-haru lakum fattaqullâha wa lâ tukhzûni fî dlaifî, a laisa mingkum rajulur rasyîd qâlû laqad ‘alimta mâ lanâ fî banâtika min ḫaqq, wa innaka lata‘lamu mâ nurîd qâla lau anna lî bikum quwwatan au âwî ilâ ruknin syadîd qâlû yâ lûthu innâ rusulu rabbika lay yashilû ilaika fa asri bi'ahlika biqith‘im minal-laili wa lâ yaltafit mingkum aḫadun illamra'atak, innahû mushîbuhâ mâ ashâbahum, inna mau‘idahumush-shub-h, a laisash-shub-ḫu biqarîb fa lammâ jâ'a amrunâ ja‘alnâ ‘âliyahâ sâfilahâ wa amtharnâ ‘alaihâ ḫijâratam min sijjîlim mandlûd musawwamatan ‘inda rabbik, wa mâ hiya minadh-dhâlimîna biba‘îd",
         "verseTextLatinEn": "wa lammâ jâ'at rusulunâ lûthan sî'a bihim wa dlâqa bihim dzar‘aw wa qâla hâdzâ yaumun ‘ashîb wa jâ'ahû qaumuhû yuhra‘ûna ilaîh, wa ming qablu kânû ya‘malûnas-sayyi'ât, qâla yâ qaumi hâ'ulâ'i banatî hunna ath-haru lakum fattaqullâha wa lâ tukhzûni fî dlaifî, a laisa mingkum rajulur rasyîd qâlû laqad ‘alimta mâ lanâ fî banâtika min ḫaqq, wa innaka lata‘lamu mâ nurîd qâla lau anna lî bikum quwwatan au âwî ilâ ruknin syadîd qâlû yâ lûthu innâ rusulu rabbika lay yashilû ilaika fa asri bi'ahlika biqith‘im minal-laili wa lâ yaltafit mingkum aḫadun illamra'atak, innahû mushîbuhâ mâ ashâbahum, inna mau‘idahumush-shub-h, a laisash-shub-ḫu biqarîb fa lammâ jâ'a amrunâ ja‘alnâ ‘âliyahâ sâfilahâ wa amtharnâ ‘alaihâ ḫijâratam min sijjîlim mandlûd musawwamatan ‘inda rabbik, wa mâ hiya minadh-dhâlimîna biba‘îd"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Luth A.S.",
+      "en": "Prophet Lut (Lot PBUH)",
+      "ms": "Nabi Luth A.S.",
+      "de": "Prophet Lut (A.S.)",
+      "tr": "Peygamber Lût (A.S.)",
+      "fr": "Prophète Lut (A.S.)",
+      "pt": "Profeta Lut (A.S.)",
+      "ja": "預言者 ルート (A.S.)",
+      "ko": "예언자 루트 (A.S.)"
+    }
   },
   {
     "id": "nabi-ishaq",
@@ -515,7 +603,18 @@
         "verseTextLatin": "fa lamma‘tazalahum wa mâ ya‘budûna min dûnillâhi wahabnâ lahû is-ḫâqa wa ya‘qûb, wa kullan ja‘alnâ nabiyyâ wa wahabnâ lahum mir raḫmatinâ wa ja‘alnâ lahum lisâna shidqin ‘aliyyâ",
         "verseTextLatinEn": "fa lamma‘tazalahum wa mâ ya‘budûna min dûnillâhi wahabnâ lahû is-ḫâqa wa ya‘qûb, wa kullan ja‘alnâ nabiyyâ wa wahabnâ lahum mir raḫmatinâ wa ja‘alnâ lahum lisâna shidqin ‘aliyyâ"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Ishaq A.S.",
+      "en": "Prophet Ishaq (Isaac PBUH)",
+      "ms": "Nabi Ishaq A.S.",
+      "de": "Prophet Ishaq (A.S.)",
+      "tr": "Peygamber İshak (A.S.)",
+      "fr": "Prophète Ishaq (A.S.)",
+      "pt": "Profeta Ishaq (A.S.)",
+      "ja": "預言者 イスハーク (A.S.)",
+      "ko": "예언자 이샤크 (A.S.)"
+    }
   },
   {
     "id": "nabi-yaqub",
@@ -561,7 +660,18 @@
         "verseTextLatin": "wa washshâ bihâ ibrâhîmu banîhi wa ya‘qûb, yâ baniyya innallâhashthafâ lakumud-dîna fa lâ tamûtunna illâ wa antum muslimûn am kuntum syuhadâ'a idz ḫadlara ya‘qûbal-mautu idz qâla libanîhi mâ ta‘budûna mim ba‘dî, qâlû na‘budu ilâhaka wa ilâha âbâ'ika ibrâhîma wa ismâ‘îla wa is-ḫâqa ilâhaw wâḫidâ, wa naḫnu lahû muslimûn",
         "verseTextLatinEn": "wa washshâ bihâ ibrâhîmu banîhi wa ya‘qûb, yâ baniyya innallâhashthafâ lakumud-dîna fa lâ tamûtunna illâ wa antum muslimûn am kuntum syuhadâ'a idz ḫadlara ya‘qûbal-mautu idz qâla libanîhi mâ ta‘budûna mim ba‘dî, qâlû na‘budu ilâhaka wa ilâha âbâ'ika ibrâhîma wa ismâ‘îla wa is-ḫâqa ilâhaw wâḫidâ, wa naḫnu lahû muslimûn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Yaqub A.S.",
+      "en": "Prophet Ya'qub (Jacob PBUH)",
+      "ms": "Nabi Ya'qub A.S.",
+      "de": "Prophet Yaqub (A.S.)",
+      "tr": "Peygamber Yakub (A.S.)",
+      "fr": "Prophète Yaqub (A.S.)",
+      "pt": "Profeta Yaqub (A.S.)",
+      "ja": "預言者 ヤアクーブ (A.S.)",
+      "ko": "예언자 야쿠브 (A.S.)"
+    }
   },
   {
     "id": "nabi-yusuf",
@@ -633,7 +743,18 @@
         "verseTextLatin": "rabbi qad âtaitanî minal-mulki wa ‘allamtanî min ta'wîlil-aḫâdîts, fâthiras-samâwâti wal-ardl, anta waliyyî fid-dun-yâ wal-âkhirah, tawaffanî muslimaw wa al-ḫiqnî bish-shâliḫîn",
         "verseTextLatinEn": "rabbi qad âtaitanî minal-mulki wa ‘allamtanî min ta'wîlil-aḫâdîts, fâthiras-samâwâti wal-ardl, anta waliyyî fid-dun-yâ wal-âkhirah, tawaffanî muslimaw wa al-ḫiqnî bish-shâliḫîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Yusuf A.S.",
+      "en": "Prophet Yusuf (Joseph PBUH)",
+      "ms": "Nabi Yusuf A.S.",
+      "de": "Prophet Yusuf (A.S.)",
+      "tr": "Peygamber Yusuf (A.S.)",
+      "fr": "Prophète Yusuf (A.S.)",
+      "pt": "Profeta Yusuf (A.S.)",
+      "ja": "預言者 ユースフ (A.S.)",
+      "ko": "예언자 유수프 (A.S.)"
+    }
   },
   {
     "id": "nabi-syuaib",
@@ -679,7 +800,18 @@
         "verseTextLatin": "wa ilâ madyana akhâhum syu‘aibâ, qâla yâ qaumi‘budullâha mâ lakum min ilâhin ghairuh, qad jâ'atkum bayyinatum mir rabbikum fa auful-kaila wal mîzâna wa lâ tabkhasun-nâsa asy-yâ'ahum wa lâ tufsidû fil-ardli ba‘da ishlâḫihâ, dzâlikum khairul lakum ing kuntum mu'minîn wa lâ taq‘udû bikulli shirâthin tû‘idûna wa tashuddûna ‘an sabîlillâhi man âmana bihî wa tabghûnahâ ‘iwajâ, wadzkurû idz kuntum qalîlan fa katstsarakum wandhurû kaifa kâna ‘âqibatul-mufsidîn wa ing kâna thâ'ifatum mingkum âmanû billadzî ursiltu bihî wa thâ'ifatul lam yu'minû fashbirû ḫattâ yaḫkumallâhu bainanâ, wa huwa khairul-ḫâkimîn qâlal-mala'ulladzînastakbarû ming qaumihî lanukhrijannaka yâ syu‘aibu walladzîna âmanû ma‘aka ming qaryatinâ au lata‘ûdunna fî millatinâ, qâla a walau kunnâ kârihîn qadiftarainâ ‘alallâhi kadziban in ‘udnâ fî millatikum ba‘da idz najjânallâhu min-hâ, wa mâ yakûnu lanâ an na‘ûda fîhâ illâ ay yasyâ'allâhu rabbunâ, wasi‘a rabbunâ kulla syai'in ‘ilmâ, ‘alallâhi tawakkalnâ, rabbanaftaḫ bainanâ wa baina qauminâ bil-ḫaqqi wa anta khairul-fâtiḫîn wa qâlal-mala'ulladzîna kafarû ming qaumihî la'inittaba‘tum syu‘aiban innakum idzal lakhâsirûn fa akhadzat-humur-rajfatu fa ashbaḫû fî dârihim jâtsimîn alladzîna kadzdzabû syu‘aibang ka'al lam yaghnau fîhâ, alladzîna kadzdzabû syu‘aibang kânû humul-khâsirîn fa tawallâ ‘an-hum wa qâla yâ qaumi laqad ablaghtukum risâlâti rabbî wa nashaḫtu lakum, fa kaifa âsâ ‘alâ qauming kâfirîn",
         "verseTextLatinEn": "wa ilâ madyana akhâhum syu‘aibâ, qâla yâ qaumi‘budullâha mâ lakum min ilâhin ghairuh, qad jâ'atkum bayyinatum mir rabbikum fa auful-kaila wal mîzâna wa lâ tabkhasun-nâsa asy-yâ'ahum wa lâ tufsidû fil-ardli ba‘da ishlâḫihâ, dzâlikum khairul lakum ing kuntum mu'minîn wa lâ taq‘udû bikulli shirâthin tû‘idûna wa tashuddûna ‘an sabîlillâhi man âmana bihî wa tabghûnahâ ‘iwajâ, wadzkurû idz kuntum qalîlan fa katstsarakum wandhurû kaifa kâna ‘âqibatul-mufsidîn wa ing kâna thâ'ifatum mingkum âmanû billadzî ursiltu bihî wa thâ'ifatul lam yu'minû fashbirû ḫattâ yaḫkumallâhu bainanâ, wa huwa khairul-ḫâkimîn qâlal-mala'ulladzînastakbarû ming qaumihî lanukhrijannaka yâ syu‘aibu walladzîna âmanû ma‘aka ming qaryatinâ au lata‘ûdunna fî millatinâ, qâla a walau kunnâ kârihîn qadiftarainâ ‘alallâhi kadziban in ‘udnâ fî millatikum ba‘da idz najjânallâhu min-hâ, wa mâ yakûnu lanâ an na‘ûda fîhâ illâ ay yasyâ'allâhu rabbunâ, wasi‘a rabbunâ kulla syai'in ‘ilmâ, ‘alallâhi tawakkalnâ, rabbanaftaḫ bainanâ wa baina qauminâ bil-ḫaqqi wa anta khairul-fâtiḫîn wa qâlal-mala'ulladzîna kafarû ming qaumihî la'inittaba‘tum syu‘aiban innakum idzal lakhâsirûn fa akhadzat-humur-rajfatu fa ashbaḫû fî dârihim jâtsimîn alladzîna kadzdzabû syu‘aibang ka'al lam yaghnau fîhâ, alladzîna kadzdzabû syu‘aibang kânû humul-khâsirîn fa tawallâ ‘an-hum wa qâla yâ qaumi laqad ablaghtukum risâlâti rabbî wa nashaḫtu lakum, fa kaifa âsâ ‘alâ qauming kâfirîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Syu'aib A.S.",
+      "en": "Prophet Shu'ayb (PBUH)",
+      "ms": "Nabi Syu'aib A.S.",
+      "de": "Prophet Shuayb (A.S.)",
+      "tr": "Peygamber Şuayb (A.S.)",
+      "fr": "Prophète Shuayb (A.S.)",
+      "pt": "Profeta Shuayb (A.S.)",
+      "ja": "預言者 シュアイブ (A.S.)",
+      "ko": "예언자 슈아이브 (A.S.)"
+    }
   },
   {
     "id": "nabi-ayyub",
@@ -725,7 +857,18 @@
         "verseTextLatin": "wadzkur ‘abdanâ ayyûb, idz nâdâ rabbahû annî massaniyasy-syaithânu binushbiw wa ‘adzâb urkudl birijlik, hâdzâ mughtasalum bâriduw wa syarâb wa wahabnâ lahû ahlahû wa mitslahum ma‘ahum raḫmatam minnâ wa dzikrâ li'ulil-albâb wa khudz biyadika dlightsan fadlrib bihî wa lâ taḫnats, innâ wajadnâhu shâbirâ, ni‘mal-‘abd, innahû awwâb",
         "verseTextLatinEn": "wadzkur ‘abdanâ ayyûb, idz nâdâ rabbahû annî massaniyasy-syaithânu binushbiw wa ‘adzâb urkudl birijlik, hâdzâ mughtasalum bâriduw wa syarâb wa wahabnâ lahû ahlahû wa mitslahum ma‘ahum raḫmatam minnâ wa dzikrâ li'ulil-albâb wa khudz biyadika dlightsan fadlrib bihî wa lâ taḫnats, innâ wajadnâhu shâbirâ, ni‘mal-‘abd, innahû awwâb"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Ayyub A.S.",
+      "en": "Prophet Ayyub (Job PBUH)",
+      "ms": "Nabi Ayyub A.S.",
+      "de": "Prophet Ayyub (A.S.)",
+      "tr": "Peygamber Eyyub (A.S.)",
+      "fr": "Prophète Ayyub (A.S.)",
+      "pt": "Profeta Ayyub (A.S.)",
+      "ja": "預言者 アイユーブ (A.S.)",
+      "ko": "예언자 아이유브 (A.S.)"
+    }
   },
   {
     "id": "nabi-dzulkifli",
@@ -771,7 +914,18 @@
         "verseTextLatin": "wadzkur ismâ‘îla walyasa‘a wa dzal-kifl, wa kullum minal-akhyâr",
         "verseTextLatinEn": "wadzkur ismâ‘îla walyasa‘a wa dzal-kifl, wa kullum minal-akhyâr"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Dzulkifli A.S.",
+      "en": "Prophet Dhul-Kifl (PBUH)",
+      "ms": "Nabi Dzulkifli A.S.",
+      "de": "Prophet Dhul-Kifl (A.S.)",
+      "tr": "Peygamber Zülkifl (A.S.)",
+      "fr": "Prophète Dhul-Kifl (A.S.)",
+      "pt": "Profeta Dhul-Kifl (A.S.)",
+      "ja": "預言者 ズルキフル (A.S.)",
+      "ko": "예언자 둘키플 (A.S.)"
+    }
   },
   {
     "id": "nabi-musa",
@@ -830,7 +984,18 @@
         "verseTextLatin": "fa lammâ tarâ'al-jam‘âni qâla ash-ḫâbu mûsâ innâ lamudrakûn qâla kallâ, inna ma‘iya rabbî sayahdîn fa auḫainâ ilâ mûsâ anidlrib bi‘ashâkal-baḫr, fanfalaqa fa kâna kullu firqing kath-thaudil-‘adhîm wa azlafnâ tsammal-âkharîn wa anjainâ mûsâ wa mam ma‘ahû ajma‘în tsumma aghraqnal-âkharîn inna fî dzâlika la'âyah, wa mâ kâna aktsaruhum mu'minîn",
         "verseTextLatinEn": "fa lammâ tarâ'al-jam‘âni qâla ash-ḫâbu mûsâ innâ lamudrakûn qâla kallâ, inna ma‘iya rabbî sayahdîn fa auḫainâ ilâ mûsâ anidlrib bi‘ashâkal-baḫr, fanfalaqa fa kâna kullu firqing kath-thaudil-‘adhîm wa azlafnâ tsammal-âkharîn wa anjainâ mûsâ wa mam ma‘ahû ajma‘în tsumma aghraqnal-âkharîn inna fî dzâlika la'âyah, wa mâ kâna aktsaruhum mu'minîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Musa A.S.",
+      "en": "Prophet Musa (Moses PBUH)",
+      "ms": "Nabi Musa A.S.",
+      "de": "Prophet Musa (A.S.)",
+      "tr": "Peygamber Musa (A.S.)",
+      "fr": "Prophète Musa (A.S.)",
+      "pt": "Profeta Musa (A.S.)",
+      "ja": "預言者 ムーサー (A.S.)",
+      "ko": "예언자 무사 (A.S.)"
+    }
   },
   {
     "id": "nabi-harun",
@@ -902,7 +1067,18 @@
         "verseTextLatin": "wa laqad qâla lahum hârûnu ming qablu yâ qaumi innamâ futintum bih, wa inna rabbakumur-raḫmânu fattabi‘ûnî wa athî‘û amrî qâlû lan nabraḫa ‘alaihi ‘âkifîna ḫattâ yarji‘a ilainâ mûsâ qâla yâ hârûnu mâ mana‘aka idz ra'aitahum dlallû allâ tattabi‘an, a fa ‘ashaita amrî qâla yabna'umma lâ ta'khudz biliḫyatî wa lâ bira'sî, innî khasyîtu an taqûla farraqta baina banî isrâ'îla wa lam tarqub qaulî",
         "verseTextLatinEn": "wa laqad qâla lahum hârûnu ming qablu yâ qaumi innamâ futintum bih, wa inna rabbakumur-raḫmânu fattabi‘ûnî wa athî‘û amrî qâlû lan nabraḫa ‘alaihi ‘âkifîna ḫattâ yarji‘a ilainâ mûsâ qâla yâ hârûnu mâ mana‘aka idz ra'aitahum dlallû allâ tattabi‘an, a fa ‘ashaita amrî qâla yabna'umma lâ ta'khudz biliḫyatî wa lâ bira'sî, innî khasyîtu an taqûla farraqta baina banî isrâ'îla wa lam tarqub qaulî"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Harun A.S.",
+      "en": "Prophet Harun (Aaron PBUH)",
+      "ms": "Nabi Harun A.S.",
+      "de": "Prophet Harun (A.S.)",
+      "tr": "Peygamber Harun (A.S.)",
+      "fr": "Prophète Harun (A.S.)",
+      "pt": "Profeta Harun (A.S.)",
+      "ja": "預言者 ハールーン (A.S.)",
+      "ko": "예언자 하룬 (A.S.)"
+    }
   },
   {
     "id": "nabi-daud",
@@ -961,7 +1137,18 @@
         "verseTextLatin": "qâla laqad dhalamaka bisu'âli na‘jatika ilâ ni‘âjih, wa inna katsîram minal-khulathâ'i layabghî ba‘dluhum ‘alâ ba‘dlin illalladzîna âmanû wa ‘amilush-shâliḫâti wa qalîlum mâ hum, wa dhanna dâwûdu annamâ fatannâhu fastaghfara rabbahû wa kharra râki‘aw wa anâb fa ghafarnâ lahû dzâlik, wa inna lahû ‘indanâ lazulfâ wa ḫusna ma'âb yâ dâwûdu innâ ja‘alnâka khalîfatan fil-ardli faḫkum bainan-nâsi bil-ḫaqqi wa lâ tattabi‘il-hawâ fa yudlillaka ‘an sabîlillâh, innalladzîna yadlillûna ‘an sabîlillâhi lahum ‘adzâbun syadîdum bimâ nasû yaumal-ḫisâb",
         "verseTextLatinEn": "qâla laqad dhalamaka bisu'âli na‘jatika ilâ ni‘âjih, wa inna katsîram minal-khulathâ'i layabghî ba‘dluhum ‘alâ ba‘dlin illalladzîna âmanû wa ‘amilush-shâliḫâti wa qalîlum mâ hum, wa dhanna dâwûdu annamâ fatannâhu fastaghfara rabbahû wa kharra râki‘aw wa anâb fa ghafarnâ lahû dzâlik, wa inna lahû ‘indanâ lazulfâ wa ḫusna ma'âb yâ dâwûdu innâ ja‘alnâka khalîfatan fil-ardli faḫkum bainan-nâsi bil-ḫaqqi wa lâ tattabi‘il-hawâ fa yudlillaka ‘an sabîlillâh, innalladzîna yadlillûna ‘an sabîlillâhi lahum ‘adzâbun syadîdum bimâ nasû yaumal-ḫisâb"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Daud A.S.",
+      "en": "Prophet Dawood (David PBUH)",
+      "ms": "Nabi Daud A.S.",
+      "de": "Prophet Dawud (A.S.)",
+      "tr": "Peygamber Davud (A.S.)",
+      "fr": "Prophète Dawud (A.S.)",
+      "pt": "Profeta Dawud (A.S.)",
+      "ja": "預言者 ダーウード (A.S.)",
+      "ko": "예언자 다우드 (A.S.)"
+    }
   },
   {
     "id": "nabi-sulaiman",
@@ -1020,7 +1207,18 @@
         "verseTextLatin": "wa lisulaimânar-rîḫa ghuduwwuhâ syahruw wa rawâḫuhâ syahr, wa asalnâ lahû ‘ainal-qithr, wa minal-jinni may ya‘malu baina yadaihi bi'idzni rabbih, wa may yazigh min-hum ‘an amrinâ nudziq-hu min ‘adzâbis-sa‘îr ya‘malûna lahû mâ yasyâ'u mim maḫârîba wa tamâtsîla wa jifâning kal-jawâbi wa qudûrir râsiyât, i‘malû âla dâwûda syukrâ, wa qalîlum min ‘ibâdiyasy-syakûr fa lammâ qadlainâ ‘alaihil-mauta mâ dallahum ‘alâ mautihî illâ dâbbatul-ardli ta'kulu minsa'atah, fa lammâ kharra tabayyanatil-jinnu al lau kânû ya‘lamûnal-ghaiba mâ labitsû fil-‘adzâbil-muhîn",
         "verseTextLatinEn": "wa lisulaimânar-rîḫa ghuduwwuhâ syahruw wa rawâḫuhâ syahr, wa asalnâ lahû ‘ainal-qithr, wa minal-jinni may ya‘malu baina yadaihi bi'idzni rabbih, wa may yazigh min-hum ‘an amrinâ nudziq-hu min ‘adzâbis-sa‘îr ya‘malûna lahû mâ yasyâ'u mim maḫârîba wa tamâtsîla wa jifâning kal-jawâbi wa qudûrir râsiyât, i‘malû âla dâwûda syukrâ, wa qalîlum min ‘ibâdiyasy-syakûr fa lammâ qadlainâ ‘alaihil-mauta mâ dallahum ‘alâ mautihî illâ dâbbatul-ardli ta'kulu minsa'atah, fa lammâ kharra tabayyanatil-jinnu al lau kânû ya‘lamûnal-ghaiba mâ labitsû fil-‘adzâbil-muhîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Sulaiman A.S.",
+      "en": "Prophet Sulaiman (Solomon PBUH)",
+      "ms": "Nabi Sulaiman A.S.",
+      "de": "Prophet Sulaiman (A.S.)",
+      "tr": "Peygamber Süleyman (A.S.)",
+      "fr": "Prophète Sulaiman (A.S.)",
+      "pt": "Profeta Sulaiman (A.S.)",
+      "ja": "預言者 スライマーン (A.S.)",
+      "ko": "예언자 술라이만 (A.S.)"
+    }
   },
   {
     "id": "nabi-ilyas",
@@ -1066,7 +1264,18 @@
         "verseTextLatin": "wa zakariyyâ wa yaḫyâ wa ‘îsâ wa ilyâs, kullum minash-shâliḫîn",
         "verseTextLatinEn": "wa zakariyyâ wa yaḫyâ wa ‘îsâ wa ilyâs, kullum minash-shâliḫîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Ilyas A.S.",
+      "en": "Prophet Ilyas (Elijah PBUH)",
+      "ms": "Nabi Ilyas A.S.",
+      "de": "Prophet Ilyas (A.S.)",
+      "tr": "Peygamber İlyas (A.S.)",
+      "fr": "Prophète Ilyas (A.S.)",
+      "pt": "Profeta Ilyas (A.S.)",
+      "ja": "預言者 イルヤース (A.S.)",
+      "ko": "예언자 일야스 (A.S.)"
+    }
   },
   {
     "id": "nabi-ilyasa",
@@ -1112,7 +1321,18 @@
         "verseTextLatin": "wa ismâ‘îla walyasa‘a wa yûnusa wa lûthâ, wa kullan fadldlalnâ ‘alal-‘âlamîn",
         "verseTextLatinEn": "wa ismâ‘îla walyasa‘a wa yûnusa wa lûthâ, wa kullan fadldlalnâ ‘alal-‘âlamîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Ilyasa' A.S.",
+      "en": "Prophet Elisha (PBUH)",
+      "ms": "Nabi Ilyasa' A.S.",
+      "de": "Prophet Al-Yasa (A.S.)",
+      "tr": "Peygamber Elyesa (A.S.)",
+      "fr": "Prophète Al-Yasa (A.S.)",
+      "pt": "Profeta Al-Yasa (A.S.)",
+      "ja": "預言者 アルヤサア (A.S.)",
+      "ko": "예언자 알야사 (A.S.)"
+    }
   },
   {
     "id": "nabi-yunus",
@@ -1171,7 +1391,18 @@
         "verseTextLatin": "fashbir liḫukmi rabbika wa lâ takung kashâḫibil-ḫût, idz nâdâ wa huwa makdhûm lau lâ an tadârakahû ni‘matum mir rabbihî lanubidza bil-‘arâ'i wa huwa madzmûm fajtabâhu rabbuhû fa ja‘alahû minash-shâliḫîn",
         "verseTextLatinEn": "fashbir liḫukmi rabbika wa lâ takung kashâḫibil-ḫût, idz nâdâ wa huwa makdhûm lau lâ an tadârakahû ni‘matum mir rabbihî lanubidza bil-‘arâ'i wa huwa madzmûm fajtabâhu rabbuhû fa ja‘alahû minash-shâliḫîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Yunus A.S.",
+      "en": "Prophet Yunus (Jonah PBUH)",
+      "ms": "Nabi Yunus A.S.",
+      "de": "Prophet Yunus (A.S.)",
+      "tr": "Peygamber Yunus (A.S.)",
+      "fr": "Prophète Yunus (A.S.)",
+      "pt": "Profeta Yunus (A.S.)",
+      "ja": "預言者 ユーヌス (A.S.)",
+      "ko": "예언자 유누스 (A.S.)"
+    }
   },
   {
     "id": "nabi-zakariya",
@@ -1230,7 +1461,18 @@
         "verseTextLatin": "wa zakariyyâ idz nâdâ rabbahû rabbi lâ tadzarnî fardaw wa anta khairul-wâritsîn fastajabnâ lahû wa wahabnâ lahû yaḫyâ wa ashlaḫnâ lahû zaujah, innahum kânû yusâri‘ûna fil-khairâti wa yad‘ûnanâ raghabaw wa rahabâ, wa kânû lanâ khâsyi‘în",
         "verseTextLatinEn": "wa zakariyyâ idz nâdâ rabbahû rabbi lâ tadzarnî fardaw wa anta khairul-wâritsîn fastajabnâ lahû wa wahabnâ lahû yaḫyâ wa ashlaḫnâ lahû zaujah, innahum kânû yusâri‘ûna fil-khairâti wa yad‘ûnanâ raghabaw wa rahabâ, wa kânû lanâ khâsyi‘în"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Zakariya A.S.",
+      "en": "Prophet Zakariya (Zechariah PBUH)",
+      "ms": "Nabi Zakariya A.S.",
+      "de": "Prophet Zakariya (A.S.)",
+      "tr": "Peygamber Zekeriya (A.S.)",
+      "fr": "Prophète Zakariya (A.S.)",
+      "pt": "Profeta Zakariya (A.S.)",
+      "ja": "預言者 ザカリーヤー (A.S.)",
+      "ko": "예언자 자카리야 (A.S.)"
+    }
   },
   {
     "id": "nabi-yahya",
@@ -1276,7 +1518,18 @@
         "verseTextLatin": "fa nâdat-hul-malâ'ikatu wa huwa qâ'imuy yushallî fil-miḫrâbi annallâha yubasysyiruka biyaḫyâ mushaddiqam bikalimatim minallâhi wa sayyidaw wa ḫashûraw wa nabiyyam minash-shâliḫîn",
         "verseTextLatinEn": "fa nâdat-hul-malâ'ikatu wa huwa qâ'imuy yushallî fil-miḫrâbi annallâha yubasysyiruka biyaḫyâ mushaddiqam bikalimatim minallâhi wa sayyidaw wa ḫashûraw wa nabiyyam minash-shâliḫîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Yahya A.S.",
+      "en": "Prophet Yahya (John the Baptist PBUH)",
+      "ms": "Nabi Yahya A.S.",
+      "de": "Prophet Yahya (A.S.)",
+      "tr": "Peygamber Yahya (A.S.)",
+      "fr": "Prophète Yahya (A.S.)",
+      "pt": "Profeta Yahya (A.S.)",
+      "ja": "預言者 ヤフヤー (A.S.)",
+      "ko": "예언자 야흐야 (A.S.)"
+    }
   },
   {
     "id": "nabi-isa",
@@ -1335,7 +1588,18 @@
         "verseTextLatin": "idz qâlallâhu yâ ‘îsabna maryamadzkur ni‘matî ‘alaika wa ‘alâ wâlidatik, idz ayyattuka birûḫil-qudus, tukallimun-nâsa fil-mahdi wa kahlâ, wa idz ‘allamtukal-kitâba wal-ḫikmata wat-taurâta wal-injîl, wa idz takhluqu minath-thîni kahai'atith-thairi bi'idznî fa tanfukhu fîhâ fa takûnu thairam bi'idznî wa tubri'ul-akmaha wal-abrasha bi'idznî, wa idz tukhrijul-mautâ bi'idznî, wa idz kafaftu banî isrâ'îla ‘angka idz ji'tahum bil-bayyinâti fa qâlalladzîna kafarû min-hum in hâdzâ illâ siḫrum mubîn wa idz auḫaitu ilal-ḫawâriyyîna an âminû bî wa birasûlî, qâlû âmannâ wasy-had bi'annanâ muslimûn idz qâlal-ḫawâriyyûna yâ ‘îsabna maryama hal yastathî‘u rabbuka ay yunazzila ‘alainâ mâ'idatam minas-samâ', qâlattaqullâha ing kuntum mu'minîn qâlû nurîdu an na'kula min-hâ wa tathma'inna qulûbunâ wa na‘lama ang qad shadaqtanâ wa nakûna ‘alaihâ minasy-syâhidîn qâla ‘îsabnu maryamallâhumma rabbanâ anzil ‘alainâ mâ'idatam minas-samâ'i takûnu lanâ ‘îdal li'awwalinâ wa âkhirinâ wa âyatam mingka warzuqnâ wa anta khairur-râziqîn qâlallâhu innî munazziluhâ ‘alaikum, fa may yakfur ba‘du mingkum fa innî u‘adzdzibuhû ‘adzâbal lâ u‘adzdzibuhû aḫadam minal-‘âlamîn wa idz qâlallâhu yâ ‘îsabna maryama a anta qulta lin-nâsittakhidzûnî wa ummiya ilâhaini min dûnillâh, qâla sub-ḫânaka mâ yakûnu lî an aqûla mâ laisa lî biḫaqq, ing kuntu qultuhû fa qad ‘alimtah, ta‘lamu mâ fî nafsî wa lâ a‘lamu mâ fî nafsik, innaka anta ‘allâmul-ghuyûb",
         "verseTextLatinEn": "idz qâlallâhu yâ ‘îsabna maryamadzkur ni‘matî ‘alaika wa ‘alâ wâlidatik, idz ayyattuka birûḫil-qudus, tukallimun-nâsa fil-mahdi wa kahlâ, wa idz ‘allamtukal-kitâba wal-ḫikmata wat-taurâta wal-injîl, wa idz takhluqu minath-thîni kahai'atith-thairi bi'idznî fa tanfukhu fîhâ fa takûnu thairam bi'idznî wa tubri'ul-akmaha wal-abrasha bi'idznî, wa idz tukhrijul-mautâ bi'idznî, wa idz kafaftu banî isrâ'îla ‘angka idz ji'tahum bil-bayyinâti fa qâlalladzîna kafarû min-hum in hâdzâ illâ siḫrum mubîn wa idz auḫaitu ilal-ḫawâriyyîna an âminû bî wa birasûlî, qâlû âmannâ wasy-had bi'annanâ muslimûn idz qâlal-ḫawâriyyûna yâ ‘îsabna maryama hal yastathî‘u rabbuka ay yunazzila ‘alainâ mâ'idatam minas-samâ', qâlattaqullâha ing kuntum mu'minîn qâlû nurîdu an na'kula min-hâ wa tathma'inna qulûbunâ wa na‘lama ang qad shadaqtanâ wa nakûna ‘alaihâ minasy-syâhidîn qâla ‘îsabnu maryamallâhumma rabbanâ anzil ‘alainâ mâ'idatam minas-samâ'i takûnu lanâ ‘îdal li'awwalinâ wa âkhirinâ wa âyatam mingka warzuqnâ wa anta khairur-râziqîn qâlallâhu innî munazziluhâ ‘alaikum, fa may yakfur ba‘du mingkum fa innî u‘adzdzibuhû ‘adzâbal lâ u‘adzdzibuhû aḫadam minal-‘âlamîn wa idz qâlallâhu yâ ‘îsabna maryama a anta qulta lin-nâsittakhidzûnî wa ummiya ilâhaini min dûnillâh, qâla sub-ḫânaka mâ yakûnu lî an aqûla mâ laisa lî biḫaqq, ing kuntu qultuhû fa qad ‘alimtah, ta‘lamu mâ fî nafsî wa lâ a‘lamu mâ fî nafsik, innaka anta ‘allâmul-ghuyûb"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Isa A.S.",
+      "en": "Prophet Isa (Jesus PBUH)",
+      "ms": "Nabi Isa A.S.",
+      "de": "Prophet Isa (A.S.)",
+      "tr": "Peygamber İsa (A.S.)",
+      "fr": "Prophète Isa (A.S.)",
+      "pt": "Profeta Isa (A.S.)",
+      "ja": "預言者 イーサー (A.S.)",
+      "ko": "예언자 이사 (A.S.)"
+    }
   },
   {
     "id": "nabi-muhammad",
@@ -1407,7 +1671,18 @@
         "verseTextLatin": "laqad jâ'akum rasûlum min anfusikum ‘azîzun ‘alaihi mâ ‘anittum ḫarîshun ‘alaikum bil-mu'minîna ra'ûfur raḫîm fa in tawallau fa qul ḫasbiyallâhu lâ ilâha illâ huw, ‘alaihi tawakkaltu wa huwa rabbul-‘arsyil-‘adhîm",
         "verseTextLatinEn": "laqad jâ'akum rasûlum min anfusikum ‘azîzun ‘alaihi mâ ‘anittum ḫarîshun ‘alaikum bil-mu'minîna ra'ûfur raḫîm fa in tawallau fa qul ḫasbiyallâhu lâ ilâha illâ huw, ‘alaihi tawakkaltu wa huwa rabbul-‘arsyil-‘adhîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Nabi Muhammad S.A.W.",
+      "en": "Prophet Muhammad (PBUH)",
+      "ms": "Nabi Muhammad S.A.W.",
+      "de": "Prophet Muhammad (S.A.W.)",
+      "tr": "Peygamber Muhammed (S.A.W.)",
+      "fr": "Prophète Muhammad (S.A.W.)",
+      "pt": "Profeta Muhammad (S.A.W.)",
+      "ja": "預言者 ムハンマド (S.A.W.)",
+      "ko": "예언자 무함마드 (S.A.W.)"
+    }
   },
   {
     "id": "sahabat-abu-bakar",
@@ -1453,7 +1728,18 @@
         "verseTextLatin": "wa sayujannabuhal-atqâ alladzî yu'tî mâlahû yatazakkâ wa mâ li'aḫadin ‘indahû min ni‘matin tujzâ illabtighâ'a waj-hi rabbihil-a‘lâ wa lasaufa yardlâ",
         "verseTextLatinEn": "wa sayujannabuhal-atqâ alladzî yu'tî mâlahû yatazakkâ wa mâ li'aḫadin ‘indahû min ni‘matin tujzâ illabtighâ'a waj-hi rabbihil-a‘lâ wa lasaufa yardlâ"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Abu Bakar Ash-Shiddiq R.A.",
+      "en": "Abu Bakr As-Siddiq (R.A.)",
+      "ms": "Abu Bakar Ash-Shiddiq R.A.",
+      "de": "Abu Bakar Ash-Shiddiq R.A.",
+      "tr": "Abu Bakar Ash-Shiddiq R.A.",
+      "fr": "Abu Bakar Ash-Shiddiq R.A.",
+      "pt": "Abu Bakar Ash-Shiddiq R.A.",
+      "ja": "アブー・バクル・アッスィッディーク",
+      "ko": "아부 바크르 앗시디크"
+    }
   },
   {
     "id": "sahabat-umar-bin-khattab",
@@ -1499,7 +1785,18 @@
         "verseTextLatin": "mâ kâna linabiyyin ay yakûna lahû asrâ ḫattâ yutskhina fil-ardl, turîdûna ‘aradlad-dun-yâ wallâhu yurîdul-âkhirah, wallâhu ‘azîzun ḫakîm",
         "verseTextLatinEn": "mâ kâna linabiyyin ay yakûna lahû asrâ ḫattâ yutskhina fil-ardl, turîdûna ‘aradlad-dun-yâ wallâhu yurîdul-âkhirah, wallâhu ‘azîzun ḫakîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Umar bin Khattab R.A.",
+      "en": "Umar ibn Al-Khattab (R.A.)",
+      "ms": "Umar bin Khattab R.A.",
+      "de": "Umar bin Khattab R.A.",
+      "tr": "Umar bin Khattab R.A.",
+      "fr": "Umar bin Khattab R.A.",
+      "pt": "Umar bin Khattab R.A.",
+      "ja": "ウマル・イブン・アルハッターブ",
+      "ko": "우마르 이븐 알카타브"
+    }
   },
   {
     "id": "sahabat-utsman-bin-affan",
@@ -1545,7 +1842,18 @@
         "verseTextLatin": "matsalulladzîna yunfiqûna amwâlahum fî sabîlillâhi kamatsali ḫabbatin ambatat sab‘a sanâbila fî kulli sumbulatim mi'atu ḫabbah, wallâhu yudlâ‘ifu limay yasyâ', wallâhu wâsi‘un ‘alîm",
         "verseTextLatinEn": "matsalulladzîna yunfiqûna amwâlahum fî sabîlillâhi kamatsali ḫabbatin ambatat sab‘a sanâbila fî kulli sumbulatim mi'atu ḫabbah, wallâhu yudlâ‘ifu limay yasyâ', wallâhu wâsi‘un ‘alîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Utsman bin Affan R.A.",
+      "en": "Uthman ibn Affan (R.A.)",
+      "ms": "Utsman bin Affan R.A.",
+      "de": "Utsman bin Affan R.A.",
+      "tr": "Utsman bin Affan R.A.",
+      "fr": "Utsman bin Affan R.A.",
+      "pt": "Utsman bin Affan R.A.",
+      "ja": "ウスマーン・イブン・アッファーン",
+      "ko": "우스만 이븐 아판"
+    }
   },
   {
     "id": "sahabat-ali-bin-abi-thalib",
@@ -1591,7 +1899,18 @@
         "verseTextLatin": "fa man ḫâjjaka fîhi mim ba‘di mâ jâ'aka minal-‘ilmi fa qul ta‘âlau nad‘u abnâ'anâ wa abnâ'akum wa nisâ'anâ wa nisâ'akum wa anfusanâ wa anfusakum, tsumma nabtahil fa naj‘al la‘natallâhi ‘alal-kâdzibîn",
         "verseTextLatinEn": "fa man ḫâjjaka fîhi mim ba‘di mâ jâ'aka minal-‘ilmi fa qul ta‘âlau nad‘u abnâ'anâ wa abnâ'akum wa nisâ'anâ wa nisâ'akum wa anfusanâ wa anfusakum, tsumma nabtahil fa naj‘al la‘natallâhi ‘alal-kâdzibîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Ali bin Abi Thalib R.A.",
+      "en": "Ali ibn Abi Talib (R.A.)",
+      "ms": "Ali bin Abi Thalib R.A.",
+      "de": "Ali bin Abi Thalib R.A.",
+      "tr": "Ali bin Abi Thalib R.A.",
+      "fr": "Ali bin Abi Thalib R.A.",
+      "pt": "Ali bin Abi Thalib R.A.",
+      "ja": "アリー・イブン・アビー・ターリブ",
+      "ko": "알리 이븐 아비 탈리브"
+    }
   },
   {
     "id": "sahabat-khadijah",
@@ -1637,7 +1956,18 @@
         "verseTextLatin": "a lam nasyraḫ laka shadrak wa wadla‘nâ ‘angka wizrak alladzî angqadla dhahrak",
         "verseTextLatinEn": "a lam nasyraḫ laka shadrak wa wadla‘nâ ‘angka wizrak alladzî angqadla dhahrak"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Khadijah binti Khuwailid R.A.",
+      "en": "Khadijah bint Khuwaylid (R.A.)",
+      "ms": "Khadijah binti Khuwailid R.A.",
+      "de": "Khadijah binti Khuwailid R.A.",
+      "tr": "Khadijah binti Khuwailid R.A.",
+      "fr": "Khadijah binti Khuwailid R.A.",
+      "pt": "Khadijah binti Khuwailid R.A.",
+      "ja": "ハディージャ・ビント・フワイリド",
+      "ko": "카디자 빈트 쿠와일리드"
+    }
   },
   {
     "id": "sahabat-aisyah",
@@ -1683,7 +2013,18 @@
         "verseTextLatin": "al-khabîtsâtu lil-khabîtsîna wal-khabîtsûna lil-khabîtsât, wath-thayyibâtu lith-thayyibîna wath-thayyibûna lith-thayyibât, ulâ'ika mubarra'ûna mimmâ yaqûlûn, lahum maghfiratuw wa rizqung karîm",
         "verseTextLatinEn": "al-khabîtsâtu lil-khabîtsîna wal-khabîtsûna lil-khabîtsât, wath-thayyibâtu lith-thayyibîna wath-thayyibûna lith-thayyibât, ulâ'ika mubarra'ûna mimmâ yaqûlûn, lahum maghfiratuw wa rizqung karîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Aisyah binti Abu Bakar R.A.",
+      "en": "Aisha bint Abi Bakr (R.A.)",
+      "ms": "Aisyah binti Abu Bakar R.A.",
+      "de": "Aisyah binti Abu Bakar R.A.",
+      "tr": "Aisyah binti Abu Bakar R.A.",
+      "fr": "Aisyah binti Abu Bakar R.A.",
+      "pt": "Aisyah binti Abu Bakar R.A.",
+      "ja": "アイシャ・ビント・アビー・バクル",
+      "ko": "아이샤 빈트 아비 바크르"
+    }
   },
   {
     "id": "sahabat-bilal-bin-rabah",
@@ -1729,7 +2070,18 @@
         "verseTextLatin": "yâ ayyuhan-nâsu innâ khalaqnâkum min dzakariw wa untsâ wa ja‘alnâkum syu‘ûbaw wa qabâ'ila lita‘ârafû, inna akramakum ‘indallâhi atqâkum, innallâha ‘alîmun khabîr",
         "verseTextLatinEn": "yâ ayyuhan-nâsu innâ khalaqnâkum min dzakariw wa untsâ wa ja‘alnâkum syu‘ûbaw wa qabâ'ila lita‘ârafû, inna akramakum ‘indallâhi atqâkum, innallâha ‘alîmun khabîr"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Bilal bin Rabah R.A.",
+      "en": "Bilal ibn Rabah (R.A.)",
+      "ms": "Bilal bin Rabah R.A.",
+      "de": "Bilal bin Rabah R.A.",
+      "tr": "Bilal bin Rabah R.A.",
+      "fr": "Bilal bin Rabah R.A.",
+      "pt": "Bilal bin Rabah R.A.",
+      "ja": "ビラール・イブン・ラバーフ",
+      "ko": "빌랄 이븐 라바"
+    }
   },
   {
     "id": "sahabat-salman-al-farisi",
@@ -1775,7 +2127,18 @@
         "verseTextLatin": "yâ ayyuhalladzîna âmanudzkurû ni‘matallâhi ‘alaikum idz jâ'atkum junûdun fa arsalnâ ‘alaihim rîḫaw wa junûdal lam tarauhâ, wa kânallâhu bimâ ta‘malûna bashîrâ idz jâ'ûkum min fauqikum wa min asfala mingkum wa idz zâghatil-abshâru wa balaghatil-qulûbul-ḫanâjira wa tadhunnûna billâhidh-dhunûnâ hunâlikabtuliyal-mu'minûna wa zulzilû zilzâlan syadîdâ",
         "verseTextLatinEn": "yâ ayyuhalladzîna âmanudzkurû ni‘matallâhi ‘alaikum idz jâ'atkum junûdun fa arsalnâ ‘alaihim rîḫaw wa junûdal lam tarauhâ, wa kânallâhu bimâ ta‘malûna bashîrâ idz jâ'ûkum min fauqikum wa min asfala mingkum wa idz zâghatil-abshâru wa balaghatil-qulûbul-ḫanâjira wa tadhunnûna billâhidh-dhunûnâ hunâlikabtuliyal-mu'minûna wa zulzilû zilzâlan syadîdâ"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Salman Al-Farisi R.A.",
+      "en": "Salman Al-Farsi (R.A.)",
+      "ms": "Salman Al-Farisi R.A.",
+      "de": "Salman Al-Farisi R.A.",
+      "tr": "Salman Al-Farisi R.A.",
+      "fr": "Salman Al-Farisi R.A.",
+      "pt": "Salman Al-Farisi R.A.",
+      "ja": "サルマーン・アルファーリスィー",
+      "ko": "살만 알파리시"
+    }
   },
   {
     "id": "sahabat-khalid-bin-walid",
@@ -1821,7 +2184,18 @@
         "verseTextLatin": "innallâhasytarâ minal-mu'minîna anfusahum wa amwâlahum bi'anna lahumul-jannah, yuqâtilûna fî sabîlillâhi fa yaqtulûna wa yuqtalûna wa‘dan ‘alaihi ḫaqqan fit-taurâti wal-injîli wal-qur'ân, wa man aufâ bi‘ahdihî minallâhi fastabsyirû bibai‘ikumulladzî bâya‘tum bih, wa dzâlika huwal-fauzul-‘adhîm",
         "verseTextLatinEn": "innallâhasytarâ minal-mu'minîna anfusahum wa amwâlahum bi'anna lahumul-jannah, yuqâtilûna fî sabîlillâhi fa yaqtulûna wa yuqtalûna wa‘dan ‘alaihi ḫaqqan fit-taurâti wal-injîli wal-qur'ân, wa man aufâ bi‘ahdihî minallâhi fastabsyirû bibai‘ikumulladzî bâya‘tum bih, wa dzâlika huwal-fauzul-‘adhîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Khalid bin Al-Walid R.A.",
+      "en": "Khalid ibn Al-Walid (R.A.)",
+      "ms": "Khalid bin Al-Walid R.A.",
+      "de": "Khalid bin Al-Walid R.A.",
+      "tr": "Khalid bin Al-Walid R.A.",
+      "fr": "Khalid bin Al-Walid R.A.",
+      "pt": "Khalid bin Al-Walid R.A.",
+      "ja": "ハーリド・イブン・アルワリード",
+      "ko": "할리드 이븐 알왈리드"
+    }
   },
   {
     "id": "sahabat-hamzah-bin-abdul-muthalib",
@@ -1867,7 +2241,18 @@
         "verseTextLatin": "minal-mu'minîna rijâlun shadaqû mâ ‘âhadullâha ‘alaîh, fa min-hum mang qadlâ naḫbahû wa min-hum may yantadhiru wa mâ baddalû tabdîlâ",
         "verseTextLatinEn": "minal-mu'minîna rijâlun shadaqû mâ ‘âhadullâha ‘alaîh, fa min-hum mang qadlâ naḫbahû wa min-hum may yantadhiru wa mâ baddalû tabdîlâ"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Hamzah bin Abdul Muthalib R.A.",
+      "en": "Hamzah ibn Abdul-Muttalib (R.A.)",
+      "ms": "Hamzah bin Abdul Muthalib R.A.",
+      "de": "Hamzah bin Abdul Muthalib R.A.",
+      "tr": "Hamzah bin Abdul Muthalib R.A.",
+      "fr": "Hamzah bin Abdul Muthalib R.A.",
+      "pt": "Hamzah bin Abdul Muthalib R.A.",
+      "ja": "ハムザ・イブン・アブドゥルムッタリブ",
+      "ko": "함자 이븐 압둘무탈립"
+    }
   },
   {
     "id": "sahabat-mushab-bin-umair",
@@ -1907,7 +2292,18 @@
         "verseTextLatin": "wa mâ muḫammadun illâ rasûl, qad khalat ming qablihir-rusul, a fa im mâta au qutilangqalabtum ‘alâ a‘qâbikum, wa may yangqalib ‘alâ ‘aqibaihi fa lay yadlurrallâha syai'â, wa sayajzillâhusy-syâkirîn",
         "verseTextLatinEn": "wa mâ muḫammadun illâ rasûl, qad khalat ming qablihir-rusul, a fa im mâta au qutilangqalabtum ‘alâ a‘qâbikum, wa may yangqalib ‘alâ ‘aqibaihi fa lay yadlurrallâha syai'â, wa sayajzillâhusy-syâkirîn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Mush'ab bin Umair R.A.",
+      "en": "Mush'ab bin Umair R.A.",
+      "ms": "Mush'ab bin Umair R.A.",
+      "de": "Mush'ab bin Umair R.A.",
+      "tr": "Mush'ab bin Umair R.A.",
+      "fr": "Mush'ab bin Umair R.A.",
+      "pt": "Mush'ab bin Umair R.A.",
+      "ja": "ムスアブ・イブン・ウマイル",
+      "ko": "무사브 이븐 우마이르"
+    }
   },
   {
     "id": "sahabat-abdurrahman-bin-auf",
@@ -1947,7 +2343,18 @@
         "verseTextLatin": "was-sâbiqûnal-awwalûna minal-muhâjirîna wal-anshâri walladzînattaba‘ûhum bi'iḫsânir radliyallâhu ‘an-hum wa radlû ‘an-hu wa a‘adda lahum jannâtin tajrî taḫtahal-an-hâru khâlidîna fîhâ abadâ, dzâlikal-fauzul-‘adhîm",
         "verseTextLatinEn": "was-sâbiqûnal-awwalûna minal-muhâjirîna wal-anshâri walladzînattaba‘ûhum bi'iḫsânir radliyallâhu ‘an-hum wa radlû ‘an-hu wa a‘adda lahum jannâtin tajrî taḫtahal-an-hâru khâlidîna fîhâ abadâ, dzâlikal-fauzul-‘adhîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Abdurrahman bin Auf R.A.",
+      "en": "Abdurrahman bin Auf R.A.",
+      "ms": "Abdurrahman bin Auf R.A.",
+      "de": "Abdurrahman bin Auf R.A.",
+      "tr": "Abdurrahman bin Auf R.A.",
+      "fr": "Abdurrahman bin Auf R.A.",
+      "pt": "Abdurrahman bin Auf R.A.",
+      "ja": "アブドゥッラフマーン・イブン・アウフ",
+      "ko": "압둘라흐만 이븐 아우프"
+    }
   },
   {
     "id": "sahabat-saad-bin-abi-waqqash",
@@ -1987,7 +2394,18 @@
         "verseTextLatin": "fa lam taqtulûhum wa lâkinnallâha qatalahum wa mâ ramaita idz ramaita wa lâkinnallâha ramâ, wa liyubliyal-mu'minîna min-hu balâ'an ḫasanâ, innallâha samî‘un ‘alîm",
         "verseTextLatinEn": "fa lam taqtulûhum wa lâkinnallâha qatalahum wa mâ ramaita idz ramaita wa lâkinnallâha ramâ, wa liyubliyal-mu'minîna min-hu balâ'an ḫasanâ, innallâha samî‘un ‘alîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Sa'ad bin Abi Waqqash R.A.",
+      "en": "Sa'ad bin Abi Waqqash R.A.",
+      "ms": "Sa'ad bin Abi Waqqash R.A.",
+      "de": "Sa'ad bin Abi Waqqash R.A.",
+      "tr": "Sa'ad bin Abi Waqqash R.A.",
+      "fr": "Sa'ad bin Abi Waqqash R.A.",
+      "pt": "Sa'ad bin Abi Waqqash R.A.",
+      "ja": "サアド・イブン・アビー・ワッカース",
+      "ko": "사드 이븐 아비 와카스"
+    }
   },
   {
     "id": "sahabat-abu-ubaidah-bin-jarrah",
@@ -2027,7 +2445,18 @@
         "verseTextLatin": "was-sâbiqûnal-awwalûna minal-muhâjirîna wal-anshâri walladzînattaba‘ûhum bi'iḫsânir radliyallâhu ‘an-hum wa radlû ‘an-hu wa a‘adda lahum jannâtin tajrî taḫtahal-an-hâru khâlidîna fîhâ abadâ, dzâlikal-fauzul-‘adhîm",
         "verseTextLatinEn": "was-sâbiqûnal-awwalûna minal-muhâjirîna wal-anshâri walladzînattaba‘ûhum bi'iḫsânir radliyallâhu ‘an-hum wa radlû ‘an-hu wa a‘adda lahum jannâtin tajrî taḫtahal-an-hâru khâlidîna fîhâ abadâ, dzâlikal-fauzul-‘adhîm"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Abu Ubaidah bin Al-Jarrah R.A.",
+      "en": "Abu Ubaidah bin Al-Jarrah R.A.",
+      "ms": "Abu Ubaidah bin Al-Jarrah R.A.",
+      "de": "Abu Ubaidah bin Al-Jarrah R.A.",
+      "tr": "Abu Ubaidah bin Al-Jarrah R.A.",
+      "fr": "Abu Ubaidah bin Al-Jarrah R.A.",
+      "pt": "Abu Ubaidah bin Al-Jarrah R.A.",
+      "ja": "アブー・ウバイダ・アルジャッラーフ",
+      "ko": "아부 우바이다 알자라흐"
+    }
   },
   {
     "id": "sahabat-abu-hurairah",
@@ -2067,7 +2496,18 @@
         "verseTextLatin": "yâ ayyuhalladzîna âmanû idzâ qîla lakum tafassaḫû fil-majâlisi fafsaḫû yafsaḫillâhu lakum, wa idzâ qîlansyuzû fansyuzû yarfa‘illâhulladzîna âmanû mingkum walladzîna ûtul-‘ilma darajât, wallâhu bimâ ta‘malûna khabîr",
         "verseTextLatinEn": "yâ ayyuhalladzîna âmanû idzâ qîla lakum tafassaḫû fil-majâlisi fafsaḫû yafsaḫillâhu lakum, wa idzâ qîlansyuzû fansyuzû yarfa‘illâhulladzîna âmanû mingkum walladzîna ûtul-‘ilma darajât, wallâhu bimâ ta‘malûna khabîr"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Abu Hurairah R.A.",
+      "en": "Abu Hurairah R.A.",
+      "ms": "Abu Hurairah R.A.",
+      "de": "Abu Hurairah R.A.",
+      "tr": "Abu Hurairah R.A.",
+      "fr": "Abu Hurairah R.A.",
+      "pt": "Abu Hurairah R.A.",
+      "ja": "アブー・フライラ",
+      "ko": "아부 후라이라"
+    }
   },
   {
     "id": "sahabat-abdullah-bin-masud",
@@ -2107,7 +2547,18 @@
         "verseTextLatin": "ar-raḫmân",
         "verseTextLatinEn": "ar-raḫmân"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Abdullah bin Mas'ud R.A.",
+      "en": "Abdullah bin Mas'ud R.A.",
+      "ms": "Abdullah bin Mas'ud R.A.",
+      "de": "Abdullah bin Mas'ud R.A.",
+      "tr": "Abdullah bin Mas'ud R.A.",
+      "fr": "Abdullah bin Mas'ud R.A.",
+      "pt": "Abdullah bin Mas'ud R.A.",
+      "ja": "アブドゥッラー・イブン・マスウード",
+      "ko": "압둘라 이븐 마수드"
+    }
   },
   {
     "id": "sahabat-abdullah-bin-abbas",
@@ -2147,7 +2598,18 @@
         "verseTextLatin": "wa minan-nâsi wad-dawâbbi wal-an‘âmi mukhtalifun alwânuhû kadzâlik, innamâ yakhsyallâha min ‘ibâdihil-‘ulamâ', innallâha ‘azîzun ghafûr",
         "verseTextLatinEn": "wa minan-nâsi wad-dawâbbi wal-an‘âmi mukhtalifun alwânuhû kadzâlik, innamâ yakhsyallâha min ‘ibâdihil-‘ulamâ', innallâha ‘azîzun ghafûr"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Abdullah bin Abbas R.A.",
+      "en": "Abdullah bin Abbas R.A.",
+      "ms": "Abdullah bin Abbas R.A.",
+      "de": "Abdullah bin Abbas R.A.",
+      "tr": "Abdullah bin Abbas R.A.",
+      "fr": "Abdullah bin Abbas R.A.",
+      "pt": "Abdullah bin Abbas R.A.",
+      "ja": "アブドゥッラー・イブン・アッバース",
+      "ko": "압둘라 이븐 압바스"
+    }
   },
   {
     "id": "sahabat-fatimah-az-zahra",
@@ -2187,7 +2649,18 @@
         "verseTextLatin": "wa qarna fî buyûtikunna wa lâ tabarrajna tabarrujal-jâhiliyyatil-ûlâ wa aqimnash-shalâta wa âtînaz-zakâta wa athi‘nallâha wa rasûlah, innamâ yurîdullâhu liyudz-hiba ‘angkumur-rijsa ahlal-baiti wa yuthahhirakum tath-hîrâ",
         "verseTextLatinEn": "wa qarna fî buyûtikunna wa lâ tabarrajna tabarrujal-jâhiliyyatil-ûlâ wa aqimnash-shalâta wa âtînaz-zakâta wa athi‘nallâha wa rasûlah, innamâ yurîdullâhu liyudz-hiba ‘angkumur-rijsa ahlal-baiti wa yuthahhirakum tath-hîrâ"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Fatimah Az-Zahra R.A.",
+      "en": "Fatimah Az-Zahra R.A.",
+      "ms": "Fatimah Az-Zahra R.A.",
+      "de": "Fatimah Az-Zahra R.A.",
+      "tr": "Fatimah Az-Zahra R.A.",
+      "fr": "Fatimah Az-Zahra R.A.",
+      "pt": "Fatimah Az-Zahra R.A.",
+      "ja": "ファーティマ・アッザフラー",
+      "ko": "파티마 앗자흐라"
+    }
   },
   {
     "id": "sahabat-muadz-bin-jabal",
@@ -2227,7 +2700,18 @@
         "verseTextLatin": "kuntum khaira ummatin ukhrijat lin-nâsi ta'murûna bil-ma‘rûfi wa tan-hauna ‘anil-mungkari wa tu'minûna billâh, walau âmana ahlul-kitâbi lakâna khairal lahum, min-humul-mu'minûna wa aktsaruhumul-fâsiqûn",
         "verseTextLatinEn": "kuntum khaira ummatin ukhrijat lin-nâsi ta'murûna bil-ma‘rûfi wa tan-hauna ‘anil-mungkari wa tu'minûna billâh, walau âmana ahlul-kitâbi lakâna khairal lahum, min-humul-mu'minûna wa aktsaruhumul-fâsiqûn"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Mu'adz bin Jabal R.A.",
+      "en": "Mu'adz bin Jabal R.A.",
+      "ms": "Mu'adz bin Jabal R.A.",
+      "de": "Mu'adz bin Jabal R.A.",
+      "tr": "Mu'adz bin Jabal R.A.",
+      "fr": "Mu'adz bin Jabal R.A.",
+      "pt": "Mu'adz bin Jabal R.A.",
+      "ja": "ムアーズ・イブン・ジャバル",
+      "ko": "무아즈 이븐 자발"
+    }
   },
   {
     "id": "sahabat-zaid-bin-tsabit",
@@ -2267,7 +2751,18 @@
         "verseTextLatin": "inna ‘alainâ jam‘ahû wa qur'ânah",
         "verseTextLatinEn": "inna ‘alainâ jam‘ahû wa qur'ânah"
       }
-    ]
+    ],
+    "titleByLang": {
+      "id": "Zaid bin Tsabit R.A.",
+      "en": "Zaid bin Tsabit R.A.",
+      "ms": "Zaid bin Tsabit R.A.",
+      "de": "Zaid bin Tsabit R.A.",
+      "tr": "Zaid bin Tsabit R.A.",
+      "fr": "Zaid bin Tsabit R.A.",
+      "pt": "Zaid bin Tsabit R.A.",
+      "ja": "ザイド・イブン・サービト",
+      "ko": "자이드 이븐 사비트"
+    }
   },
   {
     "id": "sahabat-asma-binti-abu-bakar",
@@ -2280,7 +2775,18 @@
     "content": "Simpul sebelum berangkat\n\nKetika Rasulullah ﷺ dan Abu Bakar bersiap meninggalkan Makkah, Asma menyiapkan bekal perjalanan. Ia tidak menemukan tali untuk mengikat wadah makanan dan air. Atas saran ayahnya, ia membelah ikat pinggangnya dan menggunakan kedua potongannya untuk mengikat bekal. Dari peristiwa itu ia dikenal sebagai Dzatun Nithaqain, perempuan dengan dua ikat pinggang.\n\nKisah hijrah sering dikenang lewat gua dan perjalanan menuju Madinah. Ingatan Asma membawa kita kembali ke rumah, ketika perjalanan itu masih bergantung pada persiapan yang harus selesai sebelum keduanya berangkat. Ia melihat persoalan kecil yang perlu dibereskan, lalu menyelesaikannya dengan apa yang tersedia.\n\nRujukan: Sahih al-Bukhari no. 2979.",
     "contentEn": "A Knot Before Departure\n\nAs the Prophet ﷺ and Abu Bakr prepared to leave Makkah, Asma packed their provisions. She could find nothing to tie the food bag and water container. At her father's suggestion, she divided her belt in two and used the pieces to secure the supplies. The incident gave her the name Dhat al-Nitaqayn, the woman of the two belts.\n\nThe Hijrah is often remembered for the cave and the journey to Madinah. Asma's account takes us back to the house, where the travellers still needed their provisions packed before they could leave. She solved an immediate problem with what she had at hand.\n\nSource: Sahih al-Bukhari 2979.",
     "contentMs": "Simpulan sebelum berangkat\n\nKetika Rasulullah ﷺ dan Abu Bakar bersiap untuk meninggalkan Makkah, Asma menyediakan bekalan perjalanan. Dia tidak menjumpai tali untuk mengikat bekas makanan dan air. Atas cadangan ayahnya, dia membelah tali pinggangnya dan menggunakan kedua-dua bahagian untuk mengikat bekalan. Daripada peristiwa itu, dia dikenali sebagai Dhat al-Nitaqayn, wanita yang mempunyai dua tali pinggang.\n\nKisah hijrah sering dikenang melalui gua dan perjalanan ke Madinah. Ingatan Asma membawa kita kembali ke rumah, ketika bekalan masih perlu disiapkan sebelum kedua-duanya berangkat. Dia menyelesaikan masalah yang ada dengan apa yang tersedia.\n\nRujukan: Sahih al-Bukhari no. 2979.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Asma binti Abu Bakar R.A.",
+      "en": "Asma binti Abu Bakar R.A.",
+      "ms": "Asma binti Abu Bakar R.A.",
+      "de": "Asma binti Abu Bakar R.A.",
+      "tr": "Asma binti Abu Bakar R.A.",
+      "fr": "Asma binti Abu Bakar R.A.",
+      "pt": "Asma binti Abu Bakar R.A.",
+      "ja": "アスマー・ビント・アビー・バクル",
+      "ko": "아스마 빈트 아비 바크르"
+    }
   },
   {
     "id": "sahabat-ummu-salamah",
@@ -2293,7 +2799,18 @@
     "content": "Saran di dalam tenda\n\nKaum Muslim sudah berihram untuk umrah, tetapi perjanjian Hudaibiyah menetapkan mereka harus pulang. Rasulullah ﷺ meminta para sahabat menyembelih kurban dan mencukur rambut. Ketika mereka belum bergerak, beliau masuk menemui Ummu Salamah dan menceritakan apa yang terjadi.\n\nUmmu Salamah menyarankan agar beliau keluar dan melakukan kedua amalan itu terlebih dahulu, tanpa mengulang perintah. Rasulullah mengikuti sarannya. Melihat beliau memulai, para sahabat pun segera mengikuti. Di tengah kekecewaan rombongan, Ummu Salamah menemukan satu tindakan yang bisa membantu mereka beranjak dari harapan yang tertunda menuju apa yang harus dilakukan hari itu.\n\nRujukan: Sahih al-Bukhari no. 2731–2732.",
     "contentEn": "Advice Inside the Tent\n\nThe Muslims had entered ihram for umrah, but the treaty at Hudaybiyyah required them to turn back. The Prophet ﷺ asked the companions to offer their sacrifices and shave their heads. When they did not move, he went to Umm Salamah and told her what had happened.\n\nUmm Salamah suggested that he go out and perform the rites himself without repeating the instruction. He took her advice. Once the companions saw him begin, they followed. Amid the group's disappointment, Umm Salamah saw an action that could help them move from the pilgrimage they had hoped for to what they needed to do that day.\n\nSource: Sahih al-Bukhari 2731–2732.",
     "contentMs": "Nasihat di dalam khemah\n\nKaum Muslimin sudah berihram untuk umrah, tetapi perjanjian Hudaibiyah menetapkan mereka mesti pulang. Rasulullah ﷺ meminta para sahabat menyembelih korban dan mencukur rambut. Apabila mereka belum bergerak, Baginda menemui Ummu Salamah lalu menceritakan apa yang berlaku.\n\nUmmu Salamah mencadangkan agar Baginda keluar dan melakukan kedua-dua amalan itu dahulu tanpa mengulangi arahan. Rasulullah menerima nasihatnya. Setelah melihat Baginda memulakan amalan itu, para sahabat pun mengikutinya. Dalam kekecewaan rombongan itu, Ummu Salamah nampak satu tindakan yang dapat membantu mereka beralih daripada harapan yang tertunda kepada apa yang perlu dilakukan pada hari itu.\n\nRujukan: Sahih al-Bukhari no. 2731–2732.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Ummu Salamah R.A.",
+      "en": "Ummu Salamah R.A.",
+      "ms": "Ummu Salamah R.A.",
+      "de": "Ummu Salamah R.A.",
+      "tr": "Ummu Salamah R.A.",
+      "fr": "Ummu Salamah R.A.",
+      "pt": "Ummu Salamah R.A.",
+      "ja": "ウンム・サラマ",
+      "ko": "움 살라마"
+    }
   },
   {
     "id": "sahabat-nusaibah-binti-kaab",
@@ -2306,7 +2823,18 @@
     "content": "Dari tempat air ke sisi Rasulullah\n\nNusaibah binti Ka‘ab, yang dikenal sebagai Ummu Umarah, datang ke Uhud untuk membantu membawa air. Ketika keadaan berbalik dan bahaya mendekati Rasulullah ﷺ, catatan sirah menggambarkan Nusaibah ikut melindungi beliau. Ia pun terluka dalam pertempuran itu.\n\nJauh sebelum Uhud, Nusaibah termasuk perempuan yang hadir dalam Baiat Aqabah. Di sana, orang-orang dari Yatsrib menyatakan kesediaan mendukung Rasulullah. Di Uhud, dukungan itu mengambil bentuk yang langsung terlihat. Nusaibah berangkat untuk membantu orang yang membutuhkan air, lalu mengambil tanggung jawab lain ketika keadaan berubah.\n\nRujukan: Riwayat sirah tentang Baiat Aqabah dan Perang Uhud.",
     "contentEn": "From Carrying Water to Defending the Prophet\n\nNusaibah bint Ka‘b, known as Umm Umarah, came to Uhud to help carry water. When the situation turned and danger closed in on the Prophet ﷺ, biographical accounts describe her joining those who defended him. She was wounded in the battle.\n\nBefore Uhud, Nusaibah had been among the women present at the Pledge of Aqabah, where people from Yathrib pledged to support the Prophet. At Uhud, that support took a visible form. She arrived to help people who needed water and took on another responsibility when circumstances changed.\n\nSource: Biographical accounts of the Pledge of Aqabah and the Battle of Uhud.",
     "contentMs": "Daripada membawa air kepada melindungi Rasulullah\n\nNusaibah binti Ka‘ab, yang dikenali sebagai Ummu Umarah, datang ke Uhud untuk membantu membawa air. Apabila keadaan berubah dan bahaya menghampiri Rasulullah ﷺ, catatan sirah menggambarkan Nusaibah turut melindungi Baginda. Dia juga cedera dalam pertempuran itu.\n\nSebelum Uhud, Nusaibah antara wanita yang hadir dalam Baiat Aqabah. Di situ, penduduk Yathrib menyatakan kesediaan untuk menyokong Rasulullah. Di Uhud, sokongan itu dapat dilihat melalui tindakan. Nusaibah datang untuk membantu orang yang memerlukan air, kemudian memikul tanggungjawab lain apabila keadaan berubah.\n\nRujukan: Riwayat sirah tentang Baiat Aqabah dan Perang Uhud.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Nusaibah binti Ka‘ab R.A.",
+      "en": "Nusaibah binti Ka‘ab R.A.",
+      "ms": "Nusaibah binti Ka‘ab R.A.",
+      "de": "Nusaibah binti Ka‘ab R.A.",
+      "tr": "Nusaibah binti Ka‘ab R.A.",
+      "fr": "Nusaibah binti Ka‘ab R.A.",
+      "pt": "Nusaibah binti Ka‘ab R.A.",
+      "ja": "ヌサイバ・ビント・カアブ",
+      "ko": "누사이바 빈트 카브"
+    }
   },
   {
     "id": "sahabat-sumayyah-binti-khayyat",
@@ -2319,7 +2847,18 @@
     "content": "Ketika beriman mengundang penganiayaan\n\nSumayyah binti Khayyat termasuk orang yang memeluk Islam pada masa awal di Makkah. Ia menjalani masa itu bersama suaminya, Yasir, dan putranya, Ammar. Keluarga ini dianiaya karena iman mereka. Bagi Sumayyah, tekanan itu datang ketika kaum Muslim masih sedikit dan kemampuannya untuk mencari perlindungan sangat terbatas.\n\nCatatan sirah mengenang Sumayyah sebagai orang yang tetap beriman hingga dibunuh. Ia dikenal sebagai syahidah pertama dalam sejarah Islam. Kisahnya memperlihatkan Makkah dari sisi keluarga yang harus menanggung akibat dari pilihan mereka bahkan sebelum hijrah membuka jalan untuk hidup di tempat lain.\n\nRujukan: Riwayat sirah tentang keluarga Yasir dan penganiayaan kaum Muslim awal di Makkah.",
     "contentEn": "When Faith Brought Persecution\n\nSumayyah bint Khayyat was among the early Muslims in Makkah. She lived through that period alongside her husband Yasir and her son Ammar. The family was persecuted for its faith. For Sumayyah, that pressure came when the Muslims were still few and her access to protection was limited.\n\nBiographical accounts remember Sumayyah as holding to her faith until she was killed. She is remembered as Islam's first female martyr. Her story shows early Makkah through the experience of a family that bore the consequences of its choice before the Hijrah opened a way to live elsewhere.\n\nSource: Biographical accounts of Yasir's family and the persecution of the early Muslims in Makkah.",
     "contentMs": "Apabila iman mengundang penganiayaan\n\nSumayyah binti Khayyat antara orang yang memeluk Islam pada peringkat awal di Makkah. Dia melalui zaman itu bersama suaminya, Yasir, dan anaknya, Ammar. Keluarga ini dianiaya kerana keimanan mereka. Bagi Sumayyah, tekanan itu datang ketika bilangan kaum Muslimin masih kecil dan peluang mendapatkan perlindungan amat terbatas.\n\nCatatan sirah mengenang Sumayyah sebagai seorang yang tetap beriman sehingga dibunuh. Dia dikenali sebagai syahidah pertama dalam sejarah Islam. Kisahnya memperlihatkan Makkah melalui pengalaman sebuah keluarga yang menanggung akibat daripada pilihan mereka sebelum hijrah membuka jalan untuk hidup di tempat lain.\n\nRujukan: Riwayat sirah tentang keluarga Yasir dan penganiayaan kaum Muslimin awal di Makkah.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Sumayyah binti Khayyat R.A.",
+      "en": "Sumayyah binti Khayyat R.A.",
+      "ms": "Sumayyah binti Khayyat R.A.",
+      "de": "Sumayyah binti Khayyat R.A.",
+      "tr": "Sumayyah binti Khayyat R.A.",
+      "fr": "Sumayyah binti Khayyat R.A.",
+      "pt": "Sumayyah binti Khayyat R.A.",
+      "ja": "スマイヤ・ビント・ハイヤート",
+      "ko": "수마이야 빈트 카이야트"
+    }
   },
   {
     "id": "fikih-thaharah-4-mazhab",
@@ -2338,7 +2877,18 @@
     "content": "Pengertian & Kedudukan Thaharah\nThaharah adalah bersuci dari hadas (kecil/besar) dan najis sebagai syarat mutlak sahnya shalat. Rasulullah SAW bersabda: 'Kunci shalat adalah bersuci' (HR. Abu Daud).\n\nRukun Wudhu Menurut 4 Mazhab\n- Mazhab Hanafi (4 Rukun): Membasuh wajah, membasuh kedua tangan hingga siku, mengusap seperempat kepala, dan membasuh kedua kaki hingga mata kaki. Niat dan tertib adalah sunnah muakkadah.\n- Mazhab Maliki (7 Rukun): 4 rukun di atas ditambah Niat, Ad-Dalk (menggosok anggota wudhu), dan Al-Muwalat (berturut-turut tanpa jeda lama).\n- Mazhab Syafi'i (6 Rukun): Niat, membasuh wajah, membasuh kedua tangan hingga siku, mengusap sebagian kepala, membasuh kedua kaki, dan Tertib (berurutan).\n- Mazhab Hanbali (6 Rukun): Niat, membasuh wajah (termasuk berkumur & menghirup air ke hidung), membasuh tangan hingga siku, mengusap seluruh kepala (termasuk telinga), membasuh kaki, serta Tertib & Muwalat.\n\nHukum Anjing & Najis Mughalladhah (4 Mazhab)\nPerbedaan pandangan 4 Mazhab mengenai hukum najis air liur, tubuh, dan memelihara anjing:\n- Mazhab Syafi'i & Hanbali: Seluruh tubuh anjing (air liur, bulu, kulit, dan keringatnya) adalah Najis Mughalladhah (najis berat). Apabila terkena air liur atau tubuh anjing yang basah, wajib disucikan dengan 7 kali basuhan, salah satunya dicampur tanah suci (HR. Muslim).\n- Mazhab Hanafi: Yang najis hanyalah air liur, sisa minuman, jilatan, dan kotorannya saja. Sedangkan tubuh, bulu, dan kulit anjing yang kering adalah suci.\n- Mazhab Maliki: Anjing secara zatnya (termasuk air liur dan bulunya) adalah suci sewaktu hidup. Perintah membasuh wadah yang dijilat anjing sebanyak 7 kali dianggap sebagai perintah ibadah (Ta'abbudi) untuk kebersihan, bukan karena zat air liurnya najis.\n- Hukum Memelihara Anjing: Ke-4 Mazhab sepakat bahwa memelihara anjing di dalam rumah tanpa alasan syar'i adalah dilarang (berkurang pahala 1 qirat tiap hari). Namun memelihara anjing untuk berburu, menjaga kebun/ternak, atau menjaga keamanan rumah diperbolehkan oleh 4 Mazhab.\n\nPembatal Wudhu Perbandingan 4 Mazhab\n1. Menyentuh lawan jenis bukan mahram:\n   - Syafi'i: Membatalkan wudhu secara mutlak (kulit bertemu kulit tanpa penghalang).\n   - Hanafi: Tidak membatalkan wudhu kecuali terjadi jima' (hubungan intim).\n   - Maliki & Hanbali: Membatalkan jika disertai syahwat.\n2. Menyentuh kemaluan langsung (tanpa alas):\n   - Syafi'i, Maliki, & Hanbali: Membatalkan wudhu.\n   - Hanafi: Tidak membatalkan wudhu (berdasarkan hadits 'bukankah ia hanya sepotong daging dari tubuhmu').\n3. Memakan daging unta:\n   - Hanbali: Membatalkan wudhu.\n   - Hanafi, Maliki, & Syafi'i: Tidak membatalkan wudhu.\n\nMandi Wajib (Ghusl) & Tayammum\nRukun mandi wajib menurut Syafi'i adalah Niat dan meratakan air ke seluruh tubuh & rambut. Tayammum dilakukan dengan debu suci bila tidak ada air atau uzur sakit.",
     "contentEn": "Status & Meaning of Purification (Taharah)\nTaharah is purification from ritual impurities (Hadath) and physical filths (Najasah). Prophet Muhammad (PBUH) said: 'The key to prayer is purification' (Abu Dawud).\n\nPillars of Wudu Across 4 Madhhabs\n- Hanafi (4 Pillars): Washing the face, washing arms to elbows, wiping a quarter of the head, and washing feet to ankles.\n- Maliki (7 Pillars): The above 4 plus Niyyah, Ad-Dalk (rubbing limbs), and Al-Muwalat.\n- Shafi'i (6 Pillars): Niyyah, face, arms, part of head, feet, and Tartib.\n- Hanbali (6 Pillars): Niyyah, face (with mouth/nose), arms, entire head/ears, feet, Tartib & Muwalat.\n\nRulings on Dogs & Heavy Impurity (Najasah Mughalladhah)\n- Shafi'i & Hanbali: The entire body of a dog (saliva, fur, skin) is Heavy Impurity (Najasah Mughalladhah). Washing 7 times with 1 time using soil is mandatory if touched by wet saliva/body.\n- Hanafi: Only saliva, licking remnant, and waste are impure. The dry body and fur of a living dog are pure.\n- Maliki: A living dog and its saliva are intrinsically pure. Washing 7 times is a devotional practice (Ta'abbudi).\n- Keeping Dogs: Prohibited indoors without necessity, but permissible for hunting, guarding livestock, or house security across all 4 Madhhabs.\n\nWudu Invalidators Comparison\n1. Touching opposite sex non-Mahram: Shafi'i invalidates; Hanafi does not; Maliki & Hanbali invalidate if with desire.\n2. Touching private parts directly: Shafi'i, Maliki & Hanbali invalidate; Hanafi does not.\n3. Eating camel meat: Hanbali invalidates; Hanafi, Maliki & Shafi'i do not.",
     "contentMs": "Pengertian & Kedudukan Thaharah\nThaharah ialah bersuci daripada hadas dan najis sebagai syarat sah solat.\n\nRukun Wuduk Mengikut 4 Mazhab\n- Hanafi (4 Rukun): Membasuh muka, membasuh tangan hingga siku, menyapu suku kepala, dan membasuh kaki.\n- Maliki (7 Rukun): 4 rukun di atas ditambah Niat, Menggosok anggota wuduk (Ad-Dalk), dan Berturut-turut (Muwalat).\n- Syafi'i (6 Rukun): Niat, membasuh muka, membasuh tangan hingga siku, menyapu sebahagian kepala, membasuh kaki, dan Tertib.\n- Hanbali (6 Rukun): Niat, membasuh muka (termasuk berkumur/masuk air hidung), membasuh tangan, menyapu seluruh kepala & telinga, membasuh kaki, serta Tertib & Muwalat.\n\nHukum Anjing & Najis Mughalladhah (4 Mazhab)\n- Mazhab Syafi'i & Hanbali: Keseluruhan tubuh anjing (air liur, bulu, kulit & peluh) adalah Najis Mughalladhah (najis berat). Wajib dibasuh 7 kali dan 1 kali dengan tanah suci.\n- Mazhab Hanafi: Hanya air liur, mulut & najisnya sahaja yang najis. Tubuh dan bulu anjing yang kering adalah suci.\n- Mazhab Maliki: Anjing secara zatnya (termasuk air liur & bulu) adalah suci sewaktu hidup. Arahan membasuh 7 kali adalah Ta'abbudi.\n- Hukum Memelihara Anjing: 4 Mazhab sepakat melarang memelihara anjing di dalam rumah tanpa sebab syar'i, namun dibolehkan untuk berburu dan menjaga keselamatan.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Fikih Thaharah & Bersuci (4 Mazhab)",
+      "en": "Fiqh of Purification & Wudu (4 Madhhabs)",
+      "ms": "Fikah Thaharah & Bersuci (4 Mazhab)",
+      "de": "Fiqh · Reinheit und Gebetswaschung (4 Rechtsschulen)",
+      "tr": "Fıkıh · Temizlik ve abdest (4 Mezhep)",
+      "fr": "Fiqh · Purification et ablutions (4 écoles)",
+      "pt": "Fiqh · Purificação e ablução (4 escolas)",
+      "ja": "フィクフ · 清浄とウドゥー (4法学派)",
+      "ko": "피크 · 정결과 우두 (4개 법학파)"
+    }
   },
   {
     "id": "fikih-shalat-4-mazhab",
@@ -2357,7 +2907,18 @@
     "content": "Shalat Tiang Agama\nShalat adalah ibadah utama dan tiang agama Islam. Rasulullah SAW bersabda: 'Shalatlah kalian sebagaimana kalian melihat aku shalat' (HR. Bukhari).\n\nPerbandingan Tata Cara Shalat 4 Mazhab\n1. Posisi Tangan Saat Berdiri (Qiyam):\n   - Hanafi: Meletakkan tangan di bawah pusar (pria) / di atas dada (wanita).\n   - Syafi'i: Meletakkan tangan di antara pusar dan dada (bersedekap di dada sebelah kiri).\n   - Hanbali: Meletakkan tangan di bawah pusar atau di atas dada.\n   - Maliki: Meluruskan kedua tangan di samping badan (Irsyal) pada shalat fardhu, namun membolehkan sedekap pada shalat sunnah.\n2. Membaca Bismillah sebelum Al-Fatihah:\n   - Syafi'i: Bismillah adalah ayat pertama Al-Fatihah, dibaca Jahar (keras) pada shalat Jahriyyah.\n   - Hanafi & Hanbali: Dibaca Sirr (pelan/lirik) sebelum Al-Fatihah.\n   - Maliki: Makruh membaca Bismillah sebelum Al-Fatihah pada shalat fardhu.\n3. Doa Qunut pada Shalat Subuh:\n   - Syafi'i & Maliki: Sunnah muakkadah membaca Doa Qunut pada itidal rakaat kedua Shalat Subuh.\n   - Hanafi & Hanbali: Qunut Subuh tidak disunnahkan kecuali terjadi Qunut Nazilah saat bahaya/musibah.\n4. Rukun Shalat Syafi'i (13 Rukun):\n   Niat, Takbiratul Ihram, Berdiri bagi yang mampu, Membaca Al-Fatihah, Ruku' & Tuma'ninah, I'tidal & Tuma'ninah, Sujud 2x & Tuma'ninah, Duduk antara 2 Sujud, Duduk Tasyahud Akhir, Membaca Tasyahud Akhir, Membaca Shalawat Nabi, Salam pertama, dan Tertib.",
     "contentEn": "Salah: The Pillar of Islam\nPrayer is the secondary core pillar of Islam. The Prophet (PBUH) instructed: 'Pray as you have seen me pray' (Sahih al-Bukhari).\n\nComparative Prayer Rulings Across 4 Madhhabs\n1. Hand Placement during Standing (Qiyam):\n   - Hanafi: Hands placed below the navel (men) / on the chest (women).\n   - Shafi'i: Hands placed above the navel and below the chest, tilted to the left.\n   - Hanbali: Hands placed either below the navel or on the chest.\n   - Maliki: Arms rested straight at the sides (Irsyal) during obligatory prayers.\n2. Bismillah Recitation before Surah Al-Fatiha:\n   - Shafi'i: Bismillah is the first verse of Al-Fatiha and recited aloud in vocal prayers.\n   - Hanafi & Hanbali: Recited silently (Sirr).\n   - Maliki: Disliked (Makruh) to recite Bismillah before Al-Fatiha in obligatory prayers.\n3. Qunut Supplication in Subh Prayer:\n   - Shafi'i & Maliki: Strongly recommended (Sunnah) during the second Raka'ah of Subh.\n   - Hanafi & Hanbali: Qunut is only recited during Witr or Qunut Nazilah.",
     "contentMs": "Solat Tiang Agama\nSolat ialah tiang agama Islam.\n\nPerbandingan Solat 4 Mazhab\n1. Kedudukan Tangan (Sedekap):\n   - Hanafi: Di bawah pusat (lelaki).\n   - Syafi'i: Di atas pusat bawah dada (sebelah kiri).\n   - Hanbali: Di bawah pusat atau atas dada.\n   - Maliki: Meluruskan tangan di sisi badan (Irsyal) semasa solat fardhu.\n2. Doa Qunut Subuh:\n   - Syafi'i & Maliki: Sunnah muakkad pada rakaat kedua Subuh.\n   - Hanafi & Hanbali: Hanya Qunut Nazilah semasa musibah.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Fikih Shalat Fardhu & Sunnah (4 Mazhab)",
+      "en": "Fiqh of Salah & Prayer Rulings (4 Madhhabs)",
+      "ms": "Fikah Solat 5 Waktu & Sunnah (4 Mazhab)",
+      "de": "Fiqh · Pflicht- und freiwillige Gebete (4 Rechtsschulen)",
+      "tr": "Fıkıh · Farz ve sünnet namazlar (4 Mezhep)",
+      "fr": "Fiqh · Prières obligatoires et surérogatoires (4 écoles)",
+      "pt": "Fiqh · Orações obrigatórias e voluntárias (4 escolas)",
+      "ja": "フィクフ · 義務の礼拝と任意の礼拝 (4法学派)",
+      "ko": "피크 · 의무 예배와 순나 예배 (4개 법학파)"
+    }
   },
   {
     "id": "fikih-zakat-4-mazhab",
@@ -2376,7 +2937,18 @@
     "content": "Pengertian Zakat & Kedudukannya\nZakat adalah rukun Islam ke-3 yang wajib dikeluarkan atas harta tertentu yang mencapai Nisab dan Haul.\n\nPerbandingan Hukum Zakat Fitrah 4 Mazhab\n1. Jenis Barang yang Dikeluarkan:\n   - Syafi'i, Maliki, & Hanbali: Wajib berupa makanan pokok daerah setempat (beras, gandum, kurma) sebanyak 1 Sha' (sekitar 2,5 kg - 3 kg).\n   - Hanafi: Membolehkan membayar Zakat Fitrah dengan nilai Uang Tunai (Qimah) yang setara dengan makanan pokok, karena lebih memberikan kemanfaatan bagi fakir miskin.\n2. Waktu Pembayaran Zakat Fitrah:\n   - Syafi meyakini waktu wajib adalah sejak terbenamnya matahari malam Idul Fitri hingga sebelum Shalat 'Id.\n   - Hanafi membolehkan bayar sejak awal bulan Ramadhan.\n\nZakat Maal (Harta Kekayaan)\n- Nisab Emas: 20 Dinar / 85 gram emas murni.\n- Nisab Perak: 200 Dirham / 595 gram perak.\n- Tarif Zakat Maal: 2,5% setelah haul (kepemilikan 1 tahun Hijriah).\n- 8 Golongan Penerima Zakat (QS. At-Taubah: 60): Fakir, Miskin, Amil, Mualaf, Riqab, Gharim, Fisabilillah, dan Ibnu Sabil.",
     "contentEn": "Zakat Rulings Across 4 Madhhabs\n1. Paying Zakat al-Fitr in Cash vs Food:\n   - Shafi'i, Maliki, & Hanbali: Mandatory to pay in local staple food (rice, wheat, dates) measuring 1 Sa' (approx 2.5kg - 3kg).\n   - Hanafi: Permissible to pay the monetary cash equivalent (Qimah) of staple food, as it provides greater utility to the poor.\n2. Nisab & Wealth Zakat:\n   - Nisab Threshold: Equivalent to 85 grams of pure gold.\n   - Rate: 2.5% annually held for 1 lunar year (Haul).\n- 8 Quranic Beneficiaries (Surah At-Tawbah: 60).",
     "contentMs": "Ketentuan Zakat Fitrah & Maal 4 Mazhab\n1. Bayaran Zakat Fitrah Guna Wang:\n   - Syafi'i, Maliki, & Hanbali: Wajib makanan asasi (beras 2.5kg - 3kg).\n   - Hanafi: Harus membayar dengan nilai Wang Cash yang setara.\n2. Zakat Maal:\n   - Nisab emas 85g, kadar 2.5% setahun.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Fikih Zakat Fitrah & Zakat Maal (4 Mazhab)",
+      "en": "Fiqh of Zakat & Almsgiving (4 Madhhabs)",
+      "ms": "Fikah Zakat Fitrah & Zakat Maal (4 Mazhab)",
+      "de": "Fiqh · Zakat und Almosen (4 Rechtsschulen)",
+      "tr": "Fıkıh · Fıtır ve mal zekâtı (4 Mezhep)",
+      "fr": "Fiqh · Zakat et aumône (4 écoles)",
+      "pt": "Fiqh · Zakat e caridade (4 escolas)",
+      "ja": "フィクフ · ザカートと喜捨 (4法学派)",
+      "ko": "피크 · 자카트와 자선 (4개 법학파)"
+    }
   },
   {
     "id": "fikih-puasa-4-mazhab",
@@ -2395,7 +2967,18 @@
     "content": "Puasa Ramadhan\nPuasa Ramadhan adalah kewajiban tiap Muslim berakal dan baligh (QS. Al-Baqarah: 183).\n\nPerbandingan Niat Puasa Ramadhan 4 Mazhab\n- Mazhab Syafi'i, Hanafi, & Hanbali: Wajib berniat pada setiap malam Ramadhan sebelum terbit fajar (Tabyit an-Niyyah).\n- Mazhab Maliki: Cukup berniat 1 kali untuk puasa sebulan penuh pada malam pertama Ramadhan, namun disunnahkan tetap memperbarui niat tiap malam.\n\nPembatal Puasa & Kaffarah\n1. Makan/Minum dengan Sengaja:\n   - Syafi'i & Hanbali: Wajib qadha puasa (tanpa Kaffarah berat, kecuali jima').\n   - Hanafi & Maliki: Wajib qadha DAN membayar Kaffarah Kubra (memerdekakan budak / puasa 2 bulan berturut-turut / memberi makan 60 fakir miskin).\n2. Jima' (Hubungan Intim) di Siang Hari Ramadhan:\n   - Ke-4 Mazhab sepakat wajib membayar Kaffarah Kubra dan Qadha.",
     "contentEn": "Fasting Rulings Across 4 Madhhabs\n1. Intention (Niyyah):\n   - Shafi'i, Hanafi, & Hanbali: Must form intention every single night before dawn.\n   - Maliki: Formulating intention once for the entire month on the first night of Ramadan is sufficient.\n2. Deliberate Eating/Drinking Penalty:\n   - Shafi'i & Hanbali: Requires makeup fast (Qadha) only.\n   - Hanafi & Maliki: Requires Qadha AND major expiation (Kaffarah: 60 days consecutive fast or feeding 60 poor people).",
     "contentMs": "Hukum Puasa 4 Mazhab\n1. Niat Puasa Ramadhan:\n   - Syafi'i, Hanafi, Hanbali: Wajib niat setiap malam.\n   - Maliki: Haruss niat sebulan penuh pada malam pertama.\n2. Jima' Siang Hari:\n   - 4 Mazhab sepakat wajib Kaffarah Kubra (puasa 2 bulan berturut-turut / beri makan 60 miskin).",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Fikih Puasa Ramadhan & Sunnah (4 Mazhab)",
+      "en": "Fiqh of Fasting & Ramadan (4 Madhhabs)",
+      "ms": "Fikah Puasa Ramadhan & Sunnah (4 Mazhab)",
+      "de": "Fiqh · Fasten im Ramadan und freiwilliges Fasten (4 Rechtsschulen)",
+      "tr": "Fıkıh · Ramazan ve sünnet oruçları (4 Mezhep)",
+      "fr": "Fiqh · Jeûne du Ramadan et jeûne surérogatoire (4 écoles)",
+      "pt": "Fiqh · Jejum do Ramadã e jejum voluntário (4 escolas)",
+      "ja": "フィクフ · ラマダーンと任意の断食 (4法学派)",
+      "ko": "피크 · 라마단과 자발적 단식 (4개 법학파)"
+    }
   },
   {
     "id": "fikih-haji-umrah-4-mazhab",
@@ -2414,7 +2997,18 @@
     "content": "Kedudukan Haji & Umrah\nHaji adalah rukun Islam ke-5 bagi yang mampu (Istitha'ah).\n\nPerbandingan Jenis Haji Utama 4 Mazhab\n- Mazhab Syafi'i & Maliki: Afdhal (paling utama) melaksanakan Haji Ifrad (Haji dulu baru Umrah).\n- Mazhab Hanbali: Afdhal melaksanakan Haji Tamattu' (Umrah dulu lalu bertahallul, baru Haji).\n- Mazhab Hanafi: Afdhal melaksanakan Haji Qiran (menggabungkan niat Haji dan Umrah sekaligus).\n\nRukun Haji Syafi'i (6 Rukun):\n1. Ihram (Niat) 2. Wukuf di Arafah 3. Thawaf Ifadhah 4. Sa'i antara Shafa dan Marwah 5. Tahallul (Cukur/Potong Rambut) 6. Tertib.",
     "contentEn": "Hajj Rulings Across 4 Madhhabs\n- Shafi'i & Maliki: Prefer Hajj Ifrad (performing Hajj first, then Umrah).\n- Hanbali: Prefer Hajj Tamattu' (performing Umrah first during Hajj months, trimming hair, then performing Hajj).\n- Hanafi: Prefer Hajj Qiran (combining both Hajj and Umrah intentions in one Ihram).\n- 6 Pillars of Hajj in Shafi'i school: Ihram, Wuqoof at Arafah, Tawaf al-Ifadah, Sa'i, Tahallul, and Order.",
     "contentMs": "Panduan Haji 4 Mazhab\n- Syafi'i & Maliki: Utamakan Haji Ifrad.\n- Hanbali: Utamakan Haji Tamattu'.\n- Hanafi: Utamakan Haji Qiran.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Fikih Haji & Umrah (4 Mazhab)",
+      "en": "Fiqh of Hajj & Umrah (4 Madhhabs)",
+      "ms": "Fikah Haji & Umrah (4 Mazhab)",
+      "de": "Fiqh · Haddsch und Umra (4 Rechtsschulen)",
+      "tr": "Fıkıh · Hac ve umre (4 Mezhep)",
+      "fr": "Fiqh · Hajj et oumra (4 écoles)",
+      "pt": "Fiqh · Hajj e Umra (4 escolas)",
+      "ja": "フィクフ · ハッジとウムラ (4法学派)",
+      "ko": "피크 · 하지와 움라 (4개 법학파)"
+    }
   },
   {
     "id": "fikih-muamalah-4-mazhab",
@@ -2433,7 +3027,18 @@
     "content": "Prinsip Utama Muamalah Syariah\nHukum asal dalam muamalah adalah boleh (mubah) sampai ada dalil yang melarangnya. Prinsip utama: Jujur, kerelaan (An-Taradhin), tanpa Riba, Gharar (ketidakpastian), dan Maysir (perjudian).\n\nJenis Riba yang Diharamkan:\n1. Riba Fadhl: Penukaran barang ribawi sejenis dengan takaran/timbangan berbeda.\n2. Riba Nasi'ah: Penambahan nilai akibat penundaan waktu pembayaran.\n\nAkad Ekonomi Syariah Modern:\n- Murabahah: Jual beli dengan transparansi harga pokok dan keuntungan margin.\n- Mudharabah: Kerja sama modal antara pemilik dana (Shahibul Maal) dan pengelola (Mudharib).\n- Musyarakah: Kemitraan modal bersama.",
     "contentEn": "Islamic Commercial Law Principles\nTransactions are inherently permissible unless proven forbidden. Key principles: Mutual consent, prohibition of Riba (interest), Gharar (uncertainty), and Maysir (gambling).\n\nTypes of Forbidden Riba:\n- Riba al-Fadl: Unequal exchange of same ribawi commodities.\n- Riba al-Nasi'ah: Interest charged due to delayed repayment.\n\nIslamic Banking Contracts:\n- Murabahah (Cost-plus financing), Mudharabah (Profit-sharing investment), and Musharakah (Joint partnership).",
     "contentMs": "Prinsip Utama Muamalah\nHukum asal muamalah harus kecuali ada dalil melarang. Bebas Riba, Gharar & Maysir.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Fikih Muamalah & Ekonomi Syariah (4 Mazhab)",
+      "en": "Fiqh of Islamic Finance & Transactions (4 Madhhabs)",
+      "ms": "Fikah Muamalah & Ekonomi Syariah (4 Mazhab)",
+      "de": "Fiqh · Geschäftsverkehr und islamische Wirtschaft (4 Rechtsschulen)",
+      "tr": "Fıkıh · Muamelat ve İslam ekonomisi (4 Mezhep)",
+      "fr": "Fiqh · Transactions et finance islamique (4 écoles)",
+      "pt": "Fiqh · Transações e finanças islâmicas (4 escolas)",
+      "ja": "フィクフ · 取引とイスラム経済 (4法学派)",
+      "ko": "피크 · 거래와 이슬람 경제 (4개 법학파)"
+    }
   },
   {
     "id": "fikih-munakahat-4-mazhab",
@@ -2452,6 +3057,17 @@
     "content": "Pernikahan dalam Islam\nPernikahan adalah ikatan suci (Mitsaqan Ghalizhan) untuk membentuk keluarga yang Sakinah, Mawaddah, wa Rahmah (QS. Ar-Rum: 21).\n\nPerbandingan Syarat Wali Nikah 4 Mazhab\n- Mazhab Syafi'i, Maliki, & Hanbali: Wali nikah laki-laki adalah syarat mutlak sahnya pernikahan. Wanita tidak sah menikah tanpa wali ('Tidak ada nikah kecuali dengan wali', HR. Abu Daud).\n- Mazhab Hanafi: Wanita dewasa berakal sehat (Balighah 'Aqilah) boleh menikahkan dirinya sendiri tanpa wali, namun disyaratkan calon suami sekufu (sepadan) dan mahar setara (Mahar Mitsil).\n\nRukun Nikah (Syafi'i):\n1. Calon Mempelai Pria 2. Calon Mempelai Wanita 3. Wali Nikah 4. Dua Orang Saksi Laki-laki Adil 5. Shighat (Ijab dan Qabul).",
     "contentEn": "Islamic Marriage Rulings Across 4 Madhhabs\n- Shafi'i, Maliki, & Hanbali: A male guardian (Wali) is a mandatory condition for marriage validity. A marriage conducted without a Wali is invalid.\n- Hanafi: A adult sound woman (Balighah) may contract her own marriage without a Wali, provided the husband is compatible (Kufu') and Mahar is fair.\n- 5 Pillars of Marriage in Shafi'i school: Groom, Bride, Guardian (Wali), 2 Male Witnesses, and Proposal/Acceptance (Sighah).",
     "contentMs": "Hukum Nikah 4 Mazhab\n- Syafi'i, Maliki, Hanbali: Wali lelaki adalah syarat mutlak sah nikah.\n- Hanafi: Wanita dewasa harus menikahkan dirinya sendiri jika pasangan sekufu.",
-    "quranReferences": []
+    "quranReferences": [],
+    "titleByLang": {
+      "id": "Fikih Pernikahan & Keluarga (4 Mazhab)",
+      "en": "Fiqh of Marriage & Family (4 Madhhabs)",
+      "ms": "Fikah Pernikahan & Keluarga (4 Mazhab)",
+      "de": "Fiqh · Ehe und Familie (4 Rechtsschulen)",
+      "tr": "Fıkıh · Evlilik ve aile (4 Mezhep)",
+      "fr": "Fiqh · Mariage et famille (4 écoles)",
+      "pt": "Fiqh · Casamento e família (4 escolas)",
+      "ja": "フィクフ · 結婚と家族 (4法学派)",
+      "ko": "피크 · 결혼과 가족 (4개 법학파)"
+    }
   }
 ]

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="worship_support_title">Sokongan ibadah</string>
+    <string name="worship_support_desc">Pilihan peribadi untuk menemani ibadah mengikut keselesaan.</string>
+    <string name="worship_support_toggle">Saya sedang uzur</string>
+    <string name="worship_support_privacy">Pilihan ini sukarela dan disimpan pada peranti ini sahaja. Ia tidak digunakan untuk peringatan atau pengiraan ibadah.</string>
+    <string name="worship_support_options">Anda boleh memilih untuk membaca terjemahan, berdoa atau berehat. Rujuk ahli yang sesuai untuk panduan agama atau kesihatan.</string>
+    <string name="worship_support_clear">Padam pilihan</string>
+    <string name="worship_support_error">Pilihan tidak dapat disimpan. Sila cuba lagi.</string>
+</resources>

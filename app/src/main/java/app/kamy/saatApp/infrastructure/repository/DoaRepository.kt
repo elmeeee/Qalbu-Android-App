@@ -24,8 +24,11 @@ class DoaRepository @Inject constructor(
     suspend fun getDoas(slug: String): List<DoaItem> =
         localeOverlay.localizeDoas(local.getDoasBySlug(slug), appLanguageStore.current())
 
-    suspend fun getDhikr(slug: String): List<DhikrBundle> =
-        localeOverlay.localizeDhikr(slug, local.getDhikrBySlug(slug), appLanguageStore.current())
+    suspend fun getDhikr(slug: String): List<DhikrBundle> {
+        val language = appLanguageStore.current()
+        val title = local.getCatalog().firstOrNull { it.slug == slug }?.nameData?.resolve(language)
+        return localeOverlay.localizeDhikr(slug, local.getDhikrBySlug(slug), language, title)
+    }
 
     fun invalidateLocaleCache() = localeOverlay.invalidateCache()
 }

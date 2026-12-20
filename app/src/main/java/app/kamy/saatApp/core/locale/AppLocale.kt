@@ -6,6 +6,12 @@ import java.util.Locale
 
 object AppLocale {
 
+    fun resourcesFor(context: Context, language: AppLanguage): android.content.res.Resources {
+        val config = Configuration(context.resources.configuration)
+        config.setLocale(Locale.forLanguageTag(language.tag))
+        return context.createConfigurationContext(config).resources
+    }
+
     fun wrap(context: Context, language: AppLanguage): Context {
         val locale = Locale.forLanguageTag(language.tag)
         Locale.setDefault(locale)

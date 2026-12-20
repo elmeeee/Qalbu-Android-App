@@ -24,7 +24,9 @@ class DoaLocaleOverlay @Inject constructor() {
             val resolvedTranslation = item.translationData?.resolve(language) ?: item.translation
             item.copy(
                 titleData = FlexibleTranslationData(defaultTranslation = resolvedTitle, map = item.titleData?.map),
-                translationData = FlexibleTranslationData(defaultTranslation = resolvedTranslation, map = item.translationData?.map)
+                translationData = FlexibleTranslationData(defaultTranslation = resolvedTranslation, map = item.translationData?.map),
+                notesData = item.notesData?.let { it.copy(defaultTranslation = it.resolve(language)) },
+                fawaidData = item.fawaidData?.let { it.copy(defaultTranslation = it.resolve(language)) }
             )
         }
     }
@@ -32,10 +34,11 @@ class DoaLocaleOverlay @Inject constructor() {
     fun localizeDhikr(
         slug: String,
         bundles: List<DhikrBundle>,
-        language: AppLanguage
+        language: AppLanguage,
+        catalogTitle: String? = null
     ): List<DhikrBundle> {
         return bundles.map { bundle ->
-            val localizedBundleTitle = when (language) {
+            val localizedBundleTitle = catalogTitle?.takeIf { bundles.size == 1 && it.isNotBlank() } ?: when (language) {
                 AppLanguage.MALAY -> when (slug) {
                     "morning-dhikir" -> "Zikir Pagi"
                     "evening-dhikir" -> "Zikir Petang"
@@ -71,7 +74,8 @@ class DoaLocaleOverlay @Inject constructor() {
                 item.copy(
                     titleData = FlexibleTranslationData(defaultTranslation = resolvedTitle, map = item.titleData?.map),
                     translationData = FlexibleTranslationData(defaultTranslation = resolvedTranslation, map = item.translationData?.map),
-                    notesData = FlexibleTranslationData(defaultTranslation = resolvedNotes, map = item.notesData?.map)
+                    notesData = FlexibleTranslationData(defaultTranslation = resolvedNotes, map = item.notesData?.map),
+                    fawaidData = item.fawaidData?.let { it.copy(defaultTranslation = it.resolve(language)) }
                 )
             }
             bundle.copy(title = localizedBundleTitle, content = localizedContent)

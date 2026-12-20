@@ -2,6 +2,15 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>saat</string>
+			</array>
+		</dict>
+	</array>
 	<key>AI_MODEL</key>
 	<string>$(AI_MODEL)</string>
 	<key>API_KEY_GROQ</key>

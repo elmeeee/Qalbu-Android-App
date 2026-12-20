@@ -161,7 +161,7 @@ enum PrayerCountdownPhase: Equatable {
             return .finished(finished: finished, next: sorted.first { $0.time > finished.time })
         }
 
-        let next = sorted.first { $0.time > date } ?? sorted[sorted.count - 1]
+        guard let next = sorted.first(where: { $0.time > date }) else { return .idle }
         let previous = sorted.last { $0.time <= date }
         return .upcoming(next: next, previous: previous)
     }
@@ -190,4 +190,13 @@ enum PrayerCountdownPhase: Equatable {
         default: return "moon.stars.fill"
         }
     }
+}
+
+/// Matches the app's widget snapshot schema.
+struct PrayerWidgetSnapshot: Codable, Equatable {
+    static let suite = "group.co.kamy.Saat"
+    static let storageKey = "prayer_widget_snapshot_v1"
+    static let kind = "SaatPrayerTimes"
+    let schedule: [PrayerScheduleSlot]
+    let labels: PrayerActivityLabels
 }

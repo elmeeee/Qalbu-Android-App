@@ -161,7 +161,7 @@ struct PrayerPhaseCopy {
         case let .finished(finished, next):
             title = labels.finishedFormat.replacingOccurrences(of: "%1$s", with: finished.name)
             headline = next?.name ?? finished.name
-            subtitle = "\(labels.nextLabel) · \(next?.timeFormatted ?? "--:--")"
+            subtitle = next.map { "\(labels.nextLabel) · \($0.timeFormatted)" } ?? ""
             symbol = "checkmark.seal.fill"
             countdown = next.map { now...max(now, $0.time) }
             if let next, next.time > finished.time {
@@ -181,8 +181,7 @@ struct PrayerPhaseCopy {
     }
 }
 
-/// Re-renders its content at every phase transition. Falls back to a minute tick
-/// when no transition is left, so the card can never freeze on a finished prayer.
+/// Re-renders at phase transitions without a periodic background update.
 private struct PrayerPhaseReader<Content: View>: View {
     let state: PrayerCountdownAttributes.ContentState
     @ViewBuilder let content: (PrayerPhaseCopy) -> Content
@@ -191,7 +190,7 @@ private struct PrayerPhaseReader<Content: View>: View {
         let now = Date()
         let transitions = PrayerCountdownPhase.transitions(schedule: state.schedule, after: now)
         if transitions.isEmpty {
-            PhaseTimeline(state: state, schedule: .periodic(from: now, by: 60), content: content)
+            PhaseTimeline(state: state, schedule: .explicit([now]), content: content)
         } else {
             PhaseTimeline(state: state, schedule: .explicit(transitions), content: content)
         }
@@ -297,5 +296,88 @@ private struct PrayerProgressBar: View {
         }
         .progressViewStyle(.linear)
         .tint(PrayerPalette.gold)
+    }
+}
+
+// Home screen widget uses the same schedule as the Live Activity.
+private struct PrayerHomeEntry: TimelineEntry {
+    let date: Date
+    let snapshot: PrayerWidgetSnapshot?
+
+    var next: PrayerScheduleSlot? {
+        snapshot?.schedule.first { $0.time > date }
+    }
+}
+
+private struct PrayerHomeProvider: TimelineProvider {
+    private func snapshot() -> PrayerWidgetSnapshot? {
+        guard let data = UserDefaults(suiteName: PrayerWidgetSnapshot.suite)?
+            .data(forKey: PrayerWidgetSnapshot.storageKey) else { return nil }
+        return try? JSONDecoder().decode(PrayerWidgetSnapshot.self, from: data)
+    }
+
+    func placeholder(in context: Context) -> PrayerHomeEntry {
+        PrayerHomeEntry(date: Date(), snapshot: nil)
+    }
+
+    func getSnapshot(in context: Context, completion: @escaping (PrayerHomeEntry) -> Void) {
+        completion(PrayerHomeEntry(date: Date(), snapshot: snapshot()))
+    }
+
+    func getTimeline(in context: Context, completion: @escaping (Timeline<PrayerHomeEntry>) -> Void) {
+        let now = Date()
+        let data = snapshot()
+        let dates = Set(data?.schedule.map(\.time).filter { $0 > now } ?? []).sorted()
+        let entries = ([now] + dates).map { PrayerHomeEntry(date: $0, snapshot: data) }
+        // The last entry has no next prayer and prompts the user to open the app.
+        completion(Timeline(entries: entries, policy: .never))
+    }
+}
+
+private struct PrayerHomeWidgetView: View {
+    let entry: PrayerHomeEntry
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            if let next = entry.next, let labels = entry.snapshot?.labels {
+                Label(labels.nextTitle, systemImage: "clock")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Text(next.name)
+                    .font(.title3.bold())
+                    .minimumScaleFactor(0.75)
+                    .lineLimit(1)
+                Text(next.timeFormatted)
+                    .font(.subheadline)
+                if family != .systemSmall {
+                    Text(timerInterval: entry.date...next.time, countsDown: true)
+                        .font(.caption.monospacedDigit())
+                }
+            } else {
+                Image(systemName: "clock")
+                    .font(.title2)
+                Text("Sāat")
+                    .font(.headline)
+                Image(systemName: "arrow.up.forward.app")
+                    .accessibilityLabel(Text("Sāat"))
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .containerBackground(for: .widget) {
+            Color(red: 0.89, green: 0.93, blue: 0.89)
+        }
+        .foregroundStyle(Color(red: 0.10, green: 0.26, blue: 0.19))
+        .widgetURL(URL(string: "saat://today/prayer"))
+    }
+}
+
+struct PrayerHomeWidget: Widget {
+    var body: some WidgetConfiguration {
+        StaticConfiguration(kind: PrayerWidgetSnapshot.kind, provider: PrayerHomeProvider()) { entry in
+            PrayerHomeWidgetView(entry: entry)
+        }
+        .configurationDisplayName("Sāat")
+        .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

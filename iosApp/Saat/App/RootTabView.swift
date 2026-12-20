@@ -19,6 +19,8 @@ struct RootTabView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.appContainer) private var container
     @State private var selectedTab: Tab = .today
+    @State private var openPrayerFromWidget = false
+    @State private var todayNavigationID = UUID()
     @ObservedObject private var languageManager = AppLanguageManager.shared
     @StateObject private var prayerController = PrayerTimesController()
 
@@ -26,8 +28,9 @@ struct RootTabView: View {
         TabView(selection: $selectedTab) {
             // Tab 1: Beranda
             NavigationStack {
-                TodayDiscoveryView()
+                TodayDiscoveryView(openPrayerFromWidget: $openPrayerFromWidget)
             }
+            .id(todayNavigationID)
             .tabItem {
                 Label {
                     Text(languageManager.localize("nav_home"))
@@ -85,6 +88,13 @@ struct RootTabView: View {
         .tint(Color(hex: "#1B4332")) // Dark Emerald Green active tint
         .id(languageManager.currentLanguage)
         .environmentObject(prayerController)
+        .onOpenURL { url in
+            guard url.scheme?.lowercased() == "saat",
+                  url.host?.lowercased() == "today", url.path == "/prayer" else { return }
+            todayNavigationID = UUID()
+            openPrayerFromWidget = true
+            selectedTab = .today
+        }
         .onReceive(
             NotificationCenter.default.publisher(
                 for: DailyVerseNotificationPreferences.openTodayTabNotification)

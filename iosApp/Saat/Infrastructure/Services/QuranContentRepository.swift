@@ -85,7 +85,7 @@ struct QuranContentRepository: Sendable {
     }
 
     func getTafsirByAyah(resourceId: String, ayahKey: String) async throws -> TafsirResponse {
-        let localId = (resourceId == "16" || resourceId == "jalalayn") ? "jalalayn" : "local"
+        let localId = (resourceId == "16" || resourceId == "jalalayn") ? "jalalayn" : resourceId
         if let payload = try await local.getTafsirByAyah(ayahKey: ayahKey, resourceId: localId) {
             return TafsirResponse(tafsir: payload)
         }

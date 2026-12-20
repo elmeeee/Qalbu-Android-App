@@ -44,6 +44,14 @@ struct SpiritualToolsView: View {
 
     private var allTools: [SpiritualToolItem] {
         [
+            SpiritualToolItem(
+                iconName: "ic_sunnah_3d",
+                titleKey: "worship_support_title",
+                descKey: "worship_support_desc",
+                route: "worship-support",
+                category: .prayer,
+                destinationBuilder: { AnyView(WorshipSupportView()) }
+            ),
             // 1. Shalat & Waktu (PRAYER)
             SpiritualToolItem(
                 iconName: "ic_qibla_3d",

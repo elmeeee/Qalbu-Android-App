@@ -187,8 +187,14 @@ fun PrayerDashboardCard(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             when {
-                state.isLoading || isRefreshing || state.timings.isEmpty() -> {
+                state.isLoading || (isRefreshing && state.timings.isEmpty()) -> {
                     PrayerCardLoading()
+                }
+                state.needsPermission && state.timings.isEmpty() -> {
+                    Text(stringResource(R.string.location_enable), color = Color(0xFF0F172A))
+                    androidx.compose.material3.TextButton(onClick = onLocationClick) {
+                        Text(stringResource(R.string.location_settings_title))
+                    }
                 }
                 fetchErrorDisplay != null && state.timings.isEmpty() -> {
                     SaatErrorStateDark(
@@ -196,6 +202,12 @@ fun PrayerDashboardCard(
                         onRetry = onRetry,
                         modifier = Modifier.fillMaxWidth()
                     )
+                }
+                state.timings.isEmpty() -> {
+                    Text(stringResource(R.string.prayer_schedule), color = Color(0xFF0F172A))
+                    androidx.compose.material3.TextButton(onClick = onRetry) {
+                        Text(stringResource(R.string.retry))
+                    }
                 }
                 else -> {
                     // Top Row: Next Prayer Name & Circular Arc Countdown
@@ -224,7 +236,7 @@ fun PrayerDashboardCard(
 
                         // Right: Circular Arc Countdown Widget
                         PrayerArcCountdown(
-                            countdown = if (state.countdown.isNotBlank() && state.countdown != "--:--:--") state.countdown else "00:00:00",
+                countdown = state.countdown,
                             prayerType = targetPrayer,
                             progress = progressRatio
                         )
@@ -331,7 +343,7 @@ private fun PrayerArcCountdown(
     LaunchedEffect(currentType, progress) {
         animatedProgress.animateTo(
             targetValue = progress.coerceIn(0.08f, 1f),
-            animationSpec = tween(durationMillis = 1100, easing = FastOutSlowInEasing)
+            animationSpec = tween(durationMillis = 300, easing = FastOutSlowInEasing)
         )
     }
 
@@ -342,23 +354,11 @@ private fun PrayerArcCountdown(
         label = "PrayerColor"
     )
 
-    // Breathing pulse for 3D prayer icon
-    val infiniteTransition = rememberInfiniteTransition(label = "ArcPulse")
-    val iconPulseScale by infiniteTransition.animateFloat(
-        initialValue = 0.95f,
-        targetValue = 1.08f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1500, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "IconScale"
-    )
-
     val sweepAngle = (180f * animatedProgress.value).coerceIn(12f, 180f)
-
-    val density = androidx.compose.ui.platform.LocalDensity.current
-    val iconOffsetX = remember { androidx.compose.runtime.mutableStateOf(0.dp) }
-    val iconOffsetY = remember { androidx.compose.runtime.mutableStateOf(0.dp) }
+    val radians = Math.toRadians((180f + sweepAngle).toDouble())
+    val radius = (135f - 4f) / 2f
+    val iconOffsetX = (135f / 2f + radius * Math.cos(radians).toFloat() - 11f).dp
+    val iconOffsetY = (2f + radius + radius * Math.sin(radians).toFloat() - 11f).dp
 
     Box(
         modifier = modifier
@@ -401,29 +401,13 @@ private fun PrayerArcCountdown(
                 )
             )
 
-            // Calculate precise icon position at endpoint of active arc
-            val rad = Math.toRadians((180f + sweepAngle).toDouble())
-            val radius = diameter / 2f
-            val cx = w / 2f
-            val cy = strokePx / 2f + radius
-            val endX = cx + radius * Math.cos(rad).toFloat()
-            val endY = cy + radius * Math.sin(rad).toFloat()
-
-            with(density) {
-                iconOffsetX.value = (endX - 11.dp.toPx()).toDp()
-                iconOffsetY.value = (endY - 11.dp.toPx()).toDp()
-            }
         }
 
         // Dynamic 3D Onboarding prayer icon with subtle breathing scale centered on active arc endpoint
         Box(
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .offset(x = iconOffsetX.value, y = iconOffsetY.value)
-                .graphicsLayer {
-                    scaleX = iconPulseScale
-                    scaleY = iconPulseScale
-                }
+                .offset(x = iconOffsetX, y = iconOffsetY)
         ) {
             Image(
                 painter = painterResource(iconRes),
@@ -612,12 +596,12 @@ private fun rememberHeadline(state: PrayerUiState): PrayerHeadline {
             state.isGracePeriod && state.activePrayer != null -> {
                 PrayerHeadline(
                     label = inProgress,
-                    title = name(state.activePrayer),
+                    title = name(requireNotNull(state.activePrayer)),
                     subtitle = state.countdownSubtitle
                 )
             }
             state.nextPrayer != null -> {
-                val next = state.nextPrayer
+                val next = requireNotNull(state.nextPrayer)
                 val prayerName = name(next)
                 val time = state.timings.find { it.type == next }?.date?.let {
                     val pattern = if (is24Hour) "HH.mm" else "hh.mm a"

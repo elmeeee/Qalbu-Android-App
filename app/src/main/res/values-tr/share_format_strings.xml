@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_brand_header">*Sāat — Günlük İbadet Arkadaşı*</string>
+    <string name="share_brand_tagline">_1 Ayet, 1 Gün 📖 Oku, Düşün, Paylaş_</string>
+    <string name="share_addr_morning_1">_Bu sabah kardeşim_</string>
+    <string name="share_addr_morning_2">_Bu sabah kız kardeşim_</string>
+    <string name="share_addr_morning_3">_Bu sabah aziz ruh_</string>
+    <string name="share_addr_afternoon_1">_Bu öğleden sonra dostum_</string>
+    <string name="share_addr_afternoon_2">_Bu öğleden sonra sevgili kalp_</string>
+    <string name="share_addr_afternoon_3">_Bu öğleden sonra hakikat arayan dostum_</string>
+    <string name="share_addr_evening_1">_Bu akşam dostum_</string>
+    <string name="share_addr_evening_2">_Bu akşam aziz ruh_</string>
+    <string name="share_addr_evening_3">_Bu akşam kardeşim_</string>
+    <string name="share_addr_night_1">_Bu gece sevgili kalp_</string>
+    <string name="share_addr_night_2">_Bu gece dostum_</string>
+    <string name="share_addr_night_3">_Bu gece hakikat arayan dostum_</string>
+    <string name="share_hook_monday">*Yeni bir hafta başlarken,*</string>
+    <string name="share_hook_tuesday">*Bu salı günü,*</string>
+    <string name="share_hook_wednesday">*Hafta ortası hatırlatması,*</string>
+    <string name="share_hook_thursday">*Perşembe geçip giderken,*</string>
+    <string name="share_hook_friday">*Cuma yaklaşırken,*</string>
+    <string name="share_hook_saturday">*Bu hafta sonu,*</string>
+    <string name="share_hook_sunday">*Bu pazar,*</string>
+    <string name="share_reminder_morning_1">Çevrendeki sesleri duymadan önce gününe berrak bir zihinle başla.</string>
+    <string name="share_reminder_morning_2">Niyetini erkenden belirle, inanmadan önce doğrula ve tepki vermeden önce düşün.</string>
+    <string name="share_reminder_morning_3">Koşturmaca başlamadan bu ayet zihnine dayanak olsun.</string>
+    <string name="share_reminder_afternoon_1">Günün ortasında dur ve kalbini hakikate yönelt.</string>
+    <string name="share_reminder_afternoon_2">Duyduklarını ve aktardıklarını süzerek huzurunu koru.</string>
+    <string name="share_reminder_afternoon_3">Bu ayet varsayımlarını sorgulasın ve sana açıklık kazandırsın.</string>
+    <string name="share_reminder_evening_1">Gün bitmeden kalbini hakikate ve tevazuya döndür.</string>
+    <string name="share_reminder_evening_2">Bu gece yavaşla ve kesinlik olmadan vardığın sonuçları bırak.</string>
+    <string name="share_reminder_evening_3">Bu ayet günün gürültüsünü kalbinden arındırsın.</string>
+    <string name="share_reminder_night_1">Dinlenmeden önce söylentileri geride bırak ve açık olana tutun.</string>
+    <string name="share_reminder_night_2">Geceyi düşünerek bitir ve varsayımlarını sorgula.</string>
+    <string name="share_reminder_night_3">Uyumadan önce bu ayet son ölçütün olsun.</string>
+    <string name="share_hashtag_monday">#PazartesiMotivasyonu 🌅</string>
+    <string name="share_hashtag_tuesday">#SalıTefekkürü 🌿</string>
+    <string name="share_hashtag_wednesday">#ÇarşambaHikmeti ✨</string>
+    <string name="share_hashtag_thursday">#PerşembeTefekkürü 📚</string>
+    <string name="share_hashtag_friday">#CumaHatırlatması 🌙</string>
+    <string name="share_hashtag_saturday">#CumartesiTefekkürü 🍃</string>
+    <string name="share_hashtag_sunday">#PazarHuzuru ☁️</string>
+    <string name="share_hashtag_quran">#KuranHatırlatması 🌿</string>
+    <string name="share_hashtag_rrs">#OkuDüşünPaylaş 🤍</string>
+</resources>

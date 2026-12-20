@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_verse_translation">구절 번역 (%1$s)</string>
+    <string name="content_commentary">해설</string>
+    <string name="story_lessons">교훈과 성찰</string>
+    <string name="story_beginning">여정과 부름의 시작</string>
+    <string name="story_trials">시련과 인내</string>
+    <string name="story_triumph">하나님의 도움과 승리</string>
+    <string name="story_journey">이야기와 여정</string>
+    <string name="story_chapter">제%1$d장</string>
+</resources>

@@ -5,7 +5,10 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.kamy.saatApp.R
+import app.kamy.saatApp.core.locale.AppLocale
 import app.kamy.saatApp.core.locale.AppLanguage
+import app.kamy.saatApp.core.config.LocalQuranConfig
 import app.kamy.saatApp.domain.model.EncyclopediaCategory
 import app.kamy.saatApp.domain.model.EncyclopediaTopic
 import app.kamy.saatApp.domain.model.QuranReference
@@ -150,27 +153,40 @@ class EncyclopediaDetailViewModel @Inject constructor(
         lang: AppLanguage
     ): List<QuranReference> = withContext(Dispatchers.IO) {
         references.map { ref ->
-            if (ref.localizedVerseLatin(lang).isNotBlank()) {
-                ref
-            } else {
-                val (start, end) = parseAyahRange(ref.ayahRange)
-                val latin = runCatching {
-                    val verses = quranRepository.getVersesByRange(ref.surahNumber, start, end)
-                    verses.mapNotNull {
-                        if (lang == AppLanguage.ENGLISH) {
-                            it.transliterationEn?.takeIf { s -> s.isNotBlank() } ?: it.transliterationId
-                        } else {
-                            it.transliterationId?.takeIf { s -> s.isNotBlank() } ?: it.transliterationEn
-                        }
-                    }.filter { it.isNotBlank() }.joinToString(" ")
-                }.getOrNull().orEmpty()
+            val needsTranslation = ref.verseTranslationByLang[lang.tag].isNullOrBlank() &&
+                lang !in setOf(AppLanguage.INDONESIAN, AppLanguage.ENGLISH, AppLanguage.MALAY)
+            val needsLatin = ref.localizedVerseLatin(lang).isBlank()
+            if (!needsTranslation && !needsLatin) return@map ref
 
-                if (lang == AppLanguage.ENGLISH) {
-                    ref.copy(verseTextLatinEn = latin.ifBlank { ref.verseTextLatinEn })
-                } else {
-                    ref.copy(verseTextLatin = latin.ifBlank { ref.verseTextLatin })
-                }
+            val (start, end) = parseAyahRange(ref.ayahRange)
+            val verses = try {
+                quranRepository.getVersesByRange(
+                    ref.surahNumber, start, end, LocalQuranConfig.translationForAppLanguage(lang).id
+                )
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                emptyList()
             }
+            val translated = verses.mapNotNull { it.translations?.firstOrNull()?.text?.takeIf(String::isNotBlank) }
+            val localizedRef = if (needsTranslation && translated.size == end - start + 1) {
+                ref.copy(verseTranslationByLang = ref.verseTranslationByLang + (lang.tag to translated.joinToString("\n")))
+            } else ref
+
+            if (needsLatin) {
+                val latin = verses.mapNotNull {
+                    if (lang == AppLanguage.ENGLISH) {
+                        it.transliterationEn?.takeIf(String::isNotBlank) ?: it.transliterationId
+                    } else {
+                        it.transliterationId?.takeIf(String::isNotBlank) ?: it.transliterationEn
+                    }
+                }.filter(String::isNotBlank).joinToString(" ")
+                if (lang == AppLanguage.ENGLISH) {
+                    localizedRef.copy(verseTextLatinEn = latin.ifBlank { ref.verseTextLatinEn })
+                } else {
+                    localizedRef.copy(verseTextLatin = latin.ifBlank { ref.verseTextLatin })
+                }
+            } else localizedRef
         }
     }
 
@@ -189,6 +205,7 @@ class EncyclopediaDetailViewModel @Inject constructor(
         language: AppLanguage,
         references: List<QuranReference>
     ): Pair<List<StoryChapterUiModel>, StoryHikmahUiModel?> {
+        val resources = AppLocale.resourcesFor(appContext, language)
         val content = topic.localizedContent(language)
         val rawParas = content.split("\n\n").map { it.trim() }.filter { it.isNotBlank() }
         if (rawParas.isEmpty()) {
@@ -228,7 +245,7 @@ class EncyclopediaDetailViewModel @Inject constructor(
                 }
 
                 hikmahUi = StoryHikmahUiModel(
-                    title = title.ifBlank { "Hikmah & Pelajaran" },
+                    title = title.ifBlank { resources.getString(R.string.story_lessons) },
                     lessons = lessons.ifEmpty { remaining },
                     conclusion = otherText.toString()
                 )
@@ -255,11 +272,7 @@ class EncyclopediaDetailViewModel @Inject constructor(
                 summary
             }
             hikmahUi = StoryHikmahUiModel(
-                title = when (language) {
-                    AppLanguage.ENGLISH -> "Lessons & Reflection"
-                    AppLanguage.MALAY -> "Hikmah & Pengajaran"
-                    else -> "Hikmah & Pelajaran"
-                },
+                title = resources.getString(R.string.story_lessons),
                 lessons = listOf(summary),
                 conclusion = reflectionText
             )
@@ -315,32 +328,16 @@ class EncyclopediaDetailViewModel @Inject constructor(
                     val end = minOf((i + 1) * size, allParas.size)
                     if (start < allParas.size) {
                         val slice = allParas.subList(start, end)
-                        val defaultTitle = when (i) {
-                            0 -> when (language) {
-                                AppLanguage.ENGLISH -> "Beginning of the Journey & Calling"
-                                AppLanguage.MALAY -> "Awal Perjalanan & Dakwah"
-                                else -> "Awal Perjalanan & Dakwah"
-                            }
-                            1 -> when (language) {
-                                AppLanguage.ENGLISH -> "Trials & Steadfast Struggle"
-                                AppLanguage.MALAY -> "Ujian & Ketabahan Perjuangan"
-                                else -> "Ujian & Ketabahan Perjuangan"
-                            }
-                            else -> when (language) {
-                                AppLanguage.ENGLISH -> "Divine Help & Triumph"
-                                AppLanguage.MALAY -> "Pertolongan Allah & Kemenangan"
-                                else -> "Pertolongan Allah & Kemenangan"
-                            }
-                        }
+                        val defaultTitle = resources.getString(when (i) {
+                            0 -> R.string.story_beginning
+                            1 -> R.string.story_trials
+                            else -> R.string.story_triumph
+                        })
                         chaptersList.add(Pair(defaultTitle, slice))
                     }
                 }
             } else {
-                val title = when (language) {
-                    AppLanguage.ENGLISH -> "Story & Journey"
-                    AppLanguage.MALAY -> "Kisah & Perjalanan"
-                    else -> "Kisah & Perjalanan"
-                }
+                val title = resources.getString(R.string.story_journey)
                 chaptersList.add(Pair(title, allParas))
             }
         }
@@ -390,10 +387,7 @@ class EncyclopediaDetailViewModel @Inject constructor(
     }
 
     private fun defaultChapterTitle(language: AppLanguage, index: Int): String =
-        when (language) {
-            AppLanguage.MALAY, AppLanguage.INDONESIAN -> "Bab $index"
-            else -> "Chapter $index"
-        }
+        AppLocale.resourcesFor(appContext, language).getString(R.string.story_chapter, index)
 
     private data class Quadruple<A, B, C, D>(
         val first: A,

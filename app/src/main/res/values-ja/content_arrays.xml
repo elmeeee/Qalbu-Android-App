@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="weekday_names">
+        <item>日曜日</item>
+        <item>月曜日</item>
+        <item>火曜日</item>
+        <item>水曜日</item>
+        <item>木曜日</item>
+        <item>金曜日</item>
+        <item>土曜日</item>
+    </string-array>
+    <string-array name="weekday_names_ar">
+        <item>アル・アハド</item>
+        <item>アル・イスナイン</item>
+        <item>アッ・スラサー</item>
+        <item>アル・アルビアー</item>
+        <item>アル・ハミース</item>
+        <item>アル・ジュムア</item>
+        <item>アッ・サブト</item>
+    </string-array>
+    <string-array name="quran_search_suggestions">
+        <item>ヤー・スィーン</item>
+        <item>アーヤト・アル・クルスィー</item>
+        <item>千ディナールの節</item>
+        <item>善を願う祈り</item>
+        <item>預言者ユーヌスの祈り</item>
+        <item>易しさを願う祈り</item>
+        <item>両親のための祈り</item>
+        <item>アル・ムルク</item>
+        <item>アル・カハフ</item>
+    </string-array>
+    <plurals name="hadith_count">
+        <item quantity="one">%d ハディース</item>
+        <item quantity="other">%d ハディース</item>
+    </plurals>
+    <plurals name="chapter_verse_count">
+        <item quantity="one">1 節</item>
+        <item quantity="other">%d 節</item>
+    </plurals>
+    <plurals name="juz_verse_count">
+        <item quantity="one">1 節</item>
+        <item quantity="other">%d 節</item>
+    </plurals>
+</resources>

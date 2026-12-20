@@ -67,7 +67,11 @@ object PrayerWidgetUpdater {
     }
 
     internal fun buildSmallViews(context: Context, snapshot: PrayerWidgetSnapshot): RemoteViews {
+        if (!snapshot.isAvailable) return unavailableViews(context, snapshot)
         val views = RemoteViews(context.packageName, R.layout.prayer_widget_small)
+        views.setTextViewText(R.id.widget_small_next, if (snapshot.hasNextPrayer) {
+            snapshot.nextPrayerName + " · " + snapshot.nextPrayerTimeStr
+        } else snapshot.stateTitle)
         when {
             snapshot.isRamadan -> {
                 views.setInt(R.id.widget_small_ring_container, "setBackgroundResource", R.drawable.bg_widget_ring_gold)
@@ -91,7 +95,12 @@ object PrayerWidgetUpdater {
     }
 
     internal fun buildMediumViews(context: Context, snapshot: PrayerWidgetSnapshot): RemoteViews {
+        if (!snapshot.isAvailable) return unavailableViews(context, snapshot)
         val views = RemoteViews(context.packageName, R.layout.prayer_widget_medium)
+        views.setViewVisibility(R.id.widget_med_countdown_time, View.VISIBLE)
+        views.setViewVisibility(R.id.widget_med_countdown_sub, View.VISIBLE)
+        views.setViewVisibility(R.id.widget_med_finished_next, View.VISIBLE)
+        views.setViewVisibility(R.id.widget_med_finished_next_label, View.VISIBLE)
 
         when {
             // During prayer time
@@ -115,9 +124,23 @@ object PrayerWidgetUpdater {
 
                 views.setTextViewText(R.id.widget_med_finished_title, snapshot.stateTitle)
                 views.setTextViewText(R.id.widget_med_finished_next, "${snapshot.nextPrayerName} • ${snapshot.nextPrayerTimeStr}")
+                if (!snapshot.hasNextPrayer) {
+                    views.setViewVisibility(R.id.widget_med_finished_next, View.GONE)
+                    views.setViewVisibility(R.id.widget_med_finished_next_label, View.GONE)
+                }
+            }
+            !snapshot.hasNextPrayer -> {
+                views.setImageViewResource(R.id.widget_med_icon, R.drawable.ic_live_mosque)
+                views.setViewVisibility(R.id.widget_med_state_countdown, View.VISIBLE)
+                views.setViewVisibility(R.id.widget_med_state_arrived, View.GONE)
+                views.setViewVisibility(R.id.widget_med_state_finished, View.GONE)
+                views.setViewVisibility(R.id.widget_med_arrived_bell, View.GONE)
+                views.setTextViewText(R.id.widget_med_countdown_title, snapshot.stateTitle)
+                views.setViewVisibility(R.id.widget_med_countdown_time, View.GONE)
+                views.setViewVisibility(R.id.widget_med_countdown_sub, View.GONE)
             }
             // Ramadan Iftar Countdown
-            snapshot.isRamadan && snapshot.nextPrayerName.contains("Maghrib", ignoreCase = true) -> {
+            snapshot.isIftarNext -> {
                 views.setImageViewResource(R.id.widget_med_icon, R.drawable.ic_live_ramadan)
                 views.setViewVisibility(R.id.widget_med_state_countdown, View.VISIBLE)
                 views.setViewVisibility(R.id.widget_med_state_arrived, View.GONE)
@@ -129,7 +152,7 @@ object PrayerWidgetUpdater {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                     views.setChronometerCountDown(R.id.widget_med_countdown_time, true)
                 }
-                views.setTextViewText(R.id.widget_med_countdown_sub, "Iftar • ${snapshot.iftarTimeStr}\nImsak • ${snapshot.imsakTimeStr}")
+                views.setTextViewText(R.id.widget_med_countdown_sub, snapshot.iftarImsakLabel)
             }
             // Default Next Prayer Countdown
             else -> {
@@ -153,6 +176,7 @@ object PrayerWidgetUpdater {
     }
 
     internal fun buildTimesViews(context: Context, snapshot: PrayerWidgetSnapshot): RemoteViews {
+        if (!snapshot.isAvailable) return unavailableViews(context, snapshot)
         val views = RemoteViews(context.packageName, R.layout.prayer_widget_times)
 
         val iconIds = listOf(
@@ -193,6 +217,7 @@ object PrayerWidgetUpdater {
     }
 
     internal fun buildLargeViews(context: Context, snapshot: PrayerWidgetSnapshot): RemoteViews {
+        if (!snapshot.isAvailable) return unavailableViews(context, snapshot)
         val views = RemoteViews(context.packageName, R.layout.prayer_widget_large)
 
         // Top Row
@@ -202,14 +227,16 @@ object PrayerWidgetUpdater {
         views.setInt(R.id.widget_large_ring_container, "setBackgroundResource", ringRes)
         views.setImageViewResource(R.id.widget_large_icon, iconRes)
 
-        val topTitle = if (snapshot.isRamadan && snapshot.nextPrayerName.contains("Maghrib", ignoreCase = true)) {
+        val topTitle = if (!snapshot.hasNextPrayer || snapshot.isIftarNext) {
             snapshot.stateTitle
         } else {
-            "Menuju ${snapshot.nextPrayerName}"
+            snapshot.nextPrayerName
         }
 
         views.setTextViewText(R.id.widget_large_countdown_title, topTitle)
-        views.setChronometer(R.id.widget_large_countdown_time, snapshot.chronometerBase, null, true)
+        views.setViewVisibility(R.id.widget_large_countdown_time, if (snapshot.hasNextPrayer) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.widget_large_countdown_sub, if (snapshot.hasNextPrayer) View.VISIBLE else View.GONE)
+        views.setChronometer(R.id.widget_large_countdown_time, snapshot.chronometerBase, null, snapshot.hasNextPrayer)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             views.setChronometerCountDown(R.id.widget_large_countdown_time, true)
         }
@@ -253,8 +280,15 @@ object PrayerWidgetUpdater {
         return views
     }
 
+    private fun unavailableViews(context: Context, snapshot: PrayerWidgetSnapshot): RemoteViews =
+        RemoteViews(context.packageName, R.layout.prayer_widget_unavailable).apply {
+            setTextViewText(R.id.widget_unavailable_title, snapshot.stateTitle)
+            setOnClickPendingIntent(R.id.widget_unavailable_root, openAppPendingIntent(context))
+        }
+
     private fun openAppPendingIntent(context: Context): PendingIntent {
         val launchIntent = Intent(context, MainActivity::class.java).apply {
+            data = android.net.Uri.parse("saat://today")
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
         return PendingIntent.getActivity(

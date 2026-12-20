@@ -53,16 +53,22 @@ struct EncyclopediaTopic: Codable, Identifiable {
     let contentPt: String?
     let quranReferences: [EncyclopediaQuranRef]?
 
+    private func firstText(_ values: String?...) -> String {
+        values.compactMap { $0 }.first {
+            !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        } ?? ""
+    }
+
     func localizedTitle(lang: String) -> String {
         switch lang {
-        case "en": return titleEn ?? title
-        case "ms": return titleMs ?? title
-        case "de": return titleDe ?? titleEn ?? title
-        case "tr": return titleTr ?? titleEn ?? title
-        case "fr": return titleFr ?? titleEn ?? title
-        case "ja": return titleJa ?? titleEn ?? title
-        case "ko": return titleKo ?? titleEn ?? title
-        case "pt": return titlePt ?? titleEn ?? title
+        case "en": return firstText(titleEn, title)
+        case "ms": return firstText(titleMs, title)
+        case "de": return firstText(titleDe, titleEn, title)
+        case "tr": return firstText(titleTr, titleEn, title)
+        case "fr": return firstText(titleFr, titleEn, title)
+        case "ja": return firstText(titleJa, titleEn, title)
+        case "ko": return firstText(titleKo, titleEn, title)
+        case "pt": return firstText(titlePt, titleEn, title)
         default: return title
         }
     }
@@ -479,10 +485,7 @@ struct EncyclopediaTopicDetailView: View {
                                         .frame(maxWidth: .infinity, alignment: .trailing)
                                 }
 
-                                Text(ref.localizedTranslation(lang: lang))
-                                    .font(.system(size: 13))
-                                    .foregroundColor(Color(hex: "#64748B"))
-                                    .lineSpacing(4)
+                                EncyclopediaVerseTranslation(ref: ref, language: languageManager.currentLanguage)
                             }
                             .padding(16)
                             .background(Color.white)
@@ -511,5 +514,52 @@ struct EncyclopediaTopicDetailView: View {
         .navigationTitle(topic.localizedTitle(lang: lang))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(.hidden, for: .tabBar)
+    }
+}
+
+private struct EncyclopediaVerseTranslation: View {
+    let ref: EncyclopediaQuranRef
+    let language: AppLanguage
+    @State private var translation: String?
+    @State private var failed = false
+    @State private var attempt = 0
+
+    var body: some View {
+        Group {
+            if let translation {
+                Text(translation)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            } else if failed {
+                VStack(alignment: .leading) {
+                    Text(AppCopy.t("verses_load_failed"))
+                    Button(AppCopy.t("retry")) { attempt += 1 }
+                }
+                .font(.footnote)
+            } else {
+                ProgressView()
+            }
+        }
+        .task(id: "\(language.rawValue)-\(attempt)") {
+            translation = nil
+            failed = false
+            let numbers = (ref.ayahRange ?? "").split(separator: "-").compactMap { Int($0) }
+            guard let start = numbers.first, let end = numbers.last,
+                  let surah = ref.surahNumber, start > 0, end >= start, end - start < 286 else {
+                failed = true
+                return
+            }
+            do {
+                let verses = try await LocalQuranDataSource().getVersesByRange(
+                    chapterNumber: surah, startAyah: start, endAyah: end,
+                    translationId: QuranTranslationCatalog.translationId(for: language)
+                )
+                let texts = verses.compactMap { $0.translations?.first?.text }.filter { !$0.isEmpty }
+                guard texts.count == end - start + 1 else { failed = true; return }
+                translation = texts.joined(separator: "\n")
+            } catch {
+                if !Task.isCancelled { failed = true }
+            }
+        }
     }
 }

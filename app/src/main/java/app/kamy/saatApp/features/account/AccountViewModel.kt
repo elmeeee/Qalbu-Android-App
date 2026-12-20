@@ -813,13 +813,23 @@ class AccountViewModel @Inject constructor(
     }
 
     fun deleteAccount(context: Context) {
+        if (_state.value.isAuthLoading) return
         val user = _state.value.authUser ?: return
         viewModelScope.launch {
             _state.update { it.copy(isAuthLoading = true, authErrorMessage = null) }
-            // 1. Delete cloud user data in Firestore
-            syncRepository.deleteCloudUserData(user.uid)
-            // 2. Delete user from Firebase Auth & clear credential session
-            val result = authRepository.deleteAccount(context)
+            var cloudDeleted = false
+            val result = try {
+                authRepository.prepareAccountDeletion(context, user.uid)
+                    .mapCatching {
+                        syncRepository.deleteCloudUserData(user.uid).getOrThrow()
+                        cloudDeleted = true
+                    }.fold(
+                        onSuccess = { authRepository.deleteAccount(context, user.uid) },
+                        onFailure = { Result.failure(it) }
+                    )
+            } finally {
+                if (cloudDeleted) syncRepository.finishAccountDeletion(user.uid)
+            }
             result.onSuccess {
                 _state.update {
                     it.copy(

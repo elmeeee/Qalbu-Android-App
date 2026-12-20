@@ -13,6 +13,7 @@ import app.kamy.saatApp.domain.model.AuthUser
 import app.kamy.saatApp.domain.model.BrandAvatar
 import app.kamy.saatApp.domain.repository.AuthRepository
 import app.kamy.saatApp.domain.util.DisposableEmailValidator
+import app.kamy.saatApp.domain.util.AccountDeletionSession
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
@@ -265,10 +266,44 @@ class FirebaseAuthRepository @Inject constructor(
             }
         }
 
-    override suspend fun deleteAccount(context: Context): Result<Unit> =
+    override suspend fun prepareAccountDeletion(context: Context, userId: String): Result<Unit> =
         withContext(Dispatchers.IO) {
             runCatching {
-                val user = auth.currentUser ?: throw Exception(appContext.getString(R.string.auth_error_user_not_signed_in))
+                val user = auth.currentUser
+                    ?.takeIf { it.uid == userId }
+                    ?: throw Exception(appContext.getString(R.string.auth_error_user_not_signed_in))
+                val authTimeSeconds = (user.getIdToken(false).await().claims["auth_time"] as? Number)?.toLong()
+                // Require a recent session before removing any cloud data.
+                if (!AccountDeletionSession.isRecent(authTimeSeconds, System.currentTimeMillis() / 1000)) {
+                    if (user.providerData.none { it.providerId == GoogleAuthProvider.PROVIDER_ID }) {
+                        throw Exception(appContext.getString(R.string.auth_error_recent_login_required))
+                    }
+                    val option = GetGoogleIdOption.Builder()
+                        .setFilterByAuthorizedAccounts(false)
+                        .setServerClientId(context.getString(R.string.default_web_client_id))
+                        .setAutoSelectEnabled(false)
+                        .build()
+                    val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
+                    val credential = CredentialManager.create(context)
+                        .getCredential(context = context, request = request).credential
+                    if (credential !is CustomCredential || credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                        throw Exception(appContext.getString(R.string.auth_error_recent_login_required))
+                    }
+                    val token = GoogleIdTokenCredential.createFrom(credential.data).idToken
+                    user.reauthenticate(GoogleAuthProvider.getCredential(token, null)).await()
+                }
+                if (auth.currentUser?.uid != userId) {
+                    throw Exception(appContext.getString(R.string.auth_error_user_not_signed_in))
+                }
+                Unit
+            }
+        }
+
+    override suspend fun deleteAccount(context: Context, userId: String): Result<Unit> =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val user = auth.currentUser?.takeIf { it.uid == userId }
+                    ?: throw Exception(appContext.getString(R.string.auth_error_user_not_signed_in))
                 try {
                     user.delete().await()
                 } catch (e: Exception) {

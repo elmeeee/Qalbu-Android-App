@@ -4,6 +4,9 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import app.kamy.saatApp.core.config.LocalQuranConfig
+import app.kamy.saatApp.domain.quran.QuranTranslationCorrections
+import app.kamy.saatApp.R
+import app.kamy.saatApp.core.locale.AppLocale
 import app.kamy.saatApp.core.locale.AppLanguage
 import app.kamy.saatApp.domain.model.AudioPayload
 import app.kamy.saatApp.domain.model.ContentPagination
@@ -268,100 +271,52 @@ class LocalQuranDataSource @Inject constructor(
         val sura = parts[0].toIntOrNull() ?: return@withContext null
         val aya = parts[1].toIntOrNull() ?: return@withContext null
 
-        val lang = language.lowercase()
-        val isEnglish = lang.startsWith("en")
-        val isMalay = lang.startsWith("ms")
-
-        val jalalaynName = when {
-            isEnglish -> "Tafsir Jalalayn (English Commentary)"
-            isMalay -> "Tafsir Jalalayn (Bahasa Melayu)"
-            else -> "Tafsir Jalalayn"
-        }
-
-        val wajizName = when {
-            isEnglish -> "Tafsir Wajiz (Concise Commentary)"
-            isMalay -> "Tafsir Wajiz (Ringkas)"
-            else -> "Tafsir Wajiz (Kemenag RI)"
-        }
-
-        val tahliliName = when {
-            isEnglish -> "Tafsir Tahlili (In-Depth Commentary)"
-            isMalay -> "Tafsir Tahlili (Mendalam)"
-            else -> "Tafsir Tahlili (Kemenag RI)"
-        }
-
+        val lang = AppLanguage.fromTag(language.substringBefore('-'))
+        val resources = AppLocale.resourcesFor(context, lang)
+        val translation = LocalQuranConfig.translationForAppLanguage(lang)
         val db = database.openReadable()
-        val verseTranslation = when {
-            isEnglish -> db.stringQuery(
-                "SELECT translation_en FROM ayas WHERE sura = ? AND aya = ?",
-                arrayOf(sura.toString(), aya.toString())
-            )?.takeIf { it.isNotBlank() }
-            isMalay -> db.stringQuery(
-                "SELECT malay FROM ayas WHERE sura = ? AND aya = ?",
-                arrayOf(sura.toString(), aya.toString())
-            )?.takeIf { it.isNotBlank() }
-            else -> db.stringQuery(
-                "SELECT indonesian FROM ayas WHERE sura = ? AND aya = ?",
-                arrayOf(sura.toString(), aya.toString())
-            )?.takeIf { it.isNotBlank() }
-        }
+        val args = arrayOf(sura.toString(), aya.toString())
+        val verseTranslation = db.stringQuery(
+            "SELECT ${translationSpec(translation.id).column} FROM ayas WHERE sura = ? AND aya = ?", args
+        )?.takeIf(String::isNotBlank) ?: QuranTranslationCorrections.missingText(translation.id, sura, aya)
 
-        val index = db.intQueryOrNull(
-            "SELECT \"index\" FROM ayas WHERE sura = ? AND aya = ?",
-            arrayOf(sura.toString(), aya.toString())
-        )
+        val index = db.intQueryOrNull("SELECT \"index\" FROM ayas WHERE sura = ? AND aya = ?", args)
         val entry = index?.let { tafsirEntries().getOrNull(it - 1) }
 
-        val (rawCommentary, sourceName) = if (resourceId == LocalQuranConfig.TAFSIR_JALALAYN_ID) {
-            val textFromDb = db.stringQuery(
-                "SELECT jalalayn FROM ayas WHERE sura = ? AND aya = ?",
-                arrayOf(sura.toString(), aya.toString())
-            )?.takeIf { it.isNotBlank() }
-
-            val commentary = when {
-                isEnglish -> entry?.wajizEn?.ifBlank { null } ?: entry?.tahliliEn?.ifBlank { null } ?: textFromDb
-                isMalay -> entry?.wajizMs?.ifBlank { null } ?: entry?.tahliliMs?.ifBlank { null } ?: textFromDb
-                else -> textFromDb
-            } ?: return@withContext null
-            commentary to jalalaynName
-        } else {
-            if (entry == null) return@withContext null
-            val raw = when {
-                isEnglish -> if (resourceId == LocalQuranConfig.TAFSIR_TAHLILI_ID) entry.tahliliEn.ifBlank { entry.tahlili } else entry.wajizEn.ifBlank { entry.wajiz }
-                isMalay -> if (resourceId == LocalQuranConfig.TAFSIR_TAHLILI_ID) entry.tahliliMs.ifBlank { entry.tahlili } else entry.wajizMs.ifBlank { entry.wajiz }
-                else -> if (resourceId == LocalQuranConfig.TAFSIR_TAHLILI_ID) entry.tahlili else entry.wajiz
-            }.trim().takeIf { it.isNotBlank() } ?: return@withContext null
-
-            val name = when (resourceId) {
-                LocalQuranConfig.TAFSIR_TAHLILI_ID -> tahliliName
-                else -> wajizName
-            }
-            raw to name
+        // The bundled commentary has Indonesian, English and Malay editions only.
+        // Keep the source and language visible when an edition is unavailable.
+        val requestedEdition = when (lang) {
+            AppLanguage.INDONESIAN -> "id"
+            AppLanguage.MALAY -> "ms"
+            else -> "en"
         }
-
-        val translationHeader = when {
-            isEnglish -> "[Verse Translation — Sahih International]"
-            isMalay -> "[Terjemahan Ayat — Bahasa Melayu]"
-            else -> "[Terjemahan Ayat]"
+        val source = when (resourceId) {
+            LocalQuranConfig.TAFSIR_JALALAYN_ID -> "Tafsir Jalalayn"
+            LocalQuranConfig.TAFSIR_TAHLILI_ID -> "Tafsir Tahlili"
+            else -> "Tafsir Wajiz"
         }
-
-        val commentaryHeader = when {
-            isEnglish -> "[Exegesis & Commentary]"
-            isMalay -> "[Huraian Tafsir]"
-            else -> "[Penjelasan Tafsir]"
+        val isJalalayn = resourceId == LocalQuranConfig.TAFSIR_JALALAYN_ID
+        val isTahlili = resourceId == LocalQuranConfig.TAFSIR_TAHLILI_ID
+        val original = if (isJalalayn) {
+            db.stringQuery("SELECT jalalayn FROM ayas WHERE sura = ? AND aya = ?", args).orEmpty()
+        } else if (isTahlili) entry?.tahlili.orEmpty() else entry?.wajiz.orEmpty()
+        val english = if (isTahlili) entry?.tahliliEn.orEmpty() else entry?.wajizEn.orEmpty()
+        val malay = if (isTahlili) entry?.tahliliMs.orEmpty() else entry?.wajizMs.orEmpty()
+        val editions = if (isJalalayn) listOf("id" to original) else when (requestedEdition) {
+            "id" -> listOf("id" to original, "en" to english, "ms" to malay)
+            "ms" -> listOf("ms" to malay, "en" to english, "id" to original)
+            else -> listOf("en" to english, "id" to original, "ms" to malay)
         }
-
-        val finalText = if (!verseTranslation.isNullOrBlank()) {
-            "$translationHeader\n$verseTranslation\n\n$commentaryHeader\n$rawCommentary"
-        } else {
-            rawCommentary
-        }
-
-        TafsirPayload(
-            text = finalText,
-            resourceId = 0,
-            resourceName = sourceName
-        )
+        val (edition, commentary) = editions.firstOrNull { it.second.isNotBlank() } ?: return@withContext null
+        val editionName = java.util.Locale.forLanguageTag(edition)
+            .getDisplayLanguage(java.util.Locale.forLanguageTag(lang.tag))
+        val sourceName = "$source ($editionName)"
+        val finalText = if (verseTranslation != null) {
+            val header = resources.getString(R.string.content_verse_translation, translation.authorName)
+            val commentaryHeader = resources.getString(R.string.content_commentary)
+            "$header\n$verseTranslation\n\n$commentaryHeader ($editionName)\n$commentary"
+        } else commentary
+        TafsirPayload(text = finalText, resourceId = 0, resourceName = sourceName)
     }
 
     suspend fun searchVerses(
@@ -614,6 +569,9 @@ class LocalQuranDataSource @Inject constructor(
 
     private fun Cursor.translationText(translationId: Int): String? =
         getStringOrNull(translationSpec(translationId).column)?.takeIf { it.isNotBlank() }
+            ?: QuranTranslationCorrections.missingText(
+                translationId, getIntOrNull("sura") ?: 0, getIntOrNull("aya") ?: 0
+            )
 
     private fun translationResourceName(translationId: Int): String =
         translationSpec(translationId).resourceName

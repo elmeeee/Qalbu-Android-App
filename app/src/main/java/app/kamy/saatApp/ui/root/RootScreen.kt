@@ -284,6 +284,11 @@ fun RootScreen(
             composable("tools/qibla") {
                 QiblaScreen(onBack = { navController.popBackStack() })
             }
+            composable("tools/worship-support") {
+                app.kamy.saatApp.features.tools.support.WorshipSupportScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
             composable("tools/dhikr") {
                 DhikrScreen(onBack = { navController.popBackStack() })
             }

@@ -9,6 +9,7 @@
 import ActivityKit
 import Foundation
 import OSLog
+import WidgetKit
 
 /// Owns the Live Prayer Countdown activity.
 ///
@@ -86,6 +87,17 @@ final class PrayerCountdownLiveActivityManager {
     ) async {
         lastSchedule = schedule
         lastLocationName = locationName
+
+        // Widget data remains available even when Live Activities are disabled.
+        let snapshot = PrayerWidgetSnapshot(schedule: schedule, labels: Self.labels())
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys]
+        if let defaults = UserDefaults(suiteName: PrayerWidgetSnapshot.suite),
+           let data = try? encoder.encode(snapshot),
+           defaults.data(forKey: PrayerWidgetSnapshot.storageKey) != data {
+            defaults.set(data, forKey: PrayerWidgetSnapshot.storageKey)
+            WidgetCenter.shared.reloadTimelines(ofKind: PrayerWidgetSnapshot.kind)
+        }
 
         if UserDefaults.standard.integer(forKey: Self.schemaKey) != Self.schemaVersion {
             await endActivity()

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="weekday_names">
+        <item>Pazar</item>
+        <item>Pazartesi</item>
+        <item>Salı</item>
+        <item>Çarşamba</item>
+        <item>Perşembe</item>
+        <item>Cuma</item>
+        <item>Cumartesi</item>
+    </string-array>
+    <string-array name="weekday_names_ar">
+        <item>El-Ehad</item>
+        <item>El-İsneyn</item>
+        <item>Es-Sülesâ</item>
+        <item>El-Erbia</item>
+        <item>El-Hamîs</item>
+        <item>El-Cumua</item>
+        <item>Es-Sebt</item>
+    </string-array>
+    <string-array name="quran_search_suggestions">
+        <item>Yâsîn</item>
+        <item>Âyetel Kürsî</item>
+        <item>Bin dinar ayeti</item>
+        <item>Hayır duası</item>
+        <item>Yunus Peygamberin duası</item>
+        <item>Kolaylık duası</item>
+        <item>Anne baba için dua</item>
+        <item>El-Mülk</item>
+        <item>El-Kehf</item>
+    </string-array>
+    <plurals name="hadith_count">
+        <item quantity="one">%d hadis</item>
+        <item quantity="other">%d hadis</item>
+    </plurals>
+    <plurals name="chapter_verse_count">
+        <item quantity="one">1 ayet</item>
+        <item quantity="other">%d ayet</item>
+    </plurals>
+    <plurals name="juz_verse_count">
+        <item quantity="one">1 ayet</item>
+        <item quantity="other">%d ayet</item>
+    </plurals>
+</resources>

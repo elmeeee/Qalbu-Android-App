@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="worship_support_title">İbadet desteği</string>
+    <string name="worship_support_desc">Rahatınıza uygun ibadet için özel seçenekler.</string>
+    <string name="worship_support_toggle">Şu anda mazeretliyim</string>
+    <string name="worship_support_privacy">Bu seçim isteğe bağlıdır ve yalnızca bu cihazda saklanır. Hatırlatmalar veya ibadet hesaplamaları için kullanılmaz.</string>
+    <string name="worship_support_options">Çeviri okumayı, dua etmeyi veya dinlenmeyi seçebilirsiniz. Dini veya sağlık konularında bir uzmana danışın.</string>
+    <string name="worship_support_clear">Seçimi sil</string>
+    <string name="worship_support_error">Seçim kaydedilemedi. Lütfen tekrar deneyin.</string>
+</resources>

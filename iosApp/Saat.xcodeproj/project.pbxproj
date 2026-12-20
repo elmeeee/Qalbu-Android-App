@@ -601,6 +601,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 1.0.0;
+				CODE_SIGN_ENTITLEMENTS = Saat/Saat.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = my.elmee.Saat;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -665,6 +666,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 1.0.0;
+				CODE_SIGN_ENTITLEMENTS = Saat/Saat.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = my.elmee.Saat;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -783,6 +785,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Saat Live Activity";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0.0;
+				CODE_SIGN_ENTITLEMENTS = Saat/Saat.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = my.elmee.Saat.LiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -807,6 +810,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Saat Live Activity";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.6;
 				MARKETING_VERSION = 1.0.0;
+				CODE_SIGN_ENTITLEMENTS = Saat/Saat.entitlements;
 				PRODUCT_BUNDLE_IDENTIFIER = my.elmee.Saat.LiveActivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;

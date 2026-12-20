@@ -38,5 +38,8 @@ interface UserDataSyncRepository {
      * Deletes all cloud data for the given [userId] in Firestore.
      */
     suspend fun deleteCloudUserData(userId: String): Result<Unit>
+
+    /** Releases the upload guard after an account deletion attempt. */
+    fun finishAccountDeletion(userId: String)
 }
 

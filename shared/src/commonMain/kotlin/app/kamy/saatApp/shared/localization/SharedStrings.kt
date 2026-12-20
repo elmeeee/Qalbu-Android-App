@@ -23,6 +23,14 @@ object SharedStrings {
 
     private val idStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "Dukungan ibadah"
+        map["worship_support_desc"] = "Pilihan pribadi untuk menemani ibadah sesuai kenyamanan."
+        map["worship_support_toggle"] = "Saya sedang berhalangan"
+        map["worship_support_privacy"] = "Pilihan ini opsional dan disimpan hanya di perangkat ini. Tidak digunakan untuk pengingat atau perhitungan ibadah."
+        map["worship_support_options"] = "Anda boleh memilih membaca terjemahan, berdoa, atau beristirahat. Untuk panduan agama atau kesehatan, hubungi ahli yang sesuai."
+        map["worship_support_clear"] = "Hapus pilihan"
+        map["worship_support_error"] = "Pilihan tidak dapat disimpan. Silakan coba lagi."
+
         map["about_lailatul_qadr_desc"] = "Keutamaan, tanda-tanda, dan amalan yang dianjurkan."
         map["about_lailatul_qadr_title"] = "Tentang Lailatul Qadr"
         map["account_action_reset_password"] = "Kirim Tautan Reset"
@@ -1566,6 +1574,14 @@ object SharedStrings {
 
     private val msStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "Sokongan ibadah"
+        map["worship_support_desc"] = "Pilihan peribadi untuk menemani ibadah mengikut keselesaan."
+        map["worship_support_toggle"] = "Saya sedang uzur"
+        map["worship_support_privacy"] = "Pilihan ini sukarela dan disimpan pada peranti ini sahaja. Ia tidak digunakan untuk peringatan atau pengiraan ibadah."
+        map["worship_support_options"] = "Anda boleh memilih untuk membaca terjemahan, berdoa atau berehat. Rujuk ahli yang sesuai untuk panduan agama atau kesihatan."
+        map["worship_support_clear"] = "Padam pilihan"
+        map["worship_support_error"] = "Pilihan tidak dapat disimpan. Sila cuba lagi."
+
         map["about_lailatul_qadr_desc"] = "Keutamaan, tanda-tanda, dan amalan yang disunnahkan."
         map["about_lailatul_qadr_title"] = "Tentang Lailatul Qadr"
         map["account_action_reset_password"] = "Hantar Pautan Reset"
@@ -3108,6 +3124,14 @@ object SharedStrings {
 
     private val enStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "Worship support"
+        map["worship_support_desc"] = "Private options to support worship at your comfort level."
+        map["worship_support_toggle"] = "I am currently excused"
+        map["worship_support_privacy"] = "This choice is optional and stored only on this device. It is not used for reminders or worship calculations."
+        map["worship_support_options"] = "You may choose to read a translation, pray, or rest. Consult a qualified religious or health professional for guidance."
+        map["worship_support_clear"] = "Delete choice"
+        map["worship_support_error"] = "Could not save your choice. Please try again."
+
         map["about_lailatul_qadr_desc"] = "Virtues, signs, and recommended deeds."
         map["about_lailatul_qadr_title"] = "About Lailatul Qadr"
         map["account_action_reset_password"] = "Send Reset Link"
@@ -4651,6 +4675,14 @@ object SharedStrings {
 
     private val deStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "Unterstützung bei der Andacht"
+        map["worship_support_desc"] = "Private Möglichkeiten für Ihre religiöse Praxis."
+        map["worship_support_toggle"] = "Ich bin derzeit entschuldigt"
+        map["worship_support_privacy"] = "Diese Angabe ist freiwillig und wird nur auf diesem Gerät gespeichert. Sie wird nicht für Erinnerungen oder Berechnungen verwendet."
+        map["worship_support_options"] = "Sie können eine Übersetzung lesen, beten oder sich ausruhen. Wenden Sie sich für religiöse oder gesundheitliche Fragen an Fachleute."
+        map["worship_support_clear"] = "Auswahl löschen"
+        map["worship_support_error"] = "Die Auswahl konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+
         map["about_lailatul_qadr_desc"] = "Tugenden, Zeichen und empfohlene Taten."
         map["about_lailatul_qadr_title"] = "Über Lailatul Qadr"
         map["account_action_reset_password"] = "Link senden"
@@ -6194,6 +6226,14 @@ object SharedStrings {
 
     private val trStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "İbadet desteği"
+        map["worship_support_desc"] = "Rahatınıza uygun ibadet için özel seçenekler."
+        map["worship_support_toggle"] = "Şu anda mazeretliyim"
+        map["worship_support_privacy"] = "Bu seçim isteğe bağlıdır ve yalnızca bu cihazda saklanır. Hatırlatmalar veya ibadet hesaplamaları için kullanılmaz."
+        map["worship_support_options"] = "Çeviri okumayı, dua etmeyi veya dinlenmeyi seçebilirsiniz. Dini veya sağlık konularında bir uzmana danışın."
+        map["worship_support_clear"] = "Seçimi sil"
+        map["worship_support_error"] = "Seçim kaydedilemedi. Lütfen tekrar deneyin."
+
         map["about_lailatul_qadr_desc"] = "Faziletleri, alametleri ve tavsiye edilen ameller."
         map["about_lailatul_qadr_title"] = "Kadir Gecesi Hakkında"
         map["account_action_reset_password"] = "Sıfırlama Bağlantısı Gönder"
@@ -7737,6 +7777,14 @@ object SharedStrings {
 
     private val frStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "Soutien à la pratique"
+        map["worship_support_desc"] = "Options privées pour pratiquer à votre rythme."
+        map["worship_support_toggle"] = "Je suis actuellement dispensé(e)"
+        map["worship_support_privacy"] = "Ce choix est facultatif et stocké uniquement sur cet appareil. Il ne sert pas aux rappels ni aux calculs religieux."
+        map["worship_support_options"] = "Vous pouvez lire une traduction, prier ou vous reposer. Consultez un spécialiste religieux ou de santé pour être guidé."
+        map["worship_support_clear"] = "Supprimer le choix"
+        map["worship_support_error"] = "Impossible d’enregistrer ce choix. Veuillez réessayer."
+
         map["about_lailatul_qadr_desc"] = "Vertus, signes et œuvres recommandées."
         map["about_lailatul_qadr_title"] = "À propos de Lailatul Qadr"
         map["account_action_reset_password"] = "Envoyer le lien"
@@ -9280,6 +9328,14 @@ object SharedStrings {
 
     private val jaStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "礼拝のサポート"
+        map["worship_support_desc"] = "自分のペースで信仰生活を送るための個人的な選択肢です。"
+        map["worship_support_toggle"] = "現在、礼拝を免除される状態です"
+        map["worship_support_privacy"] = "この選択は任意で、この端末にのみ保存されます。通知や礼拝の計算には使われません。"
+        map["worship_support_options"] = "翻訳を読む、祈る、休むなどを選べます。宗教や健康については適切な専門家に相談してください。"
+        map["worship_support_clear"] = "選択を削除"
+        map["worship_support_error"] = "保存できませんでした。もう一度お試しください。"
+
         map["about_lailatul_qadr_desc"] = "功徳、兆候、および推奨される行い。"
         map["about_lailatul_qadr_title"] = "Lailatul Qadrについて"
         map["account_action_reset_password"] = "リセットリンクを送信"
@@ -10823,6 +10879,14 @@ object SharedStrings {
 
     private val koStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "예배 지원"
+        map["worship_support_desc"] = "편안한 속도로 신앙생활을 돕는 개인적인 선택입니다."
+        map["worship_support_toggle"] = "현재 예배 면제 상태입니다"
+        map["worship_support_privacy"] = "이 선택은 자발적이며 이 기기에만 저장됩니다. 알림이나 예배 계산에 사용되지 않습니다."
+        map["worship_support_options"] = "번역 읽기, 기도 또는 휴식을 선택할 수 있습니다. 종교나 건강에 관한 안내는 적절한 전문가에게 문의하세요."
+        map["worship_support_clear"] = "선택 삭제"
+        map["worship_support_error"] = "저장하지 못했습니다. 다시 시도해 주세요."
+
         map["about_lailatul_qadr_desc"] = "공덕, 징조 및 권장되는 선행."
         map["about_lailatul_qadr_title"] = "라일라툴 카드르 소개"
         map["account_action_reset_password"] = "재설정 링크 보내기"
@@ -12366,6 +12430,14 @@ object SharedStrings {
 
     private val ptStrings: Map<String, String> by lazy {
         val map = HashMap<String, String>(1538)
+        map["worship_support_title"] = "Apoio à prática religiosa"
+        map["worship_support_desc"] = "Opções privadas para sua prática no seu ritmo."
+        map["worship_support_toggle"] = "Estou temporariamente dispensado(a)"
+        map["worship_support_privacy"] = "Esta escolha é opcional e fica apenas neste dispositivo. Não é usada em lembretes ou cálculos religiosos."
+        map["worship_support_options"] = "Você pode ler uma tradução, fazer uma súplica ou descansar. Consulte um profissional religioso ou de saúde para orientação."
+        map["worship_support_clear"] = "Excluir escolha"
+        map["worship_support_error"] = "Não foi possível salvar. Tente novamente."
+
         map["about_lailatul_qadr_desc"] = "Virtudes, sinais e ações recomendadas."
         map["about_lailatul_qadr_title"] = "Sobre Lailatul Qadr"
         map["account_action_reset_password"] = "Enviar Link de Redefinição"

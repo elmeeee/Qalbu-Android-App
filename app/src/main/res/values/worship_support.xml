@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="worship_support_title">Worship support</string>
+    <string name="worship_support_desc">Private options to support worship at your comfort level.</string>
+    <string name="worship_support_toggle">I am currently excused</string>
+    <string name="worship_support_privacy">This choice is optional and stored only on this device. It is not used for reminders or worship calculations.</string>
+    <string name="worship_support_options">You may choose to read a translation, pray, or rest. Consult a qualified religious or health professional for guidance.</string>
+    <string name="worship_support_clear">Delete choice</string>
+    <string name="worship_support_error">Could not save your choice. Please try again.</string>
+</resources>

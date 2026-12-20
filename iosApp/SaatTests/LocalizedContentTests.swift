@@ -10,6 +10,19 @@ import Testing
 @MainActor
 struct LocalizedContentTests {
 
+    @Test func prayerNotesResolveLocalizedMapsAndLegacyStrings() throws {
+        let data = Data(#"{"notes":{"id":"Catatan","de":"Notiz"},"fawaid":"Sumber"}"#.utf8)
+        let item = try JSONDecoder().decode(DoaItem.self, from: data).localized(.german)
+        #expect(item.notes == "Notiz")
+        #expect(item.fawaid == "Sumber")
+    }
+
+    @Test func prayerNotesSkipBlankTranslations() throws {
+        let data = Data(#"{"notes":{"de":"","en":"Note"}}"#.utf8)
+        let item = try JSONDecoder().decode(DhikrContentItem.self, from: data).localized(.german)
+        #expect(item.notes == "Note")
+    }
+
     private func isolatedDefaults(_ name: String) -> UserDefaults {
         let defaults = UserDefaults(suiteName: name)!
         defaults.removePersistentDomain(forName: name)

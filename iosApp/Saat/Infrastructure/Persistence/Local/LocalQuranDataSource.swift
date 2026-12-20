@@ -389,6 +389,23 @@ internal final class LocalQuranDataSource: Sendable {
               let sura = Int(parts[0]),
               let aya = Int(parts[1]) else { return nil }
 
+        if resourceId == "tahlili_en" || resourceId == "tahlili_ms" {
+            let path = Bundle.main.path(forResource: "tafsir_editions", ofType: "sqlite3")
+                ?? Bundle.main.path(forResource: "tafsir_editions", ofType: "sqlite3", inDirectory: "Resources/quran")
+            guard let path else {
+                throw NSError(domain: "LocalTafsir", code: -1, userInfo: [NSLocalizedDescriptionKey: "Tafsir database unavailable"])
+            }
+            let db = try SQLiteConnection(path: path, readOnly: true)
+            defer { db.close() }
+            let column = resourceId == "tahlili_ms" ? "tafsir_tahlili_ms" : "tafsir_tahlili_en"
+            guard let text = db.stringQuery(
+                query: "SELECT \(column) FROM editions WHERE surah = ? AND ayah = ?",
+                params: [String(sura), String(aya)]
+            ), !text.isEmpty else { return nil }
+            let language = resourceId == "tahlili_ms" ? "Bahasa Melayu" : "English"
+            return TafsirPayload(id: sura * 1000 + aya, text: text, resourceId: 0, resourceName: "Tafsir Tahlili (\(language))")
+        }
+
         if resourceId == "jalalayn" {
             let db = try database.openReadable()
             defer { db.close() }
@@ -453,7 +470,12 @@ internal final class LocalQuranDataSource: Sendable {
 
         // Map translation
         let spec = translationSpec(translationId)
-        let translationText = row[spec.column] as? String ?? ""
+        let storedTranslation = row[spec.column] as? String ?? ""
+        // Same local correction as Android for the missing Korean 40:81 entry.
+        let translationText = storedTranslation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && translationId == 9 && sura == 40 && aya == 81
+            ? "하나님은 너희에게 항상 그 분의 예증을 보이고 있으나 그래 도 너희는 하나님의 예증을 거역 하느뇨"
+            : storedTranslation
 
         let inlineTranslation = InlineTranslation(
             id: translationId,

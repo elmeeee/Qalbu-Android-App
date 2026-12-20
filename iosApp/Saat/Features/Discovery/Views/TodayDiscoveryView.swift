@@ -10,6 +10,7 @@ import CoreLocation
 import SwiftUI
 
 struct TodayDiscoveryView: View {
+    @Binding var openPrayerFromWidget: Bool
     @Environment(\.appContainer) private var container
     @Environment(\.scenePhase) private var scenePhase
     @AppStorage("chapterReaderShowTranslation") private var showTranslation = true
@@ -22,6 +23,7 @@ struct TodayDiscoveryView: View {
     @State private var tracker: PrayerTrackerViewModel?
     @State private var showingPrayerCalendar = false
     @State private var showingTrackerCalendar = false
+    @State private var showingLocationSettings = false
     @State private var activeReaderRoute: ChapterReaderRoute?
     @State private var isScrolled = false
 
@@ -47,6 +49,12 @@ struct TodayDiscoveryView: View {
             Task {
                 await coordinator.bootstrap(container: container)
                 await coordinator.discoveryViewModel?.loadContinueReading()
+            }
+        }
+        .onChange(of: openPrayerFromWidget, initial: true) { _, shouldOpen in
+            if shouldOpen {
+                showingPrayerCalendar = true
+                openPrayerFromWidget = false
             }
         }
         .onChange(of: chapterTranslationId) { _, _ in
@@ -139,6 +147,12 @@ struct TodayDiscoveryView: View {
                             viewModel: dashboard,
                             onOpenCalendar: {
                                 showingPrayerCalendar = true
+                            },
+                            onLocation: {
+                                showingLocationSettings = true
+                            },
+                            onRetry: {
+                                Task { await prayer.forceRefresh() }
                             }
                         )
                         .padding(.horizontal, 20)
@@ -206,7 +220,7 @@ struct TodayDiscoveryView: View {
                     isScrolled: isScrolled,
                     isDarkBackground: prayerBackgroundName != "prayer_bg_day",
                     onLocationClick: {
-                        // Open location selection or request
+                        showingLocationSettings = true
                     },
                     onCalendarClick: {
                         showingPrayerCalendar = true
@@ -219,6 +233,17 @@ struct TodayDiscoveryView: View {
         }
         .navigationDestination(isPresented: $showingTrackerCalendar) {
             PrayerTrackerCalendarView().environmentObject(prayer)
+        }
+        .sheet(isPresented: $showingLocationSettings) {
+            NavigationStack {
+                LocationSettingsView()
+                    .environmentObject(prayer)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(AppCopy.t("close")) { showingLocationSettings = false }
+                        }
+                    }
+            }
         }
         .animation(nil, value: audio.currentURL)
         .safeAreaInset(edge: .bottom) {

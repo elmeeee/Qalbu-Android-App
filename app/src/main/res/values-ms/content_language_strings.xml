@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="content_verse_translation">Terjemahan Ayat (%1$s)</string>
+    <string name="content_commentary">Huraian Tafsir</string>
+    <string name="story_lessons">Hikmah &amp; Pengajaran</string>
+    <string name="story_beginning">Permulaan Perjalanan &amp; Dakwah</string>
+    <string name="story_trials">Ujian &amp; Ketabahan</string>
+    <string name="story_triumph">Pertolongan Allah &amp; Kemenangan</string>
+    <string name="story_journey">Kisah &amp; Perjalanan</string>
+    <string name="story_chapter">Bab %1$d</string>
+</resources>

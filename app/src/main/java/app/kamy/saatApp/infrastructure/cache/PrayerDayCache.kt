@@ -50,13 +50,14 @@ object PrayerDayCache {
         }.getOrNull()
     }
 
-    fun load(context: Context): PrayerDayResult? {
+    fun load(context: Context, requireToday: Boolean = false): PrayerDayResult? {
         val file = cacheFile(context)
         if (!file.exists()) return null
         val entry = runCatching {
             json.decodeFromString<CachedPrayerDay>(file.readText())
         }.getOrNull() ?: return null
         val today = Date()
+        if (requireToday && entry.dayKey != dayKeyFormat.format(today)) return null
         val timings = entry.entries.mapNotNull { cached ->
             val type = PrayerType.entries.firstOrNull { it.aladhanKey == cached.typeKey } ?: return@mapNotNull null
             val date = parsePrayerTime(cached.rawTime, today) ?: Date(cached.fireAtMillis)

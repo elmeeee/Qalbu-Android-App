@@ -982,4 +982,5 @@
     <string name="important_day_tasyrik_sunnah">Mengumandangkan takbir muqayyad setiap kali selesai solat fardu, menyelesaikan penyembelihan binatang korban, dan memperbanyakkan zikir. Catatan: Diharamkan berpuasa pada hari-hari ini.</string>
     <string name="important_day_details_cta">Butiran ›</string>
     <string name="important_day_no_info">Maklumat tambahan tidak tersedia.</string>
+    <string name="prayer_calendar_load_failed">Kalendar solat tidak dapat dimuatkan.</string>
 </resources>

@@ -90,3 +90,12 @@ public struct PrayerScheduleSlot: Codable, Hashable, Sendable {
         self.timeFormatted = timeFormatted
     }
 }
+
+/// Public prayer times shared with the home screen widget. No location is stored.
+struct PrayerWidgetSnapshot: Codable, Equatable {
+    static let suite = "group.co.kamy.Saat"
+    static let storageKey = "prayer_widget_snapshot_v1"
+    static let kind = "SaatPrayerTimes"
+    let schedule: [PrayerScheduleSlot]
+    let labels: PrayerActivityLabels
+}

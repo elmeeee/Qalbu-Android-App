@@ -13,5 +13,6 @@ interface AuthRepository {
     suspend fun updateProfile(displayName: String): Result<AuthUser>
     suspend fun setAvatarKey(key: String): Result<Unit>
     suspend fun signOut(context: Context): Result<Unit>
-    suspend fun deleteAccount(context: Context): Result<Unit>
+    suspend fun prepareAccountDeletion(context: Context, userId: String): Result<Unit>
+    suspend fun deleteAccount(context: Context, userId: String): Result<Unit>
 }

@@ -16,9 +16,11 @@ final class PrayerDashboardViewModel: ObservableObject {
     @Published private(set) var activePrayerDisplayName: String = ""
     @Published private(set) var activePrayerOriginalName: String = ""
     @Published private(set) var nextPrayerDisplayName: String = ""
+    @Published private(set) var nextPrayerOriginalName: String = ""
     @Published private(set) var nextPrayerTime: String = ""
     @Published private(set) var countdownString: String = "00:00:00"
     @Published private(set) var isLoading: Bool = false
+    @Published private(set) var errorMessage: String?
     @Published private(set) var cityName: String? = nil
     @Published private(set) var hijriDate: String? = nil
     @Published private(set) var khgtToday: KhgtTodayInfo? = nil
@@ -31,6 +33,7 @@ final class PrayerDashboardViewModel: ObservableObject {
     init(controller: PrayerTimesController) {
         self.controller = controller
         self.isLoading = controller.isLoading
+        self.errorMessage = controller.errorMessage
         self.cityName = controller.cityName
         self.hijriDate = controller.hijriDateLabel
 
@@ -41,6 +44,7 @@ final class PrayerDashboardViewModel: ObservableObject {
                 // Delay slightly to let the new properties publish
                 Task {
                     self.isLoading = self.controller.isLoading
+                    self.errorMessage = self.controller.errorMessage
                     self.cityName = self.controller.cityName
                     self.hijriDate = self.controller.hijriDateLabel
                     self.khgtToday = LocalKhgtCalendar.shared.infoForDate(Date())
@@ -54,7 +58,10 @@ final class PrayerDashboardViewModel: ObservableObject {
             .sink { [weak self] now in
                 guard let self = self else { return }
                 Task {
-                    await self.recalculate(at: now)
+                    let countdown = self.controller.remainingText(at: now) ?? "--:--:--"
+                    if self.countdownString != countdown {
+                        self.countdownString = countdown
+                    }
                 }
             }
 
@@ -74,10 +81,16 @@ final class PrayerDashboardViewModel: ObservableObject {
         }
     }
 
+    var prayerProgress: CGFloat {
+        CGFloat(controller.progressClamped(at: Date()))
+    }
+
     private func recalculate(at now: Date) async {
         let prayers = controller.dailyPrayers
         guard !prayers.isEmpty else {
             self.mappedPrayers = []
+            self.nextPrayerDisplayName = ""
+            self.nextPrayerOriginalName = ""
             self.countdownString = "--:--:--"
             return
         }
@@ -97,7 +110,7 @@ final class PrayerDashboardViewModel: ObservableObject {
         formatter.dateStyle = .none
         formatter.timeZone = .current
         
-        self.mappedPrayers = prayers.map { entry in
+        let mapped = prayers.map { entry in
             MappedPrayerItem(
                 id: entry.name,
                 originalName: entry.name,
@@ -107,11 +120,14 @@ final class PrayerDashboardViewModel: ObservableObject {
                 isActive: entry.name == activeName
             )
         }
+        if mapped != self.mappedPrayers { self.mappedPrayers = mapped }
         
         if let next = controller.nextPrayer {
+            self.nextPrayerOriginalName = next.name
             self.nextPrayerDisplayName = mapToSoutheastAsianName(next.name)
             self.nextPrayerTime = formatter.string(from: next.date)
         } else {
+            self.nextPrayerOriginalName = ""
             self.nextPrayerDisplayName = "--"
             self.nextPrayerTime = "--:--"
         }
@@ -119,7 +135,7 @@ final class PrayerDashboardViewModel: ObservableObject {
         if let countdown = computeCountdownString(at: now) {
             self.countdownString = countdown
         } else {
-            self.countdownString = "00:00:00"
+            self.countdownString = "--:--:--"
         }
     }
     

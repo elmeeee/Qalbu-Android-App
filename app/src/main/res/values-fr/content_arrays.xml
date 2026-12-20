@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="weekday_names">
+        <item>Dimanche</item>
+        <item>Lundi</item>
+        <item>Mardi</item>
+        <item>Mercredi</item>
+        <item>Jeudi</item>
+        <item>Vendredi</item>
+        <item>Samedi</item>
+    </string-array>
+    <string-array name="weekday_names_ar">
+        <item>Al-Ahad</item>
+        <item>Al-Ithnayn</item>
+        <item>Ath-Thoulatha</item>
+        <item>Al-Arbia</item>
+        <item>Al-Khamis</item>
+        <item>Al-Joumoua</item>
+        <item>As-Sabt</item>
+    </string-array>
+    <string-array name="quran_search_suggestions">
+        <item>Ya-Sin</item>
+        <item>Ayat al-Kursi</item>
+        <item>Verset des mille dinars</item>
+        <item>Invocation pour le bien</item>
+        <item>Invocation du prophète Younous</item>
+        <item>Invocation pour la facilité</item>
+        <item>Invocation pour les parents</item>
+        <item>Al-Mulk</item>
+        <item>Al-Kahf</item>
+    </string-array>
+    <plurals name="hadith_count">
+        <item quantity="one">%d hadith</item>
+        <item quantity="other">%d hadiths</item>
+    </plurals>
+    <plurals name="chapter_verse_count">
+        <item quantity="one">1 verset</item>
+        <item quantity="other">%d versets</item>
+    </plurals>
+    <plurals name="juz_verse_count">
+        <item quantity="one">1 verset</item>
+        <item quantity="other">%d versets</item>
+    </plurals>
+</resources>

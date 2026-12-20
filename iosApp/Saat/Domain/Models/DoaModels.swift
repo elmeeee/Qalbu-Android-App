@@ -46,7 +46,9 @@ internal struct LocalizedText: Codable, Hashable, Sendable {
 
     internal func resolve(_ language: AppLanguage) -> String? {
         guard map.isEmpty == false else { return defaultValue }
-        return map[language.rawValue] ?? map["en"] ?? map["id"] ?? map["ms"] ?? defaultValue
+        return [language.rawValue, "en", "id", "ms"]
+            .compactMap { map[$0] }
+            .first { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } ?? defaultValue
     }
 }
 
@@ -74,6 +76,8 @@ internal struct DoaItem: Codable, Hashable, Sendable, Identifiable {
 
     private let titleText: LocalizedText?
     private let translationText: LocalizedText?
+    private let notesText: LocalizedText?
+    private let fawaidText: LocalizedText?
 
     private enum CodingKeys: String, CodingKey {
         case _id = "id"
@@ -87,8 +91,10 @@ internal struct DoaItem: Codable, Hashable, Sendable, Identifiable {
         translationText = try? container.decodeIfPresent(LocalizedText.self, forKey: .translation)
         arabic = try container.decodeIfPresent(String.self, forKey: .arabic)
         latin = try container.decodeIfPresent(String.self, forKey: .latin)
-        notes = try container.decodeIfPresent(String.self, forKey: .notes)
-        fawaid = try container.decodeIfPresent(String.self, forKey: .fawaid)
+        notesText = try container.decodeIfPresent(LocalizedText.self, forKey: .notes)
+        fawaidText = try container.decodeIfPresent(LocalizedText.self, forKey: .fawaid)
+        notes = notesText?.resolve(.english)
+        fawaid = fawaidText?.resolve(.english)
         source = try container.decodeIfPresent(String.self, forKey: .source)
         category = try container.decodeIfPresent(String.self, forKey: .category)
         categories = try container.decodeIfPresent(DoaCategory.self, forKey: .categories)
@@ -103,8 +109,8 @@ internal struct DoaItem: Codable, Hashable, Sendable, Identifiable {
         try container.encodeIfPresent(arabic, forKey: .arabic)
         try container.encodeIfPresent(latin, forKey: .latin)
         try container.encodeIfPresent(translation, forKey: .translation)
-        try container.encodeIfPresent(notes, forKey: .notes)
-        try container.encodeIfPresent(fawaid, forKey: .fawaid)
+        try container.encodeIfPresent(notesText, forKey: .notes)
+        try container.encodeIfPresent(fawaidText, forKey: .fawaid)
         try container.encodeIfPresent(source, forKey: .source)
         try container.encodeIfPresent(category, forKey: .category)
         try container.encodeIfPresent(categories, forKey: .categories)
@@ -115,6 +121,8 @@ internal struct DoaItem: Codable, Hashable, Sendable, Identifiable {
         var copy = self
         copy.title = titleText?.resolve(language) ?? title
         copy.translation = translationText?.resolve(language) ?? translation
+        copy.notes = notesText?.resolve(language) ?? notes
+        copy.fawaid = fawaidText?.resolve(language) ?? fawaid
         return copy
     }
 }
@@ -132,13 +140,14 @@ internal struct DhikrContentItem: Codable, Hashable, Sendable {
     internal let latin: String?
     internal private(set) var translation: String?
     internal private(set) var notes: String?
-    internal let fawaid: String?
+    internal private(set) var fawaid: String?
     internal let source: String?
     internal let repeatCount: Int?
 
     private let titleText: LocalizedText?
     private let translationText: LocalizedText?
     private let notesText: LocalizedText?
+    private let fawaidText: LocalizedText?
 
     private enum CodingKeys: String, CodingKey {
         case repeatCount = "repeat_count"
@@ -153,7 +162,8 @@ internal struct DhikrContentItem: Codable, Hashable, Sendable {
         notesText = try? container.decodeIfPresent(LocalizedText.self, forKey: .notes)
         arabic = try container.decodeIfPresent(String.self, forKey: .arabic)
         latin = try container.decodeIfPresent(String.self, forKey: .latin)
-        fawaid = try container.decodeIfPresent(String.self, forKey: .fawaid)
+        fawaidText = try container.decodeIfPresent(LocalizedText.self, forKey: .fawaid)
+        fawaid = fawaidText?.resolve(.english)
         source = try container.decodeIfPresent(String.self, forKey: .source)
         repeatCount = try container.decodeIfPresent(Int.self, forKey: .repeatCount)
         title = titleText?.resolve(.english)
@@ -168,8 +178,8 @@ internal struct DhikrContentItem: Codable, Hashable, Sendable {
         try container.encodeIfPresent(arabic, forKey: .arabic)
         try container.encodeIfPresent(latin, forKey: .latin)
         try container.encodeIfPresent(translation, forKey: .translation)
-        try container.encodeIfPresent(fawaid, forKey: .fawaid)
-        try container.encodeIfPresent(notes, forKey: .notes)
+        try container.encodeIfPresent(fawaidText, forKey: .fawaid)
+        try container.encodeIfPresent(notesText, forKey: .notes)
         try container.encodeIfPresent(source, forKey: .source)
         try container.encodeIfPresent(repeatCount, forKey: .repeatCount)
     }
@@ -179,6 +189,7 @@ internal struct DhikrContentItem: Codable, Hashable, Sendable {
         copy.title = titleText?.resolve(language) ?? title
         copy.translation = translationText?.resolve(language) ?? translation
         copy.notes = notesText?.resolve(language) ?? notes
+        copy.fawaid = fawaidText?.resolve(language) ?? fawaid
         return copy
     }
 }

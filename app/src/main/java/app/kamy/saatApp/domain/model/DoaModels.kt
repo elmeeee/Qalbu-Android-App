@@ -24,7 +24,9 @@ data class FlexibleTranslationData(
 ) {
     fun resolve(language: AppLanguage): String? {
         if (map.isNullOrEmpty()) return defaultTranslation
-        return map[language.tag] ?: map["en"] ?: map["id"] ?: map["ms"] ?: defaultTranslation
+        return sequenceOf(language.tag, "en", "id", "ms")
+            .mapNotNull { map[it]?.takeIf(String::isNotBlank) }
+            .firstOrNull() ?: defaultTranslation
     }
 }
 
@@ -113,8 +115,12 @@ data class DoaItem(
     @SerialName("translation")
     @Serializable(with = FlexibleTranslationDataSerializer::class)
     val translationData: FlexibleTranslationData? = null,
-    val notes: String? = null,
-    val fawaid: String? = null,
+    @SerialName("notes")
+    @Serializable(with = FlexibleTranslationDataSerializer::class)
+    val notesData: FlexibleTranslationData? = null,
+    @SerialName("fawaid")
+    @Serializable(with = FlexibleTranslationDataSerializer::class)
+    val fawaidData: FlexibleTranslationData? = null,
     val source: String? = null,
     val category: String? = null,
     val categories: DoaCategory? = null
@@ -124,6 +130,12 @@ data class DoaItem(
 
     @kotlinx.serialization.Transient
     val translation: String? = translationData?.defaultTranslation
+
+    @kotlinx.serialization.Transient
+    val notes: String? = notesData?.defaultTranslation
+
+    @kotlinx.serialization.Transient
+    val fawaid: String? = fawaidData?.defaultTranslation
 }
 
 @Serializable
@@ -144,7 +156,9 @@ data class DhikrContentItem(
     @SerialName("translation")
     @Serializable(with = FlexibleTranslationDataSerializer::class)
     val translationData: FlexibleTranslationData? = null,
-    val fawaid: String? = null,
+    @SerialName("fawaid")
+    @Serializable(with = FlexibleTranslationDataSerializer::class)
+    val fawaidData: FlexibleTranslationData? = null,
     @SerialName("notes")
     @Serializable(with = FlexibleTranslationDataSerializer::class)
     val notesData: FlexibleTranslationData? = null,
@@ -159,6 +173,9 @@ data class DhikrContentItem(
 
     @kotlinx.serialization.Transient
     val notes: String? = notesData?.defaultTranslation
+
+    @kotlinx.serialization.Transient
+    val fawaid: String? = fawaidData?.defaultTranslation
 }
 
 @Serializable
