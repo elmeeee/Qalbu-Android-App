@@ -7,9 +7,8 @@ import app.kamy.saatApp.domain.model.PrayerType
 import app.kamy.saatApp.infrastructure.cache.PrayerDayCache
 import app.kamy.saatApp.infrastructure.notifications.PrayerNotificationItem
 import app.kamy.saatApp.infrastructure.notifications.PrayerScheduleCache
+import app.kamy.saatApp.infrastructure.notifications.PrayerSurfaceSchedule
 import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
-import app.kamy.saatApp.infrastructure.preferences.KhgtWidgetCache
-import app.kamy.saatApp.infrastructure.preferences.LocationPreferencesStore
 import app.kamy.saatApp.infrastructure.preferences.PrayerTrackerStore
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -75,13 +74,10 @@ object PrayerWidgetRenderer {
         }
 
         val now = System.currentTimeMillis()
-        val prayers = rawPrayers.sortedBy { it.fireAtMillis }
+        val prayers = PrayerSurfaceSchedule.includeNextFajr(appContext, rawPrayers, now)
+            .sortedBy { it.fireAtMillis }
 
-        val hijriLabel = meta?.hijriLabel
-            ?: cachedDay?.hijriLabel
-            ?: KhgtWidgetCache.hijriLabel(appContext)
-            ?: ""
-        val isRamadan = hijriLabel.contains("Ramadan", ignoreCase = true)
+        val isRamadan = PrayerSurfaceSchedule.isRamadan()
         val streakCount = PrayerTrackerStore.currentStreak(appContext)
 
         val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
@@ -152,7 +148,8 @@ object PrayerWidgetRenderer {
 
         val activeType = when {
             arrivedPrayer != null -> arrivedType
-            else -> nextPrayerType
+            nextPrayer != null && rawPrayers.any { it.fireAtMillis == nextPrayer.fireAtMillis } -> nextPrayerType
+            else -> null
         }
 
         val slots = listOf(

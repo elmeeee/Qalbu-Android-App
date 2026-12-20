@@ -24,11 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -177,8 +173,8 @@ fun PrayerDashboardCard(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         color = SaatColors.PureWhite,
-        shadowElevation = 2.dp,
-        border = BorderStroke(1.dp, Color(0xFFE2E8F0).copy(alpha = 0.6f))
+        shadowElevation = 1.dp,
+        border = BorderStroke(1.dp, SaatColors.DeepEmerald.copy(alpha = 0.14f))
     ) {
         Column(
             modifier = Modifier
@@ -212,23 +208,28 @@ fun PrayerDashboardCard(
                 else -> {
                     // Top Row: Next Prayer Name & Circular Arc Countdown
                     Row(
-                        modifier = Modifier.fillMaxWidth(),
+                        modifier = Modifier.fillMaxWidth()
+                            .background(
+                                Brush.linearGradient(listOf(Color(0xFFE2F1E8), Color(0xFFF8F9EF))),
+                                RoundedCornerShape(18.dp)
+                            )
+                            .padding(12.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = stringResource(R.string.prayer_widget_next_label),
-                                color = Color(0xFF64748B),
+                                text = headline.label,
+                                color = SaatColors.HomeDarkGreen,
                                 fontSize = 14.sp,
                                 fontWeight = FontWeight.Medium
                             )
                             Spacer(Modifier.height(4.dp))
                             Text(
                                 text = headline.title,
-                                color = Color(0xFF0F172A),
-                                fontSize = 28.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                                color = SaatColors.ForestDeeper,
+                                fontSize = 26.sp,
+                                fontWeight = FontWeight.Bold,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -448,30 +449,9 @@ private fun PrayerTimelineProgressTrack(
     LaunchedEffect(timelinePosition) {
         animatedPosition.animateTo(
             targetValue = timelinePosition,
-            animationSpec = tween(durationMillis = 1100, easing = FastOutSlowInEasing)
+            animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing)
         )
     }
-
-    // Continuous pulse glow at active moving tip so progress is clearly visible and alive
-    val infiniteTransition = rememberInfiniteTransition(label = "TimelinePulse")
-    val pulseAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.25f,
-        targetValue = 0.85f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1300, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "PulseAlpha"
-    )
-    val pulseRadius by infiniteTransition.animateFloat(
-        initialValue = 3.5f,
-        targetValue = 6.5f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1300, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = "PulseRadius"
-    )
 
     androidx.compose.foundation.Canvas(
         modifier = modifier
@@ -507,10 +487,10 @@ private fun PrayerTimelineProgressTrack(
                 cap = StrokeCap.Round
             )
 
-            // Dynamic moving head dot with pulsing halo ring at the moving tip
+            // A static halo keeps the current position visible without continuous redraws.
             drawCircle(
-                color = Color(0xFF176345).copy(alpha = pulseAlpha * 0.45f),
-                radius = pulseRadius.dp.toPx(),
+                color = Color(0xFF176345).copy(alpha = 0.18f),
+                radius = 6.dp.toPx(),
                 center = Offset(activeX, centerY)
             )
             drawCircle(

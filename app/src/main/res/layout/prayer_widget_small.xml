@@ -1,54 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/prayer_widget_small_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/bg_widget_card"
-    android:padding="8dp">
-
-    <FrameLayout
-        android:id="@+id/widget_small_ring_container"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:layout_gravity="top|center_horizontal"
-        android:background="@drawable/bg_widget_ring_emerald">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:orientation="vertical"
-            android:gravity="center">
-
-            <ImageView
-                android:id="@+id/widget_small_icon"
-                android:layout_width="26dp"
-                android:layout_height="26dp"
-                android:src="@drawable/ic_live_mosque"
-                android:importantForAccessibility="no" />
-
-            <TextView
-                android:id="@+id/widget_small_streak_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="7"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                android:visibility="gone" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/prayer_widget_small_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/saat_surface" android:padding="6dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+            <ImageView android:id="@+id/saat_widget_mark" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/saat_status_icon" android:importantForAccessibility="no"/>
+            <TextView android:id="@+id/saat_widget_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:textColor="#F3D697" android:textSize="12sp" android:fontFamily="sans-serif-medium" android:visibility="gone"/>
         </LinearLayout>
-    </FrameLayout>
-
-    <TextView
-        android:id="@+id/widget_small_next"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom"
-        android:gravity="center"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:textColor="#FFFFFF"
-        android:textSize="12sp"
-        android:textStyle="bold" />
-
+        <TextView android:id="@+id/saat_widget_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="#FFFFFF" android:maxLines="1" android:ellipsize="end" android:fontFamily="sans-serif-medium"/>
+        <TextView android:id="@+id/saat_widget_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#F3D697" android:maxLines="1" android:ellipsize="end"/>
+    </LinearLayout>
 </FrameLayout>

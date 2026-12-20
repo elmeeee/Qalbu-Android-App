@@ -3,10 +3,12 @@ package app.kamy.saatApp.ui.components
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +42,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -65,7 +69,7 @@ fun FloatingTabBar(
         modifier = modifier
             .fillMaxWidth()
             .navigationBarsPadding()
-            .padding(horizontal = 24.dp, vertical = 10.dp)
+            .padding(horizontal = 16.dp, vertical = 10.dp)
             .shadow(
                 elevation = 16.dp,
                 shape = CircleShape,
@@ -89,10 +93,11 @@ fun FloatingTabBar(
 
             // 1. Super Smooth Sliding Liquid Active Pill (GPU-accelerated translationX)
             val density = LocalDensity.current
-            val targetOffsetPx = with(density) { (tabWidthDp * selectedIndex).toPx() }
+            val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1 else 1
+            val targetOffsetPx = with(density) { (tabWidthDp * selectedIndex).toPx() } * direction
             val animatedPillOffsetPx by animateFloatAsState(
                 targetValue = targetOffsetPx,
-                animationSpec = spring(dampingRatio = 0.76f, stiffness = 380f),
+                animationSpec = tween(220),
                 label = "pill_slide"
             )
 
@@ -103,10 +108,10 @@ fun FloatingTabBar(
                     .height(52.dp)
                     .padding(horizontal = 2.dp)
                     .clip(RoundedCornerShape(26.dp))
-                    .background(SaatColors.DeepEmerald.copy(alpha = 0.10f))
+                    .background(Brush.linearGradient(listOf(SaatColors.DeepEmerald, SaatColors.HomeDarkGreen)))
                     .border(
                         1.dp,
-                        SaatColors.DeepEmerald.copy(alpha = 0.20f),
+                        SaatColors.DeepEmerald,
                         RoundedCornerShape(26.dp)
                     )
             )
@@ -144,14 +149,13 @@ private fun NetflixTabItem(
     val scale by animateFloatAsState(
         targetValue = when {
             isPressed -> 0.92f
-            isSelected -> 1.04f
             else -> 1.0f
         },
         animationSpec = spring(stiffness = 800f),
         label = "item_scale"
     )
 
-    val activeContentColor = SaatColors.DeepEmerald
+    val activeContentColor = Color.White
 
     Column(
         modifier = modifier
@@ -161,7 +165,8 @@ private fun NetflixTabItem(
                 scaleY = scale
             }
             .clip(RoundedCornerShape(26.dp))
-            .clickable(
+            .selectable(
+                selected = isSelected,
                 interactionSource = interactionSource,
                 indication = ripple(bounded = true, color = SaatColors.DeepEmerald.copy(alpha = 0.12f)),
                 role = Role.Tab,
@@ -174,8 +179,8 @@ private fun NetflixTabItem(
             painter = painterResource(
                 id = if (isSelected) tab.selectedIconRes else tab.unselectedIconRes
             ),
-            contentDescription = stringResource(tab.labelRes),
-            tint = if (isSelected) activeContentColor else Color.Unspecified,
+            contentDescription = null,
+            tint = if (isSelected) activeContentColor else SaatColors.Slate500,
             modifier = Modifier.size(22.dp)
         )
 

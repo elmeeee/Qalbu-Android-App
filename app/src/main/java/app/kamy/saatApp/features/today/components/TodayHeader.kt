@@ -1,11 +1,5 @@
 package app.kamy.saatApp.features.today.components
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,11 +19,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -164,44 +155,25 @@ fun TodayHeader(
                             overflow = TextOverflow.Ellipsis
                         )
 
-                        var showHijri by remember { mutableStateOf(false) }
-                        LaunchedEffect(formattedHijri) {
-                            if (!formattedHijri.isNullOrBlank()) {
-                                while (true) {
-                                    kotlinx.coroutines.delay(5000)
-                                    showHijri = !showHijri
-                                }
-                            }
-                        }
-
-                        AnimatedContent(
-                            targetState = showHijri,
-                            transitionSpec = {
-                                (slideInVertically { height -> height } + fadeIn()) togetherWith
-                                        (slideOutVertically { height -> -height } + fadeOut())
-                            },
-                            label = "dateTransition"
-                        ) { targetShowHijri ->
-                            val dateText = remember(targetShowHijri, localDayName, gregorianLabel, formattedHijri) {
-                                val prefix = if (localDayName.isNotEmpty()) "$localDayName, " else ""
-                                if (targetShowHijri && !formattedHijri.isNullOrBlank()) {
-                                    "$prefix$formattedHijri"
-                                } else {
-                                    "$prefix${gregorianLabel.orEmpty()}"
-                                }
-                            }
-
+                        val prefix = if (localDayName.isNotEmpty()) "$localDayName, " else ""
+                        Column(modifier = Modifier.clickable(onClick = onCalendarClick)) {
                             Text(
-                                text = dateText,
+                                text = "$prefix${gregorianLabel.orEmpty()}",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = dateTextColor,
                                 maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.clickable(
-                                    onClick = onCalendarClick
-                                )
+                                overflow = TextOverflow.Ellipsis
                             )
+                            if (!formattedHijri.isNullOrBlank()) {
+                                Text(
+                                    text = formattedHijri,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = dateTextColor,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
 

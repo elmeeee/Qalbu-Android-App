@@ -5,341 +5,194 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
 import android.os.Build
+import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import app.kamy.saatApp.MainActivity
 import app.kamy.saatApp.R
+import app.kamy.saatApp.core.locale.AppLocale
 import app.kamy.saatApp.domain.model.PrayerType
 import app.kamy.saatApp.infrastructure.cache.PrayerDayCache
 import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
-import app.kamy.saatApp.infrastructure.preferences.KhgtWidgetCache
-import app.kamy.saatApp.infrastructure.preferences.LocationPreferencesStore
 import app.kamy.saatApp.infrastructure.preferences.PrayerNotificationPreferencesStore
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+/** The optional ongoing prayer status. Azan alarms and full-screen alerts are managed separately. */
 object LivePrayerCountdownManager {
-
     const val NOTIFICATION_ID = 9101
     private const val REFRESH_REQUEST_CODE = 9102
 
-    private const val PRAYER_ARRIVED_WINDOW_MS = 15 * 60 * 1000L // 15 mins "Saatnya Shalat"
-    private const val PRAYER_FINISHED_WINDOW_MS = 45 * 60 * 1000L // 45 mins "Shalat selesai"
-
     fun update(context: Context) {
-        val appContext = context.applicationContext
-        val prefs = PrayerNotificationPreferencesStore.from(appContext)
-        if (!prefs.isLiveCountdownEnabled()) {
-            cancel(appContext)
+        val app = context.applicationContext
+        if (!PrayerNotificationPreferencesStore.from(app).isLiveCountdownEnabled()) {
+            cancel(app)
             return
         }
-
-        val bundle = PrayerScheduleCache.load(appContext)
-        val cachedDay = PrayerDayCache.load(appContext)
-
-        val rawPrayers: List<PrayerNotificationItem> = when {
-            bundle != null && bundle.adzanPrayers.isNotEmpty() -> bundle.adzanPrayers
-            cachedDay != null && cachedDay.timings.isNotEmpty() -> {
-                cachedDay.timings.map { entry ->
-                    PrayerNotificationItem(entry.type.aladhanKey, entry.date.time)
-                }
-            }
-            else -> emptyList()
-        }
-
-        if (rawPrayers.isEmpty()) {
-            return
-        }
-
-        val lang = AppLanguageStore.from(appContext).current()
-        val locale = Locale.forLanguageTag(lang.tag)
-        val config = Configuration(appContext.resources.configuration).apply {
-            setLocale(locale)
-        }
-        val localizedContext = runCatching {
-            appContext.createConfigurationContext(config)
-        }.getOrDefault(appContext)
-
+        val bundle = PrayerScheduleCache.load(app)?.takeUnless { PrayerScheduleCache.isStale(app) }
+        val prayers = bundle?.adzanPrayers?.takeIf { it.isNotEmpty() }
+            ?: PrayerDayCache.load(app, requireToday = true)?.timings
+                ?.filter { it.type != PrayerType.SUNRISE }
+                ?.map { PrayerNotificationItem(it.type.aladhanKey, it.date.time) }
+            ?: emptyList()
         val now = System.currentTimeMillis()
-        val prayers = rawPrayers.sortedBy { it.fireAtMillis }
-
-        val meta = PrayerScheduleCache.loadMeta(appContext)
-        val hijriLabel = meta?.hijriLabel
-            ?: cachedDay?.hijriLabel
-            ?: KhgtWidgetCache.hijriLabel(appContext)
-            ?: ""
-        val isRamadan = hijriLabel.contains("Ramadan", ignoreCase = true)
-
-        val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
-
-        // Find current active window or next prayer
-        // 1. Check if any prayer just arrived (within 15 minutes)
-        val arrivedPrayer = prayers.firstOrNull { prayer ->
-            now >= prayer.fireAtMillis && now < (prayer.fireAtMillis + PRAYER_ARRIVED_WINDOW_MS)
+        val status = LivePrayerStatusPolicy.resolve(PrayerSurfaceSchedule.includeNextFajr(app, prayers, now), now)
+        val current = status.current
+        val next = status.next
+        val arrived = status.phase == LivePrayerStatusPolicy.Phase.ARRIVED
+        val finished = status.phase == LivePrayerStatusPolicy.Phase.FINISHED
+        if (status.phase == LivePrayerStatusPolicy.Phase.UNAVAILABLE) {
+            cancel(app)
+            return
+        }
+        if (!NotificationManagerCompat.from(app).areNotificationsEnabled()) {
+            cancel(app)
+            return
         }
 
-        // 2. Check if recently finished prayer (between 15 min and 45 min after prayer)
-        val finishedPrayer = if (arrivedPrayer == null) {
-            prayers.firstOrNull { prayer ->
-                now >= (prayer.fireAtMillis + PRAYER_ARRIVED_WINDOW_MS) &&
-                        now < (prayer.fireAtMillis + PRAYER_FINISHED_WINDOW_MS)
+        val language = AppLanguageStore.from(app).current()
+        val resources = AppLocale.resourcesFor(app, language)
+        val locale = Locale.forLanguageTag(language.tag)
+        val format = SimpleDateFormat("HH:mm", locale)
+        val isMaghribNext = status.phase == LivePrayerStatusPolicy.Phase.UPCOMING &&
+            next?.let { PrayerType.fromAladhanKey(it.name) } == PrayerType.MAGHRIB
+        val towardsIftar = isMaghribNext && PrayerSurfaceSchedule.isRamadan()
+        fun name(item: PrayerNotificationItem): String = resources.getString(when (PrayerType.fromAladhanKey(item.name)) {
+            PrayerType.FAJR -> R.string.prayer_fajr
+            PrayerType.DHUHR -> R.string.prayer_dhuhr
+            PrayerType.ASR -> R.string.prayer_asr
+            PrayerType.MAGHRIB -> R.string.prayer_maghrib
+            PrayerType.ISHA -> R.string.prayer_isha
+            PrayerType.SUNRISE -> R.string.prayer_sunrise
+            null -> R.string.prayer_schedule
+        })
+
+        val label: String
+        val title: String
+        val time: String
+        val target: Long?
+        val transition: Long
+        when {
+            arrived && current != null -> {
+                label = resources.getString(R.string.live_countdown_prayer_time_arrived)
+                title = name(current)
+                time = format.format(Date(current.fireAtMillis))
+                target = null
+                transition = current.fireAtMillis + LivePrayerStatusPolicy.ARRIVED_WINDOW
             }
-        } else null
-
-        // 3. Find next upcoming prayer
-        val nextPrayer = prayers.firstOrNull { it.fireAtMillis > now }
-            ?: prayers.first().let { first ->
-                first.copy(fireAtMillis = first.fireAtMillis + 24 * 60 * 60 * 1000L)
+            finished && current != null -> {
+                label = if (PrayerSurfaceSchedule.isRamadan() &&
+                    PrayerType.fromAladhanKey(current.name) == PrayerType.MAGHRIB
+                ) {
+                    resources.getString(R.string.live_countdown_iftar_finished)
+                } else {
+                    resources.getString(R.string.live_countdown_prayer_finished_format, name(current))
+                }
+                title = next?.let(::name) ?: name(current)
+                time = next?.let { format.format(Date(it.fireAtMillis)) }.orEmpty()
+                target = next?.fireAtMillis
+                transition = current.fireAtMillis + LivePrayerStatusPolicy.FINISHED_WINDOW
             }
-
-        // Find previous prayer for progress calculation
-        val prevPrayer = prayers.lastOrNull { it.fireAtMillis <= now }
-            ?: prayers.last().let { last ->
-                last.copy(fireAtMillis = last.fireAtMillis - 24 * 60 * 60 * 1000L)
+            else -> {
+                val upcoming = next ?: return
+                label = resources.getString(
+                    if (towardsIftar) R.string.live_countdown_towards_iftar else R.string.live_countdown_next_prayer_title
+                )
+                title = name(upcoming)
+                time = format.format(Date(upcoming.fireAtMillis))
+                target = upcoming.fireAtMillis
+                transition = upcoming.fireAtMillis
             }
-
-        val totalSpan = (nextPrayer.fireAtMillis - prevPrayer.fireAtMillis).coerceAtLeast(1L)
-        val elapsed = (now - prevPrayer.fireAtMillis).coerceIn(0L, totalSpan)
-        val progressPercent = ((elapsed * 100) / totalSpan).toInt().coerceIn(0, 100)
-
-        val nextPrayerType = PrayerType.fromAladhanKey(nextPrayer.name) ?: PrayerType.FAJR
-        val nextPrayerName = prayerLabel(localizedContext, nextPrayerType)
-        val nextPrayerTimeStr = timeFormat.format(Date(nextPrayer.fireAtMillis))
-
-        val timeRemainingMs = (nextPrayer.fireAtMillis - now).coerceAtLeast(0L)
-        val chronometerBase = android.os.SystemClock.elapsedRealtime() + timeRemainingMs
-
-        val openIntent = Intent(appContext, MainActivity::class.java).apply {
+        }
+        val base = SystemClock.elapsedRealtime() + ((target ?: now) - now).coerceAtLeast(0L)
+        val expanded = RemoteViews(app.packageName, R.layout.notification_prayer_live_countdown)
+        val collapsed = RemoteViews(app.packageName, R.layout.notification_prayer_live_countdown_collapsed)
+        for (view in listOf(expanded, collapsed)) {
+            view.setTextViewText(R.id.saat_live_label, label)
+            view.setTextViewText(R.id.saat_live_name, title)
+            view.setTextViewText(R.id.saat_live_time, time)
+            view.setViewVisibility(R.id.saat_live_clock, if (target != null) View.VISIBLE else View.GONE)
+            view.setViewVisibility(R.id.saat_live_time, if (time.isNotEmpty() && target == null) View.VISIBLE else View.GONE)
+            if (target != null) {
+                view.setChronometer(R.id.saat_live_clock, base, null, true)
+                view.setChronometerCountDown(R.id.saat_live_clock, true)
+            }
+        }
+        val imsak = bundle?.imsak
+        val iftarDetail = if (towardsIftar && imsak != null) {
+            resources.getString(R.string.live_countdown_iftar_imsak_format, time,
+                format.format(Date(imsak.fireAtMillis)))
+        } else if (towardsIftar) time else ""
+        expanded.setTextViewText(R.id.saat_live_detail, iftarDetail)
+        expanded.setViewVisibility(R.id.saat_live_detail, if (iftarDetail.isEmpty()) View.GONE else View.VISIBLE)
+        val hasProgress = target != null && current != null
+        expanded.setViewVisibility(R.id.saat_live_progress, if (hasProgress) View.VISIBLE else View.GONE)
+        if (hasProgress) {
+            val span = (target - current.fireAtMillis).coerceAtLeast(1L)
+            val progress = (((now - current.fireAtMillis).coerceIn(0L, span) * 100) / span).toInt()
+            expanded.setProgressBar(R.id.saat_live_progress, 100, progress, false)
+        }
+        expanded.setViewVisibility(R.id.btn_open_app, if (arrived) View.VISIBLE else View.GONE)
+        expanded.setTextViewText(R.id.btn_open_app, resources.getString(R.string.live_countdown_open_app))
+        val intent = Intent(app, MainActivity::class.java).apply {
+            data = android.net.Uri.parse("saat://today")
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
         }
-        val pendingIntent = PendingIntent.getActivity(
-            appContext,
-            NOTIFICATION_ID,
-            openIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-
-        val expandedView = RemoteViews(appContext.packageName, R.layout.notification_prayer_live_countdown)
-        val collapsedView = RemoteViews(appContext.packageName, R.layout.notification_prayer_live_countdown_collapsed)
-
-        var nextAlarmTriggerMillis = nextPrayer.fireAtMillis
-
-        when {
-            // STATE 2: WAKTU SHALAT TIBA (Saatnya Shalat)
-            arrivedPrayer != null -> {
-                val prayerType = PrayerType.fromAladhanKey(arrivedPrayer.name) ?: PrayerType.FAJR
-                val prayerName = prayerLabel(localizedContext, prayerType)
-                val prayerTimeStr = timeFormat.format(Date(arrivedPrayer.fireAtMillis))
-
-                // Expanded View
-                expandedView.setImageViewResource(R.id.iv_live_icon, R.drawable.ic_live_bell)
-                expandedView.setViewVisibility(R.id.container_state_countdown, View.GONE)
-                expandedView.setViewVisibility(R.id.container_state_arrived, View.VISIBLE)
-                expandedView.setViewVisibility(R.id.container_state_finished, View.GONE)
-                expandedView.setViewVisibility(R.id.container_progress_full, View.GONE)
-                expandedView.setViewVisibility(R.id.container_arrived_button, View.VISIBLE)
-                expandedView.setViewVisibility(R.id.container_progress_with_countdown, View.GONE)
-
-                expandedView.setTextViewText(R.id.tv_arrived_title, localizedContext.getString(R.string.live_countdown_prayer_time_arrived))
-                expandedView.setTextViewText(R.id.tv_arrived_prayer_name, prayerName)
-                expandedView.setTextViewText(R.id.tv_arrived_prayer_time, prayerTimeStr)
-                expandedView.setTextViewText(R.id.btn_open_app, localizedContext.getString(R.string.live_countdown_open_app))
-                expandedView.setOnClickPendingIntent(R.id.btn_open_app, pendingIntent)
-
-                // Collapsed View
-                collapsedView.setImageViewResource(R.id.iv_collapsed_icon, R.drawable.ic_live_bell)
-                collapsedView.setTextViewText(R.id.tv_collapsed_title, localizedContext.getString(R.string.live_countdown_prayer_time_arrived))
-                collapsedView.setTextViewText(R.id.tv_collapsed_subtitle, "$prayerName • $prayerTimeStr")
-                collapsedView.setChronometer(R.id.chronometer_countdown_collapsed, chronometerBase, null, true)
-
-                nextAlarmTriggerMillis = arrivedPrayer.fireAtMillis + PRAYER_ARRIVED_WINDOW_MS + 500L
-            }
-
-            // STATE 3 & STATE 5: SETELAH SHALAT / SETELAH IFTAR (Selesai)
-            finishedPrayer != null -> {
-                val prayerType = PrayerType.fromAladhanKey(finishedPrayer.name) ?: PrayerType.FAJR
-                val isIftar = isRamadan && prayerType == PrayerType.MAGHRIB
-
-                val iconRes = if (isIftar) R.drawable.ic_live_ramadan else R.drawable.ic_live_check
-                val finishedTitle = if (isIftar) {
-                    localizedContext.getString(R.string.live_countdown_iftar_finished)
-                } else {
-                    val finishedName = prayerLabel(localizedContext, prayerType)
-                    localizedContext.getString(R.string.live_countdown_prayer_finished_format, finishedName)
-                }
-
-                // Expanded View
-                expandedView.setImageViewResource(R.id.iv_live_icon, iconRes)
-                expandedView.setViewVisibility(R.id.container_state_countdown, View.GONE)
-                expandedView.setViewVisibility(R.id.container_state_arrived, View.GONE)
-                expandedView.setViewVisibility(R.id.container_state_finished, View.VISIBLE)
-                expandedView.setViewVisibility(R.id.container_progress_full, View.GONE)
-                expandedView.setViewVisibility(R.id.container_arrived_button, View.GONE)
-                expandedView.setViewVisibility(R.id.container_progress_with_countdown, View.VISIBLE)
-
-                expandedView.setTextViewText(R.id.tv_finished_title, finishedTitle)
-                expandedView.setTextViewText(R.id.tv_finished_next_label, localizedContext.getString(R.string.live_countdown_next_label))
-                expandedView.setTextViewText(R.id.tv_finished_next_info, "$nextPrayerName • $nextPrayerTimeStr")
-                expandedView.setProgressBar(R.id.progress_bar_split, 100, progressPercent, false)
-                expandedView.setChronometer(R.id.chronometer_countdown_small, chronometerBase, null, true)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    expandedView.setChronometerCountDown(R.id.chronometer_countdown_small, true)
-                }
-
-                // Collapsed View
-                collapsedView.setImageViewResource(R.id.iv_collapsed_icon, iconRes)
-                collapsedView.setTextViewText(R.id.tv_collapsed_title, finishedTitle)
-                collapsedView.setTextViewText(R.id.tv_collapsed_subtitle, "$nextPrayerName • $nextPrayerTimeStr")
-                collapsedView.setChronometer(R.id.chronometer_countdown_collapsed, chronometerBase, null, true)
-
-                nextAlarmTriggerMillis = finishedPrayer.fireAtMillis + PRAYER_FINISHED_WINDOW_MS + 500L
-            }
-
-            // STATE 4: SAAT RAMADAN (MENUJU IFTAR)
-            isRamadan && nextPrayerType == PrayerType.MAGHRIB -> {
-                val imsakPrayer = prayers.firstOrNull { PrayerType.fromAladhanKey(it.name) == PrayerType.FAJR }
-                val imsakTimeStr = if (imsakPrayer != null) timeFormat.format(Date(imsakPrayer.fireAtMillis)) else "04:35"
-                val subtitleStr = localizedContext.getString(R.string.live_countdown_iftar_imsak_format, nextPrayerTimeStr, imsakTimeStr)
-
-                // Expanded View
-                expandedView.setImageViewResource(R.id.iv_live_icon, R.drawable.ic_live_ramadan)
-                expandedView.setViewVisibility(R.id.container_state_countdown, View.VISIBLE)
-                expandedView.setViewVisibility(R.id.container_state_arrived, View.GONE)
-                expandedView.setViewVisibility(R.id.container_state_finished, View.GONE)
-                expandedView.setViewVisibility(R.id.container_progress_full, View.VISIBLE)
-                expandedView.setViewVisibility(R.id.container_arrived_button, View.GONE)
-                expandedView.setViewVisibility(R.id.container_progress_with_countdown, View.GONE)
-
-                expandedView.setTextViewText(R.id.tv_countdown_title, localizedContext.getString(R.string.live_countdown_towards_iftar))
-                expandedView.setChronometer(R.id.chronometer_countdown, chronometerBase, null, true)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    expandedView.setChronometerCountDown(R.id.chronometer_countdown, true)
-                }
-                expandedView.setTextViewText(R.id.tv_countdown_subtitle, subtitleStr)
-                expandedView.setProgressBar(R.id.progress_bar_full, 100, progressPercent, false)
-
-                // Collapsed View
-                collapsedView.setImageViewResource(R.id.iv_collapsed_icon, R.drawable.ic_live_ramadan)
-                collapsedView.setTextViewText(R.id.tv_collapsed_title, localizedContext.getString(R.string.live_countdown_towards_iftar))
-                collapsedView.setTextViewText(R.id.tv_collapsed_subtitle, "Iftar • $nextPrayerTimeStr")
-                collapsedView.setChronometer(R.id.chronometer_countdown_collapsed, chronometerBase, null, true)
-
-                nextAlarmTriggerMillis = nextPrayer.fireAtMillis + 500L
-            }
-
-            // STATE 1: MENUJU WAKTU SHALAT (DEFAULT COUNTDOWN)
-            else -> {
-                val towardsText = localizedContext.getString(R.string.live_countdown_towards_format, nextPrayerName)
-                val subtitleText = "$nextPrayerName • $nextPrayerTimeStr"
-
-                // Expanded View
-                expandedView.setImageViewResource(R.id.iv_live_icon, R.drawable.ic_live_mosque)
-                expandedView.setViewVisibility(R.id.container_state_countdown, View.VISIBLE)
-                expandedView.setViewVisibility(R.id.container_state_arrived, View.GONE)
-                expandedView.setViewVisibility(R.id.container_state_finished, View.GONE)
-                expandedView.setViewVisibility(R.id.container_progress_full, View.VISIBLE)
-                expandedView.setViewVisibility(R.id.container_arrived_button, View.GONE)
-                expandedView.setViewVisibility(R.id.container_progress_with_countdown, View.GONE)
-
-                expandedView.setTextViewText(R.id.tv_countdown_title, towardsText)
-                expandedView.setChronometer(R.id.chronometer_countdown, chronometerBase, null, true)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                    expandedView.setChronometerCountDown(R.id.chronometer_countdown, true)
-                }
-                expandedView.setTextViewText(R.id.tv_countdown_subtitle, subtitleText)
-                expandedView.setProgressBar(R.id.progress_bar_full, 100, progressPercent, false)
-
-                // Collapsed View
-                collapsedView.setImageViewResource(R.id.iv_collapsed_icon, R.drawable.ic_live_mosque)
-                collapsedView.setTextViewText(R.id.tv_collapsed_title, towardsText)
-                collapsedView.setTextViewText(R.id.tv_collapsed_subtitle, subtitleText)
-                collapsedView.setChronometer(R.id.chronometer_countdown_collapsed, chronometerBase, null, true)
-
-                nextAlarmTriggerMillis = nextPrayer.fireAtMillis + 500L
-            }
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            collapsedView.setChronometerCountDown(R.id.chronometer_countdown_collapsed, true)
-        }
-
-        expandedView.setOnClickPendingIntent(R.id.notification_root, pendingIntent)
-        collapsedView.setOnClickPendingIntent(R.id.notification_collapsed_root, pendingIntent)
-
-        NotificationChannels.ensureAll(appContext)
-
-        val notification = NotificationCompat.Builder(appContext, NotificationChannels.LIVE_PRAYER_COUNTDOWN)
-            .setSmallIcon(R.mipmap.ic_launcher)
-            .setCustomContentView(collapsedView)
-            .setCustomBigContentView(expandedView)
+        val open = PendingIntent.getActivity(app, NOTIFICATION_ID, intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        expanded.setOnClickPendingIntent(R.id.btn_open_app, open)
+        NotificationChannels.ensureAll(app)
+        val notification = NotificationCompat.Builder(app, NotificationChannels.LIVE_PRAYER_COUNTDOWN)
+            .setSmallIcon(R.drawable.saat_status_icon)
+            .setContentTitle(title)
+            .setContentText(label)
+            .setCustomContentView(collapsed)
+            .setCustomBigContentView(expanded)
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-            .setContentIntent(pendingIntent)
+            .setContentIntent(open)
             .setOngoing(true)
             .setSilent(true)
             .setOnlyAlertOnce(true)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setCategory(NotificationCompat.CATEGORY_STATUS)
             .build()
-
-        val notificationManager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.notify(NOTIFICATION_ID, notification)
-
-        scheduleNextTransitionAlarm(appContext, nextAlarmTriggerMillis)
+        try {
+            (app.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
+                .notify(NOTIFICATION_ID, notification)
+            scheduleTransition(app, transition + 500L)
+        } catch (_: SecurityException) {
+            cancel(app)
+        }
     }
 
     fun cancel(context: Context) {
-        val appContext = context.applicationContext
-        val notificationManager = appContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        notificationManager.cancel(NOTIFICATION_ID)
-        cancelTransitionAlarm(appContext)
+        val app = context.applicationContext
+        (app.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
+        val pending = PendingIntent.getBroadcast(app, REFRESH_REQUEST_CODE,
+            Intent(app, LivePrayerCountdownReceiver::class.java),
+            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE) ?: return
+        (app.getSystemService(Context.ALARM_SERVICE) as AlarmManager).cancel(pending)
+        pending.cancel()
     }
 
-    private fun scheduleNextTransitionAlarm(context: Context, triggerAtMillis: Long) {
-        if (triggerAtMillis <= System.currentTimeMillis()) return
-        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-        val intent = Intent(context, LivePrayerCountdownReceiver::class.java)
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            REFRESH_REQUEST_CODE,
-            intent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+    private fun scheduleTransition(context: Context, time: Long) {
+        if (time <= System.currentTimeMillis()) return
+        val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val pending = PendingIntent.getBroadcast(context, REFRESH_REQUEST_CODE,
+            Intent(context, LivePrayerCountdownReceiver::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                alarmManager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+                alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, time, pending)
             } else {
-                alarmManager.setExact(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+                alarms.setExact(AlarmManager.RTC_WAKEUP, time, pending)
             }
         } catch (_: SecurityException) {
-            alarmManager.set(AlarmManager.RTC_WAKEUP, triggerAtMillis, pendingIntent)
+            alarms.set(AlarmManager.RTC_WAKEUP, time, pending)
         }
-    }
-
-    private fun cancelTransitionAlarm(context: Context) {
-        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-        val intent = Intent(context, LivePrayerCountdownReceiver::class.java)
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            REFRESH_REQUEST_CODE,
-            intent,
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
-        )
-        if (pendingIntent != null) {
-            alarmManager.cancel(pendingIntent)
-            pendingIntent.cancel()
-        }
-    }
-
-    private fun prayerLabel(context: Context, type: PrayerType): String = when (type) {
-        PrayerType.FAJR -> context.getString(R.string.prayer_fajr)
-        PrayerType.DHUHR -> context.getString(R.string.prayer_dhuhr)
-        PrayerType.ASR -> context.getString(R.string.prayer_asr)
-        PrayerType.MAGHRIB -> context.getString(R.string.prayer_maghrib)
-        PrayerType.ISHA -> context.getString(R.string.prayer_isha)
-        PrayerType.SUNRISE -> context.getString(R.string.prayer_sunrise)
     }
 }

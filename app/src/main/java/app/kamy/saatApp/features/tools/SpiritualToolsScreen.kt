@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -522,39 +523,44 @@ private fun SpiritualToolGridCard(
         onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(156f / 176f),
+            .heightIn(min = 166.dp),
         shape = cardShape,
         color = SaatColors.PureWhite,
-        shadowElevation = 2.dp,
-        border = BorderStroke(1.dp, Color(0xFFEAE4D6))
+        shadowElevation = 1.dp,
+        border = BorderStroke(1.dp, SaatColors.DeepEmerald.copy(alpha = 0.16f))
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 10.dp, vertical = 12.dp),
+                .padding(horizontal = 12.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
             // 3D Visual Icon
-            AsyncImage(
-                model = tool.iconRes,
-                contentDescription = stringResource(tool.titleRes),
-                modifier = Modifier
-                    .size(76.dp)
-                    .padding(bottom = 6.dp),
-                contentScale = ContentScale.Fit
-            )
+            Box(
+                modifier = Modifier.size(66.dp)
+                    .background(SaatColors.SageTint, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                AsyncImage(
+                    model = tool.iconRes,
+                    contentDescription = null,
+                    modifier = Modifier.size(54.dp),
+                    contentScale = ContentScale.Fit
+                )
+            }
+            Spacer(modifier = Modifier.height(8.dp))
 
             // Title
             Text(
                 text = stringResource(tool.titleRes),
                 style = TextStyle(
-                    fontSize = 13.5.sp,
+                    fontSize = 15.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = SaatColors.HomeDarkGreen,
                     textAlign = TextAlign.Center
                 ),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
 
@@ -564,11 +570,11 @@ private fun SpiritualToolGridCard(
             Text(
                 text = stringResource(tool.descRes),
                 style = TextStyle(
-                    fontSize = 10.5.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Normal,
                     color = SaatColors.Slate700,
                     textAlign = TextAlign.Center,
-                    lineHeight = 13.5.sp
+                    lineHeight = 16.sp
                 ),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis

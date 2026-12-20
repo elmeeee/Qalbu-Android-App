@@ -6,6 +6,12 @@ import app.kamy.saatApp.infrastructure.defaults.DeviceLanguageDetector
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import app.kamy.saatApp.infrastructure.notifications.LivePrayerCountdownManager
+import app.kamy.saatApp.infrastructure.widget.WidgetCoordinator
 
 class AppLanguageStore(context: Context) {
 
@@ -33,6 +39,7 @@ class AppLanguageStore(context: Context) {
         ?: DeviceLanguageDetector.detect()
 
     fun set(language: AppLanguage) {
+        val changed = current() != language
         prefs.edit().putString(KEY_LANGUAGE, language.tag).commit()
         val locale = java.util.Locale.forLanguageTag(language.tag)
         java.util.Locale.setDefault(locale)
@@ -44,6 +51,14 @@ class AppLanguageStore(context: Context) {
             appContext.resources.updateConfiguration(config, appContext.resources.displayMetrics)
         } catch (_: Throwable) {}
         _sharedFlow.value = language
+        if (changed) {
+            // RemoteViews live in another process. Rebuild them with the saved app language
+            // immediately, even when the change came from onboarding or account sync.
+            surfaceScope.launch {
+                runCatching { LivePrayerCountdownManager.update(appContext) }
+                runCatching { WidgetCoordinator.refreshAll(appContext) }
+            }
+        }
     }
 
     companion object {
@@ -51,6 +66,7 @@ class AppLanguageStore(context: Context) {
         private const val KEY_LANGUAGE = "language"
 
         private val _sharedFlow = MutableStateFlow(DeviceLanguageDetector.detect())
+        private val surfaceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
         @Volatile private var instance: AppLanguageStore? = null
 
         fun from(context: Context): AppLanguageStore {
