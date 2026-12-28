@@ -33,7 +33,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
 import androidx.compose.ui.layout.ContentScale
 import app.kamy.saatApp.R
 import app.kamy.saatApp.design.theme.SaatColors
@@ -59,15 +58,15 @@ private data class ToolGroup(
 
 private val toolGroups = listOf(
     ToolGroup("prayer", R.string.saat_group_prayer, R.string.saat_group_prayer_desc,
-        R.drawable.ic_sunnah_3d, listOf("qibla", "sunnah-prayer", "jamak-qashar", "jenazah", "worship-support")),
+        R.drawable.worship_ui_salat, listOf("qibla", "sunnah-prayer", "jamak-qashar", "jenazah", "worship-support")),
     ToolGroup("dhikr", R.string.saat_group_dhikr, R.string.saat_group_dhikr_desc,
-        R.drawable.ic_doazikir_3d, listOf("doa-zikir", "dhikr", "asmaul-husna", "manzil")),
+        R.drawable.worship_ui_zikir, listOf("doa-zikir", "dhikr", "asmaul-husna", "manzil")),
     ToolGroup("quran", R.string.saat_group_quran, R.string.saat_group_quran_desc,
-        R.drawable.ic_radio_3d, listOf("radio")),
+        R.drawable.worship_ui_quran, listOf("radio")),
     ToolGroup("guide", R.string.saat_group_guide, R.string.saat_group_guide_desc,
-        R.drawable.ic_encyclopedia_3d, listOf("hajj-umrah", "encyclopedia")),
+        R.drawable.worship_ui_guide, listOf("hajj-umrah", "encyclopedia")),
     ToolGroup("finance", R.string.saat_group_finance, R.string.saat_group_finance_desc,
-        R.drawable.ic_zakat_3d, listOf("zakat", "fidyah", "faraidh"))
+        R.drawable.worship_ui_zakat, listOf("zakat", "fidyah", "faraidh"))
 )
 
 @Composable
@@ -83,25 +82,25 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
         listOf(
             // Prayer & Time
             SpiritualToolItem(
-                R.drawable.ic_qibla_3d,
+                R.drawable.worship_ui_compass,
                 R.string.tool_qibla_title,
                 R.string.tool_qibla_desc,
                 "qibla"
             ),
             SpiritualToolItem(
-                R.drawable.ic_sunnah_3d,
+                R.drawable.worship_ui_sunnah,
                 R.string.tool_sunnah_practices_title,
                 R.string.tool_sunnah_practices_desc,
                 "sunnah-prayer"
             ),
             SpiritualToolItem(
-                R.drawable.ic_jamak_3d,
+                R.drawable.worship_ui_jamak,
                 R.string.tool_jamak_guide_title,
                 R.string.tool_jamak_guide_desc,
                 "jamak-qashar"
             ),
             SpiritualToolItem(
-                R.drawable.ic_radio_3d,
+                R.drawable.worship_ui_radio,
                 R.string.tool_radio_title,
                 R.string.tool_radio_desc,
                 "radio"
@@ -109,25 +108,25 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
 
             // Dhikr & Du'a
             SpiritualToolItem(
-                R.drawable.ic_doazikir_3d,
+                R.drawable.worship_ui_doa,
                 R.string.tool_dua_dhikr_title,
                 R.string.tool_dua_dhikr_desc,
                 "doa-zikir"
             ),
             SpiritualToolItem(
-                R.drawable.ic_tasbih_3d,
+                R.drawable.worship_ui_zikir,
                 R.string.tool_tasbih_title,
                 R.string.tool_tasbih_desc,
                 "dhikr"
             ),
             SpiritualToolItem(
-                R.drawable.ic_asmaulhusna_3d,
+                R.drawable.worship_ui_asmaul,
                 R.string.tool_asmaul_husna_title,
                 R.string.tool_asmaul_husna_desc,
                 "asmaul-husna"
             ),
             SpiritualToolItem(
-                R.drawable.ic_manzil_3d,
+                R.drawable.worship_ui_manzil,
                 R.string.tool_manzil_title,
                 R.string.tool_manzil_desc,
                 "manzil"
@@ -135,43 +134,43 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
 
             // Fiqh & Guides
             SpiritualToolItem(
-                R.drawable.ic_sunnah_3d,
+                R.drawable.worship_ui_worship,
                 R.string.worship_support_title,
                 R.string.worship_support_desc,
                 "worship-support"
             ),
             SpiritualToolItem(
-                R.drawable.ic_zakat_3d,
+                R.drawable.worship_ui_zakat,
                 R.string.tool_zakah_title,
                 R.string.tool_zakah_desc,
                 "zakat"
             ),
             SpiritualToolItem(
-                R.drawable.ic_fidyah_3d,
+                R.drawable.worship_ui_fidyah,
                 R.string.tool_fidyah_tracker_title,
                 R.string.tool_fidyah_tracker_desc,
                 "fidyah"
             ),
             SpiritualToolItem(
-                R.drawable.ic_faraidh_3d,
+                R.drawable.worship_ui_faraidh,
                 R.string.tool_faraidh_title,
                 R.string.tool_faraidh_desc,
                 "faraidh"
             ),
             SpiritualToolItem(
-                R.drawable.ic_hajj_umrah_3d,
+                R.drawable.worship_ui_hajj,
                 R.string.tool_hajj_umrah_title,
                 R.string.tool_hajj_umrah_desc,
                 "hajj-umrah"
             ),
             SpiritualToolItem(
-                R.drawable.ic_jenazah_3d,
+                R.drawable.worship_ui_jenazah,
                 R.string.tool_janazah_guide_title,
                 R.string.tool_janazah_guide_desc,
                 "jenazah"
             ),
             SpiritualToolItem(
-                R.drawable.ic_encyclopedia_3d,
+                R.drawable.worship_ui_encyclopedia,
                 R.string.tool_encyclopedia_title,
                 R.string.tool_encyclopedia_desc,
                 "encyclopedia"
@@ -197,10 +196,16 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
         item(key = "heading") {
             Column(Modifier.fillMaxWidth().tabContentStatusBarInset().padding(top = 18.dp, bottom = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.worship_header_title), color = SaatColors.Slate900,
-                    style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                Text(journeyText("ibadahIntro"), color = SaatColors.Slate700,
-                    style = MaterialTheme.typography.bodyMedium)
+                Box(Modifier.fillMaxWidth()) {
+                    Image(painterResource(R.drawable.journey_leaves), null,
+                        Modifier.align(Alignment.TopEnd).size(62.dp))
+                    Column(Modifier.fillMaxWidth(.78f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(stringResource(R.string.worship_header_title), color = SaatColors.Slate900,
+                            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                        Text(journeyText("ibadahIntro"), color = SaatColors.Slate700,
+                            style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
                 OutlinedTextField(
                     value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
                     singleLine = true, shape = RoundedCornerShape(18.dp),
@@ -224,34 +229,35 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                 item(key = "personal_journey") {
                     JourneyBanner(record, { journeyPage = "guide" }, compactGuide = true)
                 }
-                item(key = "personal_worship") {
-                    JourneyWorshipSection(record.kind,
-                        onTopic = { key -> journeyPage = "topic:$key" },
-                        onDua = { onOpenTool("doa-zikir") })
-                }
+
             }
             item(key = "quick_access") {
+                val personal = journey.active() != null
                 Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-                    .background(Brush.horizontalGradient(listOf(Color(0xFF00643D), Color(0xFF03452D))))
+                    .background(Brush.horizontalGradient(if (personal)
+                        listOf(Color(0xFFE7EDD5), Color(0xFFDCE8C8))
+                    else listOf(Color(0xFF126346), Color(0xFF235F47))))
                     .padding(18.dp)) {
-                    Image(painterResource(R.drawable.journey_mascot), null,
-                        Modifier.align(Alignment.TopEnd).size(84.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(journeyText("quickAccess"), color = Color.White,
-                            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.height(18.dp))
+
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Box(Modifier.fillMaxWidth().height(if (personal) 34.dp else 68.dp)) {
+                            Image(painterResource(if (personal) R.drawable.journey_leaves else R.drawable.journey_mascot), null,
+                                Modifier.align(Alignment.CenterEnd).size(if (personal) 42.dp else 78.dp))
+                            Text(journeyText("quickAccess"), Modifier.align(Alignment.CenterStart), color = if (personal) SaatColors.Slate900 else Color.White,
+                                style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             val shortcuts = if (journey.active() == null) listOf(
-                                Triple("qibla", R.drawable.saat_compass_active, "qibla"),
-                                Triple("doa-zikir", R.drawable.saat_doa_active, "doa-zikir")
+                                Triple("qibla", R.drawable.worship_ui_compass, "qibla"),
+                                Triple("doa-zikir", R.drawable.worship_ui_doa, "doa-zikir")
                             ) else listOf(
-                                Triple("doa-zikir", R.drawable.saat_doa_active, "doa-zikir"),
-                                Triple("fidyah", R.drawable.saat_fidyah_active, "fidyah")
+                                Triple("doa-zikir", R.drawable.worship_ui_doa, "doa-zikir"),
+                                Triple("fidyah", R.drawable.worship_ui_fidyah, "fidyah")
                             )
                             shortcuts.forEach { (route, icon, _) ->
                                 byRoute[route]?.let { tool ->
                                     Surface(onClick = { haptic(); onOpenTool(route) }, modifier = Modifier.weight(1f),
-                                        color = Color(0xFFFFF7EB), shape = RoundedCornerShape(16.dp)) {
+                                        color = Color(0xFFFFF7EB).copy(alpha = .94f), shape = RoundedCornerShape(16.dp)) {
                                         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             Image(painterResource(icon), null, Modifier.size(25.dp))
@@ -272,15 +278,9 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
         items(visibleGroups, key = { it.id }) { group ->
             val isOpen = query.isNotBlank() || expanded == group.id
             val groupItems = group.routes.mapNotNull(byRoute::get).filter { it.route in matches }
-            val icon = when (group.id) {
-                "prayer" -> R.drawable.saat_salat_active
-                "dhikr" -> R.drawable.saat_zikir_active
-                "quran" -> R.drawable.saat_quran_active
-                "guide" -> R.drawable.saat_guide_active
-                else -> R.drawable.saat_zakat_active
-            }
-            Surface(shape = RoundedCornerShape(18.dp), color = SaatColors.PureWhite,
-                border = BorderStroke(1.dp, SaatColors.SoftGrey)) {
+            val icon = group.icon
+            Surface(shape = RoundedCornerShape(18.dp), color = Color(0xFFFFF9F1),
+                border = BorderStroke(1.dp, Color(0xFFEADCC7))) {
                 Column {
                     Row(Modifier.fillMaxWidth().clickable {
                         if (query.isBlank()) {
@@ -307,7 +307,7 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                                 Row(Modifier.fillMaxWidth().clickable { haptic(); focus.clearFocus(); onOpenTool(tool.route) }
                                     .padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    AsyncImage(tool.iconRes, null, Modifier.size(32.dp), contentScale = ContentScale.Fit)
+                                    Image(painterResource(tool.iconRes), null, Modifier.size(32.dp), contentScale = ContentScale.Fit)
                                     Column(Modifier.weight(1f)) {
                                         Text(stringResource(tool.titleRes), color = SaatColors.Slate900)
                                         Text(stringResource(tool.descRes), color = SaatColors.Slate700, style = MaterialTheme.typography.bodySmall)
@@ -316,6 +316,21 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                             }
                         }
                     }
+                }
+            }
+        }
+        if (query.isBlank()) {
+            item(key = "editorial") { WorshipEditorial(journey.active()?.kind, onOpenTool) }
+            journey.active()?.let { record ->
+                item(key = "personal_worship") {
+                    JourneyWorshipSection(record.kind,
+                        onTopic = { key -> journeyPage = "topic:$key" },
+                        onDua = { onOpenTool("doa-zikir") })
+                }
+            }
+            if (journey.gender == JourneyGender.FEMALE) {
+                item(key = "condition_settings") {
+                    TextButton(onClick = { journeyPage = "manage" }) { Text(journeyText("setupCondition")) }
                 }
             }
         }

@@ -18,6 +18,9 @@ struct RootTabView: View {
 
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.appContainer) private var container
+    @ObservedObject private var journey = PersonalJourneyStore.shared
+    @State private var showJourneyPrompt = false
+    @State private var checkedJourneyPrompt = false
     @State private var selectedTab: Tab = .today
     @State private var openPrayerFromWidget = false
     @State private var todayNavigationID = UUID()
@@ -88,6 +91,15 @@ struct RootTabView: View {
         .tint(Color(hex: "#1B4332")) // Dark Emerald Green active tint
         .id(languageManager.currentLanguage)
         .environmentObject(prayerController)
+        .onAppear {
+            if !checkedJourneyPrompt {
+                checkedJourneyPrompt = true
+                showJourneyPrompt = journey.state.needsProfilePrompt
+            }
+        }
+        .sheet(isPresented: $showJourneyPrompt) {
+            JourneyProfilePrompt { showJourneyPrompt = false }
+        }
         .onOpenURL { url in
             guard url.scheme?.lowercased() == "saat",
                   url.host?.lowercased() == "today", url.path == "/prayer" else { return }

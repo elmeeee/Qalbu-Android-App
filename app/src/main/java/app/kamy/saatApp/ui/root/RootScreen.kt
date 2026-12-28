@@ -47,6 +47,8 @@ import app.kamy.saatApp.features.tools.DhikrScreen
 import app.kamy.saatApp.features.tools.QiblaScreen
 import app.kamy.saatApp.features.tools.ManzilScreen
 import app.kamy.saatApp.features.tools.SpiritualToolsScreen
+import app.kamy.saatApp.features.personaljourney.PersonalJourneyStore
+import app.kamy.saatApp.features.personaljourney.JourneyProfilePrompt
 import app.kamy.saatApp.features.tools.ZakatCalculatorScreen
 import app.kamy.saatApp.features.tools.faraidh.FaraidhCalculatorScreen
 import app.kamy.saatApp.features.quran.QuranBookmarksScreen
@@ -94,6 +96,9 @@ fun RootScreen(
     onDeepLinkHandled: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val journeyStore = remember(context) { PersonalJourneyStore.from(context) }
+    val journeyState by journeyStore.state.collectAsStateWithLifecycle()
+    var showJourneyPrompt by rememberSaveable { mutableStateOf(!journeyState.profilePromptCompleted) }
     val entryPoint = remember(context.applicationContext) {
         EntryPointAccessors.fromApplication(context.applicationContext, RootEntryPoint::class.java)
     }
@@ -541,4 +546,6 @@ fun RootScreen(
             )
         }
     }
+    if (showJourneyPrompt) JourneyProfilePrompt { showJourneyPrompt = false }
+
 }

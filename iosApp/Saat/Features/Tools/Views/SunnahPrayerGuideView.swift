@@ -217,7 +217,7 @@ struct SunnahPrayerGuideView: View {
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(Color(hex: "#1E293B"))
 
-                    Text("Panduan Lengkap, Niat & Tata Cara")
+                    Text(languageManager.localize("tool_sunnah_practices_desc"))
                         .font(.system(size: 12, weight: .regular))
                         .foregroundColor(Color(hex: "#64748B"))
                 }
@@ -455,7 +455,7 @@ private struct SunnahPrayerDetailSheet: View {
                     // Niat Section
                     if let niats = prayer.niatList, !niats.isEmpty {
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Niat Shalat")
+                            Text(JourneyWords.text("prayerIntention"))
                                 .font(.system(size: 15, weight: .bold))
                                 .foregroundColor(Color(hex: "#085E43"))
 

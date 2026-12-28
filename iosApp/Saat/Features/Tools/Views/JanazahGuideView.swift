@@ -441,7 +441,7 @@ struct JanazahGuideView: View {
             .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color(hex: "#EAE4D6"), lineWidth: 1))
 
             VStack(alignment: .leading, spacing: 10) {
-                Text("Syarat Sah Shalat Jenazah")
+                Text(JourneyWords.text("funeralPrayerConditions"))
                     .font(.system(size: 16, weight: .bold))
                     .foregroundColor(Color(hex: "#085E43"))
 

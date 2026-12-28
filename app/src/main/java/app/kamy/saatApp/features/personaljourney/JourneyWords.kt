@@ -8,6 +8,18 @@ import app.kamy.saatApp.core.locale.AppLanguage
 import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
 
 private val journeyWords = mapOf(
+    "travelDistanceCalculator" to listOf("Kalkulator jarak safar", "Travel distance calculator", "Kalkulator jarak musafir"),
+    "radioStations" to listOf("Stasiun radio", "Radio stations", "Stesen radio"),
+    "playing" to listOf("Sedang diputar", "Playing", "Sedang dimainkan"),
+    "fiqhSchoolSelect" to listOf("Pilih mazhab fikih", "Select a school of jurisprudence", "Pilih mazhab fikah"),
+    "fidyahResult" to listOf("Hasil perhitungan fidyah", "Fidyah calculation result", "Hasil kiraan fidyah"),
+    "requiredPillars" to listOf("Rukun wajib", "Required rites", "Rukun wajib"),
+    "prayerIntention" to listOf("Niat salat", "Prayer intention", "Niat solat"),
+    "funeralPrayerConditions" to listOf("Syarat sah salat jenazah", "Conditions for funeral prayer", "Syarat sah solat jenazah"),
+    "readingTitle" to listOf("Bacaan ibadah", "Worship reading", "Bacaan ibadah"),
+    "readAll" to listOf("Lihat semua", "View all", "Lihat semua"),
+    "close" to listOf("Tutup", "Close", "Tutup"),
+    "setupCondition" to listOf("Atur kondisi saat ini", "Set current condition", "Tetapkan keadaan sekarang"),
     "transitionInfo" to listOf("Catatan aktif akan diakhiri sehari sebelum tanggal mulai baru. Lanjutkan?", "The current entry will end the day before the new start date. Continue?", "Catatan aktif akan tamat sehari sebelum tarikh mula baharu. Teruskan?"),
     "normal" to listOf("Tidak ada saat ini", "None right now", "Tiada buat masa ini"),
     "period" to listOf("Haid", "Period", "Haid"),

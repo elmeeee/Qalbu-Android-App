@@ -1,6 +1,6 @@
 import Foundation
 import Combine
-import UIKit
+internal import UIKit
 
 enum JourneyGender: String, Codable, CaseIterable {
     case unspecified, male, female
@@ -83,6 +83,11 @@ struct JourneyState: Codable {
     var records: [JourneyRecord] = []
     var pauseTracker = true
     var pauseReminders = false
+    var profilePromptCompleted: Bool? = nil
+
+    var needsProfilePrompt: Bool {
+        !(profilePromptCompleted ?? (gender != .unspecified || !records.isEmpty))
+    }
 
     var active: JourneyRecord? {
         guard gender == .female else { return nil }
@@ -157,9 +162,10 @@ final class PersonalJourneyStore: ObservableObject {
             // Keep the previous state when the private file cannot be written.
         }
     }
-    func setGender(_ gender: JourneyGender) {
+    func setGender(_ gender: JourneyGender, completePrompt: Bool = true) {
         var value = state
         value.gender = gender
+        value.profilePromptCompleted = completePrompt
         save(value)
     }
     func setPreferences(tracker: Bool, reminders: Bool) {

@@ -71,7 +71,7 @@ object PrayerWidgetUpdater {
                         val mark = when {
                             snapshot.isRamadan -> R.drawable.ic_live_ramadan
                             snapshot.streakCount > 0 -> R.drawable.ic_widget_water_drop
-                            else -> R.drawable.saat_status_icon
+                            else -> R.drawable.worship_ui_salat
                         }
                         setImageViewResource(R.id.saat_widget_mark, mark)
                         val showStreak = !snapshot.isRamadan && snapshot.streakCount > 0

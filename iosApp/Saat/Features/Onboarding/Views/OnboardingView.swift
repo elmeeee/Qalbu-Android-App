@@ -84,7 +84,7 @@ struct OnboardingView: View {
                     },
                     onContinue: {
                         withAnimation(.easeInOut(duration: 0.25)) {
-                            step = .personalization
+                            step = .permissions
                         }
                     },
                     onSkip: {
@@ -95,12 +95,7 @@ struct OnboardingView: View {
                                        removal: .move(edge: .leading).combined(with: .opacity)))
                 
             case .personalization:
-                JourneyOnboardingView(
-                    onBack: { withAnimation(.easeInOut(duration: 0.25)) { step = .welcome } },
-                    onContinue: { withAnimation(.easeInOut(duration: 0.25)) { step = .permissions } }
-                )
-                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
-                                       removal: .move(edge: .leading).combined(with: .opacity)))
+                Color.clear.onAppear { step = .permissions }
 
             case .permissions:
                 PermissionsStepView(
@@ -114,7 +109,7 @@ struct OnboardingView: View {
                     },
                     onBack: {
                         withAnimation(.easeInOut(duration: 0.25)) {
-                            step = .personalization
+                            step = .welcome
                         }
                     },
                     onContinue: {
@@ -171,7 +166,7 @@ struct OnboardingView: View {
                                 .progressViewStyle(CircularProgressViewStyle(tint: OnboardingDarkGreen))
                                 .scaleEffect(1.3)
                             
-                            Image("ic_tasbih_3d")
+                            Image("worship_ui_zikir")
                                 .resizable()
                                 .scaledToFit()
                                 .frame(width: 32, height: 32)
@@ -834,7 +829,7 @@ private struct PermissionsStepView: View {
     private var locationCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 12) {
-                Image("ic_onboarding_location")
+                Image("worship_ui_compass")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 38, height: 38)
@@ -892,7 +887,7 @@ private struct PermissionsStepView: View {
     private var notificationCard: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(alignment: .top, spacing: 12) {
-                Image("ic_onboarding_notification")
+                Image("settings_ui_notification")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 38, height: 38)
@@ -1045,7 +1040,7 @@ private struct PermissionsStepView: View {
                 
                 // Privacy Note
                 HStack(spacing: 6) {
-                    Image("ic_onboarding_privacy")
+                    Image("settings_ui_privacy")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 18, height: 18)
@@ -1105,7 +1100,7 @@ private struct PermissionsStepView: View {
                 Spacer().frame(height: 12)
                 
                 HStack(spacing: 8) {
-                    Image("ic_onboarding_privacy")
+                    Image("settings_ui_privacy")
                         .resizable()
                         .scaledToFit()
                         .frame(width: 20, height: 20)

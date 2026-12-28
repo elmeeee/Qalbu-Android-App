@@ -46,7 +46,15 @@ struct JourneyBannerContent: View {
                     }
                     .foregroundStyle(JourneyPalette.ink)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    Image(record.kind.image).resizable().scaledToFit().frame(width: 126, height: 138)
+                    if compactGuide {
+                        ZStack(alignment: .bottomLeading) {
+                            Image(record.kind.image).resizable().scaledToFit().frame(width: 34, height: 34)
+                            Image("JourneyMascot").resizable().scaledToFit()
+                                .frame(width: 90, height: 104).frame(width: 100, alignment: .trailing)
+                        }.accessibilityHidden(true)
+                    } else {
+                        Image(record.kind.image).resizable().scaledToFit().frame(width: 126, height: 138)
+                    }
                     Image(systemName: "chevron.right").font(.system(size: 15, weight: .semibold))
                         .foregroundStyle(JourneyPalette.ink).padding(.trailing, 12)
                 }
@@ -237,6 +245,14 @@ struct JourneyWorshipTopic: Identifiable {
     let body: String
     let source: String
     var id: String { key }
+    var icon: String {
+        switch key {
+        case "prayerPeriod", "prayerPreg", "prayerPost": return "worship_ui_salat"
+        case "fastPeriod", "fastPreg", "fastPost": return "worship_ui_fasting"
+        case "quran": return "worship_ui_quran"
+        default: return "worship_ui_ibadah"
+        }
+    }
     static func all(_ kind: JourneyKind) -> [Self] {
         let prayer: Self
         let fasting: Self
@@ -264,10 +280,10 @@ struct JourneyWorshipSection: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(JourneyWords.text("worshipGuide")).font(.title3.bold()).foregroundStyle(JourneyPalette.ink)
             ForEach(JourneyWorshipTopic.all(kind)) { topic in
-                JourneyRow(title: JourneyWords.text(topic.title), icon: "saat_ibadah_active") { onTopic(topic.key) }
+                JourneyRow(title: JourneyWords.text(topic.title), icon: topic.icon) { onTopic(topic.key) }
             }
             NavigationLink { DoaZikirView() } label: {
-                JourneyRowLabel(title: JourneyWords.text("duaDhikr"), icon: "saat_doa_active")
+                JourneyRowLabel(title: JourneyWords.text("duaDhikr"), icon: "worship_ui_doa")
             }.buttonStyle(.plain)
         }
     }
@@ -349,6 +365,7 @@ private struct JourneyInlineEditor: View {
     var existing: JourneyRecord? = nil
     var initialDate = Date()
     var finishOn: Date? = nil
+    var requireDue = false
     let onSaved: (Bool) -> Void
     @State private var start: Date
     @State private var end: Date
@@ -363,15 +380,15 @@ private struct JourneyInlineEditor: View {
     @State private var pending: JourneyRecord?
 
     init(kind: JourneyKind, existing: JourneyRecord? = nil, initialDate: Date = Date(),
-         finishOn: Date? = nil, onSaved: @escaping (Bool) -> Void) {
+         finishOn: Date? = nil, requireDue: Bool = false, onSaved: @escaping (Bool) -> Void) {
         self.kind = kind; self.existing = existing; self.initialDate = initialDate
-        self.finishOn = finishOn; self.onSaved = onSaved
+        self.finishOn = finishOn; self.requireDue = requireDue; self.onSaved = onSaved
         let start = existing.flatMap { JourneyDates.date($0.start) } ?? initialDate
         let due = existing?.due.flatMap(JourneyDates.date) ?? Calendar.current.date(byAdding: .day, value: 280, to: start) ?? start
         _start = State(initialValue: start)
         _end = State(initialValue: finishOn ?? existing?.end.flatMap(JourneyDates.date) ?? Date())
         _due = State(initialValue: due)
-        _hasDue = State(initialValue: existing?.due != nil)
+        _hasDue = State(initialValue: existing?.due != nil || requireDue)
         _closed = State(initialValue: finishOn != nil || existing?.end != nil)
         _lmp = State(initialValue: Calendar.current.date(byAdding: .day, value: -280, to: due) ?? start)
         _note = State(initialValue: existing?.note ?? "")
@@ -387,7 +404,7 @@ private struct JourneyInlineEditor: View {
                     .background(JourneyPalette.green, in: RoundedRectangle(cornerRadius: 14))
             } else if kind == .pregnancy {
                 Text(JourneyWords.text("dateIntro")).font(.subheadline)
-                Toggle(JourneyWords.text("due") + " · " + JourneyWords.text("optional"), isOn: $hasDue)
+                if !requireDue { Toggle(JourneyWords.text("due") + " · " + JourneyWords.text("optional"), isOn: $hasDue) }
                 if hasDue {
                     JourneyChoiceRow(title: JourneyWords.text("dueOption"), selected: !useLMP) {
                         if useLMP { due = Calendar.current.date(byAdding: .day, value: 280, to: lmp) ?? due }
@@ -497,7 +514,7 @@ struct PersonalJourneyView: View {
                 }
                 if let active = store.state.active {
                     NavigationLink { JourneyGuideView(kind: active.kind) } label: {
-                        JourneyRowLabel(title: JourneyWords.text("worshipGuide"), icon: "saat_ibadah_active")
+                        JourneyRowLabel(title: JourneyWords.text("worshipGuide"), icon: "worship_ui_ibadah")
                     }.buttonStyle(.plain)
                 }
                 Toggle(JourneyWords.text("pauseTracker"), isOn: Binding(
@@ -582,11 +599,11 @@ struct JourneyGuideView: View {
                 Text(JourneyWords.text("worshipGuide")).font(.title3.bold())
                 ForEach(JourneyWorshipTopic.all(kind)) { topic in
                     NavigationLink { JourneyTopicDetail(kind: kind, topic: topic) } label: {
-                        JourneyRowLabel(title: JourneyWords.text(topic.title), icon: "saat_ibadah_active")
+                        JourneyRowLabel(title: JourneyWords.text(topic.title), icon: topic.icon)
                     }.buttonStyle(.plain)
                 }
                 NavigationLink { DoaZikirView() } label: {
-                    JourneyRowLabel(title: JourneyWords.text("duaDhikr"), icon: "saat_doa_active")
+                    JourneyRowLabel(title: JourneyWords.text("duaDhikr"), icon: "worship_ui_doa")
                 }.buttonStyle(.plain)
                 if kind == .postpartum, let url = URL(string: "https://www.who.int/health-topics/maternal-health") {
                     Link(JourneyWords.text("recovery"), destination: url)
@@ -777,5 +794,67 @@ struct JourneySheet: View {
                 } else { PersonalJourneyView() }
             }
         }
+    }
+}
+
+/// Optional, device-local personalization presented after the app opens.
+struct JourneyProfilePrompt: View {
+    @ObservedObject private var store = PersonalJourneyStore.shared
+    let onDone: () -> Void
+    @State private var gender: JourneyGender?
+    @State private var conditionStep = false
+    @State private var editing: JourneyKind?
+
+    private func finish() {
+        if !store.state.needsProfilePrompt {
+            onDone()
+        } else {
+            store.setGender(gender ?? .unspecified)
+            onDone()
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Image("JourneyMascot").resizable().scaledToFit()
+                    .frame(width: 86, height: 86).frame(maxWidth: .infinity)
+                    .accessibilityHidden(true)
+                if let editing {
+                    Button(JourneyWords.text("back")) { self.editing = nil }
+                    Text(JourneyWords.text(editing.nameKey)).font(.title2.bold())
+                    JourneyInlineEditor(kind: editing, requireDue: editing == .pregnancy) { ok in if ok { finish() } }
+                } else if conditionStep {
+                    Text(JourneyWords.text("currentCondition")).font(.title2.bold())
+                    Text(JourneyWords.text("journeyIntro")).font(.subheadline)
+                    JourneyChoiceRow(title: JourneyWords.text("normal"), selected: false, symbol: "–") { finish() }
+                    ForEach(JourneyKind.allCases) { kind in
+                        JourneyChoiceRow(title: JourneyWords.text(kind.nameKey), selected: false, icon: kind.journeyIcon) {
+                            editing = kind
+                        }
+                    }
+                    Button(JourneyWords.text("skip"), action: finish).frame(maxWidth: .infinity)
+                } else {
+                    Text(JourneyWords.text("gender")).font(.title2.bold())
+                    Text(JourneyWords.text("genderIntro")).font(.subheadline)
+                    ForEach([JourneyGender.male, .female, .unspecified], id: \.self) { value in
+                        JourneyChoiceRow(title: JourneyWords.text(value == .unspecified ? "noAnswer" : value.rawValue),
+                            selected: gender == value, symbol: value.symbol) { gender = value }
+                    }
+                    JourneyPrimary(title: JourneyWords.text("next")) {
+                        if gender == .female {
+                            store.setGender(.female, completePrompt: false)
+                            conditionStep = true
+                        } else { finish() }
+                    }.disabled(gender == nil).opacity(gender == nil ? 0.55 : 1)
+                }
+                Text(JourneyWords.text("privacy")).font(.footnote).foregroundStyle(.secondary)
+            }
+            .foregroundStyle(JourneyPalette.forest)
+            .padding(22)
+            .frame(maxWidth: 540).frame(maxWidth: .infinity)
+        }
+        .background(JourneyPalette.paper.ignoresSafeArea())
+        .interactiveDismissDisabled()
     }
 }

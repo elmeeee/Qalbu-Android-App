@@ -293,7 +293,7 @@ private struct HajjStepDetailSheet: View {
                                 .foregroundColor(Color(hex: "#085E43"))
                             Spacer()
                             if step.isRukun {
-                                Text("Rukun Wajib")
+                                Text(JourneyWords.text("requiredPillars"))
                                     .font(.system(size: 11, weight: .bold))
                                     .padding(.horizontal, 8)
                                     .padding(.vertical, 3)

@@ -77,15 +77,15 @@ fun FloatingTabBar(
                 spotColor = Color.Black.copy(alpha = 0.08f)
             ),
         shape = CircleShape,
-        color = Color.White,
-        border = BorderStroke(1.dp, Color(0xFFECE7DE)),
+        color = Color.White.copy(alpha = .88f),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = .94f)),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
     ) {
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color.White)
+                .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = .62f), Color(0xFFE8F0E1).copy(alpha = .45f))))
                 .padding(horizontal = 6.dp, vertical = 6.dp)
         ) {
             val totalWidthDp = maxWidth

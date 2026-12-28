@@ -20,9 +20,9 @@ struct ContentView: View {
                 SplashScreenView()
                     .onAppear {
                         Task {
-                            try? await Task.sleep(nanoseconds: 2_000_000_000)
+                            try? await Task.sleep(nanoseconds: 600_000_000)
                             await MainActor.run {
-                                withAnimation(.easeInOut(duration: 0.5)) {
+                                withAnimation(.easeInOut(duration: 0.3)) {
                                     isSplashActive = false
                                 }
                             }
@@ -54,27 +54,19 @@ struct ContentView: View {
 }
 
 struct SplashScreenView: View {
-    @State private var scale = 0.8
-    @State private var opacity = 0.0
-    
+    @State private var visible = false
     var body: some View {
         ZStack {
-            Color.white.ignoresSafeArea()
-            
-            VStack {
-                Image("SaatLogo")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(height: 180)
-            }
-            .scaleEffect(scale)
-            .opacity(opacity)
-            .onAppear {
-                withAnimation(.easeOut(duration: 1.5)) {
-                    scale = 1.0
-                    opacity = 1.0
-                }
-            }
+            Color("SaatLaunchBackground").ignoresSafeArea()
+            Circle()
+                .stroke(Color(hex: "#DCE5D3"), lineWidth: 1)
+                .frame(width: 166, height: 166)
+            Image("SaatLaunchMark")
+                .resizable().scaledToFit()
+                .frame(width: 120, height: 120)
+                .scaleEffect(visible ? 1 : 0.96)
         }
+        .onAppear { withAnimation(.easeOut(duration: 0.4)) { visible = true } }
+        .accessibilityLabel(Text("Sāat"))
     }
 }

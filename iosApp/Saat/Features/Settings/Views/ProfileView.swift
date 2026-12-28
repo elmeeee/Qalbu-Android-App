@@ -85,7 +85,7 @@ struct ProfileView: View {
                     sectionHeader(languageManager.localize("settings_section_general").uppercased())
                     SettingsCardView {
                         SettingsRowItem(
-                            iconName: "ic_language_custom",
+                            iconName: "settings_ui_language",
                             title: languageManager.localize("settings_item_language"),
                             subtitle: languageManager.currentLanguage.displayName,
                             onClick: { showingAppLanguageSheet = true },
@@ -93,21 +93,14 @@ struct ProfileView: View {
                         )
 
                         SettingsRowItem(
-                            iconName: "saat_user_active",
+                            iconName: "settings_ui_user",
                             title: JourneyWords.text("gender"),
                             subtitle: JourneyWords.text(journey.state.gender.rawValue),
                             onClick: { journeyPage = "gender" },
                             showDivider: true
                         )
                         SettingsRowItem(
-                            iconName: "saat_normal_active",
-                            title: JourneyWords.text("personal"),
-                            subtitle: nil,
-                            onClick: { journeyPage = "manage" },
-                            showDivider: true
-                        )
-                        SettingsRowItem(
-                            iconName: "ic_translator_custom",
+                            iconName: "settings_ui_translator",
                             title: languageManager.localize("reading_translator"),
                             subtitle: selectedTranslationName.isEmpty ? "Kemenag RI" : selectedTranslationName,
                             onClick: { showingTranslatorSheet = true },
@@ -116,7 +109,7 @@ struct ProfileView: View {
 
                         NavigationLink(destination: NotificationSettingsDetailView()) {
                             SettingsRowContent(
-                                iconName: "ic_notification_custom",
+                                iconName: "settings_ui_notification",
                                 title: languageManager.localize("settings_item_notification"),
                                 subtitle: languageManager.localize("settings_item_advance_options"),
                                 showDivider: false
@@ -129,7 +122,7 @@ struct ProfileView: View {
                     sectionHeader(languageManager.localize("settings_section_prayer_calc").uppercased())
                     SettingsCardView {
                         SettingsRowItem(
-                            iconName: "ic_madhab_custom",
+                            iconName: "settings_ui_madhab",
                             title: languageManager.localize("settings_item_madhab"),
                             subtitle: madhabDisplayName,
                             onClick: { showingMadhabSheet = true },
@@ -137,7 +130,7 @@ struct ProfileView: View {
                         )
 
                         SettingsRowItem(
-                            iconName: "ic_institution_custom",
+                            iconName: "settings_ui_institution",
                             title: languageManager.localize("settings_item_institution"),
                             subtitle: selectedPrayerMethod.displayName,
                             onClick: { showingPrayerMethodSheet = true },
@@ -145,7 +138,7 @@ struct ProfileView: View {
                         )
 
                         SettingsRowItem(
-                            iconName: "ic_adhan_voice_custom",
+                            iconName: "settings_ui_voice",
                             title: languageManager.localize("settings_item_adhan_voice"),
                             subtitle: adhanVoiceDisplayName,
                             onClick: { showingAdhanVoiceSheet = true },
@@ -157,7 +150,7 @@ struct ProfileView: View {
                     sectionHeader(languageManager.localize("settings_section_about_saat").uppercased())
                     SettingsCardView {
                         SettingsRowItem(
-                            iconName: "ic_about_custom",
+                            iconName: "settings_ui_about",
                             title: languageManager.localize("settings_item_about"),
                             subtitle: nil,
                             onClick: { activeLegalSheet = .about },
@@ -165,7 +158,7 @@ struct ProfileView: View {
                         )
 
                         SettingsRowItem(
-                            iconName: "ic_privacy_custom",
+                            iconName: "settings_ui_privacy",
                             title: languageManager.localize("settings_item_privacy"),
                             subtitle: nil,
                             onClick: { activeLegalSheet = .privacy },
@@ -173,7 +166,7 @@ struct ProfileView: View {
                         )
 
                         SettingsRowItem(
-                            iconName: "ic_terms_custom",
+                            iconName: "settings_ui_terms",
                             title: languageManager.localize("settings_item_terms"),
                             subtitle: nil,
                             onClick: { activeLegalSheet = .terms },
@@ -181,7 +174,7 @@ struct ProfileView: View {
                         )
 
                         SettingsRowItem(
-                            iconName: "ic_update_custom",
+                            iconName: "settings_ui_update",
                             title: languageManager.localize("settings_item_check_update"),
                             subtitle: languageManager.localize("settings_item_up_to_date"),
                             onClick: { showingUpToDateSheet = true },
@@ -411,9 +404,11 @@ private struct SettingsRowContent: View {
         VStack(spacing: 0) {
             HStack(spacing: 14) {
                 Image(iconName)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 24, height: 24)
+                    .resizable().scaledToFit()
+                    .frame(width: 23, height: 23)
+                    .frame(width: 36, height: 36)
+                    .background(Color(hex: "#E7EEDD"), in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
@@ -559,7 +554,7 @@ struct NotificationSettingsDetailView: View {
                     sectionHeader(languageManager.localize("channel_live_prayer_countdown").uppercased())
                     SettingsCardView {
                         ToggleRow(
-                            iconName: "ic_notification_custom",
+                            iconName: "settings_ui_notification",
                             title: languageManager.localize("setting_live_prayer_countdown"),
                             subtitle: liveCountdownEnabled ? languageManager.localize("state_on") : languageManager.localize("state_off"),
                             isOn: $liveCountdownEnabled,
@@ -576,28 +571,28 @@ struct NotificationSettingsDetailView: View {
                     sectionHeader(languageManager.localize("notif_section_reading").uppercased())
                     SettingsCardView {
                         ToggleRow(
-                            iconName: "ic_daily_verse_custom",
+                            iconName: "settings_ui_verse",
                             title: languageManager.localize("reading_daily_verse"),
                             subtitle: dailyVerseEnabled ? languageManager.localize("state_on") : languageManager.localize("state_off"),
                             isOn: $dailyVerseEnabled,
                             showDivider: true
                         )
                         ToggleRow(
-                            iconName: "ic_remainders_custom",
+                            iconName: "settings_ui_reminder",
                             title: languageManager.localize("notif_surah_reminders"),
                             subtitle: yasinReminderEnabled ? languageManager.localize("state_on") : languageManager.localize("state_off"),
                             isOn: $yasinReminderEnabled,
                             showDivider: true
                         )
                         ToggleRow(
-                            iconName: "ic_remainders_custom",
+                            iconName: "settings_ui_reminder",
                             title: languageManager.localize("quran_reminder_setting_title"),
                             subtitle: quranReminderEnabled ? languageManager.localize("state_on") : languageManager.localize("state_off"),
                             isOn: $quranReminderEnabled,
                             showDivider: true
                         )
                         ToggleRow(
-                            iconName: "ic_remainders_custom",
+                            iconName: "settings_ui_reminder",
                             title: languageManager.localize("notif_fasting_important_days"),
                             subtitle: importantDaysReminderEnabled ? languageManager.localize("state_on") : languageManager.localize("state_off"),
                             isOn: $importantDaysReminderEnabled,
@@ -609,14 +604,14 @@ struct NotificationSettingsDetailView: View {
                     sectionHeader(languageManager.localize("notif_section_other_prayer").uppercased())
                     SettingsCardView {
                         ToggleRow(
-                            iconName: "ic_remainders_custom",
+                            iconName: "settings_ui_reminder",
                             title: languageManager.localize("notif_tahajud_remainder"),
                             subtitle: tahajudEnabled ? "03:30 • \(languageManager.localize("state_on"))" : languageManager.localize("state_off"),
                             isOn: $tahajudEnabled,
                             showDivider: true
                         )
                         ToggleRow(
-                            iconName: "ic_remainders_custom",
+                            iconName: "settings_ui_reminder",
                             title: languageManager.localize("notif_dhuha_remainder"),
                             subtitle: dhuhaEnabled ? "08:30 • \(languageManager.localize("state_on"))" : languageManager.localize("state_off"),
                             isOn: $dhuhaEnabled,

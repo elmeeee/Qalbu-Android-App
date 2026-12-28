@@ -106,7 +106,7 @@ struct FidyahCalculatorView: View {
                 VStack(spacing: 16) {
                     // Madhhab Selector
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Pilih Mazhab Fiqih")
+                        Text(JourneyWords.text("fiqhSchoolSelect"))
                             .font(.system(size: 14, weight: .bold))
                             .foregroundColor(Color(hex: "#1E293B"))
 
@@ -173,7 +173,7 @@ struct FidyahCalculatorView: View {
 
                     // Calculation Results Card
                     VStack(alignment: .leading, spacing: 14) {
-                        Text("Hasil Perhitungan Fidyah")
+                        Text(JourneyWords.text("fidyahResult"))
                             .font(.system(size: 16, weight: .bold))
                             .foregroundColor(Color(hex: "#085E43"))
 

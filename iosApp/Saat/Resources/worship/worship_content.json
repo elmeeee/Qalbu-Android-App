@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "cards": [
+    {
+      "id": "prayer",
+      "contexts": [
+        "general"
+      ],
+      "route": "qibla",
+      "icon": "compass",
+      "source": "https://quran.com/2/238",
+      "ref": "Quran 2:238",
+      "locales": {
+        "id": {
+          "title": "Siapkan salat dengan tenang",
+          "body": "Cek arah kiblat sebelum waktu salat tiba. Gunakan pencari kiblat saat berada di tempat baru, lalu siapkan ruang yang nyaman untuk salat.",
+          "action": "Buka pencari kiblat"
+        },
+        "en": {
+          "title": "Prepare for prayer calmly",
+          "body": "Check the qibla before prayer time. Use the finder when you are somewhere new, then prepare a comfortable place to pray.",
+          "action": "Open qibla finder"
+        },
+        "ms": {
+          "title": "Bersedia untuk solat dengan tenang",
+          "body": "Semak arah kiblat sebelum waktu solat. Gunakan pencari kiblat di tempat baharu, kemudian sediakan ruang yang selesa untuk solat.",
+          "action": "Buka pencari kiblat"
+        }
+      }
+    },
+    {
+      "id": "dhikr",
+      "contexts": [
+        "general"
+      ],
+      "route": "doa-zikir",
+      "icon": "doa",
+      "source": "https://quran.com/13/28",
+      "ref": "Quran 13:28",
+      "locales": {
+        "id": {
+          "title": "Jeda sejenak untuk berzikir",
+          "body": "Pilih satu zikir yang kamu kenal. Bacalah perlahan setelah salat atau saat beristirahat, sambil memperhatikan maknanya.",
+          "action": "Buka doa & zikir"
+        },
+        "en": {
+          "title": "Pause for remembrance",
+          "body": "Choose a dhikr you know. Recite it slowly after prayer or during a break, reflecting on its meaning.",
+          "action": "Open dua & dhikr"
+        },
+        "ms": {
+          "title": "Berhenti sejenak untuk berzikir",
+          "body": "Pilih zikir yang anda kenali. Bacalah perlahan selepas solat atau ketika berehat sambil menghayati maknanya.",
+          "action": "Buka doa dan zikir"
+        }
+      }
+    },
+    {
+      "id": "quran",
+      "contexts": [
+        "general"
+      ],
+      "route": "manzil",
+      "icon": "manzil",
+      "source": "https://quran.com/17/9",
+      "ref": "Quran 17:9",
+      "locales": {
+        "id": {
+          "title": "Jaga ritme membaca Al-Qur’an",
+          "body": "Mulai dari bagian yang ingin kamu ulang. Baca dengan tartil, lalu catat bagian yang ingin dipelajari bersama guru.",
+          "action": "Buka Manzil"
+        },
+        "en": {
+          "title": "Keep a steady Quran reading rhythm",
+          "body": "Start with a passage you want to revisit. Read slowly and note anything you would like to study with a teacher.",
+          "action": "Open Manzil"
+        },
+        "ms": {
+          "title": "Kekalkan rentak bacaan al-Quran",
+          "body": "Mulakan dengan bahagian yang ingin diulang. Baca dengan tartil dan catat bahagian yang ingin dipelajari bersama guru.",
+          "action": "Buka Manzil"
+        }
+      }
+    },
+    {
+      "id": "period",
+      "contexts": [
+        "period"
+      ],
+      "route": "doa-zikir",
+      "icon": "doa",
+      "source": "https://quran.com/2/222",
+      "ref": "Quran 2:222",
+      "locales": {
+        "id": {
+          "title": "Ruang ibadah saat haid",
+          "body": "Gunakan panduan haid untuk membaca rujukan tentang bersuci dan ibadah. Doa dan zikir tetap dapat menjadi bagian dari harimu. Untuk rincian hukum, tanyakan kepada ulama tepercaya.",
+          "action": "Buka doa & zikir"
+        },
+        "en": {
+          "title": "Worship during your period",
+          "body": "Explore references on purification and worship in the period guide. Dua and dhikr can remain part of your day. Ask a trusted scholar about specific rulings.",
+          "action": "Open dua & dhikr"
+        },
+        "ms": {
+          "title": "Ruang ibadah semasa haid",
+          "body": "Baca rujukan tentang bersuci dan ibadah dalam panduan haid. Doa dan zikir boleh diteruskan. Rujuk ulama yang dipercayai untuk hukum khusus.",
+          "action": "Buka doa dan zikir"
+        }
+      }
+    },
+    {
+      "id": "pregnancy",
+      "contexts": [
+        "pregnancy"
+      ],
+      "route": "sunnah-prayer",
+      "icon": "sunnah",
+      "source": "https://sunnah.com/bukhari:1117",
+      "ref": "Sahih al-Bukhari 1117",
+      "locales": {
+        "id": {
+          "title": "Salat saat hamil",
+          "body": "Pelajari pilihan salat sesuai kemampuan ketika berdiri terasa sulit. Rujuk panduan dan tanyakan kepada ulama tentang keadaanmu. Beristirahatlah bila diperlukan.",
+          "action": "Buka panduan salat"
+        },
+        "en": {
+          "title": "Prayer during pregnancy",
+          "body": "Explore guidance on praying according to your ability when standing is difficult. Ask a trusted scholar about your circumstances and rest when needed.",
+          "action": "Open prayer guide"
+        },
+        "ms": {
+          "title": "Solat semasa hamil",
+          "body": "Pelajari panduan solat mengikut kemampuan apabila sukar berdiri. Rujuk ulama tentang keadaan anda dan berehat apabila perlu.",
+          "action": "Buka panduan solat"
+        }
+      }
+    },
+    {
+      "id": "postpartum",
+      "contexts": [
+        "postpartum"
+      ],
+      "route": "doa-zikir",
+      "icon": "doa",
+      "source": "https://sunnah.com/tirmidhi:139",
+      "ref": "Jami at-Tirmidhi 139",
+      "locales": {
+        "id": {
+          "title": "Ibadah dalam masa nifas",
+          "body": "Baca panduan nifas untuk memahami rujukan bersuci dan salat. Catat tanggal sesuai keadaanmu dan konsultasikan pertanyaan hukum kepada ulama tepercaya.",
+          "action": "Buka doa & zikir"
+        },
+        "en": {
+          "title": "Worship during postpartum recovery",
+          "body": "Read the postpartum guide for references on purification and prayer. Log dates as they occur and ask a trusted scholar about specific rulings.",
+          "action": "Open dua & dhikr"
+        },
+        "ms": {
+          "title": "Ibadah dalam tempoh nifas",
+          "body": "Baca panduan nifas untuk memahami rujukan bersuci dan solat. Catat tarikh mengikut keadaan anda dan rujuk ulama untuk hukum khusus.",
+          "action": "Buka doa dan zikir"
+        }
+      }
+    },
+    {
+      "id": "fasting",
+      "contexts": [
+        "general",
+        "pregnancy",
+        "postpartum"
+      ],
+      "route": "fidyah",
+      "icon": "fidyah",
+      "source": "https://quran.com/2/185",
+      "ref": "Quran 2:185",
+      "locales": {
+        "id": {
+          "title": "Memahami qada dan fidyah",
+          "body": "Sebelum menghitung fidyah, pastikan ketentuan yang berlaku untuk keadaanmu bersama ulama setempat. Kalkulator membantu pencatatan setelah ketentuannya jelas.",
+          "action": "Buka kalkulator fidyah"
+        },
+        "en": {
+          "title": "Understand make-up fasts and fidyah",
+          "body": "Before calculating fidyah, check the applicable guidance for your situation with a trusted scholar. The calculator can help record the amount once you know the ruling.",
+          "action": "Open fidyah calculator"
+        },
+        "ms": {
+          "title": "Memahami qada dan fidyah",
+          "body": "Sebelum mengira fidyah, semak ketetapan bagi keadaan anda dengan ulama setempat. Kalkulator membantu mencatat jumlah selepas ketetapan jelas.",
+          "action": "Buka kalkulator fidyah"
+        }
+      }
+    },
+    {
+      "id": "zakat",
+      "contexts": [
+        "general"
+      ],
+      "route": "zakat",
+      "icon": "zakat",
+      "source": "https://quran.com/2/261",
+      "ref": "Quran 2:261",
+      "locales": {
+        "id": {
+          "title": "Rencanakan zakat dengan rapi",
+          "body": "Kenali jenis harta dan ketentuan zakat yang relevan. Gunakan kalkulator sebagai bantuan, lalu konfirmasi ketentuan setempat kepada lembaga zakat.",
+          "action": "Buka kalkulator zakat"
+        },
+        "en": {
+          "title": "Plan your zakat carefully",
+          "body": "Identify the assets and zakat rules relevant to you. Use the calculator as an aid and confirm local requirements with a zakat institution.",
+          "action": "Open zakat calculator"
+        },
+        "ms": {
+          "title": "Rancang zakat dengan teratur",
+          "body": "Kenal pasti harta dan ketetapan zakat yang berkaitan. Gunakan kalkulator sebagai bantuan dan sahkan ketetapan setempat dengan institusi zakat.",
+          "action": "Buka kalkulator zakat"
+        }
+      }
+    }
+  ]
+}

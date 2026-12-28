@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -54,7 +55,7 @@ fun SpiritualToolTopBar(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(SaatColors.HomeBg)
+            .background(Brush.horizontalGradient(listOf(Color(0xFFFFF9F0), Color(0xFFE7EEDB))))
             .drawWithContent {
                 drawContent()
                 drawLine(
@@ -77,8 +78,8 @@ fun SpiritualToolTopBar(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(SaatColors.PureWhite)
-                    .border(1.dp, Color(0xFFE8E2D2), CircleShape)
+                    .background(Color.White.copy(alpha = 0.72f))
+                    .border(1.dp, Color(0xFFD2DFC8), CircleShape)
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,

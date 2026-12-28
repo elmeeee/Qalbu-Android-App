@@ -31,7 +31,8 @@ data class JourneyState(
     val records: List<JourneyRecord> = emptyList(),
     val pauseTracker: Boolean = true,
     val pauseReminders: Boolean = false,
-    val displayDay: LocalDate = LocalDate.now()
+    val displayDay: LocalDate = LocalDate.now(),
+    val profilePromptCompleted: Boolean = false
 ) {
     fun active(today: LocalDate = displayDay) = if (gender != JourneyGender.FEMALE) null else
         records.firstOrNull { it.end == null && !it.start.isAfter(today) }
@@ -80,7 +81,9 @@ class PersonalJourneyStore private constructor(context: Context) {
             }.getOrNull()
         }
         JourneyState(JourneyGender.valueOf(obj.optString("gender", "UNSPECIFIED")), records,
-            obj.optBoolean("pauseTracker", true), obj.optBoolean("pauseReminders", false))
+            obj.optBoolean("pauseTracker", true), obj.optBoolean("pauseReminders", false),
+            profilePromptCompleted = obj.optBoolean("profilePromptCompleted",
+                obj.optString("gender", "UNSPECIFIED") != "UNSPECIFIED" || records.isNotEmpty()))
     }.getOrDefault(JourneyState())
 
     @Synchronized private fun save(value: JourneyState) {
@@ -93,14 +96,15 @@ class PersonalJourneyStore private constructor(context: Context) {
         }
         val obj = JSONObject().put("gender", value.gender.name).put("records", array)
             .put("pauseTracker", value.pauseTracker).put("pauseReminders", value.pauseReminders)
+            .put("profilePromptCompleted", value.profilePromptCompleted)
         prefs.edit().putString("state", obj.toString()).apply()
         mutable.value = value
         PrayerNotificationCoordinator.rescheduleFromCache(app, force = true)
     }
 
-    fun setGender(gender: JourneyGender) {
+    fun setGender(gender: JourneyGender, completePrompt: Boolean = true) {
         // Retain private history when switching profiles. It remains available after switching back.
-        save(state.value.copy(gender = gender))
+        save(state.value.copy(gender = gender, profilePromptCompleted = completePrompt))
     }
     fun setPreferences(tracker: Boolean, reminders: Boolean) =
         save(state.value.copy(pauseTracker = tracker, pauseReminders = reminders))

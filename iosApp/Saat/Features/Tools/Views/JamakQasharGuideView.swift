@@ -200,7 +200,7 @@ struct JamakQasharGuideView: View {
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(Color(hex: "#1E293B"))
 
-                    Text("Keringanan Shalat Safar & Perjalanan Jauh")
+                    Text(languageManager.localize("tool_jamak_guide_desc"))
                         .font(.system(size: 12, weight: .regular))
                         .foregroundColor(Color(hex: "#64748B"))
                 }
@@ -402,7 +402,7 @@ struct JamakQasharGuideView: View {
     private var kalkulatorTab: some View {
         VStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Kalkulator Jarak Safar")
+                Text(JourneyWords.text("travelDistanceCalculator"))
                     .font(.system(size: 16, weight: .bold))
                     .foregroundColor(Color(hex: "#085E43"))
 

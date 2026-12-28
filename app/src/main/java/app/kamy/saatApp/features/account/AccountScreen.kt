@@ -198,7 +198,6 @@ fun AccountScreen(
             vm = vm,
             scrollState = mainScrollState,
             onBack = onBack,
-            onOpenPersonalJourney = { journeyPage = "manage" },
             onOpenGender = { journeyPage = "gender" },
             onOpenAccountDetail = { currentDetailScreen.value = "ACCOUNT_DETAIL" },
             onOpenNotificationAdhan = { currentDetailScreen.value = "NOTIFICATION_ADHAN" },
@@ -380,7 +379,6 @@ private fun AccountSettingsContent(
     vm: AccountViewModel,
     scrollState: ScrollState,
     onBack: (() -> Unit)?,
-    onOpenPersonalJourney: () -> Unit,
     onOpenGender: () -> Unit,
     onOpenAccountDetail: () -> Unit,
     onOpenNotificationAdhan: () -> Unit,
@@ -559,7 +557,7 @@ private fun AccountSettingsContent(
             SettingsSectionHeader(stringResource(R.string.settings_section_general))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_language_custom,
+                    iconRes = R.drawable.settings_ui_language,
                     title = stringResource(R.string.settings_item_language),
                     subtitle = stringResource(state.appLanguage.labelRes),
                     onClick = { vm.openLanguageSheet() },
@@ -567,7 +565,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.saat_user_active,
+                    iconRes = R.drawable.settings_ui_user,
                     title = journeyText("gender"),
                     subtitle = journeyText(when (rememberJourneyState().gender) {
                         JourneyGender.MALE -> "male"
@@ -577,12 +575,7 @@ private fun AccountSettingsContent(
                     onClick = onOpenGender, showChevron = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.saat_normal_active,
-                    title = journeyText("personal"),
-                    onClick = onOpenPersonalJourney, showChevron = true
-                )
-                SettingsCustomRow(
-                    iconRes = R.drawable.ic_translator_custom,
+                    iconRes = R.drawable.settings_ui_translator,
                     title = stringResource(R.string.reading_translator),
                     subtitle = state.selectedTranslationName.ifBlank { LocalQuranConfig.translationForAppLanguage(state.appLanguage).authorName },
                     onClick = { vm.openTranslator() },
@@ -590,8 +583,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_quran_on,
-                    iconTint = Color(0xFF1C1C1E),
+                    iconRes = R.drawable.settings_ui_verse,
                     title = stringResource(R.string.reading_style_title),
                     subtitle = stringResource(
                         if (state.readingStyle == QuranReadingStyle.SCROLL) R.string.reading_style_scroll
@@ -602,7 +594,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_notification_custom,
+                    iconRes = R.drawable.settings_ui_notification,
                     title = stringResource(R.string.settings_item_notification),
                     subtitle = stringResource(R.string.settings_item_advance_options),
                     onClick = onOpenNotificationAdhan,
@@ -617,7 +609,7 @@ private fun AccountSettingsContent(
             SettingsSectionHeader(stringResource(R.string.settings_section_prayer_calc))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_madhab_custom,
+                    iconRes = R.drawable.settings_ui_madhab,
                     title = stringResource(R.string.settings_item_madhab),
                     subtitle = stringResource(state.prayerMadhab.displayNameRes),
                     onClick = { vm.openMadhabSheet() },
@@ -625,7 +617,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_institution_custom,
+                    iconRes = R.drawable.settings_ui_institution,
                     title = stringResource(R.string.settings_item_institution),
                     subtitle = state.prayerMethod.organization,
                     onClick = { vm.togglePrayerSheet(true) },
@@ -633,7 +625,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_adhan_voice_custom,
+                    iconRes = R.drawable.settings_ui_voice,
                     title = stringResource(R.string.settings_item_adhan_voice),
                     subtitle = state.selectedAdhanVoice.displayName,
                     onClick = { vm.openAdhanSheet() },
@@ -672,28 +664,28 @@ private fun AccountSettingsContent(
             SettingsSectionHeader(stringResource(R.string.settings_section_about_saat))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_about_custom,
+                    iconRes = R.drawable.settings_ui_about,
                     title = stringResource(R.string.settings_item_about),
                     onClick = onOpenAbout,
                     showChevron = true,
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_privacy_custom,
+                    iconRes = R.drawable.settings_ui_privacy,
                     title = stringResource(R.string.settings_item_privacy),
                     onClick = onOpenPrivacyPolicy,
                     showChevron = true,
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_terms_custom,
+                    iconRes = R.drawable.settings_ui_terms,
                     title = stringResource(R.string.settings_item_terms),
                     onClick = onOpenTerms,
                     showChevron = true,
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_update_custom,
+                    iconRes = R.drawable.settings_ui_update,
                     title = stringResource(R.string.settings_item_check_update),
                     subtitle = stringResource(R.string.settings_item_up_to_date),
                     onClick = onCheckUpdate,
@@ -824,7 +816,7 @@ fun NotificationAdhanScreen(
             SettingsSectionHeader(stringResource(R.string.channel_live_prayer_countdown))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_notification_custom,
+                    iconRes = R.drawable.settings_ui_notification,
                     title = stringResource(R.string.setting_live_prayer_countdown),
                     subtitle = if (state.liveCountdownEnabled) stringResource(R.string.state_on) else stringResource(R.string.state_off),
                     checked = state.liveCountdownEnabled,
@@ -846,7 +838,7 @@ fun NotificationAdhanScreen(
             SettingsSectionHeader(stringResource(R.string.notif_section_reading))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_daily_verse_custom,
+                    iconRes = R.drawable.settings_ui_verse,
                     title = stringResource(R.string.reading_daily_verse),
                     subtitle = if (state.dailyVerseEnabled) stringResource(R.string.state_on) else stringResource(R.string.state_off),
                     checked = state.dailyVerseEnabled,
@@ -860,7 +852,7 @@ fun NotificationAdhanScreen(
                     stringResource(R.string.state_off)
                 }
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_remainders_custom,
+                    iconRes = R.drawable.settings_ui_reminder,
                     title = stringResource(R.string.notif_surah_reminders),
                     subtitle = surahSubtitle,
                     onClick = { vm.openSurahRemindersSheet() },
@@ -869,7 +861,7 @@ fun NotificationAdhanScreen(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_remainders_custom,
+                    iconRes = R.drawable.settings_ui_reminder,
                     title = stringResource(R.string.quran_reminder_setting_title),
                     subtitle = if (state.quranReminderEnabled) stringResource(R.string.state_on) else stringResource(R.string.state_off),
                     checked = state.quranReminderEnabled,
@@ -877,7 +869,7 @@ fun NotificationAdhanScreen(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_remainders_custom,
+                    iconRes = R.drawable.settings_ui_reminder,
                     title = stringResource(R.string.notif_fasting_important_days),
                     subtitle = if (state.importantDaysReminderEnabled) stringResource(R.string.state_on) else stringResource(R.string.state_off),
                     checked = state.importantDaysReminderEnabled,
@@ -893,7 +885,7 @@ fun NotificationAdhanScreen(
             SettingsCard {
                 val tahajudSub = if (state.tahajudEnabled) "${state.tahajudTimeLabel} - ${stringResource(R.string.state_on)}" else stringResource(R.string.state_off)
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_remainders_custom,
+                    iconRes = R.drawable.settings_ui_reminder,
                     title = stringResource(R.string.notif_tahajud_remainder),
                     subtitle = tahajudSub,
                     onClick = { showTahajudTimePicker = true },
@@ -906,7 +898,7 @@ fun NotificationAdhanScreen(
                 )
                 val dhuhaSub = if (state.dhuhaReminderEnabled) stringResource(R.string.state_on) else stringResource(R.string.state_off)
                 SettingsCustomRow(
-                    iconRes = R.drawable.ic_remainders_custom,
+                    iconRes = R.drawable.settings_ui_reminder,
                     title = stringResource(R.string.notif_dhuha_remainder),
                     subtitle = dhuhaSub,
                     checked = state.dhuhaReminderEnabled,
@@ -923,7 +915,7 @@ fun NotificationAdhanScreen(
                 SettingsCard {
                     val context = androidx.compose.ui.platform.LocalContext.current
                     SettingsCustomRow(
-                        iconRes = R.drawable.ic_remainders_custom,
+                        iconRes = R.drawable.settings_ui_reminder,
                         title = "Test Tahajjud Alarm Intent",
                         subtitle = "Play alarm audio & full-screen overlay",
                         onClick = {
@@ -980,7 +972,7 @@ fun NotificationAdhanScreen(
                     )
                     val scope = rememberCoroutineScope()
                     SettingsCustomRow(
-                        iconRes = R.drawable.ic_remainders_custom,
+                        iconRes = R.drawable.settings_ui_reminder,
                         title = "Test Menuju Ramadan Notification",
                         subtitle = "Trigger Ramadan countdown notification now",
                         onClick = {
@@ -994,7 +986,7 @@ fun NotificationAdhanScreen(
                         showDivider = true
                     )
                     SettingsCustomRow(
-                        iconRes = R.drawable.ic_remainders_custom,
+                        iconRes = R.drawable.settings_ui_reminder,
                         title = "Test Puasa Sunnah Senin-Kamis",
                         subtitle = "Trigger Monday/Thursday fasting reminder now",
                         onClick = {
@@ -1019,7 +1011,7 @@ fun NotificationAdhanScreen(
                         showDivider = true
                     )
                     SettingsCustomRow(
-                        iconRes = R.drawable.ic_remainders_custom,
+                        iconRes = R.drawable.settings_ui_reminder,
                         title = "Test Puasa Ayyamul Bidh",
                         subtitle = "Trigger important day fasting reminder now",
                         onClick = {
@@ -1119,12 +1111,11 @@ private fun SettingsCustomRow(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Image(
-            painter = painterResource(iconRes),
-            contentDescription = title,
-            modifier = Modifier.size(24.dp),
-            colorFilter = iconTint?.let { ColorFilter.tint(it) }
-        )
+        Box(Modifier.size(36.dp).background(Color(0xFFE7EEDD), RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center) {
+            Image(painter = painterResource(iconRes), contentDescription = null,
+                modifier = Modifier.size(23.dp), colorFilter = iconTint?.let { ColorFilter.tint(it) })
+        }
 
         Spacer(modifier = Modifier.width(14.dp))
 

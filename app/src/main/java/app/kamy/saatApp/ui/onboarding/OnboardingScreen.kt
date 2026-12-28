@@ -1,6 +1,5 @@
 package app.kamy.saatApp.ui.onboarding
 
-import app.kamy.saatApp.features.personaljourney.PersonalJourneyOnboarding
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -47,6 +46,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -172,9 +172,7 @@ fun OnboardingScreen(
                         strings = strings
                     )
                 }
-                OnboardingStep.PERSONALIZATION -> PersonalJourneyOnboarding(
-                    onBack = { vm.previousStep() }, onContinue = { vm.nextStep() }
-                )
+                OnboardingStep.PERSONALIZATION -> LaunchedEffect(Unit) { vm.nextStep() }
                 OnboardingStep.PERMISSIONS -> {
                     PermissionsStepScreen(
                         locationGranted = state.locationGranted,
@@ -245,7 +243,7 @@ fun OnboardingScreen(
                             trackColor = SaatColors.ArcGold.copy(alpha = 0.25f)
                         )
                         Image(
-                            painter = painterResource(R.drawable.ic_tasbih_3d),
+                            painter = painterResource(R.drawable.worship_ui_zikir),
                             contentDescription = null,
                             modifier = Modifier.size(32.dp)
                         )
@@ -803,7 +801,7 @@ private fun PermissionsStepScreen(
                         verticalAlignment = Alignment.Top
                     ) {
                         Image(
-                            painter = painterResource(R.drawable.ic_onboarding_location),
+                            painter = painterResource(R.drawable.worship_ui_compass),
                             contentDescription = null,
                             modifier = Modifier.size(46.dp)
                         )
@@ -898,7 +896,7 @@ private fun PermissionsStepScreen(
                         verticalAlignment = Alignment.Top
                     ) {
                         Image(
-                            painter = painterResource(R.drawable.ic_onboarding_notification),
+                            painter = painterResource(R.drawable.settings_ui_notification),
                             contentDescription = null,
                             modifier = Modifier.size(46.dp)
                         )
@@ -1045,7 +1043,7 @@ private fun PermissionsStepScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Image(
-                        painter = painterResource(R.drawable.ic_onboarding_privacy),
+                        painter = painterResource(R.drawable.settings_ui_privacy),
                         contentDescription = null,
                         modifier = Modifier.size(24.dp)
                     )

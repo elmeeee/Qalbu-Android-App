@@ -232,7 +232,7 @@ struct QuranRadioView: View {
 
                     // Section Title
                     HStack {
-                        Text("Stasiun Radio")
+                        Text(JourneyWords.text("radioStations"))
                             .font(.system(size: 16, weight: .bold))
                             .foregroundColor(Color(hex: "#085E43"))
                         Spacer()
@@ -636,7 +636,7 @@ private struct RadioStationCard: View {
                             .lineLimit(1)
 
                         if isPlaying {
-                            Text("PLAYING")
+                            Text(JourneyWords.text("playing"))
                                 .font(.system(size: 9, weight: .bold))
                                 .foregroundColor(Color(hex: "#063A2A"))
                                 .padding(.horizontal, 6)

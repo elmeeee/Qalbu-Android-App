@@ -47,7 +47,7 @@ struct SpiritualToolsView: View {
     private var allTools: [SpiritualToolItem] {
         [
             SpiritualToolItem(
-                iconName: "ic_sunnah_3d",
+                iconName: "worship_ui_worship",
                 titleKey: "worship_support_title",
                 descKey: "worship_support_desc",
                 route: "worship-support",
@@ -56,7 +56,7 @@ struct SpiritualToolsView: View {
             ),
             // 1. Shalat & Waktu (PRAYER)
             SpiritualToolItem(
-                iconName: "ic_qibla_3d",
+                iconName: "worship_ui_compass",
                 titleKey: "tool_qibla_title",
                 descKey: "tool_qibla_desc",
                 route: "qibla",
@@ -64,7 +64,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(QiblaFinderView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_sunnah_3d",
+                iconName: "worship_ui_sunnah",
                 titleKey: "tool_sunnah_practices_title",
                 descKey: "tool_sunnah_practices_desc",
                 route: "sunnah-prayer",
@@ -72,7 +72,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(SunnahPrayerGuideView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_jamak_3d",
+                iconName: "worship_ui_jamak",
                 titleKey: "tool_jamak_guide_title",
                 descKey: "tool_jamak_guide_desc",
                 route: "jamak-qashar",
@@ -80,7 +80,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(JamakQasharGuideView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_radio_3d",
+                iconName: "worship_ui_radio",
                 titleKey: "tool_radio_title",
                 descKey: "tool_radio_desc",
                 route: "radio",
@@ -90,7 +90,7 @@ struct SpiritualToolsView: View {
 
             // 2. Dzikir & Doa (DHIKR)
             SpiritualToolItem(
-                iconName: "ic_doazikir_3d",
+                iconName: "worship_ui_doa",
                 titleKey: "tool_dua_dhikr_title",
                 descKey: "tool_dua_dhikr_desc",
                 route: "doa-zikir",
@@ -98,7 +98,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(DoaZikirView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_tasbih_3d",
+                iconName: "worship_ui_zikir",
                 titleKey: "tool_tasbih_title",
                 descKey: "tool_tasbih_desc",
                 route: "dhikr",
@@ -106,7 +106,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(DhikrTasbihView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_asmaulhusna_3d",
+                iconName: "worship_ui_asmaul",
                 titleKey: "tool_asmaul_husna_title",
                 descKey: "tool_asmaul_husna_desc",
                 route: "asmaul-husna",
@@ -114,7 +114,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(AsmaulHusnaView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_manzil_3d",
+                iconName: "worship_ui_manzil",
                 titleKey: "tool_manzil_title",
                 descKey: "tool_manzil_desc",
                 route: "manzil",
@@ -124,7 +124,7 @@ struct SpiritualToolsView: View {
 
             // 3. Fiqih & Panduan (FIQH)
             SpiritualToolItem(
-                iconName: "ic_zakat_3d",
+                iconName: "worship_ui_zakat",
                 titleKey: "tool_zakah_title",
                 descKey: "tool_zakah_desc",
                 route: "zakat",
@@ -132,7 +132,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(ZakatCalculatorView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_fidyah_3d",
+                iconName: "worship_ui_fidyah",
                 titleKey: "tool_fidyah_tracker_title",
                 descKey: "tool_fidyah_tracker_desc",
                 route: "fidyah",
@@ -140,7 +140,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(FidyahCalculatorView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_faraidh_3d",
+                iconName: "worship_ui_faraidh",
                 titleKey: "tool_faraidh_title",
                 descKey: "tool_faraidh_desc",
                 route: "faraidh",
@@ -148,7 +148,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(FaraidhCalculatorView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_hajj_umrah_3d",
+                iconName: "worship_ui_hajj",
                 titleKey: "tool_hajj_umrah_title",
                 descKey: "tool_hajj_umrah_desc",
                 route: "hajj-umrah",
@@ -156,7 +156,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(HajjUmrahGuideView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_jenazah_3d",
+                iconName: "worship_ui_jenazah",
                 titleKey: "tool_janazah_guide_title",
                 descKey: "tool_janazah_guide_desc",
                 route: "jenazah",
@@ -164,7 +164,7 @@ struct SpiritualToolsView: View {
                 destinationBuilder: { AnyView(JanazahGuideView()) }
             ),
             SpiritualToolItem(
-                iconName: "ic_encyclopedia_3d",
+                iconName: "worship_ui_encyclopedia",
                 titleKey: "tool_encyclopedia_title",
                 descKey: "tool_encyclopedia_desc",
                 route: "encyclopedia",
@@ -191,11 +191,11 @@ struct SpiritualToolsView: View {
 
     private var sections: [(String, String, String, [String])] {
         [
-            ("groupPrayer", "groupPrayerDesc", "saat_salat_active", ["qibla", "sunnah-prayer", "jamak-qashar", "jenazah", "worship-support"]),
-            ("groupDhikr", "groupDhikrDesc", "saat_zikir_active", ["doa-zikir", "dhikr", "asmaul-husna", "manzil"]),
-            ("groupQuran", "groupQuranDesc", "saat_quran_active", ["radio"]),
-            ("groupGuide", "groupGuideDesc", "saat_guide_active", ["hajj-umrah", "encyclopedia"]),
-            ("groupFinance", "groupFinanceDesc", "saat_zakat_active", ["zakat", "fidyah", "faraidh"])
+            ("groupPrayer", "groupPrayerDesc", "worship_ui_salat", ["qibla", "sunnah-prayer", "jamak-qashar", "jenazah", "worship-support"]),
+            ("groupDhikr", "groupDhikrDesc", "worship_ui_zikir", ["doa-zikir", "dhikr", "asmaul-husna", "manzil"]),
+            ("groupQuran", "groupQuranDesc", "worship_ui_quran", ["radio"]),
+            ("groupGuide", "groupGuideDesc", "worship_ui_guide", ["hajj-umrah", "encyclopedia"]),
+            ("groupFinance", "groupFinanceDesc", "worship_ui_zakat", ["zakat", "fidyah", "faraidh"])
         ]
     }
 
@@ -218,35 +218,49 @@ struct SpiritualToolsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(languageManager.localize("worship_header_title"))
-                    .font(.system(size: 26, weight: .bold)).foregroundStyle(Color(hex: "#142333"))
-                Text(JourneyWords.text("ibadahIntro")).font(.subheadline).foregroundStyle(.secondary)
+                ZStack(alignment: .topTrailing) {
+                    Image("JourneyLeaves").resizable().scaledToFit()
+                        .frame(width: 62, height: 48).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(languageManager.localize("worship_header_title"))
+                            .font(.system(size: 28, weight: .bold)).foregroundStyle(Color(hex: "#142333"))
+                        Text(JourneyWords.text("ibadahIntro")).font(.subheadline).foregroundStyle(.secondary)
+                    }.frame(maxWidth: .infinity, alignment: .leading).padding(.trailing, 55)
+                }
                 TextField(languageManager.localize("tool_search_hint"), text: $searchQuery)
-                    .padding(14).background(Color(hex: "#E9EED9"), in: RoundedRectangle(cornerRadius: 18))
+                    .padding(14).glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18))
                 if searchQuery.trimmingCharacters(in: .whitespaces).isEmpty {
                     if let active = journey.state.active {
                         Button { journeyPage = "guide" } label: {
                             JourneyBannerContent(record: active, compactGuide: true)
                         }.buttonStyle(.plain)
-                        JourneyWorshipSection(kind: active.kind) { key in journeyPage = "topic:" + key }
+
                     }
+
                     ZStack(alignment: .topTrailing) {
-                        Image("JourneyMascot").resizable().scaledToFit().frame(width: 85, height: 85)
+                        Image(journey.state.active == nil ? "JourneyMascot" : "JourneyLeaves")
+                            .resizable().scaledToFit()
+                            .frame(width: journey.state.active == nil ? 78 : 42,
+                                   height: journey.state.active == nil ? 78 : 34)
                         VStack(alignment: .leading, spacing: 16) {
-                            Text(JourneyWords.text("quickAccess")).font(.title3.bold()).foregroundStyle(.white)
+                            Text(JourneyWords.text("quickAccess")).font(.title3.bold())
+                                .foregroundStyle(journey.state.active == nil ? Color.white : Color(hex: "#142333"))
+                                .frame(maxWidth: .infinity, minHeight: journey.state.active == nil ? 68 : 34, alignment: .leading)
                             HStack(spacing: 8) {
                                 if journey.state.active == nil {
-                                    shortcut("qibla", icon: "saat_compass_active")
-                                    shortcut("doa-zikir", icon: "saat_doa_active")
+                                    shortcut("qibla", icon: "worship_ui_compass")
+                                    shortcut("doa-zikir", icon: "worship_ui_doa")
                                 } else {
-                                    shortcut("doa-zikir", icon: "saat_doa_active")
-                                    shortcut("fidyah", icon: "saat_fidyah_active")
+                                    shortcut("doa-zikir", icon: "worship_ui_doa")
+                                    shortcut("fidyah", icon: "worship_ui_fidyah")
                                 }
                             }.padding(.top, 12)
                         }.frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .padding(16)
-                    .background(LinearGradient(colors: [Color(hex: "#00643D"), Color(hex: "#03452D")],
+                    .background(LinearGradient(colors: journey.state.active == nil
+                        ? [Color(hex: "#126346"), Color(hex: "#235F47")]
+                        : [Color(hex: "#E7EEDD"), Color(hex: "#DCE8C7")],
                         startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: 24))
                 }
                 if filteredTools.isEmpty {
@@ -274,18 +288,37 @@ struct SpiritualToolsView: View {
                                     ForEach(tools) { tool in
                                         Divider()
                                         NavigationLink(destination: tool.destinationBuilder()) {
-                                            HStack {
-                                                Text(languageManager.localize(tool.titleKey))
+                                            HStack(spacing: 12) {
+                                                Image(tool.iconName).resizable().scaledToFit()
+                                                    .frame(width: 32, height: 32).accessibilityHidden(true)
+                                                VStack(alignment: .leading, spacing: 2) {
+                                                    Text(languageManager.localize(tool.titleKey))
+                                                        .foregroundStyle(Color(hex: "#142333"))
+                                                    Text(languageManager.localize(tool.descKey))
+                                                        .font(.caption).foregroundStyle(.secondary)
+                                                }
                                                 Spacer()
-                                                Image(systemName: "chevron.right").font(.caption)
+                                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(.secondary)
                                             }.padding(12)
                                         }.buttonStyle(.plain)
                                     }
                                 }
                             }
-                            .background(Color.white, in: RoundedRectangle(cornerRadius: 18))
+                            .background(Color(hex: "#FFF9F1"), in: RoundedRectangle(cornerRadius: 18))
                             .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color(hex: "#EAE4D6")) }
                         }
+                    }
+                }
+                if searchQuery.trimmingCharacters(in: .whitespaces).isEmpty {
+                    WorshipEditorialView(kind: journey.state.active?.kind) { route in
+                        allTools.first(where: { $0.route == route })?.destinationBuilder()
+                    }
+                    if let active = journey.state.active {
+                        JourneyWorshipSection(kind: active.kind) { key in journeyPage = "topic:" + key }
+                    }
+                    if journey.state.gender == .female {
+                        Button(JourneyWords.text("setupCondition")) { journeyPage = "manage" }
+                            .font(.subheadline.weight(.semibold))
                     }
                 }
             }

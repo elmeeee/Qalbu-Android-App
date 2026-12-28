@@ -209,6 +209,7 @@ struct DoaZikirTopBar: View {
                     .font(.system(size: 20, weight: .semibold))
                     .foregroundColor(SaatTokens.Colors.deepEmerald)
                     .frame(width: 44, height: 44)
+                    .background(.regularMaterial, in: Circle())
             }
             
             Text(title)
@@ -220,6 +221,8 @@ struct DoaZikirTopBar: View {
         }
         .padding(.horizontal, 8)
         .padding(.vertical, inDetail ? 10 : 8)
+        .background(LinearGradient(colors: [Color(hex: "#FFF9F0"), Color(hex: "#E7EEDB")],
+            startPoint: .leading, endPoint: .trailing))
     }
 }
 
@@ -234,15 +237,11 @@ struct CatalogRow: View {
         Button(action: onClick) {
             HStack(spacing: 14) {
                 // Kind icon container
-                ZStack {
-                    RoundedRectangle(cornerRadius: 14)
-                        .fill(isDhikr ? SaatTokens.Colors.deepEmerald.opacity(0.12) : SaatTokens.Colors.amberWash)
-                        .frame(width: 44, height: 44)
-                    
-                    Image(systemName: isDhikr ? "heart.fill" : "book.closed.fill")
-                        .font(.system(size: 18))
-                        .foregroundColor(isDhikr ? SaatTokens.Colors.deepEmerald : SaatTokens.Colors.goldDeep)
-                }
+                Image(isDhikr ? "worship_ui_zikir" : "worship_ui_doa")
+                    .resizable().scaledToFit().frame(width: 28, height: 28)
+                    .frame(width: 44, height: 44)
+                    .background(Color(hex: "#E7EEDB"), in: RoundedRectangle(cornerRadius: 14))
+                    .accessibilityHidden(true)
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
@@ -263,13 +262,7 @@ struct CatalogRow: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 16)
-            .background(
-                LinearGradient(
-                    colors: [SaatTokens.Colors.pureWhite, SaatTokens.Colors.mintWash.opacity(0.45)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            )
+            .background(Color(hex: "#FFF9F1"))
             .cornerRadius(18)
             .overlay(
                 RoundedRectangle(cornerRadius: 18)

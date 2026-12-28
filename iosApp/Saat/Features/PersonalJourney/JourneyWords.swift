@@ -2,6 +2,18 @@ import Foundation
 
 enum JourneyWords {
     static let words: [String: [String]] = [
+        "travelDistanceCalculator": ["Kalkulator jarak safar", "Travel distance calculator", "Kalkulator jarak musafir"],
+        "radioStations": ["Stasiun radio", "Radio stations", "Stesen radio"],
+        "playing": ["Sedang diputar", "Playing", "Sedang dimainkan"],
+        "fiqhSchoolSelect": ["Pilih mazhab fikih", "Select a school of jurisprudence", "Pilih mazhab fikah"],
+        "fidyahResult": ["Hasil perhitungan fidyah", "Fidyah calculation result", "Hasil kiraan fidyah"],
+        "requiredPillars": ["Rukun wajib", "Required rites", "Rukun wajib"],
+        "prayerIntention": ["Niat salat", "Prayer intention", "Niat solat"],
+        "funeralPrayerConditions": ["Syarat sah salat jenazah", "Conditions for funeral prayer", "Syarat sah solat jenazah"],
+        "readingTitle": ["Bacaan ibadah", "Worship reading", "Bacaan ibadah"],
+        "readAll": ["Lihat semua", "View all", "Lihat semua"],
+        "close": ["Tutup", "Close", "Tutup"],
+        "setupCondition": ["Atur kondisi saat ini", "Set current condition", "Tetapkan keadaan sekarang"],
         "transitionInfo": ["Catatan aktif akan diakhiri sehari sebelum tanggal mulai baru. Lanjutkan?", "The current entry will end the day before the new start date. Continue?", "Catatan aktif akan tamat sehari sebelum tarikh mula baharu. Teruskan?"],
         "normal": ["Tidak ada saat ini", "None right now", "Tiada buat masa ini"],
         "period": ["Haid", "Period", "Haid"],

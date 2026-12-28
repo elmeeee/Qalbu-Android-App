@@ -28,5 +28,10 @@
 		<string>fetch</string>
 		<string>remote-notification</string>
 	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key><string>SaatLaunchBackground</string>
+		<key>UIImageName</key><string>SaatLaunchMark</string>
+	</dict>
 </dict>
 </plist>

@@ -337,38 +337,61 @@ private struct PrayerHomeProvider: TimelineProvider {
 private struct PrayerHomeWidgetView: View {
     let entry: PrayerHomeEntry
     @Environment(\.widgetFamily) private var family
+    private let gold = Color(red: 0.96, green: 0.84, blue: 0.59)
+
+    private var upcoming: [PrayerScheduleSlot] {
+        Array((entry.snapshot?.schedule ?? []).filter { $0.time > entry.date }.prefix(3))
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if let next = entry.next, let labels = entry.snapshot?.labels {
-                Label(labels.nextTitle, systemImage: "clock")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                Text(next.name)
-                    .font(.title3.bold())
-                    .minimumScaleFactor(0.75)
-                    .lineLimit(1)
-                Text(next.timeFormatted)
-                    .font(.subheadline)
-                if family != .systemSmall {
-                    Text(timerInterval: entry.date...next.time, countsDown: true)
-                        .font(.caption.monospacedDigit())
+        ZStack(alignment: .topTrailing) {
+            Circle().stroke(gold.opacity(0.15), lineWidth: 1)
+                .frame(width: 112, height: 112).offset(x: 35, y: -42)
+            Circle().stroke(gold.opacity(0.11), lineWidth: 1)
+                .frame(width: 150, height: 150).offset(x: 35, y: -42)
+            if family == .systemMedium, let next = entry.next, let labels = entry.snapshot?.labels {
+                HStack(alignment: .center, spacing: 12) {
+                    mainContent(next: next, labels: labels)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Rectangle().fill(.white.opacity(0.20)).frame(width: 1).padding(.vertical, 4)
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(Array(upcoming.dropFirst()), id: \.key) { slot in
+                            HStack(spacing: 6) {
+                                Text(slot.name).lineLimit(1)
+                                Spacer(minLength: 0)
+                                Text(slot.timeFormatted).monospacedDigit().foregroundStyle(gold)
+                            }.font(.caption2.weight(.medium))
+                        }
+                    }.frame(maxWidth: .infinity)
                 }
+            } else if let next = entry.next, let labels = entry.snapshot?.labels {
+                mainContent(next: next, labels: labels)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             } else {
-                Image(systemName: "clock")
-                    .font(.title2)
-                Text("Sāat")
-                    .font(.headline)
-                Image(systemName: "arrow.up.forward.app")
-                    .accessibilityLabel(Text("Sāat"))
+                VStack(alignment: .leading, spacing: 6) {
+                    Image(systemName: "moon.stars").foregroundStyle(gold)
+                    Text("Sāat").font(.headline)
+                    Image(systemName: "arrow.up.forward.app").font(.caption)
+                }.frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .foregroundStyle(.white)
         .containerBackground(for: .widget) {
-            Color(red: 0.89, green: 0.93, blue: 0.89)
+            LinearGradient(colors: [Color(red: 0.07, green: 0.39, blue: 0.27),
+                Color(red: 0.03, green: 0.23, blue: 0.16)], startPoint: .topLeading, endPoint: .bottomTrailing)
         }
-        .foregroundStyle(Color(red: 0.10, green: 0.26, blue: 0.19))
         .widgetURL(URL(string: "saat://today/prayer"))
+    }
+
+    private func mainContent(next: PrayerScheduleSlot, labels: PrayerActivityLabels) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label(labels.nextTitle, systemImage: "moon.stars")
+                .font(.caption2.weight(.semibold)).foregroundStyle(gold).lineLimit(1)
+            Text(next.name).font(.title2.bold()).minimumScaleFactor(0.7).lineLimit(1)
+            Text(next.timeFormatted).font(.subheadline.weight(.semibold)).monospacedDigit()
+            Text(timerInterval: entry.date...next.time, countsDown: true)
+                .font(.caption.monospacedDigit()).foregroundStyle(gold).lineLimit(1)
+        }
     }
 }
 
