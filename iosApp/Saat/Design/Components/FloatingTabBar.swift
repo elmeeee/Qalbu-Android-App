@@ -2,12 +2,13 @@ import SwiftUI
 
 struct FloatingTabBar: View {
     @Binding var selectedTab: RootTabView.Tab
+    @ObservedObject private var languageManager = AppLanguageManager.shared
 
     private let tabs: [(RootTabView.Tab, String, String, String)] = [
-        (.today, "saat_home_inactive", "saat_home_active", "Beranda"),
-        (.journey, "saat_quran_inactive", "saat_quran_active", "Al-Qur'an"),
-        (.tools, "saat_ibadah_inactive", "saat_ibadah_active", "Ibadah"),
-        (.account, "ic_setting_off", "ic_setting_on", "Lainnya")
+        (.today, "ic_home_off", "ic_home_on", "nav_home"),
+        (.journey, "ic_quran_off", "ic_quran_on", "nav_quran"),
+        (.tools, "ic_spritual_off", "ic_spritual_on", "nav_spiritual"),
+        (.account, "ic_setting_off", "ic_setting_on", "nav_setting")
     ]
 
     var body: some View {
@@ -22,13 +23,13 @@ struct FloatingTabBar: View {
                 }) {
                     VStack(spacing: 2) {
                         Image(isSelected ? selectedIcon : unselectedIcon)
-                            .renderingMode(isSelected || tab != .account ? .template : .original)
+                            .renderingMode(.template)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 22, height: 22)
                             .foregroundColor(isSelected ? SaatTokens.Colors.deepEmerald : SaatTokens.Colors.slate500)
 
-                        Text(label)
+                        Text(languageManager.localize(label))
                             .font(.system(size: 11, weight: isSelected ? .bold : .medium))
                             .foregroundColor(isSelected ? SaatTokens.Colors.deepEmerald : SaatTokens.Colors.slate500)
                             .lineLimit(1)

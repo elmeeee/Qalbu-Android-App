@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kamy.saatApp.R
 import java.time.LocalDate
@@ -35,6 +36,12 @@ import kotlinx.coroutines.delay
 private val Forest = Color(0xFF154528)
 private val Ink = Color(0xFF142333)
 private val Paper = Color(0xFFFFF7EB)
+
+private fun JourneyGender.symbol() = when (this) {
+    JourneyGender.MALE -> "♂"
+    JourneyGender.FEMALE -> "♀"
+    JourneyGender.UNSPECIFIED -> "–"
+}
 
 @Composable
 fun rememberJourneyState(): JourneyState {
@@ -54,13 +61,12 @@ fun rememberJourneyState(): JourneyState {
     return state.copy(displayDay = day)
 }
 
-private fun JourneyGender.symbol() = when (this) {
-    JourneyGender.MALE -> "♂"
-    JourneyGender.FEMALE -> "♀"
-    JourneyGender.UNSPECIFIED -> "⊖"
+private fun JourneyKind.nameKey() = when (this) {
+    JourneyKind.PERIOD -> "period"
+    JourneyKind.PREGNANCY -> "pregnancy"
+    JourneyKind.POSTPARTUM -> "postpartum"
 }
-
-fun JourneyKind.labelKey() = when (this) {
+private fun JourneyKind.labelKey() = when (this) {
     JourneyKind.PERIOD -> "periodGuide"
     JourneyKind.PREGNANCY -> "pregnancy"
     JourneyKind.POSTPARTUM -> "postpartumGuide"
@@ -70,37 +76,54 @@ private fun JourneyKind.art() = when (this) {
     JourneyKind.PREGNANCY -> R.drawable.journey_pregnancy
     JourneyKind.POSTPARTUM -> R.drawable.journey_postpartum
 }
+private fun JourneyKind.icon() = when (this) {
+    JourneyKind.PERIOD -> R.drawable.saat_haid_active
+    JourneyKind.PREGNANCY -> R.drawable.saat_kehamilan_active
+    JourneyKind.POSTPARTUM -> R.drawable.saat_nifas_active
+}
 private fun JourneyKind.colors() = when (this) {
     JourneyKind.PERIOD -> listOf(Color(0xFFFCEDE5), Color(0xFFF8D1C7))
     JourneyKind.PREGNANCY -> listOf(Color(0xFFF5F0DD), Color(0xFFE1E6BF))
     JourneyKind.POSTPARTUM -> listOf(Color(0xFFF7E8ED), Color(0xFFEAD1DF))
 }
 private fun JourneyRecord.subtitle(): Pair<String, Long>? = if (kind == JourneyKind.PREGNANCY)
-    due?.let { "week" to (ChronoUnit.DAYS.between(it.minusDays(280), LocalDate.now()).coerceAtLeast(0) / 7 + 1) }
+    due?.let { "week" to (ChronoUnit.DAYS.between(it.minusDays(280), LocalDate.now()).coerceAtLeast(0) / 7) }
 else "day" to dayNumber(LocalDate.now()).toLong()
 
 @Composable
+private fun JourneyLandscape(modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier.fillMaxSize()) {
+        val path = androidx.compose.ui.graphics.Path().apply {
+            moveTo(0f, size.height * .78f)
+            cubicTo(size.width * .25f, size.height * .48f, size.width * .42f, size.height * 1.02f, size.width * .67f, size.height * .75f)
+            cubicTo(size.width * .82f, size.height * .59f, size.width * .92f, size.height * .75f, size.width, size.height * .64f)
+            lineTo(size.width, size.height); lineTo(0f, size.height); close()
+        }
+        drawPath(path, Forest.copy(alpha = .09f))
+    }
+}
+
+@Composable
 fun JourneyBanner(record: JourneyRecord, onClick: () -> Unit, modifier: Modifier = Modifier, compactGuide: Boolean = false) {
-    val subtitle = record.subtitle()
     Box(modifier.fillMaxWidth().height(144.dp).clip(RoundedCornerShape(24.dp))
         .background(Brush.horizontalGradient(record.kind.colors())).clickable(onClick = onClick)) {
+        JourneyLandscape()
         Image(painterResource(record.kind.art()), null,
-            Modifier.align(Alignment.BottomEnd).padding(end = 22.dp).size(139.dp))
-        Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.66f).padding(start = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Modifier.align(Alignment.BottomEnd).padding(end = 13.dp).size(138.dp))
+        Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.62f).padding(start = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)) {
             if (!compactGuide) Text(journeyText("todayJourney") + ":", color = Forest, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-            Text(journeyText(record.kind.labelKey()), color = Ink, fontSize = 22.sp,
-                lineHeight = 25.sp, fontWeight = FontWeight.Bold)
+            Text(journeyText(record.kind.labelKey()), color = Ink, fontSize = 22.sp, lineHeight = 25.sp, fontWeight = FontWeight.Bold)
             if (compactGuide) Text(journeyText("guideSubtitle"), color = Ink, fontSize = 14.sp)
-            else subtitle?.let { (unit, count) -> Text(journeyText(unit) + " " + count, color = Ink, fontSize = 14.sp) }
+            else record.subtitle()?.let { (unit, count) -> Text(journeyText(unit) + " " + count, color = Ink, fontSize = 14.sp) }
         }
-        Icon(Icons.Default.ChevronRight, null, Modifier.align(Alignment.CenterEnd).padding(end = 5.dp), tint = Ink)
+        Icon(Icons.Default.ChevronRight, null, Modifier.align(Alignment.CenterEnd).padding(end = 4.dp), tint = Ink)
     }
 }
 
 @Composable
 fun JourneyPausedCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Paper)
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color(0xFFE6EBD6))
         .clickable(onClick = onClick).padding(18.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Text(journeyText("paused"), color = Forest, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         Text(journeyText("pausedInfo"), color = Ink, fontSize = 14.sp)
@@ -109,27 +132,45 @@ fun JourneyPausedCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
 
 @Composable
 private fun JourneyPage(title: String, onBack: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().navigationBarsPadding()
-        .verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, journeyText("back"), tint = Forest) }
-            Text(title, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Forest)
+    Box(Modifier.fillMaxSize().background(Paper)) {
+        Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()
+            .verticalScroll(rememberScrollState()).padding(horizontal = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, journeyText("back"), tint = Ink) }
+                Text(title, Modifier.weight(1f), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Ink)
+                Image(painterResource(R.drawable.journey_leaves), null, Modifier.size(48.dp))
+            }
+            content()
+            Image(painterResource(R.drawable.journey_leaves), null, Modifier.size(52.dp))
+            Spacer(Modifier.height(14.dp))
         }
-        content()
     }
 }
 
 @Composable
-private fun JourneyChoice(label: String, selected: Boolean, symbol: String? = null, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
-        .background(if (selected) Color(0xFFE2ECD9) else Color.White)
-        .clickable(onClick = onClick).padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (symbol != null) {
-            Text(symbol, color = Forest, fontSize = 23.sp, fontWeight = FontWeight.SemiBold)
-            Spacer(Modifier.width(12.dp))
+private fun JourneyChoice(label: String, selected: Boolean, symbol: String? = null, icon: Int? = null, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp))
+        .background(if (selected) Color(0xFFE3EEDC) else Color(0xFFFCF4E9))
+        .border(1.dp, if (selected) Color(0xFF8CBD9B) else Color(0xFFE5D8C7), RoundedCornerShape(15.dp))
+        .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (icon != null) {
+            Image(painterResource(icon), null, Modifier.size(27.dp))
+            Spacer(Modifier.width(10.dp))
+        } else if (symbol != null) {
+            Text(symbol, color = Forest, fontSize = 20.sp)
+            Spacer(Modifier.width(10.dp))
         }
-        Text(label, Modifier.weight(1f), color = Ink, fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal)
+        Text(label, Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
         RadioButton(selected, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = Forest))
+    }
+}
+
+@Composable
+private fun JourneyPrimary(label: String, onClick: () -> Unit) {
+    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().height(52.dp),
+        shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00653D))) {
+        Text(label, fontWeight = FontWeight.Bold, fontSize = 16.sp)
     }
 }
 
@@ -138,13 +179,17 @@ private fun JourneyGenderChoices(onChanged: () -> Unit = {}) {
     val context = LocalContext.current
     val store = remember(context) { PersonalJourneyStore.from(context) }
     val state by store.state.collectAsStateWithLifecycle()
-    JourneyGender.entries.forEach { gender ->
+    listOf(JourneyGender.MALE, JourneyGender.FEMALE, JourneyGender.UNSPECIFIED).forEach { gender ->
         val key = when (gender) {
             JourneyGender.UNSPECIFIED -> "noAnswer"
             JourneyGender.MALE -> "male"
             JourneyGender.FEMALE -> "female"
         }
-        JourneyChoice(journeyText(key), state.gender == gender, gender.symbol()) { store.setGender(gender); onChanged() }
+        JourneyChoice(journeyText(key), state.gender == gender, when (gender) {
+            JourneyGender.MALE -> "♂"
+            JourneyGender.FEMALE -> "♀"
+            JourneyGender.UNSPECIFIED -> "–"
+        }) { store.setGender(gender); onChanged() }
     }
 }
 
@@ -155,120 +200,160 @@ fun PersonalJourneyOnboarding(onBack: () -> Unit, onContinue: () -> Unit) {
     var step by remember { mutableIntStateOf(0) }
     var selected by remember { mutableStateOf<JourneyKind?>(null) }
     var editing by remember { mutableStateOf<JourneyKind?>(null) }
-    Column(Modifier.fillMaxSize().background(Paper).statusBarsPadding().navigationBarsPadding()
-        .verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { if (step > 0) step-- else onBack() }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, journeyText("back"), tint = Forest)
-            }
-            Spacer(Modifier.weight(1f))
-            repeat(3) { index ->
-                Box(Modifier.padding(4.dp).width(36.dp).height(5.dp)
-                    .clip(RoundedCornerShape(8.dp)).background(if (index <= step) Forest else Color(0xFFDFCEB1)))
-            }
-            Spacer(Modifier.weight(1f))
-            Spacer(Modifier.width(48.dp))
+    JourneyPage("", { if (step > 0) step-- else onBack() }) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+            repeat(3) { i -> Box(Modifier.padding(4.dp).width(34.dp).height(5.dp)
+                .clip(RoundedCornerShape(5.dp)).background(if (i <= step) Forest else Color(0xFFDFCEB1))) }
         }
         Image(painterResource(if (step == 0) R.drawable.journey_mascot else R.drawable.journey_calendar),
             null, Modifier.align(Alignment.CenterHorizontally).size(150.dp))
-        Text(journeyText(if (step == 0) "gender" else "personal"), color = Ink,
-            fontSize = 28.sp, fontWeight = FontWeight.Bold)
+        Text(journeyText(if (step == 0) "gender" else "personal"), color = Ink, fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Text(journeyText(if (step == 0) "genderIntro" else "journeyIntro"), color = Ink)
         if (step == 0) JourneyGenderChoices()
         else {
-            JourneyChoice(journeyText("normal"), selected == null) {
-                selected = null
-                state.active()?.let { PersonalJourneyStore.from(context).finish(it.id) }
-            }
+            JourneyChoice(journeyText("normal"), selected == null, "–") { selected = null }
             JourneyKind.entries.forEach { kind ->
-                JourneyChoice(journeyText(kind.labelKey()), selected == kind) { selected = kind }
+                JourneyChoice(journeyText(kind.nameKey()), selected == kind, icon = kind.icon()) { selected = kind }
             }
         }
-        Button(onClick = {
+        Spacer(Modifier.height(12.dp))
+        JourneyPrimary(journeyText("next")) {
             if (step == 0 && state.gender == JourneyGender.FEMALE) step = 1
             else if (step == 1 && selected != null) editing = selected
             else onContinue()
-        }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Forest)) {
-            Text(journeyText("next"))
         }
-        TextButton(onClick = onContinue, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(journeyText("skip")) }
+        TextButton(onClick = onContinue, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(journeyText("skip"), color = Forest) }
     }
     editing?.let { kind ->
-        JourneyFullDialog(onDismiss = { editing = null }) { close ->
-            JourneyEditor(kind, null, onClose = { close(); onContinue() })
+        JourneyFullDialog({ editing = null }) { close ->
+            JourneyEditor(kind, null, { close(); onContinue() })
         }
     }
 }
 
 @Composable
 fun JourneyFullDialog(onDismiss: () -> Unit, content: @Composable (close: () -> Unit) -> Unit) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = true)) {
-        content(onDismiss)
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        val view = androidx.compose.ui.platform.LocalView.current
+        SideEffect {
+            val window = (view.parent as? DialogWindowProvider)?.window
+            if (window != null) {
+                window.statusBarColor = android.graphics.Color.TRANSPARENT
+                window.navigationBarColor = android.graphics.Color.TRANSPARENT
+                if (android.os.Build.VERSION.SDK_INT >= 29) {
+                    window.isStatusBarContrastEnforced = false
+                    window.isNavigationBarContrastEnforced = false
+                }
+                androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
+                    isAppearanceLightStatusBars = true
+                    isAppearanceLightNavigationBars = true
+                }
+            }
+        }
+        Box(Modifier.fillMaxSize().background(Paper)) { content(onDismiss) }
     }
 }
 
 @Composable
 private fun JourneyDate(label: String, date: LocalDate, onChange: (LocalDate) -> Unit, maxToday: Boolean = true) {
     val context = LocalContext.current
-    OutlinedButton(onClick = {
-        DatePickerDialog(context, { _, y, m, d -> onChange(LocalDate.of(y, m + 1, d)) },
-            date.year, date.monthValue - 1, date.dayOfMonth).apply {
-            if (maxToday) datePicker.maxDate = System.currentTimeMillis()
-        }.show()
-    }, modifier = Modifier.fillMaxWidth()) {
-        Text(label + " · " + date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), color = Forest)
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFFFFFBF4))
+        .border(1.dp, Color(0xFFDFD2C1), RoundedCornerShape(14.dp)).clickable {
+            DatePickerDialog(context, { _, y, m, d -> onChange(LocalDate.of(y, m + 1, d)) },
+                date.year, date.monthValue - 1, date.dayOfMonth).apply {
+                if (maxToday) datePicker.maxDate = System.currentTimeMillis()
+            }.show()
+        }.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Image(painterResource(R.drawable.saat_calendar_active), null, Modifier.size(25.dp))
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(label, color = Forest, fontSize = 12.sp)
+            Text(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), color = Ink, fontWeight = FontWeight.SemiBold)
+        }
+        Icon(Icons.Default.ChevronRight, null, tint = Forest)
     }
 }
 
 @Composable
-private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: () -> Unit) {
+private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: () -> Unit,
+                          initialDate: LocalDate = LocalDate.now(), finishOn: LocalDate? = null) {
     val context = LocalContext.current
     val store = remember(context) { PersonalJourneyStore.from(context) }
-    var start by remember { mutableStateOf(existing?.start ?: LocalDate.now()) }
-    var end by remember { mutableStateOf(existing?.end ?: LocalDate.now()) }
-    var closed by remember { mutableStateOf(existing?.end != null) }
+    var start by remember { mutableStateOf(existing?.start ?: initialDate) }
+    var end by remember { mutableStateOf(finishOn ?: existing?.end ?: LocalDate.now()) }
+    var closed by remember { mutableStateOf(finishOn != null || existing?.end != null) }
     var due by remember { mutableStateOf(existing?.due) }
+    var hasDue by remember { mutableStateOf(existing?.due != null) }
     var error by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf(existing?.note ?: "") }
+    var symptoms by remember { mutableStateOf(existing?.symptoms?.toSet() ?: emptySet()) }
+    var pendingTransition by remember { mutableStateOf<JourneyRecord?>(null) }
     var useLmp by remember { mutableStateOf(false) }
-    var lmp by remember { mutableStateOf(LocalDate.now().minusWeeks(1)) }
-    JourneyPage(journeyText(kind.labelKey()), onClose) {
-        Image(painterResource(kind.art()), null, Modifier.align(Alignment.CenterHorizontally).size(140.dp))
-        JourneyDate(journeyText("start"), start, { start = it })
-        if (kind != JourneyKind.PREGNANCY) {
+    var lmp by remember { mutableStateOf(existing?.due?.minusDays(280) ?: initialDate) }
+    JourneyPage(journeyText(if (finishOn != null && kind == JourneyKind.PERIOD) "logEnd" else if (kind == JourneyKind.PERIOD && existing == null) "logStart" else kind.nameKey()), onClose) {
+        if (finishOn != null) {
+            JourneyDate(journeyText("end"), end, { end = it })
+            Text(journeyText("endInfo"), Modifier.fillMaxWidth().background(Color(0xFFE4ECD9), RoundedCornerShape(14.dp)).padding(14.dp), color = Forest)
+        } else if (kind == JourneyKind.PREGNANCY) {
+            Text(journeyText("dateIntro"), color = Ink)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(journeyText("due") + " · " + journeyText("optional"), Modifier.weight(1f), color = Forest)
+                Switch(hasDue, { checked ->
+                    hasDue = checked
+                    if (checked && due == null) due = start.plusDays(280)
+                })
+            }
+            if (hasDue) {
+                JourneyChoice(journeyText("dueOption"), !useLmp, icon = R.drawable.saat_calendar_active) {
+                    if (useLmp) due = lmp.plusDays(280)
+                    useLmp = false
+                }
+                JourneyChoice(journeyText("lmp"), useLmp, icon = R.drawable.saat_haid_active) {
+                    lmp = due?.minusDays(280) ?: lmp; useLmp = true
+                }
+                if (useLmp) JourneyDate(journeyText("lmp"), lmp, { lmp = it; due = it.plusDays(280) })
+                else JourneyDate(journeyText("dueOption"), due ?: start.plusDays(280), { due = it }, false)
+            }
+        } else {
+            JourneyDate(journeyText("start"), start, { start = it })
+            if (kind == JourneyKind.PERIOD) {
+                Text(journeyText("symptoms"), color = Ink, fontWeight = FontWeight.Bold)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("cramps", "tired", "headache").forEach { key ->
+                        FilterChip(selected = key in symptoms, onClick = {
+                            symptoms = if (key in symptoms) symptoms - key else symptoms + key
+                        }, label = { Text(journeyText(key), fontSize = 12.sp) })
+                    }
+                }
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(journeyText("markEnded"), Modifier.weight(1f), color = Forest)
                 Switch(closed, { closed = it })
             }
             if (closed) JourneyDate(journeyText("end"), end, { end = it })
         }
-        if (kind == JourneyKind.PREGNANCY) {
-            Text(journeyText("dateIntro"), color = Ink, fontSize = 14.sp)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(journeyText("due") + " · " + journeyText("optional"), Modifier.weight(1f), color = Forest)
-                Switch(checked = due != null, onCheckedChange = { due = if (it) start.plusWeeks(40) else null })
-            }
-            if (due != null) {
-                JourneyChoice(journeyText("dueOption"), !useLmp) {
-                    useLmp = false
-                    if (useLmp) due = lmp.plusDays(280)
-                }
-                JourneyChoice(journeyText("lmp"), useLmp) {
-                    useLmp = true
-                    lmp = due?.minusDays(280) ?: lmp
-                }
-                if (useLmp) JourneyDate(journeyText("lmp"), lmp, { lmp = it; due = it.plusDays(280) })
-                else JourneyDate(journeyText("dueOption"), due ?: start.plusDays(280), { date -> due = date }, false)
-            }
-        }
-        OutlinedTextField(value = note, onValueChange = { note = it.take(2000) },
-            label = { Text(journeyText("notesHint")) }, modifier = Modifier.fillMaxWidth(), minLines = 3)
+        if (finishOn == null) OutlinedTextField(value = note, onValueChange = { note = it.take(2000) },
+            label = { Text(journeyText("notesHint")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         if (error) Text(journeyText("invalid"), color = MaterialTheme.colorScheme.error)
-        Button(onClick = {
-            val r = existing?.copy(start = start, end = if (closed) end else null, due = due, note = note)
-                ?: JourneyRecord(kind = kind, start = start, end = if (closed) end else null, due = due, note = note)
-            if (store.put(r)) onClose() else error = true
-        }, modifier = Modifier.fillMaxWidth()) { Text(journeyText("save")) }
+        JourneyPrimary(journeyText(if (finishOn != null) "confirmEnd" else "save")) {
+            val savedDue = if (kind == JourneyKind.PREGNANCY && hasDue) (if (useLmp) lmp.plusDays(280) else due) else null
+            val record = existing?.copy(start = start, end = if (closed) end else null, due = savedDue, note = note, symptoms = symptoms.toList())
+                ?: JourneyRecord(kind = kind, start = start, end = if (closed) end else null, due = savedDue, note = note, symptoms = symptoms.toList())
+            val active = store.state.value.active()
+            if (existing == null && active != null && active.kind != kind && record.start > active.start) {
+                pendingTransition = record
+            } else if (store.put(record)) onClose() else error = true
+        }
+        TextButton(onClick = onClose, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(journeyText("cancel"), color = Forest) }
+    }
+    pendingTransition?.let { record ->
+        AlertDialog(onDismissRequest = { pendingTransition = null },
+            text = { Text(journeyText("transitionInfo")) },
+            confirmButton = { TextButton(onClick = {
+                pendingTransition = null
+                if (store.transition(record)) onClose() else error = true
+            }) { Text(journeyText("save")) } },
+            dismissButton = { TextButton(onClick = { pendingTransition = null }) { Text(journeyText("cancel")) } })
     }
 }
 
@@ -297,60 +382,170 @@ private fun JourneyGenderSheet(onDismiss: () -> Unit) {
     }
 }
 
+data class JourneyWorshipTopic(val key: String, val title: String, val body: String, val source: String)
+
+fun journeyWorshipTopics(kind: JourneyKind): List<JourneyWorshipTopic> {
+    val prayer = when (kind) {
+        JourneyKind.PERIOD -> JourneyWorshipTopic("prayerPeriod", "worshipPeriod", "prayerPeriodBody", "https://sunnah.com/muslim:335c")
+        JourneyKind.PREGNANCY -> JourneyWorshipTopic("prayerPreg", "worshipPregnancy", "prayerPregBody", "https://sunnah.com/bukhari:1117")
+        JourneyKind.POSTPARTUM -> JourneyWorshipTopic("prayerPost", "worshipPostpartum", "prayerPostBody", "https://sunnah.com/tirmidhi:139")
+    }
+    val fasting = when (kind) {
+        JourneyKind.PERIOD -> JourneyWorshipTopic("fastPeriod", "fastingTopic", "fastPeriodBody", "https://sunnah.com/muslim:335c")
+        JourneyKind.PREGNANCY -> JourneyWorshipTopic("fastPreg", "pregFasting", "fastPregBody", "https://sunnah.com/abudawud:2408")
+        JourneyKind.POSTPARTUM -> JourneyWorshipTopic("fastPost", "fastingTopic", "fastPostBody", "https://islam.nu.or.id/amp/bahtsul-masail/bolehkah-menunda-qadha-puasa-ramadhan-sebab-menyusui-hbSyI")
+    }
+    return listOf(prayer, fasting) + if (kind == JourneyKind.PREGNANCY) emptyList() else
+        listOf(JourneyWorshipTopic("quran", "quranTopic", "quranBody", "https://nu.or.id/amp/bahtsul-masail/bolehkan-wanita-haid-mengajar-al-qur-an-7Llbw"))
+}
+
+@Composable
+private fun JourneyRow(label: String, icon: Int, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFFFCF4E9))
+        .border(1.dp, Color(0xFFE5D8C7), RoundedCornerShape(14.dp)).clickable(onClick = onClick)
+        .padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Image(painterResource(icon), null, Modifier.size(28.dp))
+        Spacer(Modifier.width(12.dp))
+        Text(label, Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
+        Icon(Icons.Default.ChevronRight, null, tint = Forest)
+    }
+}
+
+@Composable
+fun JourneyWorshipSection(kind: JourneyKind, onTopic: (String) -> Unit, onDua: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(journeyText("worshipGuide"), color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        journeyWorshipTopics(kind).forEach { topic ->
+            JourneyRow(journeyText(topic.title), R.drawable.saat_ibadah_active) { onTopic(topic.key) }
+        }
+        JourneyRow(journeyText("duaDhikr"), R.drawable.saat_doa_active, onDua)
+    }
+}
+
+@Composable
+private fun JourneyHero(record: JourneyRecord) {
+    Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(22.dp))
+        .background(Brush.horizontalGradient(record.kind.colors()))) {
+        JourneyLandscape()
+        Image(painterResource(record.kind.art()), null, Modifier.align(Alignment.BottomEnd).size(174.dp))
+        Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.60f).padding(start = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(record.subtitle()?.let { journeyText(it.first) + " " + it.second } ?: journeyText(record.kind.nameKey()),
+                color = Forest, fontSize = 26.sp, fontWeight = FontWeight.Bold)
+            val date = if (record.kind == JourneyKind.PREGNANCY) record.due else record.start
+            if (date != null) {
+                Text(journeyText(if (record.kind == JourneyKind.PREGNANCY) "due" else "start"), color = Ink, fontSize = 13.sp)
+                Text(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), color = Ink, fontWeight = FontWeight.SemiBold)
+            }
+            if (record.kind == JourneyKind.PREGNANCY && record.due != null) {
+                val progress = (ChronoUnit.DAYS.between(record.due.minusDays(280), LocalDate.now()) / 280f).coerceIn(0f, 1f)
+                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(.8f).height(5.dp)
+                    .clip(RoundedCornerShape(5.dp)), color = Forest, trackColor = Color(0xFFCCD2AC))
+            }
+        }
+    }
+}
+
 @Composable
 fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit = {}, onDismiss: () -> Unit) {
-    if (initial == "gender") {
-        JourneyGenderSheet(onDismiss)
-        return
-    }
+    if (initial == "gender") { JourneyGenderSheet(onDismiss); return }
     val context = LocalContext.current
     val store = remember(context) { PersonalJourneyStore.from(context) }
     val state = rememberJourneyState()
-    var page by remember { mutableStateOf(initial) }
+    var page by remember(initial) { mutableStateOf(initial) }
+    var topic by remember(initial) {
+        mutableStateOf(state.active()?.let { active ->
+            journeyWorshipTopics(active.kind).firstOrNull { initial == "topic:" + it.key }
+        })
+    }
     var editKind by remember { mutableStateOf<JourneyKind?>(null) }
     var editing by remember { mutableStateOf<JourneyRecord?>(null) }
+    var editDate by remember { mutableStateOf(LocalDate.now()) }
+    var finishDate by remember { mutableStateOf<LocalDate?>(null) }
     var deleting by remember { mutableStateOf<String?>(null) }
+    var selected by remember(state.active()?.id) { mutableStateOf(state.active()?.kind) }
     var birthDate by remember { mutableStateOf(LocalDate.now()) }
     var birthError by remember { mutableStateOf(false) }
-    JourneyFullDialog(onDismiss) { close ->
-        when (page) {
-            "gender" -> JourneyPage(journeyText("gender"), close) { JourneyGenderChoices() }
-            "calendar" -> JourneyCalendar(state, { page = "manage" })
-            "guide" -> JourneyGuide(state.active(), { page = "manage" }, { page = "calendar" },
-                {
-                    val active = state.active()
-                    if (active?.kind == JourneyKind.PREGNANCY) {
-                        editing = active
-                        editKind = active.kind
-                    } else page = "manage"
-                }, { route ->
-                    if (route == "worship-support") page = "topic" else { close(); onOpenTool(route) }
-                })
-            "topic" -> JourneyTopic(state.active()?.kind ?: JourneyKind.PERIOD, { page = "guide" })
-            else -> JourneyPage(journeyText("personal"), close) {
-                Text(journeyText("privacy"), color = Forest, fontSize = 14.sp)
+    fun back() {
+        if (topic != null) { topic = null; if (initial != "guide") onDismiss() }
+        else if (page == "history" && initial == "calendar") page = "calendar"
+        else if (page != initial) page = initial
+        else onDismiss()
+    }
+    fun edit(kind: JourneyKind, record: JourneyRecord? = null, date: LocalDate = LocalDate.now(), finish: LocalDate? = null) {
+        editKind = kind; editing = record; editDate = date; finishDate = finish
+    }
+    JourneyFullDialog(onDismiss) {
+        val active = state.active()
+        when {
+            topic != null -> {
+                val t = topic!!
+                JourneyPage(journeyText(t.title), { back() }) {
+                    Image(painterResource(active?.kind?.art() ?: R.drawable.journey_mascot), null,
+                        Modifier.align(Alignment.CenterHorizontally).size(140.dp))
+                    Text(journeyText(t.title), color = Forest, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                    Text(journeyText(t.body), color = Ink, fontSize = 16.sp, lineHeight = 24.sp)
+                    Text(journeyText("reference"), color = Forest, fontWeight = FontWeight.Bold)
+                    TextButton(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(t.source))) } }) {
+                        Text(journeyText("reference") + " · " + (Uri.parse(t.source).host ?: ""), color = Forest)
+                    }
+                }
+            }
+            page == "calendar" -> JourneyCalendar(state, { back() }, { page = "history" },
+                onStart = { day -> edit(JourneyKind.PERIOD, date = day) },
+                onEnd = { record, day -> edit(JourneyKind.PERIOD, record, finish = day) },
+                onEdit = { record -> edit(record.kind, record) })
+            page == "history" -> JourneyPage(journeyText("periodHistory"), { back() }) {
+                val records = state.records.filter { it.kind == JourneyKind.PERIOD }.sortedByDescending { it.start }
+                if (records.isEmpty()) Text(journeyText("empty"), color = Ink)
+                records.forEach { r -> JourneyRow(r.start.toString() + (r.end?.let { " – $it" } ?: ""),
+                    r.kind.icon()) { edit(r.kind, r) } }
+            }
+            page == "guide" && active != null -> JourneyPage(journeyText(active.kind.labelKey()), { back() }) {
+                JourneyHero(active)
+                if (active.kind == JourneyKind.PERIOD) JourneyPrimary(journeyText("openCalendar")) { page = "calendar" }
+                else if (active.kind == JourneyKind.PREGNANCY) {
+                    JourneyPrimary(journeyText("changeDue")) { edit(active.kind, active) }
+                    JourneyDate(journeyText("birthDate"), birthDate, { birthDate = it })
+                    Text(journeyText("recordBirthInfo"), color = Forest, fontSize = 13.sp)
+                    OutlinedButton(onClick = { birthError = !store.recordBirth(active.id, birthDate); if (!birthError) onDismiss() },
+                        modifier = Modifier.fillMaxWidth()) { Text(journeyText("birth")) }
+                    if (birthError) Text(journeyText("invalid"), color = MaterialTheme.colorScheme.error)
+                } else {
+                    JourneyPrimary(journeyText("endPostpartum")) { edit(active.kind, active, finish = LocalDate.now()) }
+                }
+                Text(journeyText("worshipGuide"), color = Ink, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+                journeyWorshipTopics(active.kind).forEach { t ->
+                    JourneyRow(journeyText(t.title), R.drawable.saat_ibadah_active) { topic = t }
+                }
+                JourneyRow(journeyText("duaDhikr"), R.drawable.saat_doa_active) { onDismiss(); onOpenTool("doa-zikir") }
+                if (active.kind == JourneyKind.POSTPARTUM) {
+                    JourneyRow(journeyText("recovery"), R.drawable.saat_nifas_active) {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.who.int/health-topics/maternal-health"))) }
+                    }
+                }
+                Text(journeyText("journeyNotes"), color = Ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                JourneyRow(journeyText("notes"), R.drawable.saat_edit_active) { edit(active.kind, active) }
+                if (active.note.isNotBlank()) Text(active.note, color = Ink)
+            }
+            else -> JourneyPage(journeyText("personal"), { back() }) {
                 if (state.gender == JourneyGender.FEMALE) {
-                    state.active()?.let { record ->
-                        JourneyBanner(record, { page = "guide" })
-                        OutlinedButton(onClick = { page = "calendar" }) { Text(journeyText("calendar")) }
-                        OutlinedButton(onClick = { page = "guide" }) { Text(journeyText("guide")) }
-                        OutlinedButton(onClick = { editing = record; editKind = record.kind }) { Text(journeyText("edit")) }
-                        if (record.kind == JourneyKind.PREGNANCY) {
-                            JourneyDate(journeyText("birthDate"), birthDate, { birthDate = it })
-                            if (birthError) Text(journeyText("invalid"), color = MaterialTheme.colorScheme.error)
-                            Button(onClick = { birthError = !store.recordBirth(record.id, birthDate) }) { Text(journeyText("confirmBirth")) }
-                        }
-                        TextButton(onClick = { store.finish(record.id) }) { Text(journeyText("finish")) }
+                    val art = selected?.art() ?: R.drawable.journey_mascot
+                    Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(22.dp))
+                        .background(Brush.horizontalGradient(selected?.colors() ?: listOf(Color(0xFFF5F0DD), Color(0xFFE1E6BF))))) {
+                        Image(painterResource(art), null, Modifier.align(Alignment.BottomEnd).size(145.dp))
+                        Text(journeyText("personal"), Modifier.align(Alignment.CenterStart).fillMaxWidth(.55f).padding(start = 14.dp),
+                            color = Forest, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     }
-                    if (state.active() == null) {
-                        Text(journeyText("add"), color = Forest, fontWeight = FontWeight.Bold)
-                        JourneyKind.entries.forEach { kind ->
-                            OutlinedButton(onClick = { editing = null; editKind = kind }, modifier = Modifier.fillMaxWidth()) {
-                                Text(journeyText(kind.labelKey()))
-                            }
-                        }
+                    Text(journeyText("currentCondition"), color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    JourneyChoice(journeyText("normal"), selected == null, "–") { selected = null }
+                    JourneyKind.entries.forEach { kind -> JourneyChoice(journeyText(kind.nameKey()), selected == kind, icon = kind.icon()) { selected = kind } }
+                    JourneyPrimary(journeyText("saveChanges")) {
+                        if (selected == active?.kind) onDismiss()
+                        else if (selected == null && active != null) edit(active.kind, active, finish = LocalDate.now())
+                        else selected?.let { kind -> edit(kind) }
                     }
-                    OutlinedButton(onClick = { page = "calendar" }) { Text(journeyText("calendar")) }
+                    if (active != null) JourneyRow(journeyText("worshipGuide"), R.drawable.saat_ibadah_active) { page = "guide" }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(journeyText("pauseTracker"), Modifier.weight(1f), color = Ink)
                         Switch(state.pauseTracker, { store.setPreferences(it, state.pauseReminders) })
@@ -359,20 +554,14 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                         Text(journeyText("pauseReminders"), Modifier.weight(1f), color = Ink)
                         Switch(state.pauseReminders, { store.setPreferences(state.pauseTracker, it) })
                     }
-                    Text(journeyText("pauseInfo"), color = Forest, fontSize = 13.sp)
-                }
-                Text(journeyText("history"), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Forest)
-                if (state.records.isEmpty()) Text(journeyText("empty"), color = Ink)
-                state.records.sortedByDescending { it.start }.forEach { record ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) {
-                            Text(journeyText(record.kind.labelKey()), color = Ink, fontWeight = FontWeight.SemiBold)
-                            Text(record.start.toString() + (record.end?.let { " – $it" } ?: ""), color = Forest)
-                        }
-                        if (state.gender == JourneyGender.FEMALE) {
-                            TextButton(onClick = { editing = record; editKind = record.kind }) { Text(journeyText("edit")) }
-                        }
-                        TextButton(onClick = { deleting = record.id }) { Text(journeyText("delete")) }
+                } else Text(journeyText("genderIntro"), color = Ink)
+                Text(journeyText("privateData"), color = Ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                Text(journeyText("privacy"), color = Forest, fontSize = 14.sp)
+                state.records.sortedByDescending { it.start }.forEach { r ->
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(journeyText(r.kind.nameKey()) + " · " + r.start, Modifier.weight(1f), color = Ink)
+                        if (state.gender == JourneyGender.FEMALE) TextButton(onClick = { edit(r.kind, r) }) { Text(journeyText("edit")) }
+                        TextButton(onClick = { deleting = r.id }) { Text(journeyText("delete")) }
                     }
                 }
                 if (state.records.isNotEmpty()) TextButton(onClick = { deleting = "*" }) { Text(journeyText("deleteAll")) }
@@ -380,8 +569,12 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
         }
     }
     editKind?.let { kind ->
-        JourneyFullDialog({ editKind = null; editing = null }) { close ->
-            JourneyEditor(kind, editing, { close(); editing = null })
+        JourneyFullDialog({ editKind = null }) { close ->
+            JourneyEditor(kind, editing, {
+                close()
+                if (initial == "calendar") { page = "calendar" }
+                else if (page == "manage") onDismiss()
+            }, initialDate = editDate, finishOn = finishDate)
         }
     }
     deleting?.let { id ->
@@ -392,154 +585,81 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
 }
 
 @Composable
-private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit) {
+private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: () -> Unit,
+                            onStart: (LocalDate) -> Unit, onEnd: (JourneyRecord, LocalDate) -> Unit,
+                            onEdit: (JourneyRecord) -> Unit) {
     var month by remember { mutableStateOf(YearMonth.now()) }
     var selected by remember { mutableStateOf(LocalDate.now()) }
-    val firstOffset = month.atDay(1).dayOfWeek.value - 1
-    val periodStarts = state.records.filter { it.kind == JourneyKind.PERIOD }.map { it.start }.sorted()
-    val interval = periodStarts.zipWithNext { a, b -> ChronoUnit.DAYS.between(a, b) }
-        .filter { it in 15..60 }.takeLast(6).takeIf { it.isNotEmpty() }?.average()?.toLong()
-    fun predicted(day: LocalDate): Boolean {
-        if (state.active() != null) return false
-        val last = periodStarts.lastOrNull() ?: return false
-        if (interval == null || !day.isAfter(last) || !day.isAfter(LocalDate.now())) return false
-        val offset = ChronoUnit.DAYS.between(last, day)
-        val duration = state.records.filter { it.kind == JourneyKind.PERIOD && it.end != null }
-            .map { ChronoUnit.DAYS.between(it.start, it.end!!) + 1 }.takeLast(3)
-            .takeIf { it.isNotEmpty() }?.average()?.toLong() ?: 1
-        return offset % interval < duration
+    val starts = state.records.filter { it.kind == JourneyKind.PERIOD }.map { it.start }.sorted()
+    val interval = starts.zipWithNext { a, b -> ChronoUnit.DAYS.between(a, b) }.filter { it in 15..60 }
+        .takeLast(6).takeIf { it.isNotEmpty() }?.average()?.toLong()
+    val lengths = state.records.filter { it.kind == JourneyKind.PERIOD && it.end != null }
+        .map { ChronoUnit.DAYS.between(it.start, it.end!!) + 1 }.takeLast(3)
+    val duration = lengths.takeIf { it.isNotEmpty() }?.average()?.toLong() ?: 1
+    fun predicted(d: LocalDate): Boolean {
+        val last = starts.lastOrNull() ?: return false
+        return state.active() == null && interval != null && d.isAfter(LocalDate.now()) && d.isAfter(last) &&
+            ChronoUnit.DAYS.between(last, d) % interval < duration
     }
-    JourneyPage(journeyText("calendar"), onBack) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { month = month.minusMonths(1) }) { Text("‹", fontSize = 26.sp) }
-            Text(month.format(DateTimeFormatter.ofPattern("LLLL yyyy")), color = Forest, fontWeight = FontWeight.Bold)
-            TextButton(onClick = { month = month.plusMonths(1) }) { Text("›", fontSize = 26.sp) }
+    val record = state.records.firstOrNull { it.kind == JourneyKind.PERIOD && it.includes(selected) }
+    val active = state.active()?.takeIf { it.kind == JourneyKind.PERIOD }
+    JourneyPage(journeyText("periodCalendar"), onBack) {
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFE9EBD5)).padding(4.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = { month = month.minusMonths(1) }) { Text("‹", fontSize = 26.sp, color = Forest) }
+            Text(month.format(DateTimeFormatter.ofPattern("LLLL yyyy")), Modifier.weight(1f),
+                color = Ink, fontWeight = FontWeight.Bold, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+            TextButton(onClick = { month = month.plusMonths(1) }) { Text("›", fontSize = 26.sp, color = Forest) }
         }
-        val locale = java.util.Locale.getDefault()
-        Row(Modifier.fillMaxWidth()) {
-            (1..7).forEach { d ->
-                Text(java.time.DayOfWeek.of(d).getDisplayName(java.time.format.TextStyle.NARROW, locale),
-                    Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center, color = Forest)
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFFFCF4E9))
+            .border(1.dp, Color(0xFFE5D8C7), RoundedCornerShape(18.dp)).padding(10.dp)) {
+            Row(Modifier.fillMaxWidth()) {
+                (1..7).forEach { d ->
+                    Text(java.time.DayOfWeek.of(d).getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.getDefault()),
+                        Modifier.weight(1f), color = Forest, fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                }
             }
-        }
-        val cells = ((firstOffset + month.lengthOfMonth() + 6) / 7) * 7
-        for (row in 0 until cells / 7) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                for (col in 0..6) {
-                    val day = row * 7 + col - firstOffset + 1
-                    val date = if (day in 1..month.lengthOfMonth()) month.atDay(day) else null
-                    val record = date?.let { d -> state.records.firstOrNull { it.includes(d) } }
-                    val bg = when {
-                        date == selected -> Color(0xFFB8D4AE)
-                        record != null -> record.kind.colors().last()
-                        date != null && predicted(date) -> Color(0xFFFBE5DB)
-                        else -> Color.Transparent
-                    }
-                    Box(Modifier.weight(1f).aspectRatio(1f).padding(2.dp)
-                        .clip(RoundedCornerShape(10.dp)).background(bg)
-                        .clickable(enabled = date != null) { if (date != null) selected = date },
-                        contentAlignment = Alignment.Center) {
-                        if (date != null) Text(day.toString(), color = Ink)
+            val offset = month.atDay(1).dayOfWeek.value - 1
+            for (row in 0 until (offset + month.lengthOfMonth() + 6) / 7) {
+                Row(Modifier.fillMaxWidth()) {
+                    for (col in 0..6) {
+                        val d = row * 7 + col - offset + 1
+                        val date = if (d in 1..month.lengthOfMonth()) month.atDay(d) else null
+                        val logged = date != null && state.records.any { it.kind == JourneyKind.PERIOD && it.includes(date) }
+                        val estimated = date != null && predicted(date)
+                        Box(Modifier.weight(1f).aspectRatio(1f).padding(2.dp).clip(RoundedCornerShape(12.dp))
+                            .background(if (logged) Color(0xFFF4A7A7) else Color.Transparent)
+                            .then(if (date == selected) Modifier.border(2.dp, Forest, RoundedCornerShape(12.dp))
+                                else if (estimated) Modifier.border(1.dp, Color(0xFFE99A9A), RoundedCornerShape(12.dp)) else Modifier)
+                            .clickable(enabled = date != null) { if (date != null) selected = date },
+                            contentAlignment = Alignment.Center) {
+                            if (date != null) Text(d.toString(), color = Ink, fontSize = 13.sp)
+                        }
                     }
                 }
             }
         }
-        val record = state.records.firstOrNull { it.includes(selected) }
-        Text(selected.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)), color = Forest, fontWeight = FontWeight.Bold)
-        Text(if (record != null) journeyText("logged") + " · " + journeyText(record.kind.labelKey())
-            else if (predicted(selected)) journeyText("predicted") else journeyText("normal"), color = Ink)
-        Text(journeyText("predictionNote"), color = Forest, fontSize = 14.sp)
-    }
-}
-
-@Composable
-private fun JourneyGuide(
-    record: JourneyRecord?, onBack: () -> Unit, onCalendar: () -> Unit,
-    onManage: () -> Unit, onTool: (String) -> Unit
-) {
-    val context = LocalContext.current
-    val kind = record?.kind ?: JourneyKind.PERIOD
-    val source = when (kind) {
-        JourneyKind.PERIOD -> "https://quran.com/2/222"
-        JourneyKind.PREGNANCY -> "https://quran.com/2/184-185"
-        JourneyKind.POSTPARTUM -> "https://sunnah.com/tirmidhi:139"
-    }
-    val label = when (kind) {
-        JourneyKind.PERIOD -> "periodSource"
-        JourneyKind.PREGNANCY -> "pregnancySource"
-        JourneyKind.POSTPARTUM -> "postpartumSource"
-    }
-    JourneyPage(journeyText(kind.labelKey()), onBack) {
-        Box(Modifier.fillMaxWidth().height(205.dp).clip(RoundedCornerShape(24.dp))
-            .background(Brush.horizontalGradient(kind.colors()))) {
-            Image(painterResource(kind.art()), null, Modifier.align(Alignment.BottomEnd).size(165.dp))
-            Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.64f).padding(start = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                val sub = record?.subtitle()
-                Text(sub?.let { journeyText(it.first) + " " + it.second } ?: journeyText(kind.labelKey()),
-                    color = Forest, fontSize = 27.sp, fontWeight = FontWeight.Bold)
-                val date = if (kind == JourneyKind.PREGNANCY) record?.due else record?.start
-                if (date != null) {
-                    Text(journeyText(if (kind == JourneyKind.PREGNANCY) "due" else "start"),
-                        color = Ink, fontSize = 13.sp)
-                    Text(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)),
-                        color = Ink, fontWeight = FontWeight.SemiBold)
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("●  " + journeyText("logged"), color = Color(0xFFB34D60), fontSize = 13.sp)
+            Text("○  " + journeyText("estimated"), color = Forest, fontSize = 13.sp)
+        }
+        if (record != null) {
+            Box(Modifier.fillMaxWidth().height(112.dp).clip(RoundedCornerShape(20.dp)).background(Color(0xFFF9E1DB))) {
+                Image(painterResource(R.drawable.journey_haid), null, Modifier.align(Alignment.CenterEnd).size(108.dp))
+                Column(Modifier.align(Alignment.CenterStart).padding(16.dp)) {
+                    Text(journeyText("day") + " " + (ChronoUnit.DAYS.between(record.start, selected) + 1),
+                        color = Forest, fontSize = 23.sp, fontWeight = FontWeight.Bold)
+                    Text(record.start.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), color = Ink, fontSize = 13.sp)
                 }
             }
-        }
-        Button(onClick = onManage, modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = Forest)) {
-            Text(journeyText(if (kind == JourneyKind.PREGNANCY) "changeDate" else "manage"))
-        }
-        Text(journeyText("worshipGuide"), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Forest)
-        val tools = when (kind) {
-            JourneyKind.PERIOD -> listOf("purification" to "worship-support", "fastingQada" to "fidyah", "duaDhikr" to "doa-zikir")
-            JourneyKind.PREGNANCY -> listOf("pregnancyWorship" to "worship-support", "duaDhikr" to "doa-zikir")
-            JourneyKind.POSTPARTUM -> listOf("purification" to "worship-support", "fastingQada" to "fidyah", "duaDhikr" to "doa-zikir")
-        }
-        tools.forEach { (title, route) ->
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color.White)
-                .clickable { onTool(route) }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(journeyText(title), Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
-                Icon(Icons.Default.ChevronRight, null, tint = Forest)
-            }
-        }
-        OutlinedButton(onClick = onCalendar, modifier = Modifier.fillMaxWidth()) { Text(journeyText("calendar")) }
-        if (kind == JourneyKind.POSTPARTUM) {
-            TextButton(onClick = {
-                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.who.int/health-topics/maternal-health"))) }
-            }) { Text(journeyText("recovery")) }
-        }
-        Text(journeyText("guideIntro"), color = Ink, fontSize = 14.sp)
-        Text(journeyText(label), color = Forest, fontWeight = FontWeight.Bold)
-        Button(onClick = {
-            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(source))) }
-        }) { Text(journeyText("reference")) }
-        if (record?.note?.isNotBlank() == true) {
-            Text(journeyText("journeyNotes"), color = Forest, fontWeight = FontWeight.Bold)
-            Text(record.note, color = Ink)
-        }
-    }
-}
-
-@Composable
-private fun JourneyTopic(kind: JourneyKind, onBack: () -> Unit) {
-    val context = LocalContext.current
-    val info = when (kind) {
-        JourneyKind.PERIOD -> "periodInfo"
-        JourneyKind.PREGNANCY -> "pregnancyInfo"
-        JourneyKind.POSTPARTUM -> "postpartumInfo"
-    }
-    val source = when (kind) {
-        JourneyKind.PERIOD -> "https://quran.com/2/222"
-        JourneyKind.PREGNANCY -> "https://quran.com/2/184-185"
-        JourneyKind.POSTPARTUM -> "https://sunnah.com/tirmidhi:139"
-    }
-    JourneyPage(journeyText("worshipGuide"), onBack) {
-        Image(painterResource(kind.art()), null, Modifier.align(Alignment.CenterHorizontally).size(150.dp))
-        Text(journeyText(kind.labelKey()), color = Forest, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Text(journeyText(info), color = Ink, fontSize = 16.sp)
-        Button(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(source))) } },
-            colors = ButtonDefaults.buttonColors(containerColor = Forest)) { Text(journeyText("reference")) }
+        } else Text(selected.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)), color = Ink, fontWeight = FontWeight.Bold)
+        if (active != null) JourneyPrimary(journeyText("logEnd")) { onEnd(active, LocalDate.now()) }
+        else if (record != null) JourneyPrimary(journeyText("edit")) { onEdit(record) }
+        else JourneyPrimary(journeyText("logStart")) { onStart(selected.coerceAtMost(LocalDate.now())) }
+        if (interval != null) Text(journeyText("cycleEstimate") + " · " + interval + " " + journeyText("day"),
+            color = Forest, fontWeight = FontWeight.SemiBold)
+        JourneyRow(journeyText("periodHistory"), R.drawable.saat_history_active, onHistory)
+        Text(journeyText("predictionNote"), color = Forest, fontSize = 13.sp)
     }
 }

@@ -19,7 +19,8 @@ data class JourneyRecord(
     val start: LocalDate,
     val end: LocalDate? = null,
     val due: LocalDate? = null,
-    val note: String = ""
+    val note: String = "",
+    val symptoms: List<String> = emptyList()
 ) {
     fun includes(day: LocalDate) = !day.isBefore(start) && !day.isAfter(end ?: LocalDate.now())
     fun dayNumber(today: LocalDate) = ChronoUnit.DAYS.between(start, today).toInt() + 1
@@ -74,7 +75,8 @@ class PersonalJourneyStore private constructor(context: Context) {
                 JourneyRecord(r.getString("id"), JourneyKind.valueOf(r.getString("kind")),
                     LocalDate.parse(r.getString("start")),
                     r.optString("end").takeIf { it.isNotBlank() }?.let(LocalDate::parse),
-                    r.optString("due").takeIf { it.isNotBlank() }?.let(LocalDate::parse), r.optString("note"))
+                    r.optString("due").takeIf { it.isNotBlank() }?.let(LocalDate::parse), r.optString("note"),
+                    r.optJSONArray("symptoms")?.let { a -> (0 until a.length()).map { a.optString(it) } } ?: emptyList())
             }.getOrNull()
         }
         JourneyState(JourneyGender.valueOf(obj.optString("gender", "UNSPECIFIED")), records,
@@ -86,7 +88,8 @@ class PersonalJourneyStore private constructor(context: Context) {
         value.records.forEach { r ->
             array.put(JSONObject().put("id", r.id).put("kind", r.kind.name)
                 .put("start", r.start.toString()).put("end", r.end?.toString() ?: "")
-                .put("due", r.due?.toString() ?: "").put("note", r.note))
+                .put("due", r.due?.toString() ?: "").put("note", r.note)
+                .put("symptoms", JSONArray(r.symptoms)))
         }
         val obj = JSONObject().put("gender", value.gender.name).put("records", array)
             .put("pauseTracker", value.pauseTracker).put("pauseReminders", value.pauseReminders)
@@ -106,6 +109,17 @@ class PersonalJourneyStore private constructor(context: Context) {
         if (!state.value.canSave(record, LocalDate.now())) return false
         val others = state.value.records.filterNot { it.id == record.id }
         save(state.value.copy(records = others + record))
+        return true
+    }
+
+    fun transition(record: JourneyRecord): Boolean {
+        val current = state.value.active() ?: return put(record)
+        if (record.start <= current.start || record.kind == current.kind) return false
+        val updated = state.value.copy(records = state.value.records.map {
+            if (it.id == current.id) it.copy(end = record.start.minusDays(1)) else it
+        })
+        if (!updated.canSave(record, LocalDate.now())) return false
+        save(updated.copy(records = updated.records + record))
         return true
     }
 

@@ -184,7 +184,7 @@ struct TodayDiscoveryView: View {
                     }
 
                     if let active = journey.state.active {
-                        JourneyBannerView(record: active) { journeyPage = "guide" }
+                        JourneyBannerView(record: active) { journeyPage = active.kind == .period ? "calendar" : "guide" }
                             .padding(.horizontal, 20)
                     }
 
@@ -242,7 +242,7 @@ struct TodayDiscoveryView: View {
         .navigationDestination(isPresented: $showingTrackerCalendar) {
             PrayerTrackerCalendarView().environmentObject(prayer)
         }
-        .sheet(isPresented: Binding(get: { journeyPage != nil }, set: { if !$0 { journeyPage = nil } })) {
+        .fullScreenCover(isPresented: Binding(get: { journeyPage != nil }, set: { if !$0 { journeyPage = nil } })) {
             JourneySheet(page: journeyPage ?? "manage")
         }
         .sheet(isPresented: $showingLocationSettings) {

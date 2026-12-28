@@ -9,6 +9,14 @@ enum JourneyGender: String, Codable, CaseIterable {
 enum JourneyKind: String, Codable, CaseIterable, Identifiable {
     case period, pregnancy, postpartum
     var id: String { rawValue }
+    var nameKey: String { rawValue }
+    var journeyIcon: String {
+        switch self {
+        case .period: return "saat_haid_active"
+        case .pregnancy: return "saat_kehamilan_active"
+        case .postpartum: return "saat_nifas_active"
+        }
+    }
     var label: String {
         switch self {
         case .period: return "periodGuide"
@@ -54,6 +62,7 @@ struct JourneyRecord: Codable, Identifiable {
     var end: String?
     var due: String?
     var note: String? = nil
+    var symptoms: [String]? = nil
 
     func includes(_ day: String) -> Bool {
         day >= start && day <= (end ?? JourneyDates.key(Date()))
@@ -62,7 +71,7 @@ struct JourneyRecord: Codable, Identifiable {
         if kind == .pregnancy {
             guard let due else { return JourneyWords.text("pregnancy") }
             let elapsed = max(0, 280 - JourneyDates.days(JourneyDates.key(Date()), due))
-            return JourneyWords.text("week") + " \(elapsed / 7 + 1)"
+            return JourneyWords.text("week") + " \(elapsed / 7)"
         }
         let days = max(0, JourneyDates.days(start, JourneyDates.key(Date())))
         return JourneyWords.text("day") + " \(days + 1)"
@@ -170,6 +179,23 @@ final class PersonalJourneyStore: ObservableObject {
         value.records = others + [record]
         save(value)
         return state.records.contains { $0.id == record.id && $0.start == record.start }
+    }
+    @discardableResult
+    func transition(_ record: JourneyRecord) -> Bool {
+        guard state.gender == .female, let current = state.active,
+              current.kind != record.kind, record.start > current.start, record.start <= today,
+              let date = JourneyDates.date(record.start),
+              let previous = Calendar.current.date(byAdding: .day, value: -1, to: date) else { return false }
+        var value = state
+        value.records.removeAll { $0.id == record.id }
+        guard let index = value.records.firstIndex(where: { $0.id == current.id }) else { return false }
+        value.records[index].end = JourneyDates.key(previous)
+        guard !value.records.contains(where: {
+            $0.start <= (record.end ?? "9999-12-31") && ($0.end ?? "9999-12-31") >= record.start
+        }) else { return false }
+        value.records.append(record)
+        save(value)
+        return state.records.contains { $0.id == record.id }
     }
     func finish(_ id: UUID) {
         var value = state

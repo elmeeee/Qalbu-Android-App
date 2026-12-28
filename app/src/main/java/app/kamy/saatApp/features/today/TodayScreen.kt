@@ -530,7 +530,7 @@ fun TodayScreen(
 
                 journey.active()?.let { record ->
                     item(key = "personal_journey") {
-                        JourneyBanner(record, { journeyPage = "guide" }, Modifier.padding(horizontal = 20.dp))
+                        JourneyBanner(record, { journeyPage = if (record.kind == JourneyKind.PERIOD) "calendar" else "guide" }, Modifier.padding(horizontal = 20.dp))
                     }
                 }
 

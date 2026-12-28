@@ -224,6 +224,11 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                 item(key = "personal_journey") {
                     JourneyBanner(record, { journeyPage = "guide" }, compactGuide = true)
                 }
+                item(key = "personal_worship") {
+                    JourneyWorshipSection(record.kind,
+                        onTopic = { key -> journeyPage = "topic:$key" },
+                        onDua = { onOpenTool("doa-zikir") })
+                }
             }
             item(key = "quick_access") {
                 Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))

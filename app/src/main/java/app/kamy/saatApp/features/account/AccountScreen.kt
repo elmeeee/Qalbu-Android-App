@@ -579,7 +579,6 @@ private fun AccountSettingsContent(
                 SettingsCustomRow(
                     iconRes = R.drawable.saat_normal_active,
                     title = journeyText("personal"),
-                    subtitle = journeyText("calendar"),
                     onClick = onOpenPersonalJourney, showChevron = true
                 )
                 SettingsCustomRow(

@@ -102,7 +102,7 @@ struct ProfileView: View {
                         SettingsRowItem(
                             iconName: "saat_normal_active",
                             title: JourneyWords.text("personal"),
-                            subtitle: JourneyWords.text("calendar"),
+                            subtitle: nil,
                             onClick: { journeyPage = "manage" },
                             showDivider: true
                         )
@@ -200,7 +200,10 @@ struct ProfileView: View {
             }
         }
         .navigationBarHidden(true)
-        .sheet(isPresented: Binding(get: { journeyPage != nil }, set: { if !$0 { journeyPage = nil } })) {
+        .sheet(isPresented: Binding(get: { journeyPage == "gender" }, set: { if !$0 && journeyPage == "gender" { journeyPage = nil } })) {
+            JourneySheet(page: "gender")
+        }
+        .fullScreenCover(isPresented: Binding(get: { journeyPage != nil && journeyPage != "gender" }, set: { if !$0 && journeyPage != "gender" { journeyPage = nil } })) {
             JourneySheet(page: journeyPage ?? "manage")
         }
         .sheet(isPresented: $showingAppLanguageSheet) {

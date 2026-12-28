@@ -108,10 +108,10 @@ fun FloatingTabBar(
                     .height(52.dp)
                     .padding(horizontal = 2.dp)
                     .clip(RoundedCornerShape(26.dp))
-                    .background(Brush.linearGradient(listOf(SaatColors.DeepEmerald, SaatColors.HomeDarkGreen)))
+                    .background(Color(0xFFE2EDDB))
                     .border(
                         1.dp,
-                        SaatColors.DeepEmerald,
+                        Color(0xFFBBD3B7),
                         RoundedCornerShape(26.dp)
                     )
             )
@@ -155,7 +155,7 @@ private fun NetflixTabItem(
         label = "item_scale"
     )
 
-    val activeContentColor = Color.White
+    val activeContentColor = SaatColors.DeepEmerald
 
     Column(
         modifier = modifier

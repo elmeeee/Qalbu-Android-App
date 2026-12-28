@@ -39,7 +39,7 @@ private struct SpiritualToolItem: Identifiable {
 
 struct SpiritualToolsView: View {
     @ObservedObject private var journey = PersonalJourneyStore.shared
-    @State private var showingJourney = false
+    @State private var journeyPage: String?
     @ObservedObject private var languageManager = AppLanguageManager.shared
     @State private var searchQuery: String = ""
     @State private var selectedCategory: ToolCategory = .all
@@ -225,9 +225,10 @@ struct SpiritualToolsView: View {
                     .padding(14).background(Color(hex: "#E9EED9"), in: RoundedRectangle(cornerRadius: 18))
                 if searchQuery.trimmingCharacters(in: .whitespaces).isEmpty {
                     if let active = journey.state.active {
-                        Button { showingJourney = true } label: {
+                        Button { journeyPage = "guide" } label: {
                             JourneyBannerContent(record: active, compactGuide: true)
                         }.buttonStyle(.plain)
+                        JourneyWorshipSection(kind: active.kind) { key in journeyPage = "topic:" + key }
                     }
                     ZStack(alignment: .topTrailing) {
                         Image("JourneyMascot").resizable().scaledToFit().frame(width: 85, height: 85)
@@ -292,7 +293,9 @@ struct SpiritualToolsView: View {
             .frame(maxWidth: 640).frame(maxWidth: .infinity)
         }
         .background(SaatTokens.Colors.homeBg.ignoresSafeArea())
-        .sheet(isPresented: $showingJourney) { JourneySheet(page: "guide") }
+        .fullScreenCover(isPresented: Binding(get: { journeyPage != nil }, set: { if !$0 { journeyPage = nil } })) {
+            JourneySheet(page: journeyPage ?? "guide")
+        }
         .navigationBarHidden(true)
     }
 }
