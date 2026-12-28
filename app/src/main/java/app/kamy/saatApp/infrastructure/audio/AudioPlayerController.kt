@@ -11,6 +11,7 @@ import androidx.media3.common.util.UnstableApi
 import app.kamy.saatApp.core.config.AppConfig
 import app.kamy.saatApp.infrastructure.airplane.AirplaneModeReceiver
 import app.kamy.saatApp.infrastructure.util.BootContextChecker
+import app.kamy.saatApp.premium.QuranDownloads
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -148,8 +149,8 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
         ayahNumber: Int? = null,
         juzNumber: Int? = null
     ) {
-        if (AirplaneModeReceiver.isAirplaneModeOn(context)) return
         val absolute = AppConfig.formatAudioUrl(url)
+        if (AirplaneModeReceiver.isAirplaneModeOn(context) && QuranDownloads.localUri(context, absolute) == null) return
         val parsed = parseVerseKey(ayahLabel)
         val chapter = chapterNumber ?: parsed?.first
         val ayah = ayahNumber ?: parsed?.second
@@ -223,8 +224,9 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
         juzNumber: Int? = null
     ) {
         if (items.isEmpty()) return
-        if (AirplaneModeReceiver.isAirplaneModeOn(context)) return
         val resolved = items.map { it.copy(url = AppConfig.formatAudioUrl(it.url)) }
+        if (AirplaneModeReceiver.isAirplaneModeOn(context) &&
+            resolved.any { QuranDownloads.localUri(context, it.url) == null }) return
         val mediaItems = resolved.map { item ->
             buildMediaItem(item.url, surahTitle, item.label, reciterName)
         }
@@ -285,7 +287,7 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
         mediaType: String = "RECITATION"
     ): MediaItem {
         val builder = MediaItem.Builder()
-            .setUri(url)
+            .setUri(QuranDownloads.localUri(context, url) ?: android.net.Uri.parse(url))
             .setMediaMetadata(
                 MediaMetadata.Builder()
                     .setTitle(surahTitle)

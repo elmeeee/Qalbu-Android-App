@@ -1,5 +1,7 @@
 package app.kamy.saatApp.infrastructure.preferences
 
+import app.kamy.saatApp.features.personaljourney.PersonalJourneyStore
+import java.time.LocalDate
 import android.content.Context
 import app.kamy.saatApp.domain.model.OptionalWorshipHabit
 import app.kamy.saatApp.domain.model.PrayerType
@@ -151,8 +153,13 @@ object PrayerTrackerStore {
     fun currentStreak(context: Context): Int {
         val cal = Calendar.getInstance()
         var streak = 0
+        val journey = PersonalJourneyStore.from(context).state.value
         repeat(400) {
             val key = dayKeyFormat.format(cal.time)
+            if (journey.isTrackingPausedOn(LocalDate.parse(key))) {
+                cal.add(Calendar.DAY_OF_YEAR, -1)
+                return@repeat
+            }
             val progress = dayProgress(context, key)
             if (progress.isPerfectDay) {
                 streak++

@@ -33,6 +33,7 @@ import javax.inject.Inject
 enum class OnboardingStep {
     LANGUAGE,
     WELCOME,
+    PERSONALIZATION,
     PERMISSIONS,
     PRAYER_NOTIFICATIONS
 }
@@ -108,7 +109,8 @@ class OnboardingViewModel @Inject constructor(
         _state.update {
             val next = when (it.step) {
                 OnboardingStep.LANGUAGE -> OnboardingStep.WELCOME
-                OnboardingStep.WELCOME -> OnboardingStep.PERMISSIONS
+                OnboardingStep.WELCOME -> OnboardingStep.PERSONALIZATION
+                OnboardingStep.PERSONALIZATION -> OnboardingStep.PERMISSIONS
                 OnboardingStep.PERMISSIONS -> OnboardingStep.PRAYER_NOTIFICATIONS
                 OnboardingStep.PRAYER_NOTIFICATIONS -> OnboardingStep.PRAYER_NOTIFICATIONS
             }
@@ -121,7 +123,8 @@ class OnboardingViewModel @Inject constructor(
             val prev = when (it.step) {
                 OnboardingStep.LANGUAGE -> OnboardingStep.LANGUAGE
                 OnboardingStep.WELCOME -> OnboardingStep.LANGUAGE
-                OnboardingStep.PERMISSIONS -> OnboardingStep.WELCOME
+                OnboardingStep.PERSONALIZATION -> OnboardingStep.WELCOME
+                OnboardingStep.PERMISSIONS -> OnboardingStep.PERSONALIZATION
                 OnboardingStep.PRAYER_NOTIFICATIONS -> OnboardingStep.PERMISSIONS
             }
             it.copy(step = prev, locationError = null)

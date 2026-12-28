@@ -1,5 +1,6 @@
 package app.kamy.saatApp.ui.onboarding
 
+import app.kamy.saatApp.features.personaljourney.PersonalJourneyOnboarding
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -171,6 +172,9 @@ fun OnboardingScreen(
                         strings = strings
                     )
                 }
+                OnboardingStep.PERSONALIZATION -> PersonalJourneyOnboarding(
+                    onBack = { vm.previousStep() }, onContinue = { vm.nextStep() }
+                )
                 OnboardingStep.PERMISSIONS -> {
                     PermissionsStepScreen(
                         locationGranted = state.locationGranted,
@@ -251,12 +255,6 @@ fun OnboardingScreen(
                         text = when (state.selectedLanguage) {
                             AppLanguage.INDONESIAN -> "Menyiapkan aplikasi Anda..."
                             AppLanguage.MALAY -> "Menyediakan aplikasi anda..."
-                            AppLanguage.GERMAN -> "Dein Erlebnis wird vorbereitet..."
-                            AppLanguage.TURKISH -> "Deneyiminiz hazırlanıyor..."
-                            AppLanguage.FRENCH -> "Préparation de votre expérience..."
-                            AppLanguage.JAPANESE -> "体験を準備しています..."
-                            AppLanguage.KOREAN -> "경험을 준비하는 중..."
-                            AppLanguage.PORTUGUESE -> "Preparando sua experiência..."
                             else -> "Preparing your experience..."
                         },
                         style = MaterialTheme.typography.bodyMedium,
@@ -402,17 +400,11 @@ private fun LanguageStepScreen(
 
                     Spacer(Modifier.height(14.dp))
 
-                    // 3x3 Language Selector Grid with flag icons
+                    // Language selector with flag icons
                     val orderedLanguages = listOf(
                         AppLanguage.INDONESIAN,
-                        AppLanguage.MALAY,
                         AppLanguage.ENGLISH,
-                        AppLanguage.GERMAN,
-                        AppLanguage.TURKISH,
-                        AppLanguage.FRENCH,
-                        AppLanguage.JAPANESE,
-                        AppLanguage.KOREAN,
-                        AppLanguage.PORTUGUESE
+                        AppLanguage.MALAY,
                     )
 
                     Column(

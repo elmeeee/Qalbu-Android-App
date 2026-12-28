@@ -4,7 +4,6 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import app.kamy.saatApp.core.config.LocalQuranConfig
-import app.kamy.saatApp.domain.quran.QuranTranslationCorrections
 import app.kamy.saatApp.R
 import app.kamy.saatApp.core.locale.AppLocale
 import app.kamy.saatApp.core.locale.AppLanguage
@@ -34,7 +33,6 @@ class LocalQuranDataSource @Inject constructor(
     private companion object {
         const val AYAH_SELECT = """
             a.sura, a.aya, a.text, a.text_indopak, a.indonesian, a.malay, a.translation_en, a.kemenag,
-            a.translation_de, a.translation_tr, a.translation_fr, a.translation_japan, a.translation_korea, a.translation_portugis,
             a.jalalayn, a.transliteration_id, a.transliteration_en,
             a.page, a.juz, a."index", CAST(s.start AS INTEGER) + a.aya AS global_ayah
         """
@@ -278,7 +276,7 @@ class LocalQuranDataSource @Inject constructor(
         val args = arrayOf(sura.toString(), aya.toString())
         val verseTranslation = db.stringQuery(
             "SELECT ${translationSpec(translation.id).column} FROM ayas WHERE sura = ? AND aya = ?", args
-        )?.takeIf(String::isNotBlank) ?: QuranTranslationCorrections.missingText(translation.id, sura, aya)
+        )?.takeIf(String::isNotBlank)
 
         val index = db.intQueryOrNull("SELECT \"index\" FROM ayas WHERE sura = ? AND aya = ?", args)
         val entry = index?.let { tafsirEntries().getOrNull(it - 1) }
@@ -555,23 +553,14 @@ class LocalQuranDataSource @Inject constructor(
 
     private data class TranslationSpec(val column: String, val resourceName: String)
 
-    private fun translationSpec(translationId: Int): TranslationSpec = when (translationId) {
+    private fun translationSpec(translationId: Int): TranslationSpec = when (LocalQuranConfig.normalizeTranslationId(translationId)) {
         LocalQuranConfig.TRANSLATION_ENGLISH -> TranslationSpec("translation_en", "English")
         LocalQuranConfig.TRANSLATION_MALAY -> TranslationSpec("malay", "Malay")
-        LocalQuranConfig.TRANSLATION_GERMAN -> TranslationSpec("translation_de", "German")
-        LocalQuranConfig.TRANSLATION_TURKISH -> TranslationSpec("translation_tr", "Turkish")
-        LocalQuranConfig.TRANSLATION_FRENCH -> TranslationSpec("translation_fr", "French")
-        LocalQuranConfig.TRANSLATION_JAPANESE -> TranslationSpec("translation_japan", "Japanese")
-        LocalQuranConfig.TRANSLATION_KOREAN -> TranslationSpec("translation_korea", "Korean")
-        LocalQuranConfig.TRANSLATION_PORTUGUESE -> TranslationSpec("translation_portugis", "Portuguese")
         else -> TranslationSpec("indonesian", "Indonesian")
     }
 
     private fun Cursor.translationText(translationId: Int): String? =
         getStringOrNull(translationSpec(translationId).column)?.takeIf { it.isNotBlank() }
-            ?: QuranTranslationCorrections.missingText(
-                translationId, getIntOrNull("sura") ?: 0, getIntOrNull("aya") ?: 0
-            )
 
     private fun translationResourceName(translationId: Int): String =
         translationSpec(translationId).resourceName

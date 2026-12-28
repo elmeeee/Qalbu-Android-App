@@ -1,5 +1,6 @@
 package app.kamy.saatApp.features.today
 
+import app.kamy.saatApp.features.personaljourney.PersonalJourneyStore
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -89,6 +90,7 @@ class PrayerTrackerViewModel @Inject constructor(
     }
 
     fun togglePrayer(prayer: PrayerType) {
+        if (PersonalJourneyStore.from(appContext).state.value.trackingPaused) return
         val completed = _state.value.completedPrayers.contains(prayer)
         if (!PrayerTrackerAvailability.canToggle(appContext, prayer, completed)) return
         PrayerTrackerStore.toggle(appContext, prayer)
@@ -105,6 +107,7 @@ class PrayerTrackerViewModel @Inject constructor(
     }
 
     fun toggleDailyPrayer() {
+        if (PersonalJourneyStore.from(appContext).state.value.trackingPaused) return
         val today = PrayerTrackerStore.todayKey()
         val current = PrayerTrackerStore.isDailyPrayerCompleted(appContext, today)
         PrayerTrackerStore.setDailyPrayerCompleted(appContext, !current, today)

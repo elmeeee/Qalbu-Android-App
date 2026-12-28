@@ -33,6 +33,7 @@ class SaatApplication : Application(), androidx.work.Configuration.Provider {
 
     override fun onCreate() {
         super.onCreate()
+        app.kamy.saatApp.premium.PremiumAccess.start(this)
         // Fast path for immediate first frame / splash screen exit
         runCatching {
             val language = AppLanguageStore.from(this).current()

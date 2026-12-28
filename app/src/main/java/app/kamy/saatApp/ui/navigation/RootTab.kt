@@ -13,20 +13,20 @@ enum class RootTab(
     Today(
         route = "today",
         labelRes = R.string.nav_home,
-        selectedIconRes = R.drawable.ic_home_on,
-        unselectedIconRes = R.drawable.ic_home_off
+        selectedIconRes = R.drawable.saat_home_active,
+        unselectedIconRes = R.drawable.saat_home_inactive
     ),
     Quran(
         route = "quran",
         labelRes = R.string.nav_quran,
-        selectedIconRes = R.drawable.ic_quran_on,
-        unselectedIconRes = R.drawable.ic_quran_off
+        selectedIconRes = R.drawable.saat_quran_active,
+        unselectedIconRes = R.drawable.saat_quran_inactive
     ),
     Tools(
         route = "tools",
         labelRes = R.string.nav_spiritual,
-        selectedIconRes = R.drawable.ic_spritual_on,
-        unselectedIconRes = R.drawable.ic_spritual_off
+        selectedIconRes = R.drawable.saat_ibadah_active,
+        unselectedIconRes = R.drawable.saat_ibadah_inactive
     ),
     Account(
         route = "account",

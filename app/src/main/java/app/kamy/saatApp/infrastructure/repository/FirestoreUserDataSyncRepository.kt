@@ -44,6 +44,8 @@ import app.kamy.saatApp.infrastructure.preferences.SurahReminder
 import app.kamy.saatApp.infrastructure.preferences.SurahReminderStore
 import app.kamy.saatApp.infrastructure.preferences.ThemePreferencesStore
 import app.kamy.saatApp.infrastructure.preferences.TranslationPreferencesStore
+import app.kamy.saatApp.premium.PremiumLearningStore
+import app.kamy.saatApp.premium.SyncDevices
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
@@ -94,6 +96,7 @@ class FirestoreUserDataSyncRepository @Inject constructor(
 
     private val watchedPrefFiles = listOf(
         "saat_quran_personal",
+        PremiumLearningStore.PREFS,
         "saat_prayer_tracker",
         "saat_dhikr",
         "saat_app_language",
@@ -270,10 +273,18 @@ class FirestoreUserDataSyncRepository @Inject constructor(
     }
 
     private suspend fun downloadCloudToLocalInternal(userId: String) {
+        SyncDevices.ensure(context, userId)
         isApplyingCloudUpdate = true
         val lastSyncTime = getLastSyncTime(userId) ?: 0L
 
         try {
+            val learning = firestore.collection("users").document(userId)
+                .collection("learning").document("premium").get().await()
+            if (auth.currentUser?.uid == userId) {
+                PremiumLearningStore.decode(learning.getString("payload")).let {
+                    PremiumLearningStore.restore(context, userId, it)
+                }
+            }
             // A. Quran Personal Data
             val quranDoc = firestore.collection("users")
                 .document(userId)
@@ -584,6 +595,7 @@ class FirestoreUserDataSyncRepository @Inject constructor(
     }
 
     private suspend fun uploadLocalToCloudInternal(userId: String) = uploadMutex.withLock {
+        SyncDevices.ensure(context, userId)
         check(deletingUserId != userId && auth.currentUser?.uid == userId) {
             "Account sync is unavailable during deletion or after sign-out."
         }
@@ -592,6 +604,14 @@ class FirestoreUserDataSyncRepository @Inject constructor(
 
     private suspend fun uploadLocalToCloudLocked(userId: String) {
         val userDocRef = firestore.collection("users").document(userId)
+
+        val learning = PremiumLearningStore.read(context)
+        if (learning.updatedAt > 0 && auth.currentUser?.uid == userId) {
+            val payload = PremiumLearningStore.encode(learning)
+            require(payload.length <= 500000)
+            userDocRef.collection("learning").document("premium")
+                .set(mapOf("uid" to userId, "payload" to payload)).await()
+        }
 
         // 1. Upload Quran Personal Data
         val bookmarks = QuranPersonalStore.bookmarks(context).map {
@@ -794,6 +814,8 @@ class FirestoreUserDataSyncRepository @Inject constructor(
                         userDocRef.collection("tasbih").document("dhikr"),
                         userDocRef.collection("preferences").document("settings"),
                         userDocRef.collection("encyclopedia").document("reading"),
+                        userDocRef.collection("learning").document("premium"),
+                        userDocRef.collection("devices").document("sync"),
                         userDocRef
                     )
                     val batch = firestore.batch()

@@ -46,22 +46,10 @@ struct RadioStationItem: Identifiable, Codable, Equatable {
     let countryEn: String
     let countryId: String
     let countryMs: String
-    let countryDe: String?
-    let countryTr: String?
-    let countryFr: String?
-    let countryJa: String?
-    let countryKo: String?
-    let countryPt: String?
     let countryFlag: String
     let descriptionEn: String
     let descriptionId: String
     let descriptionMs: String
-    let descriptionDe: String?
-    let descriptionTr: String?
-    let descriptionFr: String?
-    let descriptionJa: String?
-    let descriptionKo: String?
-    let descriptionPt: String?
     let category: String
     let streamUrl: String
 
@@ -86,12 +74,6 @@ struct RadioStationItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return countryId
         case .malay: return countryMs.isEmpty ? countryId : countryMs
-        case .german: return (countryDe?.isEmpty == false ? countryDe : nil) ?? enFallback
-        case .turkish: return (countryTr?.isEmpty == false ? countryTr : nil) ?? enFallback
-        case .french: return (countryFr?.isEmpty == false ? countryFr : nil) ?? enFallback
-        case .japanese: return (countryJa?.isEmpty == false ? countryJa : nil) ?? enFallback
-        case .korean: return (countryKo?.isEmpty == false ? countryKo : nil) ?? enFallback
-        case .portuguese: return (countryPt?.isEmpty == false ? countryPt : nil) ?? enFallback
         default: return enFallback
         }
     }
@@ -101,12 +83,6 @@ struct RadioStationItem: Identifiable, Codable, Equatable {
         switch lang {
         case .indonesian: return descriptionId
         case .malay: return descriptionMs.isEmpty ? descriptionId : descriptionMs
-        case .german: return (descriptionDe?.isEmpty == false ? descriptionDe : nil) ?? enFallback
-        case .turkish: return (descriptionTr?.isEmpty == false ? descriptionTr : nil) ?? enFallback
-        case .french: return (descriptionFr?.isEmpty == false ? descriptionFr : nil) ?? enFallback
-        case .japanese: return (descriptionJa?.isEmpty == false ? descriptionJa : nil) ?? enFallback
-        case .korean: return (descriptionKo?.isEmpty == false ? descriptionKo : nil) ?? enFallback
-        case .portuguese: return (descriptionPt?.isEmpty == false ? descriptionPt : nil) ?? enFallback
         default: return enFallback
         }
     }

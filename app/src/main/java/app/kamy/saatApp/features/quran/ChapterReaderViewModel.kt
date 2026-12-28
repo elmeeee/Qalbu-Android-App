@@ -688,7 +688,12 @@ class ChapterReaderViewModel @Inject constructor(
         val s = _state.value
         if (index !in s.verses.indices) return
 
-        if (!app.kamy.saatApp.infrastructure.network.NetworkMonitor.isOnline(appContext)) {
+        val page = s.verses[index]
+        val localAudio = page.audio?.url?.let {
+            app.kamy.saatApp.premium.QuranDownloads.localUri(appContext, AppConfig.formatAudioUrl(it))
+        }
+        val online = app.kamy.saatApp.infrastructure.network.NetworkMonitor.isOnline(appContext)
+        if (!online && localAudio == null) {
             android.widget.Toast.makeText(
                 appContext,
                 appContext.getString(R.string.error_no_internet_title),
@@ -697,7 +702,6 @@ class ChapterReaderViewModel @Inject constructor(
             return
         }
 
-        val page = s.verses[index]
         val verseKey = page.verseKey
         val isSamePlaying = s.currentlyPlayingVerseKey != null && verseKey != null && verseKey == s.currentlyPlayingVerseKey
 
@@ -734,8 +738,12 @@ class ChapterReaderViewModel @Inject constructor(
         _state.update { it.copy(currentVerseIndex = index, currentlyPlayingVerseKey = page.verseKey) }
 
         if (s.playbackMode == AyahPlaybackMode.CONTINUOUS && s.verses.isNotEmpty()) {
+            val online = app.kamy.saatApp.infrastructure.network.NetworkMonitor.isOnline(appContext)
             val queueItems = s.verses.mapNotNull { v ->
                 val audioUrl = v.audio?.url?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+                if (!online &&
+                    app.kamy.saatApp.premium.QuranDownloads.localUri(appContext, AppConfig.formatAudioUrl(audioUrl)) == null
+                ) return@mapNotNull null
                 AudioQueueItem(
                     verseKey = v.verseKey.orEmpty(),
                     ayahNumber = v.resolvedVerseNumber ?: 0,

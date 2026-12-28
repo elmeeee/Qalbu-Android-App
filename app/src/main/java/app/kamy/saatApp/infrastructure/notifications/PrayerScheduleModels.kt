@@ -59,7 +59,8 @@ data class PrayerNotificationScheduleOptions(
     val dhuhaDays: Set<Int> = (1..7).toSet(),
     val tahajudHour: Int = 3,
     val tahajudMinute: Int = 30,
-    val tahajudDays: Set<Int> = (1..7).toSet()
+    val tahajudDays: Set<Int> = (1..7).toSet(),
+    val suppressPrayerReminders: Boolean = false
 ) {
     fun isAdzanEnabledFor(prayerName: String): Boolean = adhanSoundEnabled && (prayerName in enabledAdzanPrayers)
 }

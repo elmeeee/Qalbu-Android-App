@@ -12,3 +12,8 @@ RELEASE_STORE_FILE=keystore/saat-release.jks
 RELEASE_STORE_PASSWORD=
 RELEASE_KEY_ALIAS=saat
 RELEASE_KEY_PASSWORD=
+
+# RevenueCat Google Play public SDK key (goog_...).
+REVENUECAT_GOOGLE_KEY=
+# Enable only after obtaining commercial download rights for all configured recordings.
+LICENSED_QURAN_DOWNLOADS=false

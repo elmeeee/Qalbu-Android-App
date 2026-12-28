@@ -21,6 +21,8 @@ struct TodayDiscoveryView: View {
     @StateObject private var audio = AudioPlayerController()
     @State private var coordinator: TodayDiscoveryCoordinator?
     @State private var tracker: PrayerTrackerViewModel?
+    @ObservedObject private var journey = PersonalJourneyStore.shared
+    @State private var journeyPage: String?
     @State private var showingPrayerCalendar = false
     @State private var showingTrackerCalendar = false
     @State private var showingLocationSettings = false
@@ -181,13 +183,19 @@ struct TodayDiscoveryView: View {
                         .padding(.horizontal, 20)
                     }
 
+                    if let active = journey.state.active {
+                        JourneyBannerView(record: active) { journeyPage = "guide" }
+                            .padding(.horizontal, 20)
+                    }
+
                     // 3. Prayer Tracker Card ("Perjalanan Hari Ini")
                     if let tracker {
                         PrayerTrackerCard(
                             viewModel: tracker,
                             onOpenCalendar: {
                                 showingTrackerCalendar = true
-                            }
+                            },
+                            prayerPaused: journey.state.trackingPaused
                         )
                         .padding(.horizontal, 20)
                     }
@@ -233,6 +241,9 @@ struct TodayDiscoveryView: View {
         }
         .navigationDestination(isPresented: $showingTrackerCalendar) {
             PrayerTrackerCalendarView().environmentObject(prayer)
+        }
+        .sheet(isPresented: Binding(get: { journeyPage != nil }, set: { if !$0 { journeyPage = nil } })) {
+            JourneySheet(page: journeyPage ?? "manage")
         }
         .sheet(isPresented: $showingLocationSettings) {
             NavigationStack {

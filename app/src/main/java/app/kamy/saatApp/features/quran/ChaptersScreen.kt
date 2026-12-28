@@ -98,7 +98,8 @@ import app.kamy.saatApp.ui.components.rememberCoachMarkState
 fun ChaptersScreen(
     onOpenChapter: (chapter: QuranChapter, initialVerse: Int?) -> Unit,
     onOpenJuz: (juzNumber: Int, verseKey: String?) -> Unit,
-    onOpenBookmarks: () -> Unit = {}
+    onOpenBookmarks: () -> Unit = {},
+    onOpenPremium: () -> Unit = {}
 ) {
     val vm: ChaptersViewModel = hiltViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
@@ -288,6 +289,12 @@ fun ChaptersScreen(
                         contentPadding = PaddingValues(bottom = listBottomPadding)
                     ) {
                         if (!isSearching && state.browseMode == QuranBrowseMode.SURAH) {
+                            item(key = "premium_link") {
+                                QuranLearningCard(
+                                    onClick = onOpenPremium,
+                                    modifier = Modifier.padding(horizontal = SaatSpacing.screenHorizontal, vertical = 6.dp)
+                                )
+                            }
                             if (state.hasBookmarks) {
                                 item(key = "bookmarks_link") {
                                     MyQuranLibraryCard(

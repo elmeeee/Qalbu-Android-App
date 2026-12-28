@@ -27,6 +27,10 @@ class AppLanguageStore(context: Context) {
     }
 
     init {
+        val savedTag = prefs.getString(KEY_LANGUAGE, null)
+        if (savedTag != null && savedTag !in setOf("id", "in", "en", "ms")) {
+            prefs.edit().putString(KEY_LANGUAGE, AppLanguage.fromTag(savedTag).tag).apply()
+        }
         prefs.registerOnSharedPreferenceChangeListener(prefChangeListener)
         _sharedFlow.value = current()
     }

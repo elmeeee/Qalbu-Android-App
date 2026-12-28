@@ -21,8 +21,9 @@ private let OnboardingSuccessBg = Color(hex: "#EDF5EE")
 enum OnboardingStep: Int {
     case language = 1
     case welcome = 2
-    case permissions = 3
-    case prayerNotifications = 4
+    case personalization = 3
+    case permissions = 4
+    case prayerNotifications = 5
 }
 
 final class LocationPermissionDelegate: NSObject, CLLocationManagerDelegate {
@@ -83,7 +84,7 @@ struct OnboardingView: View {
                     },
                     onContinue: {
                         withAnimation(.easeInOut(duration: 0.25)) {
-                            step = .permissions
+                            step = .personalization
                         }
                     },
                     onSkip: {
@@ -93,6 +94,14 @@ struct OnboardingView: View {
                 .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
                                        removal: .move(edge: .leading).combined(with: .opacity)))
                 
+            case .personalization:
+                JourneyOnboardingView(
+                    onBack: { withAnimation(.easeInOut(duration: 0.25)) { step = .welcome } },
+                    onContinue: { withAnimation(.easeInOut(duration: 0.25)) { step = .permissions } }
+                )
+                .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity),
+                                       removal: .move(edge: .leading).combined(with: .opacity)))
+
             case .permissions:
                 PermissionsStepView(
                     locationGranted: locationGranted,
@@ -105,7 +114,7 @@ struct OnboardingView: View {
                     },
                     onBack: {
                         withAnimation(.easeInOut(duration: 0.25)) {
-                            step = .welcome
+                            step = .personalization
                         }
                     },
                     onContinue: {
@@ -332,7 +341,7 @@ private struct LanguageStepView: View {
                         .foregroundColor(OnboardingSubtext)
                 }
                 
-                // 3x3 Language Selector Grid
+                // Language selector grid
                 LanguageSelectorGrid(selected: selected, onSelect: onSelect)
                 
                 // "Mulai ->" Action Button
@@ -497,9 +506,7 @@ private struct LanguageSelectorGrid: View {
     let onSelect: (AppLanguage) -> Void
 
     private let orderedLanguages: [AppLanguage] = [
-        .indonesian, .malay, .english,
-        .german, .turkish, .french,
-        .japanese, .korean, .portuguese
+        .indonesian, .english, .malay
     ]
 
     private let columns = [

@@ -21,15 +21,9 @@ object DeviceLanguageDetector {
     /**
      * Pure mapping function — testable without Android dependencies.
      */
-    fun fromLanguageTag(tag: String?): AppLanguage = when (tag?.lowercase()) {
+    fun fromLanguageTag(tag: String?): AppLanguage = when (tag?.trim()?.lowercase()?.substringBefore('-')?.substringBefore('_')) {
         "id", "in" -> AppLanguage.INDONESIAN
         "ms" -> AppLanguage.MALAY
-        "de" -> AppLanguage.GERMAN
-        "tr" -> AppLanguage.TURKISH
-        "fr" -> AppLanguage.FRENCH
-        "ja" -> AppLanguage.JAPANESE
-        "ko" -> AppLanguage.KOREAN
-        "pt" -> AppLanguage.PORTUGUESE
         else -> AppLanguage.ENGLISH
     }
 }

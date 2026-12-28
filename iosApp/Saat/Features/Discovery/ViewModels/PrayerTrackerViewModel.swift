@@ -33,11 +33,13 @@ internal struct PrayerTrackerUiState: Sendable {
 internal final class PrayerTrackerViewModel: ObservableObject {
     @Published internal var state = PrayerTrackerUiState()
     @Published internal var toastMessage: String?
+    @Published private(set) var journeyBadges: Set<String> = []
 
     private let store: PrayerTrackerStore
     private let controller: PrayerTimesController
     private var controllerCancellable: AnyCancellable?
     private var languageCancellable: AnyCancellable?
+    private var journeyCancellable: AnyCancellable?
 
     internal init(appGroupIdentifier: String?, controller: PrayerTimesController) {
         self.store = PrayerTrackerStore(appGroupIdentifier: appGroupIdentifier)
@@ -55,15 +57,20 @@ internal final class PrayerTrackerViewModel: ObservableObject {
                 self?.refresh()
             }
         
+        self.journeyCancellable = PersonalJourneyStore.shared.$state
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.refresh() }
         refresh()
     }
 
     internal func refresh() {
         let today = store.todayKey()
+        journeyBadges = Set(["prayer", "quran", "dhikr", "sunnah"].filter { store.journeyBadgeCompleted($0, dayKey: today) })
         let completed = PrayerTrackerStore.TRACKED_PRAYERS.filter {
             store.isCompleted(prayer: $0, dayKey: today)
         }
-        let streak = store.currentStreak()
+        let journey = PersonalJourneyStore.shared.state
+        let streak = store.currentStreak { journey.isTrackingPaused(on: $0) }
 
         let cal = Calendar.current
         let year = cal.component(.year, from: Date())
@@ -76,7 +83,7 @@ internal final class PrayerTrackerViewModel: ObservableObject {
             weekProgress: store.weekProgress(),
             monthPreview: store.monthProgress(year: year, month: month),
             streak: streak,
-            bestStreak: store.bestStreak(),
+            bestStreak: max(store.bestStreak(), streak),
             challengeTarget: store.challengeTargetDays(streak: streak),
             completedPrayers: Set(completed),
             optionalHabits: buildOptionalHabits(today: today),
@@ -84,7 +91,14 @@ internal final class PrayerTrackerViewModel: ObservableObject {
         )
     }
 
+    internal func toggleJourneyBadge(_ badge: String) {
+        if badge == "prayer" && PersonalJourneyStore.shared.state.trackingPaused { return }
+        store.toggleJourneyBadge(badge, dayKey: store.todayKey())
+        refresh()
+    }
+
     internal func togglePrayer(_ prayer: PrayerType) {
+        guard !PersonalJourneyStore.shared.state.trackingPaused else { return }
         let completed = state.completedPrayers.contains(prayer)
         // Check availability
         if !completed && !availablePrayersList().contains(prayer) {

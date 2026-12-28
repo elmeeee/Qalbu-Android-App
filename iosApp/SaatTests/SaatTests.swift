@@ -170,7 +170,7 @@ struct SaatTests {
         let t2 = QuranTranslation(id: 2, name: "Trans B", authorName: "Author A", slug: "slug-b", languageName: "english", translatedName: nil)
         let t3 = QuranTranslation(id: 3, name: "Trans C", authorName: "Author C", slug: "slug-c", languageName: "indonesian", translatedName: nil)
         let t4 = QuranTranslation(id: 4, name: "Trans D", authorName: "Author Z", slug: "slug-d", languageName: "english", translatedName: nil)
-        let t5 = QuranTranslation(id: 5, name: "Trans E", authorName: "Author A", slug: "slug-e", languageName: "french", translatedName: nil)
+        let t5 = QuranTranslation(id: 5, name: "Trans E", authorName: "Author A", slug: "slug-e", languageName: "malay", translatedName: nil)
 
         let original = [t1, t2, t3, t4, t5]
         
@@ -192,10 +192,10 @@ struct SaatTests {
         // Expected Order:
         // 1st: t2 (english, Author A)
         // 2nd: t4 (english, Author Z)
-        // 3rd: t5 (french, Author A)
-        // 4th: t1 (indonesian, Author B)
-        // 5th: t3 (indonesian, Author C)
-        #expect(sorted.map(\.id) == [2, 4, 5, 1, 3])
+        // 3rd: t1 (indonesian, Author B)
+        // 4th: t3 (indonesian, Author C)
+        // 5th: t5 (malay, Author A)
+        #expect(sorted.map(\.id) == [2, 4, 1, 3, 5])
     }
 
 }

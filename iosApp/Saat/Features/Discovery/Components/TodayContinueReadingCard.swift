@@ -67,7 +67,7 @@ struct TodayContinueReadingCard: View {
 
                 Spacer()
 
-                Image("last_read")
+                Image("JourneyQuran")
                     .resizable()
                     .scaledToFit()
                     .frame(width: 90, height: 60)

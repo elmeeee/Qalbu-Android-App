@@ -14,12 +14,6 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case english = "en"
     case indonesian = "id"
     case malay = "ms"
-    case german = "de"
-    case turkish = "tr"
-    case french = "fr"
-    case japanese = "ja"
-    case korean = "ko"
-    case portuguese = "pt"
     
     var id: String { rawValue }
     var localeIdentifier: String { rawValue }
@@ -29,12 +23,6 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .english: return "English"
         case .indonesian: return "Bahasa Indonesia"
         case .malay: return "Bahasa Melayu"
-        case .german: return "Deutsch"
-        case .turkish: return "Türkçe"
-        case .french: return "Français"
-        case .japanese: return "日本語"
-        case .korean: return "한국어"
-        case .portuguese: return "Português"
         }
     }
     
@@ -43,12 +31,6 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .english: return "English"
         case .indonesian: return "Indonesia"
         case .malay: return "Melayu"
-        case .german: return "Deutsch"
-        case .turkish: return "Türkçe"
-        case .french: return "Français"
-        case .japanese: return "日本語"
-        case .korean: return "한국어"
-        case .portuguese: return "Português"
         }
     }
     
@@ -57,12 +39,6 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .english: return "ic_flag_en"
         case .indonesian: return "ic_flag_id"
         case .malay: return "ic_flag_ms"
-        case .german: return "ic_flag_de"
-        case .turkish: return "ic_flag_tr"
-        case .french: return "ic_flag_fr"
-        case .japanese: return "ic_flag_ja"
-        case .korean: return "ic_flag_ko"
-        case .portuguese: return "ic_flag_pt"
         }
     }
 }
@@ -85,34 +61,22 @@ class AppLanguageManager: ObservableObject {
     }
     
     private init() {
-        if let raw = UserDefaults.standard.string(forKey: Self.storageKey),
-           let lang = AppLanguage(rawValue: raw) {
-            currentLanguage = lang
+        if let raw = UserDefaults.standard.string(forKey: Self.storageKey) {
+            currentLanguage = AppLanguage(rawValue: raw) ?? .english
+            UserDefaults.standard.set(currentLanguage.rawValue, forKey: Self.storageKey)
         } else {
-            let localeLang = Locale.preferredLanguages.first ?? "id"
+            let localeLang = (Locale.preferredLanguages.first ?? "id").lowercased()
             if localeLang.hasPrefix("ms") {
                 currentLanguage = .malay
             } else if localeLang.hasPrefix("id") || localeLang.hasPrefix("in") {
                 currentLanguage = .indonesian
-            } else if localeLang.hasPrefix("de") {
-                currentLanguage = .german
-            } else if localeLang.hasPrefix("tr") {
-                currentLanguage = .turkish
-            } else if localeLang.hasPrefix("fr") {
-                currentLanguage = .french
-            } else if localeLang.hasPrefix("ja") {
-                currentLanguage = .japanese
-            } else if localeLang.hasPrefix("ko") {
-                currentLanguage = .korean
-            } else if localeLang.hasPrefix("pt") {
-                currentLanguage = .portuguese
             } else {
                 currentLanguage = .english
             }
         }
         ChapterReaderPreferences.reconcileTranslation(for: currentLanguage)
     }
-    
+
     func localize(_ key: String) -> String {
         return SharedStrings.shared.get(key: key, langCode: currentLanguage.rawValue)
     }

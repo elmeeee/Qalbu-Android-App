@@ -11,12 +11,9 @@ import SwiftUI
 struct PrayerTrackerCard: View {
     @ObservedObject var viewModel: PrayerTrackerViewModel
     let onOpenCalendar: () -> Void
+    var prayerPaused = false
     @ObservedObject private var languageManager = AppLanguageManager.shared
 
-    @State private var isPrayerDone: Bool = false
-    @State private var isQuranDone: Bool = false
-    @State private var isDhikrDone: Bool = false
-    @State private var isSunnahDone: Bool = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -45,53 +42,21 @@ struct PrayerTrackerCard: View {
 
             // 4 Circular Journey Badges Row
             HStack(spacing: 0) {
-                JourneyBadgeView(
-                    label: languageManager.localize("journey_badge_prayer"),
-                    isCompleted: isPrayerDone,
-                    onClick: {
-                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
-                            isPrayerDone.toggle()
+                ForEach(["prayer", "quran", "dhikr", "sunnah"], id: \.self) { badge in
+                    JourneyBadgeView(
+                        label: languageManager.localize("journey_badge_" + badge),
+                        isCompleted: viewModel.journeyBadges.contains(badge),
+                        onClick: {
+                            guard badge != "prayer" || !prayerPaused else { return }
+                            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                            withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
+                                viewModel.toggleJourneyBadge(badge)
+                            }
                         }
-                    }
-                )
-                .frame(maxWidth: .infinity)
-
-                JourneyBadgeView(
-                    label: languageManager.localize("journey_badge_quran"),
-                    isCompleted: isQuranDone,
-                    onClick: {
-                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
-                            isQuranDone.toggle()
-                        }
-                    }
-                )
-                .frame(maxWidth: .infinity)
-
-                JourneyBadgeView(
-                    label: languageManager.localize("journey_badge_dhikr"),
-                    isCompleted: isDhikrDone,
-                    onClick: {
-                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
-                            isDhikrDone.toggle()
-                        }
-                    }
-                )
-                .frame(maxWidth: .infinity)
-
-                JourneyBadgeView(
-                    label: languageManager.localize("journey_badge_sunnah"),
-                    isCompleted: isSunnahDone,
-                    onClick: {
-                        UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) {
-                            isSunnahDone.toggle()
-                        }
-                    }
-                )
-                .frame(maxWidth: .infinity)
+                    )
+                    .opacity(badge == "prayer" && prayerPaused ? 0.5 : 1)
+                    .frame(maxWidth: .infinity)
+                }
             }
 
             // Inner Quran Quote Card
@@ -128,9 +93,6 @@ struct PrayerTrackerCard: View {
             RoundedRectangle(cornerRadius: 24, style: .continuous)
                 .stroke(Color(hex: 0xFFF0_EBE1).opacity(0.6), lineWidth: 1)
         )
-        .onAppear {
-            isPrayerDone = viewModel.state.completedPrayers.count >= 5
-        }
     }
 }
 
@@ -187,24 +149,12 @@ enum HomeQuote {
         case .english: return "\"And worship your Lord until there comes to you the certainty.\""
         case .indonesian: return "\"Dan sembahlah Tuhanmu sampai yakin (ajal) datang kepadamu.\""
         case .malay: return "\"Dan sembahlah Tuhanmu sehingga datang kepadamu yang diyakini (maut).\""
-        case .german: return "\"Und diene deinem Herrn, bis dir die Gewissheit kommt.\""
-        case .turkish: return "\"Ve sana kesin olan (ölüm) gelinceye kadar Rabbine ibadet et.\""
-        case .french: return "\"Et adore ton Seigneur jusqu'à ce que te vienne la certitude.\""
-        case .japanese: return "「確実なこと（死）が訪れるまで、主に仕えなさい。」"
-        case .korean: return "\"확실한 것(죽음)이 너에게 올 때까지 너의 주님을 경배하라.\""
-        case .portuguese: return "\"E adore o seu Senhor até que te chegue a certeza.\""
         }
     }
 
     static func reference(for language: AppLanguage) -> String {
         switch language {
         case .indonesian, .malay: return "Al-Hijr 15:99"
-        case .german: return "Sure Al-Hidschr 15:99"
-        case .turkish: return "Hicr 15:99"
-        case .french: return "Al-Hijr 15:99"
-        case .japanese: return "アル＝ヒジュル 15:99"
-        case .korean: return "알히즈르 15:99"
-        case .portuguese: return "Al-Hijr 15:99"
         case .english: return "Al-Hijr 15:99"
         }
     }

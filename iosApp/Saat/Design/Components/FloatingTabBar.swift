@@ -4,9 +4,9 @@ struct FloatingTabBar: View {
     @Binding var selectedTab: RootTabView.Tab
 
     private let tabs: [(RootTabView.Tab, String, String, String)] = [
-        (.today, "ic_home_off", "ic_home_on", "Beranda"),
-        (.journey, "ic_quran_off", "ic_quran_on", "Al-Qur'an"),
-        (.tools, "ic_spritual_off", "ic_spritual_on", "Ibadah"),
+        (.today, "saat_home_inactive", "saat_home_active", "Beranda"),
+        (.journey, "saat_quran_inactive", "saat_quran_active", "Al-Qur'an"),
+        (.tools, "saat_ibadah_inactive", "saat_ibadah_active", "Ibadah"),
         (.account, "ic_setting_off", "ic_setting_on", "Lainnya")
     ]
 
@@ -22,7 +22,7 @@ struct FloatingTabBar: View {
                 }) {
                     VStack(spacing: 2) {
                         Image(isSelected ? selectedIcon : unselectedIcon)
-                            .renderingMode(isSelected ? .template : .original)
+                            .renderingMode(isSelected || tab != .account ? .template : .original)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 22, height: 22)

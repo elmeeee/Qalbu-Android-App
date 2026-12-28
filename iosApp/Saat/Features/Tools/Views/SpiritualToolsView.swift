@@ -38,6 +38,8 @@ private struct SpiritualToolItem: Identifiable {
 }
 
 struct SpiritualToolsView: View {
+    @ObservedObject private var journey = PersonalJourneyStore.shared
+    @State private var showingJourney = false
     @ObservedObject private var languageManager = AppLanguageManager.shared
     @State private var searchQuery: String = ""
     @State private var selectedCategory: ToolCategory = .all
@@ -185,174 +187,112 @@ struct SpiritualToolsView: View {
         }
     }
 
-    var body: some View {
-        GeometryReader { geometry in
-            let contentWidth = min(geometry.size.width, 840)
-            let horizontalInset: CGFloat = contentWidth >= 700 ? 28 : 20
-            let columnCount = contentWidth >= 700 ? 4 : 2
-            let gridColumns = Array(
-                repeating: GridItem(.flexible(minimum: 0), spacing: 14, alignment: .top),
-                count: columnCount
-            )
+    @State private var expandedGroup: String?
 
-            ZStack(alignment: .top) {
-                SaatTokens.Colors.homeBg
-                    .ignoresSafeArea()
+    private var sections: [(String, String, String, [String])] {
+        [
+            ("groupPrayer", "groupPrayerDesc", "saat_salat_active", ["qibla", "sunnah-prayer", "jamak-qashar", "jenazah", "worship-support"]),
+            ("groupDhikr", "groupDhikrDesc", "saat_zikir_active", ["doa-zikir", "dhikr", "asmaul-husna", "manzil"]),
+            ("groupQuran", "groupQuranDesc", "saat_quran_active", ["radio"]),
+            ("groupGuide", "groupGuideDesc", "saat_guide_active", ["hajj-umrah", "encyclopedia"]),
+            ("groupFinance", "groupFinanceDesc", "saat_zakat_active", ["zakat", "fidyah", "faraidh"])
+        ]
+    }
 
-                Image("bg_worship_header")
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: geometry.size.width, height: 300)
-                    .clipped()
-                    .overlay(
-                        LinearGradient(
-                            colors: [
-                                SaatTokens.Colors.homeBg.opacity(0.15),
-                                SaatTokens.Colors.homeBg.opacity(0.65),
-                                SaatTokens.Colors.homeBg
-                            ],
-                            startPoint: .top,
-                            endPoint: .bottom
-                        )
-                    )
-                    .ignoresSafeArea(edges: .top)
-                    .frame(maxWidth: .infinity, alignment: .top)
-
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 16) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(languageManager.localize("worship_header_title"))
-                                .font(.system(size: 26, weight: .bold))
-                                .foregroundColor(Color(hex: "#153828"))
-
-                            Text(languageManager.localize("worship_header_subtitle"))
-                                .font(.system(size: 13, weight: .regular))
-                                .foregroundColor(Color(hex: "#64748B"))
-                        }
-                        .padding(.top, 24)
-                        .padding(.horizontal, horizontalInset)
-
-                        HStack(spacing: 10) {
-                            Image(systemName: "magnifyingglass")
-                                .font(.system(size: 16, weight: .medium))
-                                .foregroundColor(Color(hex: "#1B4332").opacity(0.7))
-
-                            TextField(
-                                languageManager.localize("tool_search_hint"),
-                                text: $searchQuery
-                            )
-                            .font(.system(size: 14, weight: .medium))
-                            .foregroundColor(Color(hex: "#1E293B"))
-
-                            if !searchQuery.isEmpty {
-                                Button(action: { searchQuery = "" }) {
-                                    Image(systemName: "xmark.circle.fill")
-                                        .font(.system(size: 16))
-                                        .foregroundColor(Color(hex: "#94A3B8"))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                        .padding(.horizontal, 14)
-                        .frame(height: 50)
-                        .background(.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .stroke(Color(hex: "#E8E2D2"), lineWidth: 1)
-                        }
-                        .shadow(color: Color.black.opacity(0.04), radius: 8, x: 0, y: 3)
-                        .padding(.horizontal, horizontalInset)
-
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                ForEach(ToolCategory.allCases) { category in
-                                    let isSelected = selectedCategory == category
-                                    Button {
-                                        UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                                        withAnimation(.easeInOut(duration: 0.2)) {
-                                            selectedCategory = category
-                                        }
-                                    } label: {
-                                        Text(category.localizedTitle(languageManager))
-                                            .font(.system(size: 13, weight: isSelected ? .bold : .medium))
-                                            .padding(.horizontal, 16)
-                                            .padding(.vertical, 9)
-                                            .background(
-                                                isSelected ? Color(hex: "#085E43") : .white,
-                                                in: Capsule()
-                                            )
-                                            .foregroundStyle(
-                                                isSelected ? .white : Color(hex: "#334155")
-                                            )
-                                            .overlay {
-                                                Capsule()
-                                                    .stroke(
-                                                        isSelected ? .clear : Color(hex: "#E8E2D2"),
-                                                        lineWidth: 1
-                                                    )
-                                            }
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                            .padding(.horizontal, horizontalInset)
-                            .padding(.vertical, 2)
-                        }
-
-                        if filteredTools.isEmpty {
-                            Text(languageManager.localize("tool_search_empty"))
-                                .font(.system(size: 14, weight: .medium))
-                                .foregroundColor(Color(hex: "#64748B"))
-                                .frame(maxWidth: .infinity, minHeight: 160)
-                                .padding(.horizontal, horizontalInset)
-                        } else {
-                            LazyVGrid(columns: gridColumns, spacing: 14) {
-                                ForEach(filteredTools) { tool in
-                                    NavigationLink(destination: tool.destinationBuilder()) {
-                                        VStack(spacing: 6) {
-                                            Image(tool.iconName)
-                                                .resizable()
-                                                .scaledToFit()
-                                                .frame(width: 72, height: 72)
-
-                                            Text(languageManager.localize(tool.titleKey))
-                                                .font(.system(size: 14, weight: .semibold))
-                                                .foregroundColor(Color(hex: "#085E43"))
-                                                .lineLimit(2)
-                                                .multilineTextAlignment(.center)
-
-                                            Text(languageManager.localize(tool.descKey))
-                                                .font(.system(size: 11, weight: .regular))
-                                                .foregroundColor(Color(hex: "#64748B"))
-                                                .lineLimit(2)
-                                                .multilineTextAlignment(.center)
-                                                .lineSpacing(1.5)
-                                        }
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 16)
-                                        .frame(maxWidth: .infinity)
-                                        .frame(minHeight: 186)
-                                        .background(.white, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-                                        .overlay {
-                                            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                                                .stroke(Color(hex: "#EAE4D6"), lineWidth: 1)
-                                        }
-                                        .shadow(color: Color(hex: "#263B31").opacity(0.06), radius: 10, x: 0, y: 4)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                            .padding(.horizontal, horizontalInset)
-                            .padding(.top, 2)
-                        }
+    private func shortcut(_ route: String, icon: String) -> some View {
+        Group {
+            if let tool = allTools.first(where: { $0.route == route }) {
+                NavigationLink(destination: tool.destinationBuilder()) {
+                    HStack(spacing: 6) {
+                        Image(icon).resizable().scaledToFit().frame(width: 24, height: 24)
+                        Text(languageManager.localize(tool.titleKey)).font(.system(size: 13, weight: .semibold))
                     }
-                    .frame(width: contentWidth)
-                    .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.bottom, 110)
-                }
-                .frame(width: geometry.size.width)
+                    .foregroundStyle(Color(hex: "#142333"))
+                    .frame(maxWidth: .infinity).padding(10)
+                    .background(Color(hex: "#FFF7EB"), in: RoundedRectangle(cornerRadius: 16))
+                }.buttonStyle(.plain)
             }
         }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(languageManager.localize("worship_header_title"))
+                    .font(.system(size: 26, weight: .bold)).foregroundStyle(Color(hex: "#142333"))
+                Text(JourneyWords.text("ibadahIntro")).font(.subheadline).foregroundStyle(.secondary)
+                TextField(languageManager.localize("tool_search_hint"), text: $searchQuery)
+                    .padding(14).background(Color(hex: "#E9EED9"), in: RoundedRectangle(cornerRadius: 18))
+                if searchQuery.trimmingCharacters(in: .whitespaces).isEmpty {
+                    if let active = journey.state.active {
+                        Button { showingJourney = true } label: {
+                            JourneyBannerContent(record: active, compactGuide: true)
+                        }.buttonStyle(.plain)
+                    }
+                    ZStack(alignment: .topTrailing) {
+                        Image("JourneyMascot").resizable().scaledToFit().frame(width: 85, height: 85)
+                        VStack(alignment: .leading, spacing: 16) {
+                            Text(JourneyWords.text("quickAccess")).font(.title3.bold()).foregroundStyle(.white)
+                            HStack(spacing: 8) {
+                                if journey.state.active == nil {
+                                    shortcut("qibla", icon: "saat_compass_active")
+                                    shortcut("doa-zikir", icon: "saat_doa_active")
+                                } else {
+                                    shortcut("doa-zikir", icon: "saat_doa_active")
+                                    shortcut("fidyah", icon: "saat_fidyah_active")
+                                }
+                            }.padding(.top, 12)
+                        }.frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .padding(16)
+                    .background(LinearGradient(colors: [Color(hex: "#00643D"), Color(hex: "#03452D")],
+                        startPoint: .leading, endPoint: .trailing), in: RoundedRectangle(cornerRadius: 24))
+                }
+                if filteredTools.isEmpty {
+                    Text(languageManager.localize("tool_search_empty")).foregroundStyle(.secondary).padding(20)
+                } else {
+                    ForEach(sections, id: \.0) { key, description, icon, routes in
+                        let tools = routes.compactMap { route in filteredTools.first { $0.route == route } }
+                        if !tools.isEmpty {
+                            VStack(spacing: 0) {
+                                Button {
+                                    if tools.count == 1 { expandedGroup = key }
+                                    else { expandedGroup = expandedGroup == key ? nil : key }
+                                } label: {
+                                    HStack(spacing: 12) {
+                                        Image(icon).resizable().scaledToFit().frame(width: 36, height: 36)
+                                        VStack(alignment: .leading, spacing: 2) {
+                                            Text(JourneyWords.text(key)).font(.system(size: 17, weight: .bold))
+                                            Text(JourneyWords.text(description)).font(.system(size: 12)).foregroundStyle(.secondary)
+                                        }
+                                        Spacer()
+                                        Image(systemName: expandedGroup == key ? "chevron.down" : "chevron.right").font(.caption.bold())
+                                    }.foregroundStyle(Color(hex: "#142333")).padding(12)
+                                }.buttonStyle(.plain)
+                                if expandedGroup == key || !searchQuery.isEmpty {
+                                    ForEach(tools) { tool in
+                                        Divider()
+                                        NavigationLink(destination: tool.destinationBuilder()) {
+                                            HStack {
+                                                Text(languageManager.localize(tool.titleKey))
+                                                Spacer()
+                                                Image(systemName: "chevron.right").font(.caption)
+                                            }.padding(12)
+                                        }.buttonStyle(.plain)
+                                    }
+                                }
+                            }
+                            .background(Color.white, in: RoundedRectangle(cornerRadius: 18))
+                            .overlay { RoundedRectangle(cornerRadius: 18).stroke(Color(hex: "#EAE4D6")) }
+                        }
+                    }
+                }
+            }
+            .padding(.horizontal, 20).padding(.top, 24).padding(.bottom, 110)
+            .frame(maxWidth: 640).frame(maxWidth: .infinity)
+        }
+        .background(SaatTokens.Colors.homeBg.ignoresSafeArea())
+        .sheet(isPresented: $showingJourney) { JourneySheet(page: "guide") }
         .navigationBarHidden(true)
     }
 }

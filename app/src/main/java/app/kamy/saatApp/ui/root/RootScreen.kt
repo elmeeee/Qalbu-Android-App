@@ -82,7 +82,7 @@ internal fun shouldShowBottomBar(
     val isPrayerCalendarRoute = currentRoute == "prayer/calendar" ||
         currentRoute == "prayer/tracker/calendar"
     val isToolRoute = currentRoute?.startsWith("tools/") == true
-    val isBookmarksRoute = currentRoute == "quran/bookmarks"
+    val isBookmarksRoute = currentRoute == "quran/bookmarks" || currentRoute == "quran/premium"
     val isRamadanRoute = currentRoute?.startsWith("ramadan/") == true
     return !isAccountDetailScreen && !isReaderRoute && !isPrayerCalendarRoute && !isToolRoute &&
         !isBookmarksRoute && !isRamadanRoute
@@ -179,9 +179,13 @@ fun RootScreen(
                     onOpenChapterReader = { chapter, ayah ->
                         navController.navigate("quran/reader/${chapter}?ayah=${ayah}") { launchSingleTop = true }
                     },
+                    onOpenJuz = { juz ->
+                        navController.navigate("quran/juz/$juz?verseKey=") { launchSingleTop = true }
+                    },
                     onOpenRamadanDetail = {
                         navController.navigate("ramadan/detail") { launchSingleTop = true }
                     },
+                    onOpenJourneyTool = { tool -> navController.navigate("tools/$tool") { launchSingleTop = true } },
                     onTanyaSaatOpenChanged = { isTanyaSaatOpen = it }
                 )
             }
@@ -257,6 +261,21 @@ fun RootScreen(
                     },
                     onOpenBookmarks = {
                         navController.navigate("quran/bookmarks") { launchSingleTop = true }
+                    },
+                    onOpenPremium = {
+                        navController.navigate("quran/premium") { launchSingleTop = true }
+                    }
+                )
+            }
+            composable("quran/premium") {
+                app.kamy.saatApp.premium.PremiumScreen(
+                    onBack = { navController.popBackStack() },
+                    onAccount = { navController.navigate(RootTab.Account.route) { launchSingleTop = true } },
+                    onOpenVerse = { chapter, ayah ->
+                        navController.navigate("quran/reader/$chapter?ayah=$ayah") { launchSingleTop = true }
+                    },
+                    onOpenJuz = { juz ->
+                        navController.navigate("quran/juz/$juz?verseKey=") { launchSingleTop = true }
                     }
                 )
             }
@@ -446,7 +465,8 @@ fun RootScreen(
             ) {
                 AccountScreen(
                     onBack = null,
-                    onAccountDetailScreenChanged = { isAccountDetailScreen = it }
+                    onAccountDetailScreenChanged = { isAccountDetailScreen = it },
+                    onOpenJourneyTool = { tool -> navController.navigate("tools/$tool") { launchSingleTop = true } }
                 )
             }
         }

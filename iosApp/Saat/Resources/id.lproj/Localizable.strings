@@ -737,15 +737,9 @@
 "kimi_ramadan_countdown_title_h1_named" = "Kīmi: Besok Ramadan Tiba, %s! 🌙";
 "kimi_ramadan_countdown_title_named" = "Kīmi: %1$d Hari Menuju Ramadan, %2$s! 🌙";
 "language_english" = "English";
-"language_french" = "Français";
-"language_german" = "Deutsch";
 "language_indonesian" = "Bahasa Indonesia";
-"language_japanese" = "日本語";
-"language_korean" = "한국어";
 "language_malay" = "Bahasa Melayu";
-"language_portuguese" = "Português";
 "language_settings_title" = "Bahasa aplikasi";
-"language_turkish" = "Türkçe";
 "last_read_marked" = "Ditandai sebagai terakhir dibaca";
 "last_read_reminder_3d_body" = "Sudah beberapa hari. Yuk lanjutkan bacaanmu dari %s.";
 "last_read_reminder_3d_title" = "Kīmi Mengingatkan 📖";

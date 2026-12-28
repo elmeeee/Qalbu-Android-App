@@ -133,7 +133,7 @@ object LocalJanazahGuideCatalog {
             )
         }
 
-        val langSuffixes = listOf("en" to "En", "id" to "Id", "ms" to "Ms", "de" to "De", "tr" to "Tr", "fr" to "Fr", "ja" to "Ja", "ko" to "Ko", "pt" to "Pt")
+        val langSuffixes = listOf("en" to "En", "id" to "Id", "ms" to "Ms")
         val pillarsByLang = langSuffixes.associate { (tag, suf) -> tag to root.optJSONArray("pillars$suf").toStringList() }.filterValues { it.isNotEmpty() }
         val conditionsByLang = langSuffixes.associate { (tag, suf) -> tag to root.optJSONArray("conditions$suf").toStringList() }.filterValues { it.isNotEmpty() }
 

@@ -140,6 +140,14 @@ final class PrayerNotificationScheduler {
         window: PrayerNotificationWindow,
         options: PrayerNotificationPreferences.ScheduleOptions
     ) async {
+        var effectiveOptions = options
+        if PersonalJourneyStore.shared.state.remindersPaused {
+            effectiveOptions.adzanEnabled = false
+            effectiveOptions.imsakEnabled = false
+            effectiveOptions.midnightEnabled = false
+            effectiveOptions.firstThirdEnabled = false
+            effectiveOptions.lastThirdEnabled = false
+        }
         let myID = UUID()
         currentTaskID = myID
         
@@ -151,7 +159,7 @@ final class PrayerNotificationScheduler {
                 return
             }
             
-            await performSchedule(window: window, options: options)
+            await performSchedule(window: window, options: effectiveOptions)
         }
         lastTask = newTask
         await newTask.value

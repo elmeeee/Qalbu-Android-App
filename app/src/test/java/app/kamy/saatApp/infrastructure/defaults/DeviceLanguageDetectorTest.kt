@@ -27,6 +27,16 @@ class DeviceLanguageDetectorTest {
     }
 
     @Test
+    fun `Removed languages fall back to English`() {
+        for (tag in listOf("de", "tr", "fr", "ja", "ko", "pt")) {
+            assertEquals(AppLanguage.ENGLISH, DeviceLanguageDetector.fromLanguageTag(tag))
+            assertEquals(AppLanguage.ENGLISH, AppLanguage.fromTag(tag))
+        }
+        assertEquals(AppLanguage.INDONESIAN, DeviceLanguageDetector.fromLanguageTag("id-ID"))
+        assertEquals(AppLanguage.MALAY, DeviceLanguageDetector.fromLanguageTag("ms-MY"))
+    }
+
+    @Test
     fun `Null tag falls back to ENGLISH`() {
         assertEquals(AppLanguage.ENGLISH, DeviceLanguageDetector.fromLanguageTag(null))
     }

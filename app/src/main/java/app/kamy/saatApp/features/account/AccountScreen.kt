@@ -1,5 +1,7 @@
 package app.kamy.saatApp.features.account
 
+import app.kamy.saatApp.features.personaljourney.*
+
 import android.content.Intent
 import android.net.Uri
 import android.webkit.WebView
@@ -152,12 +154,14 @@ import androidx.compose.material.icons.filled.CheckCircle
 @Composable
 fun AccountScreen(
     onBack: (() -> Unit)? = null,
-    onAccountDetailScreenChanged: (Boolean) -> Unit = {}
+    onAccountDetailScreenChanged: (Boolean) -> Unit = {},
+    onOpenJourneyTool: (String) -> Unit = {}
 ) {
     val vm: AccountViewModel = hiltViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val currentDetailScreen = rememberSaveable { mutableStateOf<String?>(null) }
+    var journeyPage by remember { mutableStateOf<String?>(null) }
     var showUpToDateSheet by rememberSaveable { mutableStateOf(false) }
     val mainScrollState = rememberScrollState()
     val accountSnackbar = remember { SnackbarHostState() }
@@ -184,12 +188,18 @@ fun AccountScreen(
         }
     }
 
+    journeyPage?.let { page ->
+        PersonalJourneyHost(initial = page, onOpenTool = onOpenJourneyTool, onDismiss = { journeyPage = null })
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         AccountSettingsContent(
             state = state,
             vm = vm,
             scrollState = mainScrollState,
             onBack = onBack,
+            onOpenPersonalJourney = { journeyPage = "manage" },
+            onOpenGender = { journeyPage = "gender" },
             onOpenAccountDetail = { currentDetailScreen.value = "ACCOUNT_DETAIL" },
             onOpenNotificationAdhan = { currentDetailScreen.value = "NOTIFICATION_ADHAN" },
             onOpenAbout = { currentDetailScreen.value = "ABOUT_SAAT" },
@@ -370,6 +380,8 @@ private fun AccountSettingsContent(
     vm: AccountViewModel,
     scrollState: ScrollState,
     onBack: (() -> Unit)?,
+    onOpenPersonalJourney: () -> Unit,
+    onOpenGender: () -> Unit,
     onOpenAccountDetail: () -> Unit,
     onOpenNotificationAdhan: () -> Unit,
     onOpenAbout: () -> Unit,
@@ -553,6 +565,22 @@ private fun AccountSettingsContent(
                     onClick = { vm.openLanguageSheet() },
                     showChevron = true,
                     showDivider = true
+                )
+                SettingsCustomRow(
+                    iconRes = R.drawable.saat_user_active,
+                    title = journeyText("gender"),
+                    subtitle = journeyText(when (rememberJourneyState().gender) {
+                        JourneyGender.MALE -> "male"
+                        JourneyGender.FEMALE -> "female"
+                        JourneyGender.UNSPECIFIED -> "unspecified"
+                    }),
+                    onClick = onOpenGender, showChevron = true
+                )
+                SettingsCustomRow(
+                    iconRes = R.drawable.saat_normal_active,
+                    title = journeyText("personal"),
+                    subtitle = journeyText("calendar"),
+                    onClick = onOpenPersonalJourney, showChevron = true
                 )
                 SettingsCustomRow(
                     iconRes = R.drawable.ic_translator_custom,

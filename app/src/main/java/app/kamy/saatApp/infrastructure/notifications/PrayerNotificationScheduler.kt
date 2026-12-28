@@ -54,7 +54,7 @@ object PrayerNotificationScheduler {
 
         val now = System.currentTimeMillis()
 
-        bundle.adzanPrayers.forEachIndexed { index, prayer ->
+        if (!options.suppressPrayerReminders) bundle.adzanPrayers.forEachIndexed { index, prayer ->
             val isAdhanOnForPrayer = options.enabledAdzanPrayers.contains(prayer.name)
             val playAdhan = isAdhanOnForPrayer && options.adhanSoundEnabled
 

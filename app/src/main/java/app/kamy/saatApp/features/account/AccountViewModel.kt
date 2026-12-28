@@ -831,6 +831,7 @@ class AccountViewModel @Inject constructor(
                 if (cloudDeleted) syncRepository.finishAccountDeletion(user.uid)
             }
             result.onSuccess {
+                app.kamy.saatApp.premium.PremiumLearningStore.clearUser(context, user.uid)
                 _state.update {
                     it.copy(
                         isAuthLoading = false,

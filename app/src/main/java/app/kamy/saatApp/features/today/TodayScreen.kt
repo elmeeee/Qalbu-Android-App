@@ -1,5 +1,6 @@
 package app.kamy.saatApp.features.today
 
+import app.kamy.saatApp.features.personaljourney.*
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -113,7 +114,9 @@ fun TodayScreen(
     onOpenPrayerCalendar: () -> Unit = {},
     onOpenTrackerCalendar: () -> Unit = {},
     onOpenChapterReader: (Int, Int) -> Unit = { _, _ -> },
+    onOpenJuz: (Int) -> Unit = {},
     onOpenRamadanDetail: () -> Unit = {},
+    onOpenJourneyTool: (String) -> Unit = {},
     onTanyaSaatOpenChanged: (Boolean) -> Unit = {}
 ) {
     val todayVm: TodayViewModel = hiltViewModel()
@@ -127,6 +130,8 @@ fun TodayScreen(
     val audioState by audioPlayer.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val journey = rememberJourneyState()
+    var journeyPage by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     var isPullRefreshing by remember { mutableStateOf(false) }
     val listBottomPadding = floatingNavAndAudioBottomPadding(audioState.currentUrl != null)
@@ -171,6 +176,10 @@ fun TodayScreen(
     val coachMarkState = rememberCoachMarkState()
     val ramadanCoachMarkState = rememberCoachMarkState()
     val listState = rememberLazyListState()
+    val dailyPlan = app.kamy.saatApp.features.today.components.rememberDailyKhatamPlan()
+    val ramadanVisible = prayerState.ramadanInfo?.isRamadan == true
+    val ramadanIndex = 4 + (if (dailyPlan != null) 1 else 0)
+    val trackerIndex = ramadanIndex + (if (ramadanVisible) 1 else 0)
 
     LaunchedEffect(Unit) {
         if (!onboardingStore.hasShownHomeCoachMark()) {
@@ -189,20 +198,20 @@ fun TodayScreen(
         }
     }
 
-    LaunchedEffect(coachMarkState.currentStep, coachMarkState.isVisible) {
+    LaunchedEffect(coachMarkState.currentStep, coachMarkState.isVisible, trackerIndex) {
         if (coachMarkState.isVisible) {
             when (coachMarkState.currentStep) {
                 0 -> listState.animateScrollToItem(0)
-                2 -> listState.animateScrollToItem(1)
+                2 -> listState.animateScrollToItem(2)
                 3 -> listState.animateScrollToItem(3)
-                4 -> listState.animateScrollToItem(5)
+                4 -> listState.animateScrollToItem(trackerIndex)
             }
         }
     }
 
-    LaunchedEffect(ramadanCoachMarkState.currentStep, ramadanCoachMarkState.isVisible) {
+    LaunchedEffect(ramadanCoachMarkState.currentStep, ramadanCoachMarkState.isVisible, ramadanIndex) {
         if (ramadanCoachMarkState.isVisible) {
-            listState.animateScrollToItem(2)
+            listState.animateScrollToItem(ramadanIndex)
         }
     }
 
@@ -480,6 +489,18 @@ fun TodayScreen(
                     )
                 }
 
+                if (todayState.continueReading == null) {
+                    item(key = "start_quran") {
+                        app.kamy.saatApp.features.today.components.StartQuranCard(
+                            onClick = { onOpenChapterReader(1, 1) },
+                            modifier = Modifier.padding(horizontal = 20.dp).coachMarkTarget(
+                                coachMarkState, 3, R.string.coach_mark_today_continue_title,
+                                R.string.coach_mark_today_continue_desc
+                            )
+                        )
+                    }
+                }
+
                 todayState.continueReading?.let { session ->
                     item(key = "continue_reading") {
                         if (isPullRefreshing) {
@@ -504,6 +525,21 @@ fun TodayScreen(
                                     )
                             )
                         }
+                    }
+                }
+
+                journey.active()?.let { record ->
+                    item(key = "personal_journey") {
+                        JourneyBanner(record, { journeyPage = "guide" }, Modifier.padding(horizontal = 20.dp))
+                    }
+                }
+
+                dailyPlan?.let { plan ->
+                    item(key = "daily_khatam") {
+                        app.kamy.saatApp.features.today.components.DailyKhatamCard(
+                            current = plan, onOpenJuz = onOpenJuz,
+                            modifier = Modifier.padding(horizontal = 20.dp)
+                        )
                     }
                 }
 
@@ -546,6 +582,7 @@ fun TodayScreen(
                             referenceLabel = todayState.verseReferenceLabel,
                             dailyQuote = todayState.dailyQuote,
                             isAfterIsha = isAfterIsha,
+                            prayerPaused = journey.trackingPaused,
                             onShowToastMessage = { msg ->
                                 scope.launch {
                                     snackbarHostState.currentSnackbarData?.dismiss()
@@ -569,6 +606,9 @@ fun TodayScreen(
             }
         }
 
+        journeyPage?.let { page ->
+            PersonalJourneyHost(initial = page, onOpenTool = onOpenJourneyTool, onDismiss = { journeyPage = null })
+        }
         SnackbarHost(
             hostState = snackbarHostState,
             modifier = Modifier
@@ -819,9 +859,9 @@ private fun TodayContinueReadingCard(
     val percentInt = remember(session.verseNumber, totalVerses) {
         if (totalVerses != null && totalVerses > 0) {
             ((session.verseNumber.toFloat() / totalVerses.toFloat()) * 100).toInt().coerceIn(1, 100)
-        } else 50
+        } else null
     }
-    val fillFraction = (percentInt / 100f).coerceIn(0.05f, 1f)
+    val fillFraction = ((percentInt ?: 0) / 100f).coerceIn(0f, 1f)
 
     Surface(
         onClick = onTap,
@@ -863,37 +903,39 @@ private fun TodayContinueReadingCard(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
-                Spacer(Modifier.height(8.dp))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Text(
-                        text = "$percentInt%",
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = SaatColors.HomeDarkGreen
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(0.8f)
-                            .height(4.dp)
-                            .clip(CircleShape)
-                            .background(SaatColors.TimelineGreen)
+                if (percentInt != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        Text(
+                            text = "$percentInt%",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = SaatColors.HomeDarkGreen
+                        )
                         Box(
                             modifier = Modifier
-                                .fillMaxWidth(fillFraction)
+                                .fillMaxWidth(0.8f)
                                 .height(4.dp)
                                 .clip(CircleShape)
-                                .background(SaatColors.HomeDarkGreen)
-                        )
+                                .background(SaatColors.TimelineGreen)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(fillFraction)
+                                    .height(4.dp)
+                                    .clip(CircleShape)
+                                    .background(SaatColors.HomeDarkGreen)
+                            )
+                        }
                     }
                 }
             }
 
             AsyncImage(
-                model = R.drawable.last_read,
+                model = R.drawable.journey_quran,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier

@@ -1,5 +1,6 @@
 package app.kamy.saatApp.infrastructure.notifications
 
+import app.kamy.saatApp.features.personaljourney.PersonalJourneyStore
 import android.content.Context
 import android.util.Log
 import app.kamy.saatApp.infrastructure.preferences.PrayerNotificationPreferencesStore
@@ -70,7 +71,11 @@ object PrayerNotificationCoordinator {
             }
         }
         val bundle = PrayerScheduleCache.load(appContext)
-        val options = PrayerNotificationPreferencesStore.from(appContext).scheduleOptions()
+        val baseOptions = PrayerNotificationPreferencesStore.from(appContext).scheduleOptions()
+        val options = if (PersonalJourneyStore.from(appContext).state.value.remindersPaused)
+            baseOptions.copy(suppressPrayerReminders = true, enabledAdzanPrayers = emptySet(), imsakEnabled = false,
+                midnightEnabled = false, firstThirdEnabled = false, lastThirdEnabled = false)
+        else baseOptions
         PrayerNotificationScheduler.reschedule(appContext, bundle, options)
         runCatching { LivePrayerCountdownManager.update(appContext) }
     }

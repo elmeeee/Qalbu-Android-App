@@ -5,18 +5,12 @@ import org.json.JSONObject
 private val ALL_LANG_SUFFIXES = listOf(
     "en" to "En",
     "id" to "Id",
-    "ms" to "Ms",
-    "de" to "De",
-    "tr" to "Tr",
-    "fr" to "Fr",
-    "ja" to "Ja",
-    "ko" to "Ko",
-    "pt" to "Pt"
+    "ms" to "Ms"
 )
 
 /**
- * Extracts all language-suffixed fields (e.g. `titleEn`, `titleId`, `titleDe`, ...)
- * from a [JSONObject] into a lowercase-tag map (`"en" -> ...`, `"de" -> ...`).
+ * Extracts all language-suffixed fields (e.g. `titleEn`, `titleId`, `titleMs`, ...)
+ * from a [JSONObject] into a lowercase-tag map (`"en" -> ...`, `"ms" -> ...`).
  */
 fun JSONObject.localizedMap(prefix: String): Map<String, String> {
     val result = mutableMapOf<String, String>()
@@ -37,7 +31,7 @@ fun JSONObject.localizedMap(prefix: String): Map<String, String> {
 }
 
 /**
- * Extracts all language entries from a nested `{"id": "...", "en": "...", "de": "..."}` [JSONObject].
+ * Extracts all language entries from a nested `{"id": "...", "en": "...", "ms": "..."}` [JSONObject].
  */
 fun JSONObject?.nestedLangMap(): Map<String, String> {
     if (this == null) return emptyMap()
@@ -46,15 +40,16 @@ fun JSONObject?.nestedLangMap(): Map<String, String> {
     while (keys.hasNext()) {
         val key = keys.next()
         val value = optString(key)
-        if (value.isNotBlank()) {
-            result[key.lowercase()] = value
+        val tag = key.lowercase()
+        if (tag in setOf("id", "ms", "en") && value.isNotBlank()) {
+            result[tag] = value
         }
     }
     return result
 }
 
 /**
- * Resolves a localized string for [language], preferring [byLang] for all 9 supported languages
+ * Resolves a localized string for [language], preferring [byLang] for the supported languages
  * and falling back cleanly to explicit [id]/[ms]/[en] fields.
  */
 fun resolveLocalized(

@@ -6,12 +6,14 @@
 <data-extraction-rules>
     <cloud-backup>
         <include domain="sharedpref" path="."/>
-        <exclude domain="sharedpref" path="saat_onboarding.xml"/>
+        <exclude domain="sharedpref" path="personal_journey_private.xml"/>
+    <exclude domain="sharedpref" path="saat_onboarding.xml"/>
         <exclude domain="sharedpref" path="saat_reader_onboarding.xml"/>
     </cloud-backup>
     <device-transfer>
         <include domain="sharedpref" path="."/>
-        <exclude domain="sharedpref" path="saat_onboarding.xml"/>
+        <exclude domain="sharedpref" path="personal_journey_private.xml"/>
+    <exclude domain="sharedpref" path="saat_onboarding.xml"/>
         <exclude domain="sharedpref" path="saat_reader_onboarding.xml"/>
     </device-transfer>
 </data-extraction-rules>

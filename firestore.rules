@@ -253,6 +253,24 @@ service cloud.firestore {
         allow delete: if isOwner(userId);
       }
 
+      match /devices/sync {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+          request.resource.data.keys().hasOnly(['uid', 'slots']) &&
+          request.resource.data.uid == userId &&
+          request.resource.data.slots is map &&
+          request.resource.data.slots.size() <= 3;
+      }
+
+      match /learning/premium {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+          request.resource.data.keys().hasOnly(['uid', 'payload']) &&
+          request.resource.data.uid == userId &&
+          request.resource.data.payload is string &&
+          request.resource.data.payload.size() <= 500000;
+      }
+
       // Semua subkoleksi pengguna: /users/{userId}/{subcollection}/{document=**}
       // Pemisahan eksplisit /{subcollection}/{document=**} mengeliminasi kerentanan Rules v2
       // di mana wildcard rekursif /{document=**} dapat mencocokkan 0-segmen (dokumen profil root).
@@ -262,11 +280,11 @@ service cloud.firestore {
         allow read: if isOwner(userId);
 
         allow create: if isOwner(userId) &&
-                         subcollection != 'private' &&
+                         subcollection != 'private' && subcollection != 'devices' && subcollection != 'learning' &&
                          isValidSubcollectionDoc(request.resource.data);
 
         allow update: if isOwner(userId) &&
-                         subcollection != 'private' &&
+                         subcollection != 'private' && subcollection != 'devices' && subcollection != 'learning' &&
                          isValidSubcollectionDoc(request.resource.data) &&
                          uidNotModified() &&
                          isCreatedAtImmutable();

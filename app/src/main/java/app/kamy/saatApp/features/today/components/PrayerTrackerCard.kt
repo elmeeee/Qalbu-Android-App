@@ -90,6 +90,7 @@ fun PrayerTrackerCard(
     referenceLabel: String? = null,
     dailyQuote: DailyQuoteItem? = null,
     isAfterIsha: Boolean = false,
+    prayerPaused: Boolean = false,
     onShowToastMessage: (String) -> Unit = {},
     onToggleDailyPrayer: () -> Unit = {},
     onToggleOptional: (OptionalWorshipHabit) -> Unit = {},
@@ -173,7 +174,9 @@ fun PrayerTrackerCard(
                 JourneyBadge(
                     label = prayerBadgeLabel,
                     isCompleted = isPrayerDone,
+                    modifier = Modifier.alpha(if (prayerPaused) .5f else 1f),
                     onClick = {
+                        if (prayerPaused) return@JourneyBadge
                         if (isPrayerClickable) {
                             val willComplete = !isPrayerDone
                             onToggleDailyPrayer()

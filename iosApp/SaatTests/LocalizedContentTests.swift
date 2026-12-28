@@ -11,15 +11,15 @@ import Testing
 struct LocalizedContentTests {
 
     @Test func prayerNotesResolveLocalizedMapsAndLegacyStrings() throws {
-        let data = Data(#"{"notes":{"id":"Catatan","de":"Notiz"},"fawaid":"Sumber"}"#.utf8)
-        let item = try JSONDecoder().decode(DoaItem.self, from: data).localized(.german)
-        #expect(item.notes == "Notiz")
+        let data = Data(#"{"notes":{"id":"Catatan","ms":"Nota"},"fawaid":"Sumber"}"#.utf8)
+        let item = try JSONDecoder().decode(DoaItem.self, from: data).localized(.malay)
+        #expect(item.notes == "Nota")
         #expect(item.fawaid == "Sumber")
     }
 
     @Test func prayerNotesSkipBlankTranslations() throws {
-        let data = Data(#"{"notes":{"de":"","en":"Note"}}"#.utf8)
-        let item = try JSONDecoder().decode(DhikrContentItem.self, from: data).localized(.german)
+        let data = Data(#"{"notes":{"ms":"","en":"Note"}}"#.utf8)
+        let item = try JSONDecoder().decode(DhikrContentItem.self, from: data).localized(.malay)
         #expect(item.notes == "Note")
     }
 
@@ -39,13 +39,14 @@ struct LocalizedContentTests {
         #expect(defaults.string(forKey: ChapterReaderPreferences.translationNameKey) == "Sahih International")
     }
 
-    @Test func savedTranslationKeptWhenLanguageMatches() {
+    @Test func unsupportedSavedTranslationFallsBackToEnglish() {
         let defaults = isolatedDefaults("ReconcileTranslationTests.match")
         defaults.set(5, forKey: ChapterReaderPreferences.translationIdKey)
 
-        ChapterReaderPreferences.reconcileTranslation(for: .german, defaults: defaults)
+        ChapterReaderPreferences.reconcileTranslation(for: .english, defaults: defaults)
 
-        #expect(defaults.integer(forKey: ChapterReaderPreferences.translationIdKey) == 5)
+        #expect(defaults.integer(forKey: ChapterReaderPreferences.translationIdKey) == 2)
+        #expect(AppLanguage(rawValue: "de") == nil)
     }
 
     @Test func kemenagIdsCountAsIndonesian() {
@@ -71,7 +72,7 @@ struct LocalizedContentTests {
 
         #expect(item.localized(.english).title == "Before Eating")
         #expect(item.localized(.indonesian).title == "Doa Sebelum Makan")
-        #expect(item.localized(.german).translation == "In the name of Allah")
+        #expect(item.localized(.malay).translation == "Dengan nama Allah")
         #expect(item.localized(.indonesian).translation == "Dengan nama Allah")
     }
 
@@ -85,7 +86,6 @@ struct LocalizedContentTests {
         #expect(bundle.localized(.indonesian).title == "Zikir Pagi")
         #expect(bundle.localized(.malay).title == "Zikir Pagi")
         #expect(bundle.localized(.english).title == "Morning Dhikr")
-        #expect(bundle.localized(.japanese).title == "Morning Dhikr")
     }
 
     @Test func bundledDoaAssetsLoadAndLocalize() async throws {

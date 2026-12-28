@@ -20,12 +20,6 @@ enum QuranTranslationCatalog {
         Entry(id: 33, language: "indonesian", authorName: "Kementerian Agama RI", name: "Kemenag"),
         Entry(id: 2, language: "english", authorName: "Sahih International", name: "Sahih International"),
         Entry(id: 3, language: "malay", authorName: "DBP", name: "Malay"),
-        Entry(id: 5, language: "german", authorName: "Bubenheim & Elyas", name: "German"),
-        Entry(id: 6, language: "turkish", authorName: "Diyanet İşleri", name: "Turkish"),
-        Entry(id: 7, language: "french", authorName: "Muhammad Hamidullah", name: "French"),
-        Entry(id: 8, language: "japanese", authorName: "Japanese", name: "Japanese"),
-        Entry(id: 9, language: "korean", authorName: "Korean", name: "Korean"),
-        Entry(id: 10, language: "portuguese", authorName: "Samir El-Hayek", name: "Portuguese")
     ]
 
     static func isKnown(_ id: Int) -> Bool {
@@ -70,12 +64,6 @@ enum QuranTranslationCatalog {
         switch appLanguage.lowercased().prefix(2) {
         case "id", "in": return "indonesian"
         case "ms": return "malay"
-        case "de": return "german"
-        case "tr": return "turkish"
-        case "fr": return "french"
-        case "ja": return "japanese"
-        case "ko": return "korean"
-        case "pt": return "portuguese"
         default: return "english"
         }
     }
@@ -86,27 +74,16 @@ enum QuranTranslationCatalog {
         case .indonesian: return 33
         case .malay: return 3
         case .english: return 2
-        case .german: return 5
-        case .turkish: return 6
-        case .french: return 7
-        case .japanese: return 8
-        case .korean: return 9
-        case .portuguese: return 10
         }
     }
 
     /// App language a translation id belongs to. Ids 1 and 4 are the older Indonesian ids.
     static func appLanguage(forTranslationId id: Int) -> AppLanguage? {
         switch id {
-        case 1, 4, 22, 33, 39: return .indonesian
+        case 1, 4, 22, 33: return .indonesian
+        case 39: return .malay
         case 2, 20, 84, 131: return .english
         case 3: return .malay
-        case 5: return .german
-        case 6: return .turkish
-        case 7: return .french
-        case 8: return .japanese
-        case 9: return .korean
-        case 10: return .portuguese
         default: return nil
         }
     }
@@ -121,12 +98,6 @@ enum QuranTranslationCatalog {
         switch languageName.lowercased() {
         case "indonesian": return .indonesian
         case "malay": return .malay
-        case "german": return .german
-        case "turkish": return .turkish
-        case "french": return .french
-        case "japanese": return .japanese
-        case "korean": return .korean
-        case "portuguese": return .portuguese
         default: return .english
         }
     }

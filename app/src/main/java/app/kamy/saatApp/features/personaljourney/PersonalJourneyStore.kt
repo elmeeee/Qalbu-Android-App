@@ -1,0 +1,136 @@
+package app.kamy.saatApp.features.personaljourney
+
+import android.content.Context
+import app.kamy.saatApp.infrastructure.notifications.PrayerNotificationCoordinator
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONArray
+import org.json.JSONObject
+import java.time.LocalDate
+import java.time.temporal.ChronoUnit
+import java.util.UUID
+
+enum class JourneyGender { UNSPECIFIED, MALE, FEMALE }
+enum class JourneyKind { PERIOD, PREGNANCY, POSTPARTUM }
+
+data class JourneyRecord(
+    val id: String = UUID.randomUUID().toString(),
+    val kind: JourneyKind,
+    val start: LocalDate,
+    val end: LocalDate? = null,
+    val due: LocalDate? = null,
+    val note: String = ""
+) {
+    fun includes(day: LocalDate) = !day.isBefore(start) && !day.isAfter(end ?: LocalDate.now())
+    fun dayNumber(today: LocalDate) = ChronoUnit.DAYS.between(start, today).toInt() + 1
+}
+
+data class JourneyState(
+    val gender: JourneyGender = JourneyGender.UNSPECIFIED,
+    val records: List<JourneyRecord> = emptyList(),
+    val pauseTracker: Boolean = true,
+    val pauseReminders: Boolean = false,
+    val displayDay: LocalDate = LocalDate.now()
+) {
+    fun active(today: LocalDate = displayDay) = if (gender != JourneyGender.FEMALE) null else
+        records.firstOrNull { it.end == null && !it.start.isAfter(today) }
+
+    fun predictedPeriod(today: LocalDate = displayDay): LocalDate? {
+        val starts = records.filter { it.kind == JourneyKind.PERIOD }.map { it.start }.distinct().sorted()
+        if (starts.size < 2 || active(today) != null) return null
+        val intervals = starts.zipWithNext { a, b -> ChronoUnit.DAYS.between(a, b) }.filter { it in 15..60 }
+        if (intervals.isEmpty()) return null
+        val estimate = starts.last().plusDays(intervals.takeLast(6).average().toLong())
+        return estimate.takeUnless { it.isBefore(today) }
+    }
+    fun canSave(record: JourneyRecord, today: LocalDate = displayDay): Boolean {
+        if (gender != JourneyGender.FEMALE || record.start.isAfter(today) ||
+            record.end?.let { it.isBefore(record.start) || it.isAfter(today) } == true ||
+            (record.kind == JourneyKind.PREGNANCY && record.due?.isBefore(record.start.minusDays(30)) == true)) return false
+        return records.filterNot { it.id == record.id }.none {
+            !it.start.isAfter(record.end ?: LocalDate.MAX) && !(it.end ?: LocalDate.MAX).isBefore(record.start)
+        }
+    }
+
+    fun isTrackingPausedOn(day: LocalDate): Boolean = pauseTracker && gender == JourneyGender.FEMALE &&
+        records.any { it.kind in setOf(JourneyKind.PERIOD, JourneyKind.POSTPARTUM) && it.includes(day) }
+    val trackingPaused get() = pauseTracker && active()?.kind in setOf(JourneyKind.PERIOD, JourneyKind.POSTPARTUM)
+    val remindersPaused get() = pauseReminders && active()?.kind in setOf(JourneyKind.PERIOD, JourneyKind.POSTPARTUM)
+}
+
+/** Private device storage. Records are only changed by explicit user actions. */
+class PersonalJourneyStore private constructor(context: Context) {
+    private val app = context.applicationContext
+    private val prefs = app.getSharedPreferences("personal_journey_private", Context.MODE_PRIVATE)
+    private val mutable = MutableStateFlow(load())
+    val state = mutable.asStateFlow()
+
+    private fun load(): JourneyState = runCatching {
+        val obj = JSONObject(prefs.getString("state", "{}") ?: "{}")
+        val array = obj.optJSONArray("records") ?: JSONArray()
+        val records = (0 until array.length()).mapNotNull { i ->
+            runCatching {
+                val r = array.getJSONObject(i)
+                JourneyRecord(r.getString("id"), JourneyKind.valueOf(r.getString("kind")),
+                    LocalDate.parse(r.getString("start")),
+                    r.optString("end").takeIf { it.isNotBlank() }?.let(LocalDate::parse),
+                    r.optString("due").takeIf { it.isNotBlank() }?.let(LocalDate::parse), r.optString("note"))
+            }.getOrNull()
+        }
+        JourneyState(JourneyGender.valueOf(obj.optString("gender", "UNSPECIFIED")), records,
+            obj.optBoolean("pauseTracker", true), obj.optBoolean("pauseReminders", false))
+    }.getOrDefault(JourneyState())
+
+    @Synchronized private fun save(value: JourneyState) {
+        val array = JSONArray()
+        value.records.forEach { r ->
+            array.put(JSONObject().put("id", r.id).put("kind", r.kind.name)
+                .put("start", r.start.toString()).put("end", r.end?.toString() ?: "")
+                .put("due", r.due?.toString() ?: "").put("note", r.note))
+        }
+        val obj = JSONObject().put("gender", value.gender.name).put("records", array)
+            .put("pauseTracker", value.pauseTracker).put("pauseReminders", value.pauseReminders)
+        prefs.edit().putString("state", obj.toString()).apply()
+        mutable.value = value
+        PrayerNotificationCoordinator.rescheduleFromCache(app, force = true)
+    }
+
+    fun setGender(gender: JourneyGender) {
+        // Retain private history when switching profiles. It remains available after switching back.
+        save(state.value.copy(gender = gender))
+    }
+    fun setPreferences(tracker: Boolean, reminders: Boolean) =
+        save(state.value.copy(pauseTracker = tracker, pauseReminders = reminders))
+
+    fun put(record: JourneyRecord): Boolean {
+        if (!state.value.canSave(record, LocalDate.now())) return false
+        val others = state.value.records.filterNot { it.id == record.id }
+        save(state.value.copy(records = others + record))
+        return true
+    }
+
+    fun finish(id: String) {
+        val today = LocalDate.now()
+        val records = state.value.records.map { if (it.id == id && it.end == null) it.copy(end = today) else it }
+        save(state.value.copy(records = records))
+    }
+
+    fun recordBirth(id: String, day: LocalDate): Boolean {
+        val pregnancy = state.value.records.firstOrNull { it.id == id && it.kind == JourneyKind.PREGNANCY && it.end == null } ?: return false
+        if (day.isBefore(pregnancy.start) || day.isAfter(LocalDate.now())) return false
+        val others = state.value.records.filterNot { it.id == id }
+        if (others.any { (it.end ?: LocalDate.MAX) >= day }) return false
+        val closed = if (day == pregnancy.start) emptyList() else listOf(pregnancy.copy(end = day.minusDays(1)))
+        save(state.value.copy(records = others + closed + JourneyRecord(kind = JourneyKind.POSTPARTUM, start = day)))
+        return true
+    }
+    fun remove(id: String) = save(state.value.copy(records = state.value.records.filterNot { it.id == id }))
+    fun clear() = save(state.value.copy(records = emptyList()))
+
+    companion object {
+        @Volatile private var instance: PersonalJourneyStore? = null
+        fun from(context: Context) = instance ?: synchronized(this) {
+            instance ?: PersonalJourneyStore(context).also { instance = it }
+        }
+    }
+}

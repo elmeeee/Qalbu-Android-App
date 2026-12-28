@@ -14,7 +14,6 @@ internal final class LocalQuranDataSource: Sendable {
 
     private static let AYAH_SELECT = """
         a.sura, a.aya, a.text, a.indonesian, a.malay, a.translation_en, a.kemenag,
-        a.translation_de, a.translation_tr, a.translation_fr, a.translation_japan, a.translation_korea, a.translation_portugis,
         a.jalalayn, a.transliteration_id, a.transliteration_en,
         a.page, a.juz, a."index", CAST(s.start AS INTEGER) + a.aya AS global_ayah
     """
@@ -541,15 +540,9 @@ internal final class LocalQuranDataSource: Sendable {
 
     private func translationSpec(_ id: Int) -> (column: String, name: String) {
         switch id {
-        case 2, 131, 20, 84: return ("translation_en", "English")
+        case 2, 5...10, 131, 20, 84: return ("translation_en", "English")
         case 3, 39: return ("malay", "Malay")
         case 4, 33: return ("kemenag", "Kemenag")
-        case 5: return ("translation_de", "German")
-        case 6: return ("translation_tr", "Turkish")
-        case 7: return ("translation_fr", "French")
-        case 8: return ("translation_japan", "Japanese")
-        case 9: return ("translation_korea", "Korean")
-        case 10: return ("translation_portugis", "Portuguese")
         default: return ("indonesian", "Indonesian")
         }
     }

@@ -99,6 +99,15 @@ internal final class PrayerTrackerStore: @unchecked Sendable {
         return next
     }
 
+    internal func journeyBadgeCompleted(_ badge: String, dayKey: String) -> Bool {
+        defaults.bool(forKey: "journey_badge_\(badge)_\(dayKey)")
+    }
+
+    internal func toggleJourneyBadge(_ badge: String, dayKey: String) {
+        let key = "journey_badge_\(badge)_\(dayKey)"
+        defaults.set(!defaults.bool(forKey: key), forKey: key)
+    }
+
     internal func completedCount(dayKey: String) -> Int {
         return Self.TRACKED_PRAYERS.count { isCompleted(prayer: $0, dayKey: dayKey) }
     }
@@ -146,13 +155,18 @@ internal final class PrayerTrackerStore: @unchecked Sendable {
         return list
     }
 
-    internal func currentStreak() -> Int {
+    internal func currentStreak(isPaused: (String) -> Bool = { _ in false }) -> Int {
         let today = todayKey()
         var streak = 0
         
         var date = Date()
         for _ in 0..<400 {
             let key = dayKeyFormatter.string(from: date)
+            if isPaused(key) {
+                guard let prev = Calendar.current.date(byAdding: .day, value: -1, to: date) else { break }
+                date = prev
+                continue
+            }
             let count = completedCount(dayKey: key)
             if count >= Self.TRACKED_PRAYERS.count {
                 streak += 1

@@ -49,6 +49,9 @@ struct ProfileView: View {
     @AppStorage("prayer_madhab") private var selectedMadhabRaw = "shafi"
     @AppStorage("selected_adhan_sound") private var selectedAdhanSound = "default"
 
+    @ObservedObject private var journey = PersonalJourneyStore.shared
+    @State private var journeyPage: String?
+
     // Sheet states
     @State private var showingAppLanguageSheet = false
     @State private var showingTranslatorSheet = false
@@ -89,6 +92,20 @@ struct ProfileView: View {
                             showDivider: true
                         )
 
+                        SettingsRowItem(
+                            iconName: "saat_user_active",
+                            title: JourneyWords.text("gender"),
+                            subtitle: JourneyWords.text(journey.state.gender.rawValue),
+                            onClick: { journeyPage = "gender" },
+                            showDivider: true
+                        )
+                        SettingsRowItem(
+                            iconName: "saat_normal_active",
+                            title: JourneyWords.text("personal"),
+                            subtitle: JourneyWords.text("calendar"),
+                            onClick: { journeyPage = "manage" },
+                            showDivider: true
+                        )
                         SettingsRowItem(
                             iconName: "ic_translator_custom",
                             title: languageManager.localize("reading_translator"),
@@ -183,6 +200,9 @@ struct ProfileView: View {
             }
         }
         .navigationBarHidden(true)
+        .sheet(isPresented: Binding(get: { journeyPage != nil }, set: { if !$0 { journeyPage = nil } })) {
+            JourneySheet(page: journeyPage ?? "manage")
+        }
         .sheet(isPresented: $showingAppLanguageSheet) {
             LanguageSelectionSheet(selectedLanguage: $languageManager.currentLanguage)
                 .presentationDetents([.medium, .large])

@@ -1,111 +1,84 @@
 package app.kamy.saatApp.features.tools
 
+import app.kamy.saatApp.features.personaljourney.*
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
 import app.kamy.saatApp.R
 import app.kamy.saatApp.design.theme.SaatColors
+import app.kamy.saatApp.design.components.saatEditorialPattern
 import app.kamy.saatApp.ui.feedback.rememberTapHaptic
 import app.kamy.saatApp.ui.layout.floatingNavBottomPadding
 import app.kamy.saatApp.ui.layout.tabContentStatusBarInset
-
-enum class ToolCategory(
-    @StringRes val labelRes: Int
-) {
-    ALL(R.string.tool_category_all),
-    PRAYER(R.string.tool_category_prayer),
-    DHIKR(R.string.tool_category_dhikr),
-    FIQH(R.string.tool_category_fiqh)
-}
 
 private data class SpiritualToolItem(
     @DrawableRes val iconRes: Int,
     @StringRes val titleRes: Int,
     @StringRes val descRes: Int,
-    val route: String,
-    val category: ToolCategory
+    val route: String
+)
+
+private data class ToolGroup(
+    val id: String,
+    @StringRes val title: Int,
+    @StringRes val description: Int,
+    @DrawableRes val icon: Int,
+    val routes: List<String>
+)
+
+private val toolGroups = listOf(
+    ToolGroup("prayer", R.string.saat_group_prayer, R.string.saat_group_prayer_desc,
+        R.drawable.ic_sunnah_3d, listOf("qibla", "sunnah-prayer", "jamak-qashar", "jenazah", "worship-support")),
+    ToolGroup("dhikr", R.string.saat_group_dhikr, R.string.saat_group_dhikr_desc,
+        R.drawable.ic_doazikir_3d, listOf("doa-zikir", "dhikr", "asmaul-husna", "manzil")),
+    ToolGroup("quran", R.string.saat_group_quran, R.string.saat_group_quran_desc,
+        R.drawable.ic_radio_3d, listOf("radio")),
+    ToolGroup("guide", R.string.saat_group_guide, R.string.saat_group_guide_desc,
+        R.drawable.ic_encyclopedia_3d, listOf("hajj-umrah", "encyclopedia")),
+    ToolGroup("finance", R.string.saat_group_finance, R.string.saat_group_finance_desc,
+        R.drawable.ic_zakat_3d, listOf("zakat", "fidyah", "faraidh"))
 )
 
 @Composable
-fun SpiritualToolsScreen(
-    onOpenTool: (String) -> Unit
-) {
+fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
+    val journey = rememberJourneyState()
+    var journeyPage by remember { mutableStateOf<String?>(null) }
     val haptic = rememberTapHaptic()
-    val focusManager = LocalFocusManager.current
-    var searchQuery by rememberSaveable { mutableStateOf("") }
-    var selectedCategory by rememberSaveable { mutableStateOf(ToolCategory.ALL) }
-
+    val context = LocalContext.current
+    val focus = LocalFocusManager.current
+    var query by rememberSaveable { mutableStateOf("") }
+    var expanded by rememberSaveable { mutableStateOf<String?>(null) }
     val allTools = remember {
         listOf(
             // Prayer & Time
@@ -113,29 +86,25 @@ fun SpiritualToolsScreen(
                 R.drawable.ic_qibla_3d,
                 R.string.tool_qibla_title,
                 R.string.tool_qibla_desc,
-                "qibla",
-                ToolCategory.PRAYER
+                "qibla"
             ),
             SpiritualToolItem(
                 R.drawable.ic_sunnah_3d,
                 R.string.tool_sunnah_practices_title,
                 R.string.tool_sunnah_practices_desc,
-                "sunnah-prayer",
-                ToolCategory.PRAYER
+                "sunnah-prayer"
             ),
             SpiritualToolItem(
                 R.drawable.ic_jamak_3d,
                 R.string.tool_jamak_guide_title,
                 R.string.tool_jamak_guide_desc,
-                "jamak-qashar",
-                ToolCategory.PRAYER
+                "jamak-qashar"
             ),
             SpiritualToolItem(
                 R.drawable.ic_radio_3d,
                 R.string.tool_radio_title,
                 R.string.tool_radio_desc,
-                "radio",
-                ToolCategory.PRAYER
+                "radio"
             ),
 
             // Dhikr & Du'a
@@ -143,29 +112,25 @@ fun SpiritualToolsScreen(
                 R.drawable.ic_doazikir_3d,
                 R.string.tool_dua_dhikr_title,
                 R.string.tool_dua_dhikr_desc,
-                "doa-zikir",
-                ToolCategory.DHIKR
+                "doa-zikir"
             ),
             SpiritualToolItem(
                 R.drawable.ic_tasbih_3d,
                 R.string.tool_tasbih_title,
                 R.string.tool_tasbih_desc,
-                "dhikr",
-                ToolCategory.DHIKR
+                "dhikr"
             ),
             SpiritualToolItem(
                 R.drawable.ic_asmaulhusna_3d,
                 R.string.tool_asmaul_husna_title,
                 R.string.tool_asmaul_husna_desc,
-                "asmaul-husna",
-                ToolCategory.DHIKR
+                "asmaul-husna"
             ),
             SpiritualToolItem(
                 R.drawable.ic_manzil_3d,
                 R.string.tool_manzil_title,
                 R.string.tool_manzil_desc,
-                "manzil",
-                ToolCategory.DHIKR
+                "manzil"
             ),
 
             // Fiqh & Guides
@@ -173,412 +138,184 @@ fun SpiritualToolsScreen(
                 R.drawable.ic_sunnah_3d,
                 R.string.worship_support_title,
                 R.string.worship_support_desc,
-                "worship-support",
-                ToolCategory.PRAYER
+                "worship-support"
             ),
             SpiritualToolItem(
                 R.drawable.ic_zakat_3d,
                 R.string.tool_zakah_title,
                 R.string.tool_zakah_desc,
-                "zakat",
-                ToolCategory.FIQH
+                "zakat"
             ),
             SpiritualToolItem(
                 R.drawable.ic_fidyah_3d,
                 R.string.tool_fidyah_tracker_title,
                 R.string.tool_fidyah_tracker_desc,
-                "fidyah",
-                ToolCategory.FIQH
+                "fidyah"
             ),
             SpiritualToolItem(
                 R.drawable.ic_faraidh_3d,
                 R.string.tool_faraidh_title,
                 R.string.tool_faraidh_desc,
-                "faraidh",
-                ToolCategory.FIQH
+                "faraidh"
             ),
             SpiritualToolItem(
                 R.drawable.ic_hajj_umrah_3d,
                 R.string.tool_hajj_umrah_title,
                 R.string.tool_hajj_umrah_desc,
-                "hajj-umrah",
-                ToolCategory.FIQH
+                "hajj-umrah"
             ),
             SpiritualToolItem(
                 R.drawable.ic_jenazah_3d,
                 R.string.tool_janazah_guide_title,
                 R.string.tool_janazah_guide_desc,
-                "jenazah",
-                ToolCategory.FIQH
+                "jenazah"
             ),
             SpiritualToolItem(
                 R.drawable.ic_encyclopedia_3d,
                 R.string.tool_encyclopedia_title,
                 R.string.tool_encyclopedia_desc,
-                "encyclopedia",
-                ToolCategory.FIQH
+                "encyclopedia"
             )
         )
     }
 
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val filteredTools by remember(searchQuery, selectedCategory) {
-        derivedStateOf {
-            allTools.filter { tool ->
-                val matchesCategory = selectedCategory == ToolCategory.ALL || tool.category == selectedCategory
-                val matchesSearch = if (searchQuery.isBlank()) {
-                    true
-                } else {
-                    val query = searchQuery.trim().lowercase()
-                    val title = context.getString(tool.titleRes).lowercase()
-                    val desc = context.getString(tool.descRes).lowercase()
-                    title.contains(query) || desc.contains(query)
-                }
-                matchesCategory && matchesSearch
-            }
-        }
+    val byRoute = remember(allTools) { allTools.associateBy { it.route } }
+    val matches = remember(allTools, query, context) {
+        val term = query.trim()
+        allTools.filter {
+            term.isEmpty() || context.getString(it.titleRes).contains(term, ignoreCase = true) ||
+                context.getString(it.descRes).contains(term, ignoreCase = true)
+        }.map { it.route }.toSet()
     }
-
-    val gridState = rememberLazyGridState()
-    val isScrolled by remember {
-        derivedStateOf {
-            gridState.firstVisibleItemIndex > 0 || gridState.firstVisibleItemScrollOffset > 90
-        }
-    }
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SaatColors.HomeBg)
+    val visibleGroups = toolGroups.filter { group -> group.routes.any { it in matches } }
+    LazyColumn(
+        modifier = Modifier.fillMaxSize().background(SaatColors.HomeBg),
+        contentPadding = PaddingValues(start = 20.dp, end = 20.dp,
+            bottom = floatingNavBottomPadding() + 24.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        // 1. Parallax Header Background Image (Edge to Edge, 0.45x Parallax Speed)
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(250.dp)
-                .graphicsLayer {
-                    val offset = if (gridState.firstVisibleItemIndex == 0) {
-                        gridState.firstVisibleItemScrollOffset.toFloat()
-                    } else {
-                        1000f
-                    }
-                    translationY = -offset * 0.45f
-                    alpha = (1f - (offset / 180f)).coerceIn(0f, 1f)
-                }
-        ) {
-            AsyncImage(
-                model = R.drawable.bg_worship_header,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        Brush.verticalGradient(
-                            listOf(
-                                SaatColors.HomeBg.copy(alpha = 0.20f),
-                                SaatColors.HomeBg.copy(alpha = 0.65f),
-                                SaatColors.HomeBg
-                            )
-                        )
-                    )
-            )
-        }
-
-        // 2. Main Scrollable Grid
-        LazyVerticalGrid(
-            state = gridState,
-            columns = GridCells.Fixed(2),
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = 18.dp,
-                end = 18.dp,
-                top = 0.dp,
-                bottom = floatingNavBottomPadding() + 24.dp
-            ),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            // Header Content spanning 2 columns
-            item(span = { GridItemSpan(2) }) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .tabContentStatusBarInset()
-                        .padding(top = 16.dp, bottom = 6.dp)
-                ) {
-                    // Large Title & Subtitle
-                    Text(
-                        text = stringResource(R.string.worship_header_title),
-                        style = TextStyle(
-                            fontSize = 24.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = SaatColors.HomeDarkGreen
-                        )
-                    )
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = stringResource(R.string.worship_header_subtitle),
-                        style = TextStyle(
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Normal,
-                            color = SaatColors.Slate700
-                        )
-                    )
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    // Modern Search Bar
-                    Surface(
-                        shape = RoundedCornerShape(16.dp),
-                        color = SaatColors.PureWhite,
-                        border = BorderStroke(1.dp, Color(0xFFE8E2D2)),
-                        shadowElevation = 1.dp,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(48.dp)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .padding(horizontal = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Search,
-                                contentDescription = "Search",
-                                tint = SaatColors.HomeDarkGreen.copy(alpha = 0.7f),
-                                modifier = Modifier.size(20.dp)
-                            )
-                            Spacer(modifier = Modifier.width(10.dp))
-                            Box(modifier = Modifier.weight(1f)) {
-                                if (searchQuery.isEmpty()) {
-                                    Text(
-                                        text = stringResource(R.string.tool_search_hint),
-                                        style = TextStyle(
-                                            fontSize = 13.sp,
-                                            fontWeight = FontWeight.Normal,
-                                            color = SaatColors.Slate500
-                                        )
-                                    )
-                                }
-                                BasicTextField(
-                                    value = searchQuery,
-                                    onValueChange = { searchQuery = it },
-                                    singleLine = true,
-                                    textStyle = TextStyle(
-                                        fontSize = 13.sp,
-                                        fontWeight = FontWeight.Medium,
-                                        color = SaatColors.Slate900
-                                    ),
-                                    cursorBrush = SolidColor(SaatColors.HomeDarkGreen),
-                                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                                    keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                            }
-                            if (searchQuery.isNotEmpty()) {
-                                IconButton(
-                                    onClick = { searchQuery = "" },
-                                    modifier = Modifier.size(24.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Clear,
-                                        contentDescription = "Clear",
-                                        tint = SaatColors.Slate500,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                }
-                            }
+        item(key = "heading") {
+            Column(Modifier.fillMaxWidth().tabContentStatusBarInset().padding(top = 18.dp, bottom = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.worship_header_title), color = SaatColors.Slate900,
+                    style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                Text(journeyText("ibadahIntro"), color = SaatColors.Slate700,
+                    style = MaterialTheme.typography.bodyMedium)
+                OutlinedTextField(
+                    value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
+                    singleLine = true, shape = RoundedCornerShape(18.dp),
+                    placeholder = { Text(stringResource(R.string.tool_search_hint)) },
+                    leadingIcon = { Icon(Icons.Default.Search, null) },
+                    trailingIcon = {
+                        if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
+                            Icon(Icons.Default.Clear, stringResource(R.string.saat_clear_search))
                         }
-                    }
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    // Category Filter Pills (Tasbih style FilterChip)
-                    LazyRow(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        items(ToolCategory.entries.toTypedArray()) { category ->
-                            val isSelected = selectedCategory == category
-                            FilterChip(
-                                selected = isSelected,
-                                onClick = {
-                                    haptic()
-                                    selectedCategory = category
-                                },
-                                label = {
-                                    Text(
-                                        text = stringResource(category.labelRes),
-                                        maxLines = 1,
-                                        softWrap = false
-                                    )
-                                },
-                                colors = FilterChipDefaults.filterChipColors(
-                                    selectedContainerColor = SaatColors.DeepEmerald,
-                                    selectedLabelColor = SaatColors.PureWhite
-                                )
-                            )
-                        }
-                    }
-                }
-            }
-
-            // Grid Items
-            if (filteredTools.isEmpty()) {
-                item(span = { GridItemSpan(2) }) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 40.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text(
-                            text = stringResource(R.string.tool_search_empty),
-                            style = TextStyle(
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Medium,
-                                color = SaatColors.Slate700
-                            )
-                        )
-                    }
-                }
-            } else {
-                items(filteredTools, key = { it.route }) { tool ->
-                    SpiritualToolGridCard(
-                        tool = tool,
-                        onClick = {
-                            haptic()
-                            onOpenTool(tool.route)
-                        }
-                    )
-                }
-            }
-        }
-
-        // 3. Sticky Top Bar on Scroll (Frosted Glass & Compact Title)
-        AnimatedVisibility(
-            visible = isScrolled,
-            enter = fadeIn(tween(140)),
-            exit = fadeOut(tween(100)),
-            modifier = Modifier.align(Alignment.TopCenter)
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(SaatColors.HomeBg.copy(alpha = 0.96f))
-                    .drawWithContent {
-                        drawContent()
-                        drawLine(
-                            color = Color(0xFF176345).copy(alpha = 0.08f),
-                            start = Offset(0f, size.height),
-                            end = Offset(size.width, size.height),
-                            strokeWidth = 1.dp.toPx()
-                        )
-                    }
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .tabContentStatusBarInset()
-                        .padding(top = 12.dp, bottom = 12.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Text(
-                        text = stringResource(R.string.worship_header_title),
-                        style = TextStyle(
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = SaatColors.HomeDarkGreen
-                        ),
-                        textAlign = TextAlign.Center
-                    )
-                    Spacer(modifier = Modifier.height(1.dp))
-                    Text(
-                        text = stringResource(R.string.worship_header_subtitle),
-                        style = TextStyle(
-                            fontSize = 11.5.sp,
-                            fontWeight = FontWeight.Normal,
-                            color = SaatColors.Slate700
-                        ),
-                        textAlign = TextAlign.Center
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun SpiritualToolGridCard(
-    tool: SpiritualToolItem,
-    onClick: () -> Unit
-) {
-    val cardShape = RoundedCornerShape(20.dp)
-
-    Surface(
-        onClick = onClick,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 166.dp),
-        shape = cardShape,
-        color = SaatColors.PureWhite,
-        shadowElevation = 1.dp,
-        border = BorderStroke(1.dp, SaatColors.DeepEmerald.copy(alpha = 0.16f))
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 12.dp, vertical = 14.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            // 3D Visual Icon
-            Box(
-                modifier = Modifier.size(66.dp)
-                    .background(SaatColors.SageTint, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                AsyncImage(
-                    model = tool.iconRes,
-                    contentDescription = null,
-                    modifier = Modifier.size(54.dp),
-                    contentScale = ContentScale.Fit
+                    },
+                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { focus.clearFocus() }),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = SaatColors.SageTint,
+                        unfocusedContainerColor = SaatColors.SageTint,
+                        focusedBorderColor = SaatColors.DeepEmerald, unfocusedBorderColor = SaatColors.SoftGrey)
                 )
             }
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Title
-            Text(
-                text = stringResource(tool.titleRes),
-                style = TextStyle(
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = SaatColors.HomeDarkGreen,
-                    textAlign = TextAlign.Center
-                ),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Spacer(modifier = Modifier.height(3.dp))
-
-            // Subtitle Description
-            Text(
-                text = stringResource(tool.descRes),
-                style = TextStyle(
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Normal,
-                    color = SaatColors.Slate700,
-                    textAlign = TextAlign.Center,
-                    lineHeight = 16.sp
-                ),
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
         }
+        if (query.isBlank()) {
+            journey.active()?.let { record ->
+                item(key = "personal_journey") {
+                    JourneyBanner(record, { journeyPage = "guide" }, compactGuide = true)
+                }
+            }
+            item(key = "quick_access") {
+                Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                    .background(Brush.horizontalGradient(listOf(Color(0xFF00643D), Color(0xFF03452D))))
+                    .padding(18.dp)) {
+                    Image(painterResource(R.drawable.journey_mascot), null,
+                        Modifier.align(Alignment.TopEnd).size(84.dp))
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text(journeyText("quickAccess"), color = Color.White,
+                            style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.height(18.dp))
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            val shortcuts = if (journey.active() == null) listOf(
+                                Triple("qibla", R.drawable.saat_compass_active, "qibla"),
+                                Triple("doa-zikir", R.drawable.saat_doa_active, "doa-zikir")
+                            ) else listOf(
+                                Triple("doa-zikir", R.drawable.saat_doa_active, "doa-zikir"),
+                                Triple("fidyah", R.drawable.saat_fidyah_active, "fidyah")
+                            )
+                            shortcuts.forEach { (route, icon, _) ->
+                                byRoute[route]?.let { tool ->
+                                    Surface(onClick = { haptic(); onOpenTool(route) }, modifier = Modifier.weight(1f),
+                                        color = Color(0xFFFFF7EB), shape = RoundedCornerShape(16.dp)) {
+                                        Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            Image(painterResource(icon), null, Modifier.size(25.dp))
+                                            Text(stringResource(tool.titleRes), color = Color(0xFF142333),
+                                                style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (visibleGroups.isEmpty()) {
+            item { Text(stringResource(R.string.tool_search_empty), Modifier.padding(vertical = 24.dp), color = SaatColors.Slate700) }
+        }
+        items(visibleGroups, key = { it.id }) { group ->
+            val isOpen = query.isNotBlank() || expanded == group.id
+            val groupItems = group.routes.mapNotNull(byRoute::get).filter { it.route in matches }
+            val icon = when (group.id) {
+                "prayer" -> R.drawable.saat_salat_active
+                "dhikr" -> R.drawable.saat_zikir_active
+                "quran" -> R.drawable.saat_quran_active
+                "guide" -> R.drawable.saat_guide_active
+                else -> R.drawable.saat_zakat_active
+            }
+            Surface(shape = RoundedCornerShape(18.dp), color = SaatColors.PureWhite,
+                border = BorderStroke(1.dp, SaatColors.SoftGrey)) {
+                Column {
+                    Row(Modifier.fillMaxWidth().clickable {
+                        if (query.isBlank()) {
+                            if (groupItems.size == 1) onOpenTool(groupItems.first().route)
+                            else expanded = if (isOpen) null else group.id
+                        } else focus.clearFocus()
+                    }.padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Image(painterResource(icon), null, Modifier.size(38.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(stringResource(group.title), color = SaatColors.Slate900,
+                                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text(stringResource(group.description), color = SaatColors.Slate700,
+                                style = MaterialTheme.typography.bodySmall)
+                        }
+                        Icon(if (isOpen && groupItems.size > 1) Icons.Default.ExpandLess
+                            else Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = SaatColors.DeepEmerald)
+                    }
+                    AnimatedVisibility(query.isNotBlank() || (isOpen && groupItems.size > 1)) {
+                        Column(Modifier.padding(horizontal = 14.dp)) {
+                            groupItems.forEach { tool ->
+                                HorizontalDivider(color = SaatColors.SoftGrey)
+                                Row(Modifier.fillMaxWidth().clickable { haptic(); focus.clearFocus(); onOpenTool(tool.route) }
+                                    .padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    AsyncImage(tool.iconRes, null, Modifier.size(32.dp), contentScale = ContentScale.Fit)
+                                    Column(Modifier.weight(1f)) {
+                                        Text(stringResource(tool.titleRes), color = SaatColors.Slate900)
+                                        Text(stringResource(tool.descRes), color = SaatColors.Slate700, style = MaterialTheme.typography.bodySmall)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    journeyPage?.let { page ->
+        PersonalJourneyHost(initial = page, onOpenTool = onOpenTool, onDismiss = { journeyPage = null })
     }
 }
