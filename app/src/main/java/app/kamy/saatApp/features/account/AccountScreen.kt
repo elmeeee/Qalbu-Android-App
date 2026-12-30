@@ -570,7 +570,7 @@ private fun AccountSettingsContent(
                     subtitle = journeyText(when (rememberJourneyState().gender) {
                         JourneyGender.MALE -> "male"
                         JourneyGender.FEMALE -> "female"
-                        JourneyGender.UNSPECIFIED -> "unspecified"
+                        JourneyGender.UNSPECIFIED -> "selectGender"
                     }),
                     onClick = onOpenGender, showChevron = true
                 )
@@ -586,8 +586,10 @@ private fun AccountSettingsContent(
                     iconRes = R.drawable.settings_ui_verse,
                     title = stringResource(R.string.reading_style_title),
                     subtitle = stringResource(
-                        if (state.readingStyle == QuranReadingStyle.SCROLL) R.string.reading_style_scroll
-                        else R.string.reading_style_pager
+                        when (state.readingStyle) {
+                            QuranReadingStyle.PAGER -> R.string.reading_style_pager
+                            QuranReadingStyle.SCROLL -> R.string.reading_style_scroll
+                        }
                     ),
                     onClick = { vm.openReadingStyleSheet() },
                     showChevron = true,
@@ -1458,7 +1460,7 @@ private fun QuranReadingStyleSheet(
                             ) {
                                 Icon(
                                     painter = painterResource(
-                                        if (style == QuranReadingStyle.PAGER) R.drawable.ic_quran_on
+                                        if (style != QuranReadingStyle.SCROLL) R.drawable.ic_quran_on
                                         else R.drawable.ic_tafsir
                                     ),
                                     contentDescription = null,

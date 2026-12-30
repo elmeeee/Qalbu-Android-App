@@ -352,7 +352,7 @@ fun TodayScreen(
     val homeCondition = journey.active()?.kind
     val backgroundTint by animateColorAsState(
         targetValue = when (homeCondition) {
-            JourneyKind.PERIOD -> Color(0xFFC96D87)
+            JourneyKind.PERIOD -> Color(0xFFF0A5A0)
             JourneyKind.POSTPARTUM -> Color(0xFF8577AF)
             JourneyKind.PREGNANCY -> Color(0xFF75A98C)
             null -> Color(0xFF75A98C)
@@ -697,7 +697,7 @@ fun TodayScreen(
             }
         }
 
-        if (!tanyaSaatState.isSheetVisible) {
+        if (!tanyaSaatState.isSheetVisible && homeCondition != JourneyKind.PERIOD) {
             TanyaSaatFab(
                 onClick = tanyaSaatVm::openSheet,
                 modifier = Modifier

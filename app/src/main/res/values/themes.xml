@@ -8,11 +8,11 @@
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>
 
-    <!-- Splash screen: #FCEFD5 bg with centered logo icon.
-         Works on API 30+ via compat library and API 31+ via platform. -->
+    <!-- The system starting window hands off to SaatLaunchAnimation.
+         Keep its icon transparent so the mascot enters only once. -->
     <style name="Theme.Saat.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/saat_launch_icon</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/saat_splash_empty</item>
         <item name="android:windowBackground">@color/splash_background</item>
         <item name="postSplashScreenTheme">@style/Theme.Saat</item>
     </style>

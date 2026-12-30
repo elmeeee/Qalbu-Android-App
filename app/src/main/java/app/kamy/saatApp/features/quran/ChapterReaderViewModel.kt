@@ -208,7 +208,6 @@ class ChapterReaderViewModel @Inject constructor(
                 _state.update { it.copy(readingStyle = style) }
             }
         }
-
         // Sync ViewModel with player state to update currently playing verse key UI and auto-advance page.
         viewModelScope.launch {
             audioPlayer.state.collect { audio ->
@@ -689,6 +688,11 @@ class ChapterReaderViewModel @Inject constructor(
         if (index !in s.verses.indices) return
 
         val page = s.verses[index]
+        val url = page.audio?.url
+        if (url.isNullOrBlank()) {
+            android.widget.Toast.makeText(appContext, R.string.reader_audio_unavailable, android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
         val localAudio = page.audio?.url?.let {
             app.kamy.saatApp.premium.QuranDownloads.localUri(appContext, AppConfig.formatAudioUrl(it))
         }
@@ -704,9 +708,6 @@ class ChapterReaderViewModel @Inject constructor(
 
         val verseKey = page.verseKey
         val isSamePlaying = s.currentlyPlayingVerseKey != null && verseKey != null && verseKey == s.currentlyPlayingVerseKey
-
-        val url = page.audio?.url
-        if (url.isNullOrBlank()) return
 
         if (isSamePlaying) {
             audioPlayer.toggle()

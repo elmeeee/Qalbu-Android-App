@@ -37,6 +37,7 @@ import app.kamy.saatApp.ui.navigation.DeepLinkRoutes
 import app.kamy.saatApp.ui.onboarding.OnboardingScreen
 import app.kamy.saatApp.ui.permissions.ExactAlarmPermissionGate
 import app.kamy.saatApp.ui.root.RootScreen
+import app.kamy.saatApp.ui.launch.SaatLaunchAnimation
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -127,6 +128,9 @@ class MainActivity : ComponentActivity() {
                 }
 
                 var showOnboarding by rememberSaveable { mutableStateOf(needsOnboarding) }
+                var showLaunch by androidx.compose.runtime.remember {
+                    mutableStateOf(savedInstanceState == null)
+                }
 
                 androidx.compose.runtime.CompositionLocalProvider(
                     androidx.compose.ui.platform.LocalConfiguration provides localizedConfiguration
@@ -136,8 +140,10 @@ class MainActivity : ComponentActivity() {
                             when {
                                 showOnboarding -> OnboardingScreen(onFinished = { showOnboarding = false })
                                 else -> {
-                                    ExactAlarmPermissionGate()
-                                    app.kamy.saatApp.ui.permissions.FullScreenIntentPermissionGate()
+                                    if (!showLaunch) {
+                                        ExactAlarmPermissionGate()
+                                        app.kamy.saatApp.ui.permissions.FullScreenIntentPermissionGate()
+                                    }
                                     RootScreen(
                                         pendingDeepLinkRoute = pendingRoute,
                                         onDeepLinkHandled = { deepLinkRoute.value = null }
@@ -151,6 +157,9 @@ class MainActivity : ComponentActivity() {
                                 exit = androidx.compose.animation.fadeOut(animationSpec = androidx.compose.animation.core.tween(300))
                             ) {
                                 LanguageChangingLoadingOverlay(language = currentLang)
+                            }
+                            if (showLaunch) {
+                                SaatLaunchAnimation(onFinished = { showLaunch = false })
                             }
                         }
                     }

@@ -53,6 +53,25 @@ class PersonalJourneyStateTest {
         assertFalse(s.remindersPaused)
     }
 
+    @Test fun switchingFromPeriodToPregnancyOnTheSameDayCanSave() {
+        val period = JourneyRecord(kind = JourneyKind.PERIOD, start = today)
+        val pregnancy = JourneyRecord(kind = JourneyKind.PREGNANCY, start = today, due = day(200))
+        val updated = state(period).transitionTo(pregnancy)
+        assertNotNull(updated)
+        assertEquals(pregnancy, updated!!.active())
+        assertFalse(updated.records.any { it.id == period.id })
+    }
+
+    @Test fun switchingLaterKeepsPriorHistoryAndRejectsOtherOverlaps() {
+        val period = JourneyRecord(kind = JourneyKind.PERIOD, start = day(-3))
+        val pregnancy = JourneyRecord(kind = JourneyKind.PREGNANCY, start = today, due = day(200))
+        val updated = state(period).transitionTo(pregnancy)!!
+        assertEquals(day(-1), updated.records.first { it.id == period.id }.end)
+        assertEquals(pregnancy, updated.active())
+        val older = JourneyRecord(kind = JourneyKind.PERIOD, start = day(-10), end = day(-5))
+        assertNull(state(older, period).transitionTo(pregnancy.copy(start = day(-7))))
+    }
+
     @Test fun firstCycleUsesConfiguredLengthAndHistoryOverridesIt() {
         val first = JourneyRecord(kind = JourneyKind.PERIOD, start = day(-25), end = day(-21))
         val single = state(first).copy(cycleLength = 30)

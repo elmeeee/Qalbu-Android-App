@@ -49,6 +49,7 @@ import app.kamy.saatApp.features.tools.ManzilScreen
 import app.kamy.saatApp.features.tools.SpiritualToolsScreen
 import app.kamy.saatApp.features.personaljourney.PersonalJourneyStore
 import app.kamy.saatApp.features.personaljourney.JourneyProfilePrompt
+import app.kamy.saatApp.features.personaljourney.JourneyGender
 import app.kamy.saatApp.features.tools.ZakatCalculatorScreen
 import app.kamy.saatApp.features.tools.faraidh.FaraidhCalculatorScreen
 import app.kamy.saatApp.features.quran.QuranBookmarksScreen
@@ -98,7 +99,9 @@ fun RootScreen(
     val context = LocalContext.current
     val journeyStore = remember(context) { PersonalJourneyStore.from(context) }
     val journeyState by journeyStore.state.collectAsStateWithLifecycle()
-    var showJourneyPrompt by rememberSaveable { mutableStateOf(!journeyState.profilePromptCompleted) }
+    var showJourneyPrompt by rememberSaveable {
+        mutableStateOf(!journeyState.profilePromptCompleted || journeyState.gender == JourneyGender.UNSPECIFIED)
+    }
     val entryPoint = remember(context.applicationContext) {
         EntryPointAccessors.fromApplication(context.applicationContext, RootEntryPoint::class.java)
     }
@@ -329,6 +332,13 @@ fun RootScreen(
                 app.kamy.saatApp.features.tools.radio.QuranRadioScreen(
                     audioPlayer = audioPlayer,
                     onBack = { navController.popBackStack() }
+                )
+            }
+            composable("tools/quran-audio") {
+                app.kamy.saatApp.features.tools.radio.QuranRadioScreen(
+                    audioPlayer = audioPlayer,
+                    onBack = { navController.popBackStack() },
+                    initialCategory = app.kamy.saatApp.core.config.RadioCategory.MUROTTAL_GLOBAL
                 )
             }
             composable("tools/asmaul-husna") {

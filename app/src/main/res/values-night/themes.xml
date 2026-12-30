@@ -3,11 +3,10 @@
         <item name="android:windowBackground">@color/al_khatib_emerald_night</item>
     </style>
 
-<!-- Splash screen: gradient bg with centered logo icon.
-         Same on dark mode; logo uses its light backdrop. -->
+     <!-- Match the animation's cream background during the system handoff. -->
      <style name="Theme.Saat.Splash" parent="Theme.SplashScreen">
          <item name="windowSplashScreenBackground">@color/splash_background</item>
-         <item name="windowSplashScreenAnimatedIcon">@drawable/saat_launch_icon</item>
+         <item name="windowSplashScreenAnimatedIcon">@drawable/saat_splash_empty</item>
          <item name="android:windowBackground">@color/splash_background</item>
          <item name="postSplashScreenTheme">@style/Theme.Saat</item>
      </style>

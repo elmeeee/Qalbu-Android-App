@@ -68,6 +68,18 @@ data class JourneyState(
         }
     }
 
+    /** Replace the active entry if the new condition starts on or before its start. */
+    fun transitionTo(record: JourneyRecord, today: LocalDate = displayDay): JourneyState? {
+        val current = active(today) ?: return null
+        if (record.kind == current.kind) return null
+        val remaining = records.filterNot { it.id == current.id }.let { others ->
+            if (record.start > current.start) others + current.copy(end = record.start.minusDays(1))
+            else others
+        }
+        val updated = copy(records = remaining)
+        return if (updated.canSave(record, today)) updated.copy(records = remaining + record) else null
+    }
+
     fun isTrackingPausedOn(day: LocalDate): Boolean = pauseTracker && gender == JourneyGender.FEMALE &&
         records.any { it.kind in setOf(JourneyKind.PERIOD, JourneyKind.POSTPARTUM) && it.includes(day) }
     val trackingPaused get() = pauseTracker && active()?.kind in setOf(JourneyKind.PERIOD, JourneyKind.POSTPARTUM)
@@ -139,13 +151,8 @@ class PersonalJourneyStore private constructor(context: Context) {
     }
 
     fun transition(record: JourneyRecord): Boolean {
-        val current = state.value.active() ?: return put(record)
-        if (record.start <= current.start || record.kind == current.kind) return false
-        val updated = state.value.copy(records = state.value.records.map {
-            if (it.id == current.id) it.copy(end = record.start.minusDays(1)) else it
-        })
-        if (!updated.canSave(record, LocalDate.now())) return false
-        save(updated.copy(records = updated.records + record))
+        val updated = state.value.transitionTo(record, LocalDate.now()) ?: return false
+        save(updated)
         return true
     }
 

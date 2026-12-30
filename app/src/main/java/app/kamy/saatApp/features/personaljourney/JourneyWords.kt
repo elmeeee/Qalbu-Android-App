@@ -6,8 +6,53 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kamy.saatApp.core.locale.AppLanguage
 import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 private val journeyWords = mapOf(
+    "periodGuideTitle" to listOf("Panduan saat haid", "Guide during menstruation", "Panduan semasa haid"),
+    "periodGuideSubtitle" to listOf("Amalan yang bisa dilakukan hari ini", "Worship options for today", "Amalan yang boleh dilakukan hari ini"),
+    "periodHeroTitle" to listOf("Tetap dekat dengan Allah", "Stay close to Allah", "Terus dekat dengan Allah"),
+    "periodHeroSubtitle" to listOf("Pilihan amalan selama haid.", "Worship options during menstruation.", "Pilihan amalan semasa haid."),
+    "periodActions" to listOf("Amalan yang bisa dilakukan", "Worship options", "Amalan yang boleh dilakukan"),
+    "periodDuaSubtitle" to listOf("Baca doa dan zikir harian", "Read daily duas and dhikr", "Baca doa dan zikir harian"),
+    "periodListen" to listOf("Dengarkan Al-Quran", "Listen to the Quran", "Dengar al-Quran"),
+    "periodListenSubtitle" to listOf("Putar murottal", "Listen to recitation", "Dengar bacaan murottal"),
+    "periodCharity" to listOf("Sedekah", "Charity", "Sedekah"),
+    "periodCharitySubtitle" to listOf("Amal kebaikan", "Acts of kindness", "Amal kebaikan"),
+    "periodCharityInfo" to listOf("Sedekah dapat dilakukan sesuai kemampuan, termasuk melalui bantuan dan perbuatan baik.", "Give charity according to your means, including through help and good deeds.", "Bersedekah mengikut kemampuan, termasuk melalui bantuan dan perbuatan baik."),
+    "periodNotes" to listOf("Catatan ibadah", "Worship notes", "Catatan ibadah"),
+    "periodQada" to listOf("Qada puasa Ramadan", "Ramadan fasts to make up", "Qada puasa Ramadan"),
+    "periodQadaSubtitle" to listOf("Catat puasa yang perlu diganti", "Track fasts to make up", "Catat puasa yang perlu diganti"),
+    "periodDifferences" to listOf("Pelajari panduan dan perbedaan pendapat", "Read guidance and differing views", "Pelajari panduan dan perbezaan pendapat"),
+    "cycleSummary" to listOf("Ringkasan siklus", "Cycle summary", "Ringkasan kitaran"),
+    "cycleDays" to listOf("Panjang siklus", "Cycle length", "Panjang kitaran"),
+    "periodDays" to listOf("Durasi haid", "Period duration", "Tempoh haid"),
+    "currentCycle" to listOf("Siklus saat ini", "Current cycle", "Kitaran semasa"),
+    "periodStartedToday" to listOf("Haid dimulai hari ini", "Period started today", "Haid bermula hari ini"),
+    "periodDayNumber" to listOf("Hari ke-%s", "Day %s", "Hari ke-%s"),
+    "pregnancyWeekNumber" to listOf("Minggu ke-%s", "Week %s", "Minggu ke-%s"),
+    "pregnancyGuideTitle" to listOf("Panduan saat hamil", "Pregnancy guide", "Panduan semasa hamil"),
+    "postpartumGuideTitle" to listOf("Panduan saat nifas", "Postpartum guide", "Panduan semasa nifas"),
+    "pregnancyGuideSubtitle" to listOf("Amalan dan keringanan saat hamil", "Worship and accommodations during pregnancy", "Amalan dan kelonggaran semasa hamil"),
+    "postpartumGuideSubtitle" to listOf("Amalan dan panduan bersuci saat nifas", "Worship and purification guidance during nifas", "Amalan dan panduan bersuci semasa nifas"),
+    "maternalActions" to listOf("Panduan ibadah", "Worship guidance", "Panduan ibadah"),
+    "maternalNotes" to listOf("Catatan perjalanan", "Journey records", "Catatan perjalanan"),
+    "maternalPrayerSubtitle" to listOf("Salat dan bersuci sesuai kondisi", "Prayer and purification guidance", "Solat dan bersuci mengikut keadaan"),
+    "maternalFastSubtitle" to listOf("Puasa, qada, dan fidyah", "Fasting, make-up fasts and fidyah", "Puasa, qada dan fidyah"),
+    "endConditionInfo" to listOf("Catatan kondisi aktif akan diakhiri hari ini. Riwayat tetap tersimpan.", "The active condition will end today. Your history will be kept.", "Catatan keadaan aktif akan ditamatkan hari ini. Sejarah kekal disimpan."),
+    "periodStarted" to listOf("Haid sedang berlangsung", "Period in progress", "Haid sedang berlangsung"),
+    "exploreWorship" to listOf("Jelajahi ibadah", "Explore worship", "Terokai ibadah"),
+    "worshipIntro" to listOf("Panduan dan alat ibadah harian", "Daily worship guides and tools", "Panduan dan alat ibadah harian"),
+    "prayerGuide" to listOf("Panduan shalat", "Prayer guides", "Panduan solat"),
+    "prayerGuideDesc" to listOf("Kiblat, sunnah, dan panduan shalat", "Qibla, sunnah and prayer guides", "Kiblat, sunat dan panduan solat"),
+    "audioQuran" to listOf("Audio Quran", "Quran audio", "Audio Quran"),
+    "audioQuranDesc" to listOf("Dengarkan bacaan Al-Quran", "Listen to Quran recitations", "Dengar bacaan al-Quran"),
+    "islamGuide" to listOf("Panduan Islam", "Islamic guides", "Panduan Islam"),
+    "islamGuideDesc" to listOf("Haji, umrah, dan ensiklopedia", "Hajj, Umrah and encyclopedia", "Haji, umrah dan ensiklopedia"),
+    "islamCalculator" to listOf("Kalkulator Islam", "Islamic calculators", "Kalkulator Islam"),
+    "islamCalculatorDesc" to listOf("Zakat, fidyah, dan waris", "Zakat, fidyah and inheritance", "Zakat, fidyah dan faraid"),
     "qadaFidyah" to listOf("Qada & Fidyah", "Qadha & Fidyah", "Qada dan Fidyah"),
     "chooseCondition" to listOf("Pilih kondisi", "Choose a condition", "Pilih keadaan"),
     "cycleLength" to listOf("Panjang siklus (hari)", "Cycle length (days)", "Panjang kitaran (hari)"),
@@ -31,6 +76,8 @@ private val journeyWords = mapOf(
     "close" to listOf("Tutup", "Close", "Tutup"),
     "setupCondition" to listOf("Atur kondisi saat ini", "Set current condition", "Tetapkan keadaan sekarang"),
     "transitionInfo" to listOf("Catatan aktif akan diakhiri sehari sebelum tanggal mulai baru. Lanjutkan?", "The current entry will end the day before the new start date. Continue?", "Catatan aktif akan tamat sehari sebelum tarikh mula baharu. Teruskan?"),
+    "replaceActiveInfo" to listOf("Tanggal baru bertepatan atau lebih awal dari catatan aktif. Catatan aktif akan diganti dengan kondisi baru. Lanjutkan?", "The new date is on or before the active entry. The active entry will be replaced. Continue?", "Tarikh baharu sama atau lebih awal daripada catatan aktif. Catatan aktif akan digantikan. Teruskan?"),
+    "selectDueFirst" to listOf("Pilih perkiraan tanggal lahir atau tanggal haid terakhir terlebih dahulu.", "Select the estimated due date or last menstrual period first.", "Pilih anggaran tarikh lahir atau tarikh haid terakhir dahulu."),
     "normal" to listOf("Tidak ada saat ini", "None right now", "Tiada buat masa ini"),
     "period" to listOf("Haid", "Period", "Haid"),
     "postpartum" to listOf("Nifas", "Postpartum", "Nifas"),
@@ -70,7 +117,7 @@ private val journeyWords = mapOf(
     "recordBirthInfo" to listOf("Masukkan tanggal persalinan untuk memulai catatan nifas.", "Enter the birth date to start a postpartum entry.", "Masukkan tarikh bersalin untuk memulakan catatan nifas."),
     "personal" to listOf("Perjalanan pribadi", "Personal journey", "Perjalanan peribadi"),
     "gender" to listOf("Jenis kelamin", "Gender", "Jantina"),
-    "noAnswer" to listOf("Tidak ingin menjawab", "Prefer not to say", "Tidak mahu menjawab"),
+    "selectGender" to listOf("Pilih jenis kelamin", "Select gender", "Pilih jantina"),
     "unspecified" to listOf("Tidak dipilih", "Not selected", "Tidak dipilih"),
     "male" to listOf("Laki-laki", "Male", "Lelaki"),
     "female" to listOf("Perempuan", "Female", "Perempuan"),
@@ -104,7 +151,7 @@ private val journeyWords = mapOf(
     "quickAccess" to listOf("Akses cepat", "Quick access", "Akses pantas"),
     "ibadahIntro" to listOf("Temukan panduan dan alat ibadahmu", "Find your worship guides and tools", "Cari panduan dan alat ibadah anda"),
     "guideSubtitle" to listOf("Salat, puasa dan bersuci", "Prayer, fasting and purification", "Solat, puasa dan bersuci"),
-    "genderIntro" to listOf("Opsional untuk menyesuaikan pengalamanmu.", "Optional, to personalize your experience.", "Pilihan untuk menyesuaikan pengalaman anda."),
+    "genderIntro" to listOf("Pilih jenis kelamin untuk menyesuaikan pengalamanmu.", "Select your gender to personalize your experience.", "Pilih jantina untuk menyesuaikan pengalaman anda."),
     "journeyIntro" to listOf("Pilih kondisi yang ingin kamu catat.", "Choose a journey to log.", "Pilih keadaan yang ingin anda catat."),
     "dueOption" to listOf("Perkiraan tanggal lahir", "Estimated due date", "Anggaran tarikh lahir"),
     "lmp" to listOf("Awal haid terakhir", "Last menstrual period", "Haid terakhir bermula"),
@@ -169,4 +216,26 @@ fun journeyText(key: String): String {
         AppLanguage.MALAY -> 2
     }
     return journeyWords[key]?.get(index) ?: key
+}
+
+@Composable
+internal fun journeyShortDate(date: LocalDate): String {
+    val context = LocalContext.current
+    val language by AppLanguageStore.from(context).currentFlow.collectAsStateWithLifecycle()
+    val locale = when (language) {
+        AppLanguage.INDONESIAN -> Locale.forLanguageTag("id")
+        AppLanguage.ENGLISH -> Locale.ENGLISH
+        AppLanguage.MALAY -> Locale.forLanguageTag("ms")
+    }
+    return date.format(DateTimeFormatter.ofPattern("d MMM yyyy", locale))
+}
+
+@Composable
+internal fun journeyLanguageTag(): String {
+    val language by AppLanguageStore.from(LocalContext.current).currentFlow.collectAsStateWithLifecycle()
+    return when (language) {
+        AppLanguage.INDONESIAN -> "id"
+        AppLanguage.ENGLISH -> "en"
+        AppLanguage.MALAY -> "ms"
+    }
 }

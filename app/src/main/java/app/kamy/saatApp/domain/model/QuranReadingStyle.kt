@@ -1,7 +1,7 @@
 package app.kamy.saatApp.domain.model
 
 enum class QuranReadingStyle {
-    PAGER,   // 1 Page 1 Ayah (Buku) - Default
+    PAGER,   // One ayah per page
     SCROLL   // Continuous Vertical Scroll
 }
 

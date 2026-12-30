@@ -91,14 +91,15 @@ import app.kamy.saatApp.ui.layout.floatingNavAndAudioBottomPadding
 @Composable
 fun QuranRadioScreen(
     audioPlayer: AudioPlayerController,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    initialCategory: RadioCategory = RadioCategory.ALL
 ) {
     val context = LocalContext.current
     val onboardingStore = remember(context) { OnboardingStore.from(context) }
     val coachMarkState = rememberCoachMarkState()
     val appLanguage = remember(context) { AppLanguageStore.from(context).current() }
     val playbackState by audioPlayer.state.collectAsStateWithLifecycle()
-    var selectedCategory by remember { mutableStateOf(RadioCategory.ALL) }
+    var selectedCategory by remember(initialCategory) { mutableStateOf(initialCategory) }
 
     LaunchedEffect(Unit) {
         if (!onboardingStore.hasShownRadioCoachMark()) {

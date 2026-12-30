@@ -1,0 +1,5 @@
+<resources>
+    <string name="pagecurl_next">Halaman seterusnya</string>
+    <string name="pagecurl_previous">Halaman sebelumnya</string>
+    <string name="pagecurl_position">Halaman %1$d daripada %2$d</string>
+</resources>

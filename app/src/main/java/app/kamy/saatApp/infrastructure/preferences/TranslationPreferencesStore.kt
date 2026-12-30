@@ -1,5 +1,6 @@
 package app.kamy.saatApp.infrastructure.preferences
 
+
 import android.content.Context
 import app.kamy.saatApp.core.config.AppConfig
 import app.kamy.saatApp.core.config.LocalQuranConfig
@@ -47,7 +48,6 @@ class TranslationPreferencesStore @Inject constructor(
 
     private val _readingStyle = MutableStateFlow(loadReadingStyle())
     val readingStyle: StateFlow<QuranReadingStyle> = _readingStyle.asStateFlow()
-
     fun currentTranslationId(): Int = _translationId.value
 
     fun currentRecitationId(): Int = _recitationId.value

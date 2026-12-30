@@ -52,10 +52,13 @@ import app.kamy.saatApp.infrastructure.preferences.QuranPersonalStore
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.ui.graphics.graphicsLayer
 import kotlinx.coroutines.flow.distinctUntilChanged
-import app.kamy.saatApp.features.quran.components.PageCurlPager
+import app.kamy.saatApp.reader.pagecurl.PageCurlState
+import app.kamy.saatApp.reader.pagecurl.QuranPageCurlContainer
+import app.kamy.saatApp.reader.pagecurl.LocalPageTextTap
 import app.kamy.saatApp.features.quran.components.QuranReaderHeader
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.key
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -228,6 +231,7 @@ fun ChapterReaderScreen(
         onboardingStore.markScrollHintShown()
     }
     val settingsVisible = remember { mutableStateOf(false) }
+    var readerChromeVisible by rememberSaveable { mutableStateOf(true) }
     val verseMenuExpanded = remember { mutableStateOf(false) }
     val activeTajweedType = remember { mutableStateOf<TajweedType?>(null) }
     val showImageShareSheet = remember { mutableStateOf(false) }
@@ -283,10 +287,11 @@ fun ChapterReaderScreen(
     }
     val calculatedInitialPage = pageOffset + defaultInitialVerseIdx
 
-    val pagerState = rememberPagerState(initialPage = calculatedInitialPage) { totalPageCount.coerceAtLeast(1) }
-    var pendingChapterTransition by remember(pagerState) { mutableIntStateOf(0) }
+    var pagerPage by remember { mutableIntStateOf(calculatedInitialPage) }
+    var pendingChapterTransition by remember { mutableIntStateOf(0) }
 
-    val currentVerseIndex = (pagerState.currentPage - pageOffset).coerceIn(0, (verseCount - 1).coerceAtLeast(0))
+    val currentVerseIndex = if (s.readingStyle == QuranReadingStyle.SCROLL) s.currentVerseIndex.coerceIn(0, (verseCount - 1).coerceAtLeast(0))
+        else (pagerPage - pageOffset).coerceIn(0, (verseCount - 1).coerceAtLeast(0))
     val currentVerse = s.verses.getOrNull(currentVerseIndex)
     val scrollListState = rememberLazyListState()
     // Scroll mode: the header follows the ayah that is most visible, not the pager page.
@@ -295,9 +300,7 @@ fun ChapterReaderScreen(
     }
     val titleVerse = if (s.readingStyle == QuranReadingStyle.SCROLL) {
         scrollVerseIdx?.let { s.verses.getOrNull(it) } ?: currentVerse
-    } else {
-        currentVerse
-    }
+    } else currentVerse
     val surahTitle = when {
         state.juzNumber != null -> {
             val chapterNum = titleVerse?.chapterNumber
@@ -313,7 +316,6 @@ fun ChapterReaderScreen(
     val latestTotalPageCount by rememberUpdatedState(totalPageCount)
 
     LaunchedEffect(
-        pagerState,
         pendingChapterTransition,
         state.chapterNumber,
         state.juzNumber,
@@ -329,33 +331,23 @@ fun ChapterReaderScreen(
         } else {
             pageOffset + state.verses.lastIndex
         }
-        pagerState.scrollToPage(targetPage.coerceIn(0, (totalPageCount - 1).coerceAtLeast(0)))
+        pagerPage = targetPage.coerceIn(0, (totalPageCount - 1).coerceAtLeast(0))
         pendingChapterTransition = 0
     }
 
-    LaunchedEffect(pagerState) {
-        snapshotFlow {
-            ReaderPageSnapshot(
-                page = pagerState.currentPage,
-                isScrolling = pagerState.isScrollInProgress,
-                verseCount = latestVerseCount,
-                pageOffset = latestPageOffset
-            )
+    LaunchedEffect(s.readingStyle, s.chapterNumber, s.juzNumber, s.verses.firstOrNull()?.verseKey) {
+        if (s.readingStyle == QuranReadingStyle.PAGER && s.verses.isNotEmpty()) {
+            pagerPage = (s.currentVerseIndex + pageOffset).coerceIn(0, (totalPageCount - 1).coerceAtLeast(0))
         }
-            .distinctUntilChanged()
-            .collect { snap ->
-                if (snap.isScrolling && showScrollHint) {
-                    dismissScrollHint()
-                }
-                val vIdx = snap.page - snap.pageOffset
-                if (vIdx in 0 until snap.verseCount) {
-                    vm.onPageChanged(vIdx)
-                    vm.loadMoreIfNeeded(vIdx)
-                    if (!snap.isScrolling) {
-                        vm.onPageSettled(vIdx)
-                    }
-                }
-            }
+    }
+    LaunchedEffect(pagerPage, verseCount, pageOffset, s.readingStyle) {
+        if (s.readingStyle != QuranReadingStyle.PAGER) return@LaunchedEffect
+        val index = pagerPage - pageOffset
+        if (index in 0 until verseCount) {
+            vm.onPageSettled(index)
+            vm.onPageChanged(index)
+            vm.loadMoreIfNeeded(index)
+        }
     }
 
     LaunchedEffect(showScrollHint) {
@@ -368,12 +360,12 @@ fun ChapterReaderScreen(
     LaunchedEffect(verseCount, pageOffset) {
         if (verseCount == 0) return@LaunchedEffect
         val lastIndex = verseCount - 1 + pageOffset
-        if (pagerState.currentPage > lastIndex) {
-            pagerState.scrollToPage(lastIndex)
+        if (pagerPage > lastIndex) {
+            pagerPage = lastIndex
         }
     }
 
-    LaunchedEffect(pagerState.currentPage) {
+    LaunchedEffect(pagerPage) {
         verseMenuExpanded.value = false
     }
 
@@ -385,7 +377,7 @@ fun ChapterReaderScreen(
                     val target = event.index + latestPageOffset
                     if (event.index in verses.indices && target in 0 until latestTotalPageCount) {
                         scope.launch {
-                            runCatching { pagerState.scrollToPage(target) }
+                            runCatching { run { pagerPage = target } }
                         }
                     }
                 }
@@ -396,9 +388,9 @@ fun ChapterReaderScreen(
                         // Follow the audio only while the pager is still near the ayah that just
                         // finished, so a user who has browsed elsewhere is not yanked away.
                         val previousPage = event.previousIndex + latestPageOffset
-                        if (kotlin.math.abs(pagerState.currentPage - previousPage) <= 1) {
+                        if (kotlin.math.abs(pagerPage - previousPage) <= 1) {
                             scope.launch {
-                                runCatching { pagerState.animateScrollToPage(target) }
+                                runCatching { run { pagerPage = target } }
                             }
                         }
                     }
@@ -485,15 +477,16 @@ fun ChapterReaderScreen(
     }
 
 
-    LaunchedEffect(playingVerseKey, verseCount) {
+    LaunchedEffect(playingVerseKey, verseCount, s.readingStyle) {
+        if (s.readingStyle != QuranReadingStyle.PAGER) return@LaunchedEffect
         if (playingVerseKey.isNullOrBlank() || verseCount == 0) return@LaunchedEffect
         val idx = state.verses.indexOfFirst { it.verseKey == playingVerseKey }
         if (idx < 0) return@LaunchedEffect
         val target = idx + pageOffset
-        if (target !in 0 until totalPageCount || pagerState.currentPage == target) return@LaunchedEffect
+        if (target !in 0 until totalPageCount || pagerPage == target) return@LaunchedEffect
         // Only pull the view along if the user has not deliberately browsed away.
-        if (kotlin.math.abs(pagerState.currentPage - target) > 1) return@LaunchedEffect
-        runCatching { pagerState.animateScrollToPage(target) }
+        if (kotlin.math.abs(pagerPage - target) > 1) return@LaunchedEffect
+        runCatching { run { pagerPage = target } }
     }
 
     Box(
@@ -543,12 +536,15 @@ fun ChapterReaderScreen(
                     onLoadNext = vm::loadNextSurahOrJuz
                 )
             } else {
-                PageCurlPager(
-                    state = pagerState,
+                QuranPageCurlContainer(
+                    state = PageCurlState(pagerPage.coerceIn(0, (totalPageCount - 1).coerceAtLeast(0)),
+                        totalPageCount.coerceAtLeast(1), isRtl = true),
+                    renderKey = listOf(state.chapterNumber, state.juzNumber, state.verses, state.fontScale,
+                        state.showTranslation, state.showTransliteration, state.selectedTranslationId,
+                        state.isTajweedEnabled, state.arabicTextType, state.personalDataRevision),
                     modifier = Modifier.fillMaxSize(),
-                    userScrollEnabled = true,
-                    excludeSystemGestures = false,
-                    instantSnapWhenAnimationsDisabled = true
+                    onPageTurn = { pagerPage = it },
+                    onToggleToolbar = { readerChromeVisible = !readerChromeVisible }
                 ) { pageIndex ->
                     when {
                         showPreviousTransition && pageIndex == 0 -> {
@@ -581,7 +577,7 @@ fun ChapterReaderScreen(
                         }
                         else -> {
                             val verseIdx = pageIndex - pageOffset
-                            val verse = state.verses.getOrNull(verseIdx) ?: return@PageCurlPager
+                            val verse = state.verses.getOrNull(verseIdx) ?: return@QuranPageCurlContainer
                             SaatAyahPage(
                                 verse = verse,
                                 fontScale = state.fontScale,
@@ -594,7 +590,6 @@ fun ChapterReaderScreen(
                                 personalDataRevision = state.personalDataRevision,
                                 showBismillahPre = verseIdx == 0 && state.bismillahPre,
                                 audioPlaybackState = audioPlaybackState,
-                                onPlay = { vm.onTapAyah(verseIdx) },
                                 onContentScroll = if (verseIdx == 0) ::dismissScrollHint else null,
                                 onTajweedClick = { activeTajweedType.value = it },
                                 modifier = if (verseIdx == 0) {
@@ -630,7 +625,7 @@ fun ChapterReaderScreen(
                 stringResource(R.string.verse_key_label, ref)
             } ?: stringResource(R.string.verse_label, "—")
         }
-        QuranReaderHeader(
+        if (readerChromeVisible || state.readingStyle == QuranReadingStyle.SCROLL) QuranReaderHeader(
             title = surahTitle,
             subtitle = ayahLabel,
             onBack = onBack,
@@ -680,7 +675,8 @@ fun ChapterReaderScreen(
             }
         }
 
-        val showBottomFloatingBar = state.readingStyle != QuranReadingStyle.SCROLL || audioPlaybackState.currentUrl != null
+        val showBottomFloatingBar = (readerChromeVisible || state.readingStyle == QuranReadingStyle.SCROLL) &&
+            (state.readingStyle != QuranReadingStyle.SCROLL || audioPlaybackState.currentUrl != null)
         if (showBottomFloatingBar) {
             Box(
                 modifier = Modifier
@@ -720,6 +716,10 @@ fun ChapterReaderScreen(
                             expanded = verseMenuExpanded.value,
                             onToggle = { verseMenuExpanded.value = !verseMenuExpanded.value },
                             bookmarked = state.currentVerseBookmarked,
+                            onListen = {
+                                verseMenuExpanded.value = false
+                                vm.onTapAyah(currentVerseIndex)
+                            },
                             showTafsir = LocalQuranConfig.supportsTafsir(state.selectedTranslationId),
                             onBookmark = {
                                 verseMenuExpanded.value = false
@@ -775,7 +775,28 @@ fun ChapterReaderScreen(
                 }
             }
 
-                // Center Action: Audio Playback Capsule (Liquid Glass between Tafsir and Aa)
+                if (state.readingStyle != QuranReadingStyle.SCROLL &&
+                    audioPlaybackState.currentUrl == null && currentVerse != null) {
+                    Surface(
+                        onClick = {
+                            verseMenuExpanded.value = false
+                            vm.onTapAyah(currentVerseIndex)
+                        },
+                        shape = RoundedCornerShape(50),
+                        color = SaatColors.DeepEmerald,
+                        shadowElevation = 4.dp,
+                        modifier = Modifier.height(48.dp)
+                    ) {
+                        Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Icon(Icons.Default.PlayArrow, null, tint = Color.White, modifier = Modifier.size(21.dp))
+                            Text(stringResource(R.string.reader_play_verse), color = Color.White,
+                                fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                        }
+                    }
+                }
+
+                // Center Action: Audio Playback Capsule
                 AnimatedVisibility(
                     visible = audioPlaybackState.currentUrl != null,
                     enter = fadeIn() + expandHorizontally() + scaleIn(),
@@ -1107,7 +1128,6 @@ private fun SaatAyahPage(
     personalDataRevision: Int,
     showBismillahPre: Boolean,
     audioPlaybackState: AudioPlaybackState? = null,
-    onPlay: () -> Unit,
     onContentScroll: (() -> Unit)? = null,
     onTajweedClick: (TajweedType) -> Unit,
     modifier: Modifier = Modifier
@@ -1128,10 +1148,7 @@ private fun SaatAyahPage(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(SaatColors.ScreenBackground)
-            .pointerInput(Unit) {
-                detectTapGestures(onTap = { onPlay() })
-            },
+            .background(Color(0xFFFFFEFA)),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -1147,16 +1164,17 @@ private fun SaatAyahPage(
                 ),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            VersePersonalBadges(
-                verseKey = verse.verseKey,
-                personalDataRevision = personalDataRevision,
-                modifier = Modifier.padding(bottom = 2.dp)
-            )
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f)) {
+                    VersePersonalBadges(verseKey = verse.verseKey, personalDataRevision = personalDataRevision,
+                        modifier = Modifier.padding(bottom = 2.dp))
+                }
+            }
             if (showBismillahPre) {
                 Text(
                     text = "﷽",
                     fontSize = (38 * fontScale).sp,
-                    color = SaatColors.DeepEmerald,
+                    color = Color(0xFF263C30),
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
                 )
@@ -1236,6 +1254,8 @@ private fun SaatAyahPage(
                     }
                     TajweedHtmlView(
                         textUthmani = textToRender ?: "",
+                        textColor = Color(0xFF263C30),
+                        onTextTap = LocalPageTextTap.current,
                         ayahNumber = verse.resolvedVerseNumber,
                         fontSizeSp = (30 * fontScale).toInt(),
                         compact = true,
@@ -1253,7 +1273,7 @@ private fun SaatAyahPage(
                             lineHeight = (22 * fontScale).sp,
                             fontSize = (15 * fontScale).sp
                         ),
-                        color = SaatColors.DeepEmerald,
+                        color = Color(0xFF263C30),
                         textAlign = TextAlign.Start,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1271,7 +1291,7 @@ private fun SaatAyahPage(
                                 lineHeight = (24 * fontScale).sp,
                                 fontSize = (15 * fontScale).sp
                             ),
-                            color = SaatColors.Slate900,
+                            color = Color(0xFF263C30),
                             textAlign = TextAlign.Start,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -1292,6 +1312,7 @@ private fun ReaderVerseActionsMenu(
     bookmarked: Boolean,
     modifier: Modifier = Modifier,
     showTafsir: Boolean = true,
+    onListen: () -> Unit,
     onBookmark: () -> Unit,
     onAiShare: () -> Unit,
     onShareImage: () -> Unit,
@@ -1308,6 +1329,12 @@ private fun ReaderVerseActionsMenu(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier.padding(bottom = 12.dp)
         ) {
+            ReaderActionPill(
+                icon = { Icon(Icons.Default.PlayArrow, null, tint = SaatColors.DeepEmerald, modifier = Modifier.size(17.dp)) },
+                label = stringResource(R.string.play),
+                accent = SaatColors.DeepEmerald,
+                onClick = onListen
+            )
             if (showTafsir) {
                 ReaderActionPill(
                     icon = {

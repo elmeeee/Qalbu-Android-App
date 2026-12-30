@@ -1046,4 +1046,6 @@
     <string name="saat_learning_title">Belajar Quran</string>
     <string name="saat_learning_desc">Pelan khatam, hafalan dan kajian tafsir</string>
     <string name="saat_daily_juz">Bacaan hari ini · Juz %1$d</string>
+    <string name="reader_play_verse">Main ayat</string>
+    <string name="reader_audio_unavailable">Audio ayat ini tidak tersedia.</string>
 </resources>

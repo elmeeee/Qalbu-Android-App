@@ -1533,4 +1533,6 @@
     <string name="saat_learning_title">Quran learning</string>
     <string name="saat_learning_desc">Khatam plans, memorization and tafsir study</string>
     <string name="saat_daily_juz">Today’s reading · Juz %1$d</string>
+    <string name="reader_play_verse">Play verse</string>
+    <string name="reader_audio_unavailable">Audio is unavailable for this verse.</string>
 </resources>
