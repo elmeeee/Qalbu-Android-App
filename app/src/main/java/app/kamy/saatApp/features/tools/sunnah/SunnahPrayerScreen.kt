@@ -454,7 +454,7 @@ private fun SunnahPrayerCard(
                         Icon(
                             imageVector = Icons.Default.ChevronRight,
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -595,7 +595,7 @@ private fun SunnahNeedCard(
                         Icon(
                             imageVector = Icons.Default.ChevronRight,
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -728,7 +728,7 @@ private fun SunnahActionStepCard(step: SunnahActionStep, appLanguage: AppLanguag
                 Icon(
                     painter = painterResource(app.kamy.saatApp.R.drawable.frame_number_icon),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.fillMaxSize()
                 )
                 Text(
@@ -1128,7 +1128,7 @@ private fun StepCard(step: PrayerStepItem, appLanguage: AppLanguage) {
                 Icon(
                     painter = painterResource(app.kamy.saatApp.R.drawable.frame_number_icon),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.fillMaxSize()
                 )
                 Text(

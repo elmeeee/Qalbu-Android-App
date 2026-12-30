@@ -270,7 +270,7 @@ fun HajjUmrahScreen(
                         Icon(
                             painter = painterResource(id = R.drawable.ic_location_custom),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
@@ -293,7 +293,7 @@ fun HajjUmrahScreen(
                         Icon(
                             painter = painterResource(id = R.drawable.ic_institution_custom),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))

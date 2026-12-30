@@ -78,7 +78,7 @@ fun ManasikStepCard(
                         Icon(
                             painter = painterResource(R.drawable.frame_number_icon),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.fillMaxSize()
                         )
                         Text(
@@ -158,7 +158,7 @@ fun ManasikStepCard(
                         Icon(
                             Icons.Filled.Place,
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(4.dp))
@@ -240,7 +240,7 @@ fun ManasikStepCard(
                                 Icon(
                                     painter = painterResource(R.drawable.frame_number_icon),
                                     contentDescription = null,
-                                    tint = SaatColors.DeepEmerald,
+                                    tint = SaatColors.Accent,
                                     modifier = Modifier.fillMaxSize()
                                 )
                                 Text(
@@ -365,7 +365,7 @@ fun ManasikStepCard(
                                         Icon(
                                             painter = painterResource(id = R.drawable.ic_tafsir),
                                             contentDescription = null,
-                                            tint = SaatColors.DeepEmerald,
+                                            tint = SaatColors.Accent,
                                             modifier = Modifier.size(14.dp)
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
@@ -383,7 +383,7 @@ fun ManasikStepCard(
                                         Icon(
                                             painter = painterResource(id = R.drawable.ic_faraidh_dalil),
                                             contentDescription = null,
-                                            tint = SaatColors.DeepEmerald,
+                                            tint = SaatColors.Accent,
                                             modifier = Modifier.size(14.dp)
                                         )
                                         Spacer(modifier = Modifier.width(6.dp))
@@ -1038,7 +1038,7 @@ fun MiqatCard(
                         Icon(
                             painter = painterResource(id = R.drawable.ic_location_custom),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(14.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
@@ -1073,7 +1073,7 @@ fun MiqatCard(
                                     Icon(
                                         painter = painterResource(id = R.drawable.ic_check_custom),
                                         contentDescription = null,
-                                        tint = SaatColors.DeepEmerald,
+                                        tint = SaatColors.Accent,
                                         modifier = Modifier.size(12.dp)
                                     )
                                     Spacer(modifier = Modifier.width(6.dp))

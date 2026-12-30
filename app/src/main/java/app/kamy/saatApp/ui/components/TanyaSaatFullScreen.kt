@@ -538,7 +538,7 @@ private fun CapabilityRow(icon: ImageVector, text: String) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = SaatColors.DeepEmerald,
+                tint = SaatColors.Accent,
                 modifier = Modifier.size(15.dp)
             )
         }
@@ -731,7 +731,7 @@ private fun KimiAnswer(
                             Icon(
                                 imageVector = Icons.Default.ContentCopy,
                                 contentDescription = stringResource(R.string.tanya_saat_copy),
-                                tint = SaatColors.DeepEmerald,
+                                tint = SaatColors.Accent,
                                 modifier = Modifier.size(13.dp)
                             )
                             Spacer(modifier = Modifier.width(4.dp))
@@ -801,7 +801,7 @@ private fun ReferencesSection(references: List<SaatReference>) {
             Icon(
                 imageVector = Icons.Outlined.Verified,
                 contentDescription = null,
-                tint = SaatColors.DeepEmerald,
+                tint = SaatColors.Accent,
                 modifier = Modifier.size(15.dp)
             )
             Spacer(modifier = Modifier.width(6.dp))
@@ -1029,7 +1029,7 @@ private fun KimiComposer(
                                     Icon(
                                         imageVector = Icons.Default.AutoAwesome,
                                         contentDescription = null,
-                                        tint = SaatColors.DeepEmerald,
+                                        tint = SaatColors.Accent,
                                         modifier = Modifier.size(13.dp)
                                     )
                                     Spacer(modifier = Modifier.width(5.dp))
@@ -1042,7 +1042,7 @@ private fun KimiComposer(
                                     Icon(
                                         imageVector = Icons.Default.KeyboardArrowDown,
                                         contentDescription = stringResource(R.string.tanya_saat_model_picker_title),
-                                        tint = SaatColors.DeepEmerald,
+                                        tint = SaatColors.Accent,
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -1083,7 +1083,7 @@ private fun KimiComposer(
                                                 Icon(
                                                     imageVector = Icons.Default.Check,
                                                     contentDescription = null,
-                                                    tint = SaatColors.DeepEmerald,
+                                                    tint = SaatColors.Accent,
                                                     modifier = Modifier.size(18.dp)
                                                 )
                                             }
@@ -1211,7 +1211,7 @@ private fun EmbeddedVerseCard(
                         imageVector = Icons.Default.Bookmark,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = SaatColors.DeepEmerald
+                        tint = SaatColors.Accent
                     )
                 }
             }

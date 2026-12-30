@@ -181,7 +181,7 @@ fun ZakatCalculatorScreen(
                         Icon(
                             painter = painterResource(R.drawable.ic_zakat),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -284,7 +284,7 @@ fun ZakatCalculatorScreen(
                                 Icon(
                                     imageVector = Icons.Filled.Refresh,
                                     contentDescription = stringResource(R.string.retry),
-                                    tint = SaatColors.DeepEmerald,
+                                    tint = SaatColors.Accent,
                                     modifier = Modifier.size(18.dp)
                                 )
                             }
@@ -623,7 +623,7 @@ private fun ZakatBodyCard(
                 Icon(
                     painter = painterResource(R.drawable.ic_institution_custom),
                     contentDescription = body.name,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -678,7 +678,7 @@ private fun ZakatBodyCard(
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.OpenInNew,
                     contentDescription = stringResource(R.string.zakat_body_open_website),
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(18.dp)
                 )
             }

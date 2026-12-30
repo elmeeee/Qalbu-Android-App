@@ -66,7 +66,7 @@ fun DailyKhatamCard(current: KhatamPlan, onOpenJuz: (Int) -> Unit, modifier: Mod
                     Text(stringResource(R.string.saat_daily_juz, next), color = SaatColors.Slate900,
                         style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                 }
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = SaatColors.DeepEmerald)
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = SaatColors.Accent)
             }
             LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(),
                 color = SaatColors.DeepEmerald, trackColor = SaatColors.SageTint)

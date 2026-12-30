@@ -54,9 +54,12 @@ object SaatColors {
     var BlueLink by mutableStateOf(Color(0xFF15AA7C))
 
     // Constants & Revamp Theme Colors
-    val HomeBg = Color(0xFFF9F4EC)
-    val LastReadBg = Color(0xFFFFFFFF)
-    val JourneyCardBg = Color(0xFFFAF6F0)
+    var HomeBg by mutableStateOf(Color(0xFFF9F4EC))
+    var LastReadBg by mutableStateOf(Color.White)
+    var JourneyCardBg by mutableStateOf(Color(0xFFFAF6F0))
+    var ReaderPage by mutableStateOf(Color(0xFFFFFEFA))
+    var ReaderInk by mutableStateOf(Color(0xFF263C30))
+    var Accent by mutableStateOf(Color(0xFF085E43))
     val HomeDarkGreen = Color(0xFF176345)
     val TimelineGreen = Color(0xFFB9CBBE)
     val ArcGold = Color(0xFFE7B75C)
@@ -68,6 +71,10 @@ object SaatColors {
     val AmberWash = Color(0xFFFFFBEB)
     val IndigoDeep = Color(0xFF085E43)
     val Danger = Color(0xFFB3261E)
+
+    fun panel(light: Color): Color = light
+    fun ink(light: Color): Color = light
+    fun muted(light: Color): Color = light
 
     fun applyTheme(theme: AppThemeColor = AppThemeColor.EMERALD) {
         // Unified app theme using linear gradient #085E43 to #15AA7C across all screens
@@ -104,5 +111,11 @@ object SaatColors {
         ReaderForest = Color(0xFF04291D)
         SageTint = Color(0xFFE6F3EE)
         MintWash = Color(0xFFF0F8F5)
+        HomeBg = Color(0xFFF9F4EC)
+        LastReadBg = Color.White
+        JourneyCardBg = Color(0xFFFAF6F0)
+        ReaderPage = Color(0xFFFFFEFA)
+        ReaderInk = Color(0xFF263C30)
+        Accent = Color(0xFF085E43)
     }
 }

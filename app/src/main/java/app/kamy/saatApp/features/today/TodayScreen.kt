@@ -365,7 +365,7 @@ fun TodayScreen(
     )
 
     val view = androidx.compose.ui.platform.LocalView.current
-    val isHeaderLightBackground = isScrolled || cardDrawable == R.drawable.day
+    val isHeaderLightBackground = if (isScrolled) true else cardDrawable == R.drawable.day
 
     androidx.compose.runtime.SideEffect {
         val window = (view.context as? android.app.Activity)?.window
@@ -913,7 +913,7 @@ private fun TodayContinueReadingCard(
                     text = stringResource(R.string.today_continue_reading_title),
                     fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = SaatColors.HomeDarkGreen,
+                    color = SaatColors.Accent,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -924,7 +924,7 @@ private fun TodayContinueReadingCard(
                     text = "$surahTitle • $verseTitle",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = SaatColors.HomeDarkGreen,
+                    color = SaatColors.Accent,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="premium_prepaid">Prabayar · tidak diperpanjang otomatis</string>
+    <plurals name="premium_period_days"><item quantity="other">%d hari</item></plurals>
+    <plurals name="premium_period_weeks"><item quantity="other">%d minggu</item></plurals>
+    <plurals name="premium_period_months"><item quantity="other">%d bulan</item></plurals>
+    <plurals name="premium_period_years"><item quantity="other">%d tahun</item></plurals>
+</resources>

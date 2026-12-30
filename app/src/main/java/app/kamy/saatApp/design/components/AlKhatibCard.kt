@@ -37,7 +37,7 @@ fun SaatCard(
         focusedElevation = 2.dp,
         hoveredElevation = 3.dp
     )
-    val padding = Modifier.padding(SaatCardDefaults.ContentPadding)
+    val padding = Modifier.saatGlassPanel().padding(SaatCardDefaults.ContentPadding)
 
     when (style) {
         SaatCardStyle.Elevated -> {

@@ -57,6 +57,7 @@ import app.kamy.saatApp.R
 import app.kamy.saatApp.design.components.SaatErrorStateDark
 import app.kamy.saatApp.design.components.SaatSkeletonBlock
 import app.kamy.saatApp.design.components.SaatSkeletonOnDark
+import app.kamy.saatApp.design.components.saatGlassPanel
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.domain.model.PrayerType
 import app.kamy.saatApp.features.today.PrayerUiState
@@ -179,6 +180,7 @@ fun PrayerDashboardCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .saatGlassPanel()
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {

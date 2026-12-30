@@ -114,6 +114,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import app.kamy.saatApp.R
+import app.kamy.saatApp.premium.PremiumAccess
+import app.kamy.saatApp.premium.MembershipBanner
+import app.kamy.saatApp.premium.membershipStatus
+import app.kamy.saatApp.premium.MembershipStatus
 import app.kamy.saatApp.core.config.LocalQuranConfig
 import app.kamy.saatApp.core.error.AppError
 import app.kamy.saatApp.core.locale.AppLanguage
@@ -122,6 +126,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.graphics.Brush
 import app.kamy.saatApp.design.components.SaatInlineError
 import app.kamy.saatApp.design.theme.SaatColors
+import app.kamy.saatApp.design.components.saatGlassPanel
 import app.kamy.saatApp.design.theme.SaatSpacing
 import app.kamy.saatApp.domain.adhan.AdhanVoice
 import app.kamy.saatApp.domain.adhan.AdhanVoiceCatalog
@@ -155,10 +160,13 @@ import androidx.compose.material.icons.filled.CheckCircle
 fun AccountScreen(
     onBack: (() -> Unit)? = null,
     onAccountDetailScreenChanged: (Boolean) -> Unit = {},
-    onOpenJourneyTool: (String) -> Unit = {}
+    onOpenJourneyTool: (String) -> Unit = {},
+    onOpenPremium: () -> Unit = {}
 ) {
     val vm: AccountViewModel = hiltViewModel()
     val state by vm.state.collectAsStateWithLifecycle()
+    val premium by PremiumAccess.state.collectAsStateWithLifecycle()
+    val membership = membershipStatus(premium, state.authUser != null || premium.userId != null)
     val context = LocalContext.current
     val currentDetailScreen = rememberSaveable { mutableStateOf<String?>(null) }
     var journeyPage by remember { mutableStateOf<String?>(null) }
@@ -199,6 +207,8 @@ fun AccountScreen(
             scrollState = mainScrollState,
             onBack = onBack,
             onOpenGender = { journeyPage = "gender" },
+            membership = membership,
+            onOpenPremium = onOpenPremium,
             onOpenAccountDetail = { currentDetailScreen.value = "ACCOUNT_DETAIL" },
             onOpenNotificationAdhan = { currentDetailScreen.value = "NOTIFICATION_ADHAN" },
             onOpenAbout = { currentDetailScreen.value = "ABOUT_SAAT" },
@@ -380,6 +390,8 @@ private fun AccountSettingsContent(
     scrollState: ScrollState,
     onBack: (() -> Unit)?,
     onOpenGender: () -> Unit,
+    membership: MembershipStatus,
+    onOpenPremium: () -> Unit,
     onOpenAccountDetail: () -> Unit,
     onOpenNotificationAdhan: () -> Unit,
     onOpenAbout: () -> Unit,
@@ -467,6 +479,9 @@ private fun AccountSettingsContent(
                     bottom = floatingNavBottomPadding() + 24.dp
                 )
         ) {
+            MembershipBanner(status = membership, onClick = onOpenPremium)
+            Spacer(Modifier.height(16.dp))
+
             // 0. Account & Sync Card (Optional)
             if (state.authUser == null) {
                 AccountSyncAuthCard(
@@ -1064,12 +1079,12 @@ private fun SettingsCard(
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        color = Color.White,
-        border = BorderStroke(1.dp, Color(0xFFEEEEEE)),
+        color = SaatColors.LastReadBg,
+        border = BorderStroke(1.dp, SaatColors.SoftGrey),
         shadowElevation = 0.5.dp
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().saatGlassPanel(),
             content = content
         )
     }
@@ -1083,7 +1098,7 @@ private fun SettingsSectionHeader(text: String) {
             fontSize = 14.sp,
             fontWeight = FontWeight.Bold
         ),
-        color = Color(0xFF8E8E93),
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(start = 4.dp, bottom = 6.dp, top = 8.dp)
     )
 }
@@ -1113,10 +1128,11 @@ private fun SettingsCustomRow(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(Modifier.size(36.dp).background(Color(0xFFE7EEDD), RoundedCornerShape(12.dp)),
+        Box(Modifier.size(36.dp).background(SaatColors.panel(Color(0xFFE7EEDD)), RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center) {
             Image(painter = painterResource(iconRes), contentDescription = null,
-                modifier = Modifier.size(23.dp), colorFilter = iconTint?.let { ColorFilter.tint(it) })
+                modifier = Modifier.size(23.dp), colorFilter = iconTint
+                    ?.let { ColorFilter.tint(it) })
         }
 
         Spacer(modifier = Modifier.width(14.dp))
@@ -1128,7 +1144,7 @@ private fun SettingsCustomRow(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Medium
                 ),
-                color = Color(0xFF1C1C1E)
+                color = MaterialTheme.colorScheme.onSurface
             )
             if (!subtitle.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(2.dp))
@@ -1137,7 +1153,7 @@ private fun SettingsCustomRow(
                     style = MaterialTheme.typography.bodySmall.copy(
                         fontSize = 13.sp
                     ),
-                    color = Color(0xFF8E8E93)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -1157,7 +1173,7 @@ private fun SettingsCustomRow(
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                 contentDescription = null,
-                tint = Color(0xFFC7C7CC),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -1166,7 +1182,7 @@ private fun SettingsCustomRow(
     if (showDivider) {
         HorizontalDivider(
             modifier = Modifier.padding(start = 54.dp),
-            color = Color(0xFFF2F2F7),
+            color = SaatColors.SoftGrey,
             thickness = 1.dp
         )
     }
@@ -3806,7 +3822,7 @@ fun AccountDetailScreen(
                                 Icon(
                                     imageVector = Icons.Outlined.CloudSync,
                                     contentDescription = null,
-                                    tint = SaatColors.DeepEmerald,
+                                    tint = SaatColors.Accent,
                                     modifier = Modifier.size(22.dp)
                                 )
                             }
@@ -4711,13 +4727,13 @@ private fun EmailAuthBottomSheet(
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = SaatColors.HomeDarkGreen,
-                    contentColor = SaatColors.PureWhite
+                    contentColor = androidx.compose.ui.graphics.Color.White
                 )
             ) {
                 if (isLoading) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
-                        color = SaatColors.PureWhite,
+                        color = androidx.compose.ui.graphics.Color.White,
                         strokeWidth = 2.dp
                     )
                 } else {

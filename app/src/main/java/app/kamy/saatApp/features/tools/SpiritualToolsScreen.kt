@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.layout.ContentScale
 import app.kamy.saatApp.R
+import app.kamy.saatApp.design.components.saatGlassPanel
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.design.components.saatEditorialPattern
 import app.kamy.saatApp.ui.feedback.rememberTapHaptic
@@ -204,7 +205,7 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
         "finance" to Triple("islamCalculator", "islamCalculatorDesc", R.drawable.worship_ui_zakat)
     )
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(Color(0xFFF7EFE4)),
+        modifier = Modifier.fillMaxSize().background(SaatColors.panel(Color(0xFFF7EFE4))),
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp,
             bottom = floatingNavBottomPadding() + 24.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -217,7 +218,7 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                         IconButton(onClick = { selectedGroup = null }) {
                             Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, null)
                         }
-                        Text(journeyText(display.getValue(selected.id).first), color = Color(0xFF173728),
+                        Text(journeyText(display.getValue(selected.id).first), color = SaatColors.ink(Color(0xFF173728)),
                             style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
                     }
                 } else {
@@ -225,9 +226,9 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                         Image(painterResource(R.drawable.journey_leaves), null,
                             Modifier.align(Alignment.TopEnd).size(62.dp))
                         Column(Modifier.fillMaxWidth(.79f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(stringResource(R.string.worship_header_title), color = Color(0xFF173728),
+                            Text(stringResource(R.string.worship_header_title), color = SaatColors.ink(Color(0xFF173728)),
                                 style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                            Text(journeyText("worshipIntro"), color = Color(0xFF45584D),
+                            Text(journeyText("worshipIntro"), color = SaatColors.muted(Color(0xFF45584D)),
                                 style = MaterialTheme.typography.bodyMedium)
                         }
                     }
@@ -235,7 +236,7 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                         value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
                         singleLine = true, shape = RoundedCornerShape(18.dp),
                         placeholder = { Text(stringResource(R.string.tool_search_hint)) },
-                        leadingIcon = { Icon(Icons.Default.Search, null, tint = Color(0xFF176047)) },
+                        leadingIcon = { Icon(Icons.Default.Search, null, tint = SaatColors.Accent) },
                         trailingIcon = {
                             if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
                                 Icon(Icons.Default.Clear, stringResource(R.string.saat_clear_search))
@@ -243,8 +244,8 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                         },
                         keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { focus.clearFocus() }),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = Color(0xFFE3EBDD), unfocusedContainerColor = Color(0xFFE3EBDD),
-                            focusedBorderColor = SaatColors.DeepEmerald, unfocusedBorderColor = Color(0xFFC5D5BE))
+                            focusedContainerColor = SaatColors.panel(Color(0xFFE3EBDD)), unfocusedContainerColor = SaatColors.panel(Color(0xFFE3EBDD)),
+                            focusedBorderColor = SaatColors.Accent, unfocusedBorderColor = SaatColors.panel(Color(0xFFC5D5BE)))
                     )
                 }
             }
@@ -252,12 +253,12 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
         if (selected == null && query.isBlank()) {
             item(key = "quick_access") {
                 Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-                    .background(Brush.horizontalGradient(listOf(Color(0xFFE7EDD5), Color(0xFFDCE8C8))))
+                    .background(Brush.horizontalGradient(listOf(SaatColors.panel(Color(0xFFE7EDD5)), SaatColors.panel(Color(0xFFDCE8C8))))).saatGlassPanel()
                     .padding(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Box(Modifier.fillMaxWidth().height(36.dp)) {
                             Text(journeyText("quickAccess"), Modifier.align(Alignment.CenterStart),
-                                color = Color(0xFF173728), style = MaterialTheme.typography.titleLarge,
+                                color = SaatColors.ink(Color(0xFF173728)), style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold)
                             Image(painterResource(R.drawable.journey_leaves), null,
                                 Modifier.align(Alignment.CenterEnd).size(42.dp))
@@ -266,13 +267,13 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                             listOf(Triple("qibla", R.drawable.worship_ui_compass, null),
                                 Triple("fidyah", R.drawable.worship_ui_fidyah, "qadaFidyah")).forEach { (route, icon, label) ->
                                 Surface(onClick = { haptic(); onOpenTool(route) }, modifier = Modifier.weight(1f),
-                                    color = Color(0xFFFFF8EE), shape = RoundedCornerShape(16.dp), shadowElevation = 1.dp) {
+                                    color = SaatColors.panel(Color(0xFFFFF8EE)), shape = RoundedCornerShape(16.dp), shadowElevation = 1.dp) {
                                     Row(Modifier.heightIn(min = 54.dp).padding(horizontal = 8.dp, vertical = 8.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                         Image(painterResource(icon), null, Modifier.size(32.dp))
                                         Text(if (label != null) journeyText(label) else stringResource(R.string.tool_qibla_title),
-                                            color = Color(0xFF173728), fontWeight = FontWeight.Bold,
+                                            color = SaatColors.ink(Color(0xFF173728)), fontWeight = FontWeight.Bold,
                                             style = MaterialTheme.typography.labelLarge)
                                     }
                                 }
@@ -282,7 +283,7 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                 }
             }
             item(key = "explore_title") {
-                Text(journeyText("exploreWorship"), Modifier.padding(top = 8.dp), color = Color(0xFF173728),
+                Text(journeyText("exploreWorship"), Modifier.padding(top = 8.dp), color = SaatColors.ink(Color(0xFF173728)),
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
             items(toolGroups, key = { it.id }) { group ->
@@ -312,20 +313,20 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
 @Composable
 private fun WorshipFeatureRow(title: String, description: String, @DrawableRes icon: Int, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().shadow(2.dp, RoundedCornerShape(18.dp))
-        .clip(RoundedCornerShape(18.dp)).background(Color(0xFFFFF8EF))
-        .border(BorderStroke(1.dp, Color(0xFFE4D7C2)), RoundedCornerShape(18.dp))
+        .clip(RoundedCornerShape(18.dp)).background(SaatColors.panel(Color(0xFFFFF8EF))).saatGlassPanel()
+        .border(BorderStroke(1.dp, SaatColors.panel(Color(0xFFE4D7C2))), RoundedCornerShape(18.dp))
         .clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Box(Modifier.size(50.dp).clip(RoundedCornerShape(12.dp))
-            .background(Brush.verticalGradient(listOf(Color(0xFFE8EED8), Color(0xFFDEE8C9)))),
+            .background(Brush.verticalGradient(listOf(SaatColors.panel(Color(0xFFE8EED8)), SaatColors.panel(Color(0xFFDEE8C9))))),
             contentAlignment = Alignment.Center) {
             Image(painterResource(icon), null, Modifier.size(39.dp), contentScale = ContentScale.Fit)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, color = Color(0xFF173728), style = MaterialTheme.typography.titleMedium,
+            Text(title, color = SaatColors.ink(Color(0xFF173728)), style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold)
-            Text(description, color = Color(0xFF45584D), style = MaterialTheme.typography.bodySmall)
+            Text(description, color = SaatColors.muted(Color(0xFF45584D)), style = MaterialTheme.typography.bodySmall)
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = Color(0xFF176047))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = SaatColors.Accent)
     }
 }

@@ -77,6 +77,7 @@ import app.kamy.saatApp.design.components.SaatErrorState
 import app.kamy.saatApp.design.components.SaatPullToRefresh
 import app.kamy.saatApp.design.components.ChapterRowSkeleton
 import app.kamy.saatApp.design.components.SaatRevelationChip
+import app.kamy.saatApp.design.components.saatGlassPanel
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.design.theme.SaatSpacing
 import app.kamy.saatApp.domain.model.QuranChapter
@@ -953,13 +954,14 @@ private fun ChapterRow(
             .fillMaxWidth()
             .padding(vertical = 4.dp),
         shape = RoundedCornerShape(16.dp),
-        color = Color.White,
+        color = SaatColors.LastReadBg,
         shadowElevation = 1.dp,
-        border = BorderStroke(1.dp, Color(0xFFECE7DE))
+        border = BorderStroke(1.dp, SaatColors.SoftGrey)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .saatGlassPanel()
                 .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -987,7 +989,7 @@ private fun ChapterRow(
                         Icon(
                             imageVector = androidx.compose.material.icons.Icons.Default.Check,
                             contentDescription = stringResource(R.string.khatam_completed),
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(16.dp)
                         )
                     }
@@ -1063,13 +1065,14 @@ private fun JuzRow(
             .fillMaxWidth()
             .padding(vertical = 4.dp),
         shape = RoundedCornerShape(16.dp),
-        color = Color.White,
+        color = SaatColors.LastReadBg,
         shadowElevation = 1.dp,
-        border = BorderStroke(1.dp, Color(0xFFECE7DE))
+        border = BorderStroke(1.dp, SaatColors.SoftGrey)
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .saatGlassPanel()
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1088,7 +1091,7 @@ private fun JuzRow(
                         Icon(
                             imageVector = androidx.compose.material.icons.Icons.Default.Check,
                             contentDescription = stringResource(R.string.khatam_completed),
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(16.dp)
                         )
                     }

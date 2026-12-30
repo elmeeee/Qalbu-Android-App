@@ -1,4 +1,4 @@
-# Local secrets for Al-Khatib / SĀAT Android.
+# Local secrets for SĀAT Android.
 # Copy this file to local.properties and fill in. local.properties is gitignored.
 #
 
@@ -14,6 +14,6 @@ RELEASE_KEY_ALIAS=saat
 RELEASE_KEY_PASSWORD=
 
 # RevenueCat Google Play public SDK key (goog_...).
-REVENUECAT_GOOGLE_KEY=
+REVENUECAT_GOOGLE_KEY=goog_CSCcwjUWrRgnRuoHAaAtnIHMVPV
 # Enable only after obtaining commercial download rights for all configured recordings.
 LICENSED_QURAN_DOWNLOADS=false

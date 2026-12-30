@@ -3,7 +3,8 @@
         Base XML theme used by the Activity window before Compose attaches.
         Compose owns the runtime theming via SaatTheme.
     -->
-    <style name="Theme.Saat" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.Saat" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:forceDarkAllowed">false</item>
         <item name="android:windowBackground">@color/al_khatib_screen_background</item>
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
     </style>

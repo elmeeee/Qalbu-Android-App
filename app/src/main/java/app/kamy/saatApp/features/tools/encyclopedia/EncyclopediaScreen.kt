@@ -307,7 +307,7 @@ private fun TopicCardItem(
                         }
                     ),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(24.dp)
                 )
             }

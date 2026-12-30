@@ -182,7 +182,7 @@ private fun JanazahTakbirTab(guide: JanazahGuide, appLanguage: AppLanguage) {
                         Icon(
                             imageVector = Icons.Default.Info,
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(Modifier.width(8.dp))
@@ -249,7 +249,7 @@ private fun JanazahStepCard(step: JanazahTakbirStep, appLanguage: AppLanguage) {
                         Icon(
                             painter = painterResource(app.kamy.saatApp.R.drawable.frame_number_icon),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.fillMaxSize()
                         )
                         Text(
@@ -609,7 +609,7 @@ private fun JanazahPositionTab(positions: List<JanazahPositionGuide>, appLanguag
                         Icon(
                             imageVector = Icons.Default.Place,
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(Modifier.width(8.dp))
@@ -703,7 +703,7 @@ private fun JanazahPositionCard(guide: JanazahPositionGuide, appLanguage: AppLan
                     Icon(
                         imageVector = Icons.Default.Place,
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(Modifier.width(8.dp))

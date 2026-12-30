@@ -348,21 +348,21 @@ private fun ManzilInfoCard() {
                         text = stringResource(R.string.manzil_col_manzil),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = SaatColors.PureWhite,
+                        color = androidx.compose.ui.graphics.Color.White,
                         modifier = Modifier.weight(1.5f)
                     )
                     Text(
                         text = stringResource(R.string.manzil_col_juz),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = SaatColors.PureWhite,
+                        color = androidx.compose.ui.graphics.Color.White,
                         modifier = Modifier.weight(1.2f)
                     )
                     Text(
                         text = stringResource(R.string.manzil_col_surah),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = SaatColors.PureWhite,
+                        color = androidx.compose.ui.graphics.Color.White,
                         modifier = Modifier.weight(2.3f)
                     )
                 }
@@ -538,7 +538,7 @@ private fun ManzilProtectionHeader(modifier: Modifier = Modifier) {
                     Icon(
                         Icons.Filled.Shield,
                         contentDescription = null,
-                        tint = SaatColors.PureWhite,
+                        tint = androidx.compose.ui.graphics.Color.White,
                         modifier = Modifier.size(26.dp)
                     )
                 }
@@ -548,7 +548,7 @@ private fun ManzilProtectionHeader(modifier: Modifier = Modifier) {
                         text = stringResource(R.string.manzil_header_title),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = SaatColors.PureWhite
+                        color = androidx.compose.ui.graphics.Color.White
                     )
                     Spacer(Modifier.height(2.dp))
                     // Decorative gold accent line
@@ -571,7 +571,7 @@ private fun ManzilProtectionHeader(modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(R.string.manzil_header_body),
                 style = MaterialTheme.typography.bodySmall.copy(lineHeight = 20.sp),
-                color = SaatColors.PureWhite.copy(alpha = 0.85f),
+                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
                 modifier = Modifier.fillMaxWidth()
             )
         }

@@ -36,7 +36,6 @@ class ThemePreferencesStore @Inject constructor(
         val key = preferences[KEY_THEME_DS] ?: AppThemeColor.EMERALD.key
         AppThemeColor.fromKey(key)
     }
-
     suspend fun setTheme(theme: AppThemeColor) {
         context.appDataStore.edit { preferences ->
             preferences[KEY_THEME_DS] = theme.key

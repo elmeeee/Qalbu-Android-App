@@ -44,6 +44,7 @@ import app.kamy.saatApp.design.components.SaatErrorState
 import app.kamy.saatApp.design.components.SaatSkeletonLine
 import app.kamy.saatApp.core.error.AppError
 import app.kamy.saatApp.ui.common.rememberErrorDisplay
+import app.kamy.saatApp.design.components.saatGlassPanel
 import app.kamy.saatApp.design.theme.SaatColors
 
 @Composable
@@ -142,7 +143,8 @@ fun VerseContextHeader(
             .padding(bottom = 6.dp)
             .shadow(2.dp, RoundedCornerShape(14.dp), spotColor = Color.Black.copy(alpha = 0.04f))
             .clip(RoundedCornerShape(14.dp))
-            .background(Color.White.copy(alpha = 0.88f))
+            .background(SaatColors.LastReadBg)
+    .saatGlassPanel()
             .border(1.dp, SaatColors.SoftGrey.copy(alpha = 0.65f), RoundedCornerShape(14.dp))
             .padding(14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -152,14 +154,14 @@ fun VerseContextHeader(
             Icon(
                 painter = androidx.compose.ui.res.painterResource(iconRes),
                 contentDescription = null,
-                tint = SaatColors.DeepEmerald.copy(alpha = 0.88f),
+                tint = SaatColors.Accent.copy(alpha = 0.88f),
                 modifier = Modifier.size(28.dp)
             )
         } else if (icon != null) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = SaatColors.DeepEmerald.copy(alpha = 0.88f),
+                tint = SaatColors.Accent.copy(alpha = 0.88f),
                 modifier = Modifier.size(28.dp)
             )
         }
@@ -225,7 +227,7 @@ fun ReaderEmptyState(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = SaatColors.DeepEmerald.copy(alpha = 0.5f),
+            tint = SaatColors.Accent.copy(alpha = 0.5f),
             modifier = Modifier.size(48.dp)
         )
         Text(
@@ -259,5 +261,6 @@ fun ReaderErrorState(
 fun Modifier.readerKnowledgeCard(): Modifier = this
     .shadow(2.dp, RoundedCornerShape(14.dp), spotColor = Color.Black.copy(alpha = 0.04f))
     .clip(RoundedCornerShape(14.dp))
-    .background(Color.White.copy(alpha = 0.88f))
+    .background(SaatColors.LastReadBg)
+    .saatGlassPanel()
     .border(1.dp, SaatColors.SoftGrey.copy(alpha = 0.65f), RoundedCornerShape(14.dp))

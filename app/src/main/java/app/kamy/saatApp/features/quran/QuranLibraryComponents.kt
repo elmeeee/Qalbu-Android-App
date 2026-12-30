@@ -137,7 +137,7 @@ fun MyQuranLibraryCard(
                 Icon(
                     painter = painterResource(R.drawable.ic_bookmark_custom),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -162,7 +162,7 @@ fun MyQuranLibraryCard(
                                 text = "${counts.bookmarks}",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = SaatColors.PureWhite,
+                                color = androidx.compose.ui.graphics.Color.White,
                                 fontSize = 10.sp
                             )
                         }

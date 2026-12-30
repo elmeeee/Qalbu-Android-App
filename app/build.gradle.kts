@@ -32,8 +32,8 @@ android {
         applicationId = "app.kamy.saatApp"
         minSdk = 30
         targetSdk = 36
-        versionCode = 19
-        versionName = "1.6.0"
+        versionCode = 20
+        versionName = "2.0.0"
         buildConfigField("String", "REVENUECAT_GOOGLE_KEY", "\"${secret("REVENUECAT_GOOGLE_KEY")}\"")
         buildConfigField("boolean", "LICENSED_QURAN_DOWNLOADS", (secret("LICENSED_QURAN_DOWNLOADS") == "true").toString())
 

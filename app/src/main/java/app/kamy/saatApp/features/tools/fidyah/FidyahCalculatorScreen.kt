@@ -231,7 +231,7 @@ fun FidyahCalculatorScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_faraidh_doc),
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
@@ -331,7 +331,7 @@ fun FidyahCalculatorScreen(
                         Icon(
                             imageVector = Icons.Filled.CheckCircle,
                             contentDescription = "Success",
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(22.dp)
                         )
                     }
@@ -433,7 +433,7 @@ private fun MadhhabSelectorSection(
             Icon(
                 painter = painterResource(R.drawable.ic_madhab_custom),
                 contentDescription = null,
-                tint = SaatColors.DeepEmerald,
+                tint = SaatColors.Accent,
                 modifier = Modifier.size(18.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -506,7 +506,7 @@ private fun FidyahReasonSection(
             Icon(
                 painter = painterResource(R.drawable.ic_faraidh_breakdown),
                 contentDescription = null,
-                tint = SaatColors.DeepEmerald,
+                tint = SaatColors.Accent,
                 modifier = Modifier.size(18.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -550,7 +550,7 @@ private fun FidyahReasonSection(
                     Icon(
                         imageVector = Icons.Filled.KeyboardArrowDown,
                         contentDescription = "Select Reason",
-                        tint = SaatColors.DeepEmerald
+                        tint = SaatColors.Accent
                     )
                 }
             }
@@ -647,7 +647,7 @@ private fun FidyahInputsSection(
                         onClick = { onDaysChange(missedDays - 1) },
                         modifier = Modifier.background(SaatColors.SageMist, CircleShape)
                     ) {
-                        Icon(imageVector = Icons.Default.Remove, contentDescription = "Decrease", tint = SaatColors.DeepEmerald)
+                        Icon(imageVector = Icons.Default.Remove, contentDescription = "Decrease", tint = SaatColors.Accent)
                     }
                     Spacer(modifier = Modifier.width(8.dp))
                     IconButton(
@@ -690,7 +690,7 @@ private fun FidyahInputsSection(
                             onClick = { onYearsChange(delayedYears - 1) },
                             modifier = Modifier.background(SaatColors.SageMist, CircleShape)
                         ) {
-                            Icon(imageVector = Icons.Default.Remove, contentDescription = "Decrease", tint = SaatColors.DeepEmerald)
+                            Icon(imageVector = Icons.Default.Remove, contentDescription = "Decrease", tint = SaatColors.Accent)
                         }
                         Spacer(modifier = Modifier.width(8.dp))
                         IconButton(
@@ -1169,7 +1169,7 @@ fun FidyahDuaModalSheet(
                 Icon(
                     painter = painterResource(R.drawable.ic_dua),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(24.dp)
                 )
                 Text(
@@ -1289,7 +1289,7 @@ private fun DuaCardItem(
                 Icon(
                     painter = painterResource(R.drawable.ic_dua),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(16.dp)
                 )
                 Spacer(modifier = Modifier.width(6.dp))
@@ -1344,7 +1344,7 @@ private fun FidyahTimingRulesSection(
                 Icon(
                     painter = painterResource(R.drawable.ic_remainders_custom),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
@@ -1460,7 +1460,7 @@ private fun FidyahTimingRulesSection(
                     Icon(
                         painter = painterResource(R.drawable.ic_notification_custom),
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier
                             .size(16.dp)
                             .padding(top = 2.dp)
@@ -1530,7 +1530,7 @@ private fun FidyahDalilSection(
                 Icon(
                     imageVector = if (isExpanded) Icons.Filled.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald
+                    tint = SaatColors.Accent
                 )
             }
 

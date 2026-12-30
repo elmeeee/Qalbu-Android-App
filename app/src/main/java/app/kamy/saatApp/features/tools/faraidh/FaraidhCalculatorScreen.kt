@@ -442,7 +442,7 @@ private fun HeaderIconButton(
             Icon(
                 painter = androidx.compose.ui.res.painterResource(iconRes),
                 contentDescription = contentDescription,
-                tint = SaatColors.DeepEmerald,
+                tint = SaatColors.Accent,
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -494,7 +494,7 @@ private fun FaraidhStatusStrip(
                 Icon(
                     painter = androidx.compose.ui.res.painterResource(R.drawable.ic_faraidh_calculate),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(24.dp)
                 )
             }
@@ -534,7 +534,7 @@ private fun FaraidhStatusStrip(
                     painter = androidx.compose.ui.res.painterResource(R.drawable.ic_faraidh_edit),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = SaatColors.DeepEmerald
+                    tint = SaatColors.Accent
                 )
                 Spacer(Modifier.width(4.dp))
                 Text(stringResource(R.string.faraidh_edit), style = MaterialTheme.typography.labelMedium, color = SaatColors.DeepEmerald)
@@ -794,7 +794,7 @@ private fun HeirSection(title: String, iconRes: Int = R.drawable.ic_faraidh_peop
                 Icon(
                     painter = androidx.compose.ui.res.painterResource(iconRes),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(Modifier.width(8.dp))
@@ -865,7 +865,7 @@ private fun HeirStepperRow(label: String, count: Int, min: Int = 0, max: Int = 9
             color = if (active) SaatColors.DeepEmerald else SaatColors.Slate500
         )
         IconButton(onClick = { onChange((count + 1).coerceAtMost(max)) }, modifier = Modifier.size(32.dp)) {
-            Icon(Icons.Filled.Add, contentDescription = null, tint = SaatColors.DeepEmerald, modifier = Modifier.size(18.dp))
+            Icon(Icons.Filled.Add, contentDescription = null, tint = SaatColors.Accent, modifier = Modifier.size(18.dp))
         }
     }
 }
@@ -1399,7 +1399,7 @@ private fun EmptyState(
             Icon(
                 painter = androidx.compose.ui.res.painterResource(iconRes),
                 contentDescription = null,
-                tint = SaatColors.DeepEmerald,
+                tint = SaatColors.Accent,
                 modifier = Modifier.size(36.dp)
             )
         }

@@ -227,7 +227,7 @@ private fun DalilCardItem(
                     Icon(
                         painter = painterResource(R.drawable.frame_number_icon),
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.fillMaxSize()
                     )
                     Text(
@@ -355,7 +355,7 @@ private fun RulesTabContent(
                     Icon(
                         painter = painterResource(R.drawable.ic_prayer_rug),
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(28.dp)
                     )
                     Spacer(Modifier.width(12.dp))
@@ -599,7 +599,7 @@ private fun StepCardItem(
                     Icon(
                         painter = painterResource(R.drawable.frame_number_icon),
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.fillMaxSize()
                     )
                     Text(
@@ -754,7 +754,7 @@ private fun NiatCardItem(
                         Icon(
                             painter = painterResource(R.drawable.frame_number_icon),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.fillMaxSize()
                         )
                         Text(

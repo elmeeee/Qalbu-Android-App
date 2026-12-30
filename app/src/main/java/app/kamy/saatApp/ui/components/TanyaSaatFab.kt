@@ -181,7 +181,7 @@ fun TanyaSaatFab(
                         fontSize = 9.sp,
                         fontWeight = FontWeight.Bold
                     ),
-                    color = SaatColors.PureWhite,
+                    color = androidx.compose.ui.graphics.Color.White,
                     modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp)
                 )
             }

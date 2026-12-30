@@ -95,7 +95,7 @@ fun AyahImageShareSheet(
                     Icon(
                         Icons.Filled.Image,
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(20.dp)
                     )
                     Text(

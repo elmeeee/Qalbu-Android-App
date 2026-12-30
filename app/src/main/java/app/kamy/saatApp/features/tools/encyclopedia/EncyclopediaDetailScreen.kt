@@ -314,7 +314,7 @@ fun EncyclopediaDetailScreen(
                     Icon(
                         imageVector = Icons.AutoMirrored.Filled.MenuBook,
                         contentDescription = stringResource(R.string.encyclopedia_toc_button),
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(18.dp)
                     )
                 }
@@ -992,7 +992,7 @@ private fun QuranVerseEmbeddedCard(
                             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                             contentDescription = null,
                             modifier = Modifier.size(12.dp),
-                            tint = SaatColors.DeepEmerald
+                            tint = SaatColors.Accent
                         )
                     }
                 }
@@ -1388,7 +1388,7 @@ private fun TocItemRow(
                     imageVector = Icons.Default.Check,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = SaatColors.DeepEmerald
+                    tint = SaatColors.Accent
                 )
             }
         }

@@ -41,6 +41,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import app.kamy.saatApp.design.components.saatGlassBackdrop
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -59,6 +61,7 @@ fun FloatingTabBar(
     selectedRoute: String?,
     onTabSelected: (RootTab) -> Unit,
     modifier: Modifier = Modifier,
+    backdrop: GraphicsLayer? = null,
     tabs: List<RootTab> = RootTab.mainTabs
 ) {
     val selectedIndex = remember(selectedRoute, tabs) {
@@ -77,7 +80,7 @@ fun FloatingTabBar(
                 spotColor = Color.Black.copy(alpha = 0.08f)
             ),
         shape = CircleShape,
-        color = Color.White.copy(alpha = .88f),
+        color = Color.Transparent,
         border = BorderStroke(1.dp, Color.White.copy(alpha = .94f)),
         tonalElevation = 0.dp,
         shadowElevation = 0.dp
@@ -85,7 +88,9 @@ fun FloatingTabBar(
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Brush.verticalGradient(listOf(Color.White.copy(alpha = .62f), Color(0xFFE8F0E1).copy(alpha = .45f))))
+                .clip(CircleShape)
+                .then(if (backdrop != null) Modifier.saatGlassBackdrop(backdrop)
+                    else Modifier.background(SaatColors.LastReadBg))
                 .padding(horizontal = 6.dp, vertical = 6.dp)
         ) {
             val totalWidthDp = maxWidth
@@ -155,7 +160,7 @@ private fun NetflixTabItem(
         label = "item_scale"
     )
 
-    val activeContentColor = SaatColors.DeepEmerald
+    val activeContentColor = SaatColors.Accent
 
     Column(
         modifier = modifier

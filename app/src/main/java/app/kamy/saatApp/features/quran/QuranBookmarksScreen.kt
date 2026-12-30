@@ -188,7 +188,7 @@ private fun BookmarksHeroCard(count: Int) {
                     Icon(
                         painter = painterResource(R.drawable.ic_bookmark_custom),
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(26.dp)
                     )
                 }
@@ -257,7 +257,7 @@ private fun BookmarkItemCard(
                 Icon(
                     painter = painterResource(R.drawable.ic_bookmark_custom),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(22.dp)
                 )
             }
@@ -327,7 +327,7 @@ private fun BookmarksEmptyState() {
                 Icon(
                     painter = painterResource(R.drawable.ic_bookmark_custom),
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(30.dp)
                 )
             }

@@ -64,7 +64,7 @@ fun SaatEmptyState(
                     .background(SaatColors.MintWash, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(icon, contentDescription = null, tint = SaatColors.DeepEmerald, modifier = Modifier.size(36.dp))
+                Icon(icon, contentDescription = null, tint = SaatColors.Accent, modifier = Modifier.size(36.dp))
             }
         }
         Spacer(Modifier.height(16.dp))

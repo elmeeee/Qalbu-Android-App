@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -36,13 +37,14 @@ import app.kamy.saatApp.BuildConfig
 import app.kamy.saatApp.core.config.LocalQuranConfig
 import app.kamy.saatApp.design.theme.SaatColors
 import com.google.firebase.auth.FirebaseAuth
+import com.revenuecat.purchases.models.Period
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
-private enum class PremiumPage { HOME, AUDIO, KHATAM, HIFZ, STUDY, DEVICES }
+internal enum class PremiumPage { HOME, AUDIO, KHATAM, HIFZ, STUDY, DEVICES }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -103,93 +105,16 @@ private fun Context.activity(): Activity? = when (this) {
 }
 
 @Composable
-private fun PremiumHome(
-    access: PremiumState, signedIn: Boolean, onAccount: () -> Unit,
-    onPage: (PremiumPage) -> Unit, onPurchase: (com.revenuecat.purchases.Package) -> Unit
-) {
-    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item {
-            Column(Modifier.fillMaxWidth().background(
-                Brush.linearGradient(listOf(SaatColors.DeepEmerald, SaatColors.Teal)), RoundedCornerShape(28.dp)
-            ).padding(24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Default.Star, null, tint = Color(0xFFFFD991), modifier = Modifier.size(32.dp))
-                Text(stringResource(R.string.premium_title), style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold, color = Color.White)
-                Text(stringResource(if (access.active) R.string.premium_active else R.string.premium_intro), color = Color.White)
-            }
-        }
-        val features = listOf(
-            Triple(PremiumPage.AUDIO, R.string.premium_audio, R.string.premium_audio_desc),
-            Triple(PremiumPage.KHATAM, R.string.premium_khatam, R.string.premium_khatam_desc),
-            Triple(PremiumPage.HIFZ, R.string.premium_hifz, R.string.premium_hifz_desc),
-            Triple(PremiumPage.STUDY, R.string.premium_study, R.string.premium_study_desc),
-            Triple(PremiumPage.DEVICES, R.string.premium_devices, R.string.premium_devices_desc)
-        )
-        items(features) { (page, title, description) ->
-            val open = access.active || page == PremiumPage.DEVICES || page == PremiumPage.AUDIO
-            Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface,
-                modifier = Modifier.fillMaxWidth().then(if (open) Modifier.clickable { onPage(page) } else Modifier)) {
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(stringResource(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                        Text(stringResource(if (page == PremiumPage.AUDIO && !BuildConfig.LICENSED_QURAN_DOWNLOADS)
-                            R.string.premium_license_pending else description),
-                            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                    if (open) Icon(Icons.Default.ChevronRight, null)
-                }
-            }
-        }
-        if (!access.active) item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                when {
-                    !signedIn -> Button(onClick = onAccount, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.premium_sign_in)) }
-                    !access.configured -> Text(stringResource(R.string.premium_unavailable))
-                    access.busy -> LinearProgressIndicator(Modifier.fillMaxWidth())
-                    else -> {
-                        access.packages.forEach { pkg ->
-                            val period = when (pkg.product.period?.iso8601) {
-                                "P1M" -> stringResource(R.string.premium_monthly)
-                                "P1Y" -> stringResource(R.string.premium_yearly)
-                                else -> pkg.product.period?.iso8601 ?: pkg.product.title
-                            }
-                            Button(onClick = { onPurchase(pkg) }, modifier = Modifier.fillMaxWidth()) {
-                                Text(period + " · " + pkg.product.price.formatted)
-                            }
-                        }
-                        if (access.packages.isNotEmpty()) Text(stringResource(R.string.premium_renewal))
-                        if (access.error || access.packages.isEmpty()) {
-                            Text(stringResource(R.string.premium_unavailable))
-                            TextButton(onClick = { PremiumAccess.refresh() }) { Text(stringResource(R.string.premium_retry)) }
-                        }
-                    }
-                }
-            }
-        }
-        if (signedIn && access.configured) item {
-            TextButton(onClick = { PremiumAccess.restore() }, enabled = !access.busy) {
-                Text(stringResource(R.string.premium_restore))
-            }
-        }
-        if (access.active && access.error) item {
-            Text(stringResource(R.string.premium_load_failed), color = MaterialTheme.colorScheme.error)
-        }
-        item {
-            val context = LocalContext.current
-            Column {
-                TextButton(onClick = {
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/account/subscriptions"))) }
-                }) { Text(stringResource(R.string.premium_manage)) }
-                val language = context.resources.configuration.locales[0].toLanguageTag()
-                TextButton(onClick = {
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://elmee.my/saat/terms?lang=" + language))) }
-                }) { Text(stringResource(R.string.terms_and_conditions)) }
-                TextButton(onClick = {
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://elmee.my/saat/privacy?lang=" + language))) }
-                }) { Text(stringResource(R.string.privacy_policy)) }
-            }
-        }
+internal fun subscriptionPeriodLabel(period: Period?): String? {
+    if (period == null || period.value < 1) return null
+    val resource = when (period.unit) {
+        Period.Unit.DAY -> R.plurals.premium_period_days
+        Period.Unit.WEEK -> R.plurals.premium_period_weeks
+        Period.Unit.MONTH -> R.plurals.premium_period_months
+        Period.Unit.YEAR -> R.plurals.premium_period_years
+        else -> return null
     }
+    return pluralStringResource(resource, period.value, period.value)
 }
 
 @Composable

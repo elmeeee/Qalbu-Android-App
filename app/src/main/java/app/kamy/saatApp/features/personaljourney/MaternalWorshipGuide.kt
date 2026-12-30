@@ -1,5 +1,7 @@
 package app.kamy.saatApp.features.personaljourney
 
+import app.kamy.saatApp.design.theme.SaatColors
+
 import android.app.DatePickerDialog
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -23,8 +25,8 @@ import androidx.compose.ui.unit.sp
 import app.kamy.saatApp.R
 import java.time.LocalDate
 
-private val MaternalInk = Color(0xFF173728)
-private val MaternalPaper = Color(0xFFFAF2E6)
+private val MaternalInk get() = SaatColors.ink(Color(0xFF173728))
+private val MaternalPaper get() = SaatColors.panel(Color(0xFFFAF2E6))
 
 internal fun JourneyKind.guideTitleKey() = when (this) {
     JourneyKind.PERIOD -> "periodGuideTitle"
@@ -41,8 +43,8 @@ internal fun JourneyKind.guideSubtitleKey() = when (this) {
 @Composable
 internal fun MaternalEditorHero(kind: JourneyKind) {
     val pregnant = kind == JourneyKind.PREGNANCY
-    val colors = if (pregnant) listOf(Color(0xFFF3EED9), Color(0xFFDDE7C5))
-        else listOf(Color(0xFFF4E6ED), Color(0xFFE6D3E2))
+    val colors = if (pregnant) listOf(SaatColors.panel(Color(0xFFF3EED9)), SaatColors.panel(Color(0xFFDDE7C5)))
+        else listOf(SaatColors.panel(Color(0xFFF4E6ED)), SaatColors.panel(Color(0xFFE6D3E2)))
     Box(Modifier.fillMaxWidth().height(122.dp).clip(RoundedCornerShape(20.dp))
         .background(Brush.horizontalGradient(colors))) {
         Image(painterResource(if (pregnant) R.drawable.journey_pregnancy else R.drawable.journey_postpartum),
@@ -58,7 +60,7 @@ internal fun MaternalEditorHero(kind: JourneyKind) {
 @Composable
 internal fun MaternalHomeGuideCard(kind: JourneyKind, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-        .background(Color(0xFFE5E9D5)).clickable(onClick = onClick)
+        .background(SaatColors.panel(Color(0xFFE5E9D5))).clickable(onClick = onClick)
         .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Image(painterResource(R.drawable.period_ui_book), null, Modifier.size(44.dp))
@@ -86,8 +88,8 @@ internal fun MaternalWorshipGuide(
     var info by remember { mutableStateOf<String?>(null) }
     var birthDate by remember { mutableStateOf<LocalDate?>(null) }
     var birthError by remember { mutableStateOf(false) }
-    val colors = if (pregnant) listOf(Color(0xFFF3EED9), Color(0xFFDDE7C5))
-        else listOf(Color(0xFFF4E6ED), Color(0xFFE6D3E2))
+    val colors = if (pregnant) listOf(SaatColors.panel(Color(0xFFF3EED9)), SaatColors.panel(Color(0xFFDDE7C5)))
+        else listOf(SaatColors.panel(Color(0xFFF4E6ED)), SaatColors.panel(Color(0xFFE6D3E2)))
     Column(Modifier.fillMaxSize().background(MaternalPaper).statusBarsPadding().navigationBarsPadding()
         .verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
@@ -135,7 +137,7 @@ internal fun MaternalWorshipGuide(
             }
             GuideRow(journeyText("notes"), journeyText("journeyNotes"), R.drawable.period_ui_book, { onEdit() })
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-                .background(Color(0xFFE5E9D5)).padding(14.dp)) { reminders() }
+                .background(SaatColors.panel(Color(0xFFE5E9D5))).padding(14.dp)) { reminders() }
         }
         GuideLandscape()
     }

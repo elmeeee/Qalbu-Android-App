@@ -508,7 +508,7 @@ private fun EmbeddedVerseCard(
                         imageVector = Icons.Default.Bookmark,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = SaatColors.DeepEmerald
+                        tint = SaatColors.Accent
                     )
                 }
             }

@@ -320,7 +320,7 @@ fun DhikrSessionView(
                                 Icon(
                                     imageVector = Icons.Default.CheckCircle,
                                     contentDescription = null,
-                                    tint = SaatColors.DeepEmerald,
+                                    tint = SaatColors.Accent,
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Spacer(Modifier.width(6.dp))
@@ -672,7 +672,7 @@ fun DhikrSessionView(
                         shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = SaatColors.DeepEmerald,
-                            contentColor = SaatColors.PureWhite
+                            contentColor = androidx.compose.ui.graphics.Color.White
                         ),
                         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
                         elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp)
@@ -729,7 +729,7 @@ fun DhikrSessionView(
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = SaatColors.DeepEmerald,
-                        contentColor = SaatColors.PureWhite
+                        contentColor = androidx.compose.ui.graphics.Color.White
                     ),
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
@@ -777,7 +777,7 @@ private fun DhikrCompletionScreen(
                 Icon(
                     imageVector = Icons.Filled.Favorite,
                     contentDescription = null,
-                    tint = SaatColors.DeepEmerald,
+                    tint = SaatColors.Accent,
                     modifier = Modifier.size(64.dp)
                 )
             }
@@ -818,7 +818,7 @@ private fun DhikrCompletionScreen(
                 text = stringResource(R.string.dhikr_session_repeat_button),
                 style = MaterialTheme.typography.bodyLarge,
                 fontWeight = FontWeight.Bold,
-                color = SaatColors.PureWhite
+                color = androidx.compose.ui.graphics.Color.White
             )
         }
 

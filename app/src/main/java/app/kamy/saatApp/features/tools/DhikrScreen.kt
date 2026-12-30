@@ -479,7 +479,7 @@ private fun TasbihResetBottomSheet(
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = SaatColors.DeepEmerald,
-                        contentColor = SaatColors.PureWhite
+                        contentColor = androidx.compose.ui.graphics.Color.White
                     ),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
                 ) {
@@ -578,7 +578,7 @@ private fun TasbihEndBottomSheet(
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = SaatColors.DeepEmerald,
-                        contentColor = SaatColors.PureWhite
+                        contentColor = androidx.compose.ui.graphics.Color.White
                     ),
                     elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp)
                 ) {

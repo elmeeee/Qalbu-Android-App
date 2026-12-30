@@ -19,6 +19,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -126,6 +129,7 @@ fun RootScreen(
     }
 
     val navController = rememberNavController()
+    val appBackdrop = rememberGraphicsLayer()
     LaunchedEffect(pendingDeepLinkRoute) {
         val route = pendingDeepLinkRoute ?: return@LaunchedEffect
         navController.navigate(route) {
@@ -157,6 +161,10 @@ fun RootScreen(
             startDestination = RootTab.Default.route,
             modifier = Modifier
                 .fillMaxSize()
+                .drawWithContent {
+                    appBackdrop.record { this@drawWithContent.drawContent() }
+                    drawLayer(appBackdrop)
+                }
                 .background(SaatColors.ScreenBackground),
             enterTransition = {
                 slideInHorizontally(tween(240, easing = androidx.compose.animation.core.FastOutSlowInEasing)) { it / 5 } +
@@ -481,6 +489,7 @@ fun RootScreen(
                 AccountScreen(
                     onBack = null,
                     onAccountDetailScreenChanged = { isAccountDetailScreen = it },
+                    onOpenPremium = { navController.navigate("quran/premium") { launchSingleTop = true } },
                     onOpenJourneyTool = { tool -> navController.navigate("tools/$tool") { launchSingleTop = true } }
                 )
             }
@@ -533,6 +542,7 @@ fun RootScreen(
             ) {
                 FloatingTabBar(
                     selectedRoute = currentRoute,
+                    backdrop = appBackdrop,
                     onTabSelected = { tab ->
                         if (currentRoute != tab.route) {
                             navController.navigate(tab.route) {

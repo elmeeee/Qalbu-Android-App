@@ -98,8 +98,8 @@ fun TodayHeader(
     }
 
     val initialTextColor = if (isDarkBackground) Color.White else SaatColors.HomeDarkGreen
-    val greetingColor = if (isScrolled) SaatColors.HomeDarkGreen else initialTextColor
-    val dateTextColor = if (isScrolled) SaatColors.HomeDarkGreen else initialTextColor
+    val greetingColor = if (isScrolled) SaatColors.Accent else initialTextColor
+    val dateTextColor = if (isScrolled) SaatColors.Accent else initialTextColor
 
     val initialBadgeBg = if (isDarkBackground) Color.White.copy(alpha = 0.22f) else SaatColors.HomeDarkGreen.copy(alpha = 0.10f)
     val badgeBgColor = if (isScrolled) SaatColors.HomeDarkGreen.copy(alpha = 0.12f) else initialBadgeBg
@@ -108,7 +108,7 @@ fun TodayHeader(
     val badgeBorderColor = if (isScrolled) SaatColors.HomeDarkGreen.copy(alpha = 0.25f) else initialBadgeBorder
 
     val initialBadgeContent = if (isDarkBackground) Color.White else SaatColors.HomeDarkGreen
-    val badgeContentColor = if (isScrolled) SaatColors.HomeDarkGreen else initialBadgeContent
+    val badgeContentColor = if (isScrolled) SaatColors.Accent else initialBadgeContent
 
     Box(
         modifier = modifier.fillMaxWidth()

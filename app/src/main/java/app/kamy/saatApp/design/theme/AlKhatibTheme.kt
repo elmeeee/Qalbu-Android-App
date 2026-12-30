@@ -2,6 +2,8 @@ package app.kamy.saatApp.design.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.Composable
 import app.kamy.saatApp.infrastructure.preferences.AppThemeColor
 
@@ -10,8 +12,7 @@ fun SaatTheme(
     theme: AppThemeColor = AppThemeColor.EMERALD,
     content: @Composable () -> Unit
 ) {
-    // Synchronize SaatColors state with theme
-    SaatColors.applyTheme(theme)
+    remember(theme) { SaatColors.applyTheme(theme) }
 
     val dynamicColors = lightColorScheme(
         primary = SaatColors.DeepEmerald,
@@ -45,11 +46,12 @@ fun SaatTheme(
 
     val view = androidx.compose.ui.platform.LocalView.current
     if (!view.isInEditMode) {
-        androidx.compose.runtime.LaunchedEffect(Unit) {
+        SideEffect {
             val window = (view.context as? android.app.Activity)?.window
             if (window != null) {
                 val insetsController = androidx.core.view.WindowCompat.getInsetsController(window, view)
                 insetsController.isAppearanceLightNavigationBars = true
+                insetsController.isAppearanceLightStatusBars = true
             }
         }
     }

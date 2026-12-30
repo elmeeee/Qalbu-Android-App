@@ -1,5 +1,7 @@
 package app.kamy.saatApp.features.personaljourney
 
+import app.kamy.saatApp.design.theme.SaatColors
+
 import android.app.DatePickerDialog
 import android.content.Intent
 import android.net.Uri
@@ -40,9 +42,9 @@ import java.time.format.FormatStyle
 import java.time.temporal.ChronoUnit
 import kotlinx.coroutines.delay
 
-private val Forest = Color(0xFF154528)
-private val Ink = Color(0xFF142333)
-private val Paper = Color(0xFFFFF7EB)
+private val Forest get() = SaatColors.ink(Color(0xFF154528))
+private val Ink get() = SaatColors.ink(Color(0xFF142333))
+private val Paper get() = SaatColors.panel(Color(0xFFFFF7EB))
 private val selectableGenders = listOf(JourneyGender.MALE, JourneyGender.FEMALE)
 private fun JourneyGender.labelKey() = if (this == JourneyGender.FEMALE) "female" else "male"
 
@@ -91,9 +93,9 @@ private fun JourneyKind.icon() = when (this) {
     JourneyKind.POSTPARTUM -> R.drawable.saat_nifas_active
 }
 private fun JourneyKind.colors() = when (this) {
-    JourneyKind.PERIOD -> listOf(Color(0xFFFCEDE5), Color(0xFFF8D1C7))
-    JourneyKind.PREGNANCY -> listOf(Color(0xFFF5F0DD), Color(0xFFE1E6BF))
-    JourneyKind.POSTPARTUM -> listOf(Color(0xFFF7E8ED), Color(0xFFEAD1DF))
+    JourneyKind.PERIOD -> listOf(SaatColors.panel(Color(0xFFFCEDE5)), SaatColors.panel(Color(0xFFF8D1C7)))
+    JourneyKind.PREGNANCY -> listOf(SaatColors.panel(Color(0xFFF5F0DD)), SaatColors.panel(Color(0xFFE1E6BF)))
+    JourneyKind.POSTPARTUM -> listOf(SaatColors.panel(Color(0xFFF7E8ED)), SaatColors.panel(Color(0xFFEAD1DF)))
 }
 private fun JourneyRecord.subtitle(): Pair<String, Long>? = if (kind == JourneyKind.PREGNANCY)
     due?.let { "week" to (ChronoUnit.DAYS.between(it.minusDays(280), LocalDate.now()).coerceAtLeast(0) / 7) }
@@ -148,7 +150,7 @@ fun JourneyHomeCard(state: JourneyState, onOpen: (String) -> Unit, modifier: Mod
     if (record.kind == JourneyKind.PERIOD) {
         Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Box(Modifier.fillMaxWidth().height(148.dp).clip(RoundedCornerShape(22.dp))
-                .background(Brush.horizontalGradient(listOf(Color(0xFFFBE7DF), Color(0xFFF4CFC8))))
+                .background(Brush.horizontalGradient(listOf(SaatColors.panel(Color(0xFFFBE7DF)), SaatColors.panel(Color(0xFFF4CFC8)))))
                 .clickable { onOpen("calendar") }) {
                 JourneyLandscape()
                 Image(painterResource(R.drawable.journey_haid), null,
@@ -196,7 +198,7 @@ fun JourneyHomeCard(state: JourneyState, onOpen: (String) -> Unit, modifier: Mod
 
 @Composable
 fun JourneyPausedCard(onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(Color(0xFFE6EBD6))
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(SaatColors.panel(Color(0xFFE6EBD6)))
         .clickable(onClick = onClick).padding(18.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Text(journeyText("paused"), color = Forest, fontSize = 18.sp, fontWeight = FontWeight.Bold)
         Text(journeyText("pausedInfo"), color = Ink, fontSize = 14.sp)
@@ -230,8 +232,8 @@ private fun JourneyPage(title: String, onBack: () -> Unit, calendarHeader: Boole
 @Composable
 private fun JourneyChoice(label: String, selected: Boolean, symbol: String? = null, icon: Int? = null, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(15.dp))
-        .background(if (selected) Color(0xFFE3EEDC) else Color(0xFFFCF4E9))
-        .border(1.dp, if (selected) Color(0xFF8CBD9B) else Color(0xFFE5D8C7), RoundedCornerShape(15.dp))
+        .background(if (selected) SaatColors.panel(Color(0xFFE3EEDC)) else SaatColors.panel(Color(0xFFFCF4E9)))
+        .border(1.dp, if (selected) Color(0xFF8CBD9B) else SaatColors.panel(Color(0xFFE5D8C7)), RoundedCornerShape(15.dp))
         .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
         if (icon != null) {
             Image(painterResource(icon), null, Modifier.size(27.dp))
@@ -275,7 +277,7 @@ fun PersonalJourneyOnboarding(onBack: () -> Unit, onContinue: () -> Unit) {
     JourneyPage("", { if (step > 0) step-- else onBack() }) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
             repeat(3) { i -> Box(Modifier.padding(4.dp).width(34.dp).height(5.dp)
-                .clip(RoundedCornerShape(5.dp)).background(if (i <= step) Forest else Color(0xFFDFCEB1))) }
+                .clip(RoundedCornerShape(5.dp)).background(if (i <= step) Forest else SaatColors.panel(Color(0xFFDFCEB1)))) }
         }
         Image(painterResource(if (step == 0) R.drawable.journey_mascot else R.drawable.journey_calendar),
             null, Modifier.align(Alignment.CenterHorizontally).size(150.dp))
@@ -331,8 +333,8 @@ fun JourneyFullDialog(onDismiss: () -> Unit, content: @Composable (close: () -> 
 @Composable
 private fun JourneyDate(label: String, date: LocalDate, onChange: (LocalDate) -> Unit, maxToday: Boolean = true, selected: Boolean = true) {
     val context = LocalContext.current
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFFFFFBF4))
-        .border(1.dp, Color(0xFFDFD2C1), RoundedCornerShape(14.dp)).clickable {
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SaatColors.panel(Color(0xFFFFFBF4)))
+        .border(1.dp, SaatColors.panel(Color(0xFFDFD2C1)), RoundedCornerShape(14.dp)).clickable {
             DatePickerDialog(context, { _, y, m, d -> onChange(LocalDate.of(y, m + 1, d)) },
                 date.year, date.monthValue - 1, date.dayOfMonth).apply {
                 if (maxToday) datePicker.maxDate = System.currentTimeMillis()
@@ -351,7 +353,7 @@ private fun JourneyDate(label: String, date: LocalDate, onChange: (LocalDate) ->
 
 @Composable
 private fun JourneyCycleLength(days: Int, onChange: (Int) -> Unit) {
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFE9EBD5)).padding(12.dp)) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(SaatColors.panel(Color(0xFFE9EBD5))).padding(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(journeyText("cycleLength"), Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
             TextButton(onClick = { onChange(days - 1) }, enabled = days > 15) { Text("−", fontSize = 20.sp) }
@@ -492,7 +494,7 @@ private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: 
         if (kind != JourneyKind.PERIOD) MaternalEditorHero(kind)
         if (finishOn != null) {
             JourneyDate(journeyText("end"), end, { end = it })
-            Text(journeyText("endInfo"), Modifier.fillMaxWidth().background(Color(0xFFE4ECD9), RoundedCornerShape(14.dp)).padding(14.dp), color = Forest)
+            Text(journeyText("endInfo"), Modifier.fillMaxWidth().background(SaatColors.panel(Color(0xFFE4ECD9)), RoundedCornerShape(14.dp)).padding(14.dp), color = Forest)
         } else if (kind == JourneyKind.PREGNANCY) {
             Text(journeyText("dateIntro"), color = Ink)
             if (!requireDue) Row(verticalAlignment = Alignment.CenterVertically) {
@@ -599,8 +601,8 @@ private fun JourneyGenderSheet(onDismiss: () -> Unit) {
 
 @Composable
 private fun JourneyRow(label: String, icon: Int, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFFFCF4E9))
-        .border(1.dp, Color(0xFFE5D8C7), RoundedCornerShape(14.dp)).clickable(onClick = onClick)
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(SaatColors.panel(Color(0xFFFCF4E9)))
+        .border(1.dp, SaatColors.panel(Color(0xFFE5D8C7)), RoundedCornerShape(14.dp)).clickable(onClick = onClick)
         .padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Image(painterResource(icon), null, Modifier.size(28.dp))
         Spacer(Modifier.width(12.dp))
@@ -627,7 +629,7 @@ private fun JourneyHero(record: JourneyRecord) {
             if (record.kind == JourneyKind.PREGNANCY && record.due != null) {
                 val progress = (ChronoUnit.DAYS.between(record.due.minusDays(280), LocalDate.now()) / 280f).coerceIn(0f, 1f)
                 LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(.8f).height(5.dp)
-                    .clip(RoundedCornerShape(5.dp)), color = Forest, trackColor = Color(0xFFCCD2AC))
+                    .clip(RoundedCornerShape(5.dp)), color = Forest, trackColor = SaatColors.panel(Color(0xFFCCD2AC)))
             }
         }
     }
@@ -685,7 +687,7 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                 if (state.gender == JourneyGender.FEMALE) {
                     val art = selected?.art() ?: R.drawable.journey_mascot
                     Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(22.dp))
-                        .background(Brush.horizontalGradient(selected?.colors() ?: listOf(Color(0xFFF5F0DD), Color(0xFFE1E6BF))))) {
+                        .background(Brush.horizontalGradient(selected?.colors() ?: listOf(SaatColors.panel(Color(0xFFF5F0DD)), SaatColors.panel(Color(0xFFE1E6BF)))))) {
                         Image(painterResource(art), null, Modifier.align(Alignment.BottomEnd).size(145.dp))
                         Text(journeyText("personal"), Modifier.align(Alignment.CenterStart).fillMaxWidth(.55f).padding(start = 14.dp),
                             color = Forest, fontSize = 22.sp, fontWeight = FontWeight.Bold)
@@ -768,7 +770,7 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
     }) {
         if (heroRecord != null) {
             Box(Modifier.fillMaxWidth().height(112.dp).clip(RoundedCornerShape(20.dp))
-                .background(Color(0xFFF3DFDA))) {
+                .background(SaatColors.panel(Color(0xFFF3DFDA)))) {
                 Image(painterResource(R.drawable.period_ui_hibiscus), null,
                     Modifier.align(Alignment.CenterEnd).padding(end = 8.dp).size(108.dp))
                 Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.64f).padding(start = 16.dp),
@@ -785,8 +787,8 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
                 }
             }
         }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(Color(0xFFFCF6ED))
-            .border(1.dp, Color(0xFFE5D9CA), RoundedCornerShape(20.dp)).padding(12.dp),
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(SaatColors.panel(Color(0xFFFCF6ED)))
+            .border(1.dp, SaatColors.panel(Color(0xFFE5D9CA)), RoundedCornerShape(20.dp)).padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { month = month.minusMonths(1); selected = month.atDay(1) }) {
@@ -800,7 +802,7 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
                     Text("›", fontSize = 26.sp, color = Forest)
                 }
             }
-            HorizontalDivider(color = Color(0xFFE5D9CA))
+            HorizontalDivider(color = SaatColors.panel(Color(0xFFE5D9CA)))
             Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                 (1..7).forEach { d ->
                     Text(java.time.DayOfWeek.of(d).getDisplayName(java.time.format.TextStyle.SHORT,
@@ -833,7 +835,7 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
                     }
                 }
             }
-            HorizontalDivider(color = Color(0xFFE5D9CA))
+            HorizontalDivider(color = SaatColors.panel(Color(0xFFE5D9CA)))
             Row(Modifier.padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Text("●  " + journeyText("logged"), color = Color(0xFFB76A76), fontSize = 13.sp)
@@ -848,11 +850,11 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
             JourneyPrimary(journeyText("logStartToday")) { onStart(state.displayDay) }
         }
         Text(journeyText("cycleSummary"), color = Forest, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFFFCF6ED))
-            .border(1.dp, Color(0xFFE5D9CA), RoundedCornerShape(18.dp)).padding(16.dp),
+        Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(SaatColors.panel(Color(0xFFFCF6ED)))
+            .border(1.dp, SaatColors.panel(Color(0xFFE5D9CA)), RoundedCornerShape(18.dp)).padding(16.dp),
             verticalAlignment = Alignment.CenterVertically) {
             listOf(interval to "cycleDays", duration to "periodDays").forEachIndexed { index, (days, label) ->
-                if (index > 0) Box(Modifier.width(1.dp).height(44.dp).background(Color(0xFFD9DCCB)))
+                if (index > 0) Box(Modifier.width(1.dp).height(44.dp).background(SaatColors.panel(Color(0xFFD9DCCB))))
                 Column(Modifier.weight(1f).padding(start = if (index == 0) 0.dp else 16.dp)) {
                     Text("$days " + journeyText("day").lowercase(), color = Color(0xFFAD596B),
                         fontSize = 22.sp, fontWeight = FontWeight.Bold)
@@ -860,8 +862,8 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
                 }
             }
         }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Color(0xFFFCF6ED))
-            .border(1.dp, Color(0xFFE5D9CA), RoundedCornerShape(18.dp)).padding(12.dp)) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(SaatColors.panel(Color(0xFFFCF6ED)))
+            .border(1.dp, SaatColors.panel(Color(0xFFE5D9CA)), RoundedCornerShape(18.dp)).padding(12.dp)) {
             JourneyReminderSettings(state)
         }
         JourneyRow(journeyText("periodHistory"), R.drawable.saat_history_active, onHistory)
@@ -894,7 +896,7 @@ fun JourneyProfilePrompt(onDone: () -> Unit) {
         }
     } else Dialog(onDismissRequest = { if (conditionStep) close() }) {
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))
-            .background(Brush.verticalGradient(listOf(Color(0xFFFFFBF3), Color(0xFFE4EDDB))))
+            .background(Brush.verticalGradient(listOf(SaatColors.panel(Color(0xFFFFFBF3)), SaatColors.panel(Color(0xFFE4EDDB)))))
             .border(1.dp, Color.White.copy(alpha = .8f), RoundedCornerShape(28.dp))
             .verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {

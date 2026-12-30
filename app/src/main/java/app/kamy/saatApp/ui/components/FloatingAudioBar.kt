@@ -144,7 +144,7 @@ fun FloatingAudioBar(
                                 if (isRadioStream) R.drawable.ic_radio_custom else R.drawable.ic_quran_on
                             ),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(20.dp)
                         )
                     }

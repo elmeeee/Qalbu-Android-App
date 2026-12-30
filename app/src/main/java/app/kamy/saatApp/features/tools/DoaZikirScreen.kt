@@ -247,14 +247,14 @@ fun DoaZikirScreen(
                             Icon(
                                 imageVector = Icons.Filled.PlayArrow,
                                 contentDescription = null,
-                                tint = SaatColors.PureWhite,
+                                tint = androidx.compose.ui.graphics.Color.White,
                                 modifier = Modifier.size(20.dp)
                             )
                             Text(
                                 text = stringResource(R.string.dhikr_start_button),
                                 style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = SaatColors.PureWhite
+                                color = androidx.compose.ui.graphics.Color.White
                             )
                         }
                     }

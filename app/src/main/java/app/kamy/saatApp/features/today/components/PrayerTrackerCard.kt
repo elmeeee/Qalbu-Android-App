@@ -121,7 +121,7 @@ fun PrayerTrackerCard(
         shape = RoundedCornerShape(24.dp),
         color = SaatColors.JourneyCardBg,
         shadowElevation = 0.dp,
-        border = BorderStroke(1.dp, Color(0xFFF0EBE1).copy(alpha = 0.6f))
+        border = BorderStroke(1.dp, SaatColors.panel(Color(0xFFF0EBE1)).copy(alpha = 0.6f))
     ) {
         Column(
             Modifier
@@ -140,13 +140,13 @@ fun PrayerTrackerCard(
                         text = titleText,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1E293B)
+                        color = SaatColors.ink(Color(0xFF1E293B))
                     )
                     Text(
                         text = subtitleText,
                         fontSize = 13.sp,
                         fontWeight = FontWeight.Normal,
-                        color = Color(0xFF64748B)
+                        color = SaatColors.ink(Color(0xFF64748B))
                     )
                 }
 
@@ -158,7 +158,7 @@ fun PrayerTrackerCard(
                     Icon(
                         painter = painterResource(R.drawable.ic_streak_custom),
                         contentDescription = "Prayer Calendar Streak",
-                        tint = SaatColors.HomeDarkGreen,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -227,8 +227,8 @@ fun PrayerTrackerCard(
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp)),
                 shape = RoundedCornerShape(20.dp),
-                color = Color(0xFFFFFDF7),
-                border = BorderStroke(1.dp, Color(0xFFF3EDE2))
+                color = SaatColors.panel(Color(0xFFFFFDF7)),
+                border = BorderStroke(1.dp, SaatColors.panel(Color(0xFFF3EDE2)))
             ) {
                 Row(
                     modifier = Modifier
@@ -268,7 +268,7 @@ fun PrayerTrackerCard(
 
                         Text(
                             text = translationText,
-                            color = Color(0xFF1E293B),
+                            color = SaatColors.ink(Color(0xFF1E293B)),
                             style = MaterialTheme.typography.bodyMedium,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
@@ -277,7 +277,7 @@ fun PrayerTrackerCard(
 
                         Text(
                             text = refText,
-                            color = Color(0xFF64748B),
+                            color = SaatColors.ink(Color(0xFF64748B)),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.Medium
                         )
@@ -301,18 +301,18 @@ private fun JourneyBadge(
     }
 
     val animatedBg by animateColorAsState(
-        targetValue = if (isCompleted) Color(0xFFE6F4EA) else Color(0xFFF7F4E9),
+        targetValue = if (isCompleted) SaatColors.panel(Color(0xFFE6F4EA)) else SaatColors.panel(Color(0xFFF7F4E9)),
         animationSpec = spring(stiffness = Spring.StiffnessMedium),
         label = "badgeBg"
     )
 
     val animatedBorderColor by animateColorAsState(
-        targetValue = if (isCompleted) Color(0xFFB8E0C4) else Color(0xFFECE4D5),
+        targetValue = if (isCompleted) SaatColors.panel(Color(0xFFB8E0C4)) else SaatColors.panel(Color(0xFFECE4D5)),
         label = "badgeBorder"
     )
 
     val animatedLabelColor by animateColorAsState(
-        targetValue = if (isCompleted) SaatColors.HomeDarkGreen else Color(0xFF475569),
+        targetValue = if (isCompleted) SaatColors.Accent else SaatColors.ink(Color(0xFF475569)),
         label = "badgeLabel"
     )
 

@@ -424,7 +424,7 @@ private fun AsmaulHusnaCardItem(
                     Icon(
                         painter = painterResource(app.kamy.saatApp.R.drawable.frame_number_icon),
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.fillMaxSize()
                     )
                     Text(

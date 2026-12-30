@@ -743,7 +743,7 @@ fun ChapterReaderScreen(
                     Surface(
                         onClick = { verseMenuExpanded.value = !verseMenuExpanded.value },
                         shape = CircleShape,
-                        color = Color.White.copy(alpha = 0.40f),
+                        color = SaatColors.LastReadBg.copy(alpha = .65f),
                         tonalElevation = 0.dp,
                         shadowElevation = 0.dp,
                         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.75f)),
@@ -915,7 +915,7 @@ fun ChapterReaderScreen(
                     Surface(
                         onClick = { settingsVisible.value = true },
                         shape = CircleShape,
-                        color = Color.White.copy(alpha = 0.40f),
+                        color = SaatColors.LastReadBg.copy(alpha = .65f),
                         tonalElevation = 0.dp,
                         shadowElevation = 0.dp,
                         border = BorderStroke(1.dp, Color.White.copy(alpha = 0.75f)),
@@ -994,7 +994,7 @@ fun ChapterReaderScreen(
                         Icon(
                             painter = painterResource(R.drawable.ic_bookmark_custom),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(13.dp)
                         )
                     }
@@ -1148,7 +1148,7 @@ private fun SaatAyahPage(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFFFFEFA)),
+            .background(SaatColors.ReaderPage),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -1174,7 +1174,7 @@ private fun SaatAyahPage(
                 Text(
                     text = "﷽",
                     fontSize = (38 * fontScale).sp,
-                    color = Color(0xFF263C30),
+                    color = SaatColors.ReaderInk,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp)
                 )
@@ -1254,7 +1254,7 @@ private fun SaatAyahPage(
                     }
                     TajweedHtmlView(
                         textUthmani = textToRender ?: "",
-                        textColor = Color(0xFF263C30),
+                        textColor = SaatColors.ReaderInk,
                         onTextTap = LocalPageTextTap.current,
                         ayahNumber = verse.resolvedVerseNumber,
                         fontSizeSp = (30 * fontScale).toInt(),
@@ -1273,7 +1273,7 @@ private fun SaatAyahPage(
                             lineHeight = (22 * fontScale).sp,
                             fontSize = (15 * fontScale).sp
                         ),
-                        color = Color(0xFF263C30),
+                        color = SaatColors.ReaderInk,
                         textAlign = TextAlign.Start,
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1291,7 +1291,7 @@ private fun SaatAyahPage(
                                 lineHeight = (24 * fontScale).sp,
                                 fontSize = (15 * fontScale).sp
                             ),
-                            color = Color(0xFF263C30),
+                            color = SaatColors.ReaderInk,
                             textAlign = TextAlign.Start,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -1330,7 +1330,7 @@ private fun ReaderVerseActionsMenu(
             modifier = Modifier.padding(bottom = 12.dp)
         ) {
             ReaderActionPill(
-                icon = { Icon(Icons.Default.PlayArrow, null, tint = SaatColors.DeepEmerald, modifier = Modifier.size(17.dp)) },
+                icon = { Icon(Icons.Default.PlayArrow, null, tint = SaatColors.Accent, modifier = Modifier.size(17.dp)) },
                 label = stringResource(R.string.play),
                 accent = SaatColors.DeepEmerald,
                 onClick = onListen
@@ -1341,7 +1341,7 @@ private fun ReaderVerseActionsMenu(
                         Icon(
                             painter = androidx.compose.ui.res.painterResource(R.drawable.ic_tafsir),
                             contentDescription = null,
-                            tint = SaatColors.DeepEmerald,
+                            tint = SaatColors.Accent,
                             modifier = Modifier.size(17.dp)
                         )
                     },
@@ -1391,10 +1391,10 @@ private fun ReaderActionPill(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(50),
-        color = Color.White,
+        color = SaatColors.LastReadBg,
         tonalElevation = 0.dp,
         shadowElevation = 0.dp,
-        border = BorderStroke(1.dp, Color(0xFFEBE7DF)),
+        border = BorderStroke(1.dp, SaatColors.SoftGrey),
         modifier = Modifier
             .shadow(
                 elevation = 6.dp,
@@ -1524,7 +1524,7 @@ private fun ReaderSettingsSheet(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = SaatColors.PureWhite,
-                border = BorderStroke(1.dp, Color(0xFFEBE7DF)),
+                border = BorderStroke(1.dp, SaatColors.SoftGrey),
                 shadowElevation = 0.5.dp
             ) {
                 Column(
@@ -1574,7 +1574,7 @@ private fun ReaderSettingsSheet(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = SaatColors.PureWhite,
-                border = BorderStroke(1.dp, Color(0xFFEBE7DF)),
+                border = BorderStroke(1.dp, SaatColors.SoftGrey),
                 shadowElevation = 0.5.dp
             ) {
                 Column(
@@ -1647,7 +1647,7 @@ private fun ReaderSettingsSheet(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = SaatColors.PureWhite,
-                border = BorderStroke(1.dp, Color(0xFFEBE7DF)),
+                border = BorderStroke(1.dp, SaatColors.SoftGrey),
                 shadowElevation = 0.5.dp
             ) {
                 Column(
@@ -1661,14 +1661,14 @@ private fun ReaderSettingsSheet(
                         checked = state.showTranslation,
                         onCheckedChange = onToggleTranslation
                     )
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFF2EFE9)))
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(SaatColors.SoftGrey))
                     ReaderSettingToggleItem(
                         title = stringResource(R.string.show_transliteration),
                         subtitle = stringResource(R.string.reader_show_transliteration_subtitle),
                         checked = state.showTransliteration,
                         onCheckedChange = onToggleTransliteration
                     )
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFF2EFE9)))
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(SaatColors.SoftGrey))
                     ReaderSettingToggleItem(
                         title = stringResource(R.string.reader_tajweed_colors),
                         subtitle = stringResource(R.string.reader_tajweed_colors_subtitle),
@@ -1683,7 +1683,7 @@ private fun ReaderSettingsSheet(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 color = SaatColors.PureWhite,
-                border = BorderStroke(1.dp, Color(0xFFEBE7DF)),
+                border = BorderStroke(1.dp, SaatColors.SoftGrey),
                 shadowElevation = 0.5.dp
             ) {
                 Column(
@@ -1710,7 +1710,7 @@ private fun ReaderSettingsSheet(
                         }
                     )
 
-                    Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFFF2EFE9)))
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(SaatColors.SoftGrey))
 
                     Text(
                         text = stringResource(R.string.reciter),
@@ -2044,7 +2044,7 @@ private fun ReciterRow(
             .clip(RoundedCornerShape(14.dp))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) SaatColors.DeepEmerald.copy(alpha = 0.07f) else Color(0xFFFAFAFA),
+        color = if (selected) SaatColors.DeepEmerald.copy(alpha = 0.07f) else SaatColors.LastReadBg,
         border = BorderStroke(
             1.2.dp,
             if (selected) SaatColors.DeepEmerald else Color(0xFFE2E8F0)
@@ -2058,7 +2058,7 @@ private fun ReciterRow(
                 modifier = Modifier
                     .size(46.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFF8F4F7)),
+                    .background(SaatColors.panel(Color(0xFFF8F4F7))),
                 contentAlignment = Alignment.Center
             ) {
                 androidx.compose.foundation.Image(
@@ -2454,7 +2454,7 @@ private fun ReaderTransitionCard(
                     Icon(
                         imageVector = icon,
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(40.dp)
                     )
                 }
@@ -2803,7 +2803,7 @@ private fun ContinuousVerseRow(
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
                     .background(SaatColors.PureWhite)
-                    .border(1.dp, Color(0xFFEBE7DF), RoundedCornerShape(50))
+                    .border(1.dp, SaatColors.SoftGrey, RoundedCornerShape(50))
                     .padding(horizontal = 2.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -2995,7 +2995,7 @@ private fun ContinuousVerseRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(Color(0xFFEBE7DF).copy(alpha = 0.7f))
+                .background(SaatColors.SoftGrey.copy(alpha = 0.7f))
         )
     }
 }
@@ -3014,7 +3014,7 @@ private fun NavigationPillButton(
         onClick = onClick,
         shape = RoundedCornerShape(50),
         color = container,
-        border = if (filled) null else BorderStroke(1.dp, Color(0xFFEBE7DF)),
+        border = if (filled) null else BorderStroke(1.dp, SaatColors.SoftGrey),
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 6.dp)
@@ -3204,7 +3204,7 @@ private fun ReadingStyleCard(
         color = if (selected) SaatColors.DeepEmerald.copy(alpha = 0.08f) else SaatColors.ScreenBackground,
         border = BorderStroke(
             width = if (selected) 1.5.dp else 1.dp,
-            color = if (selected) SaatColors.DeepEmerald else Color(0xFFEBE7DF)
+            color = if (selected) SaatColors.DeepEmerald else SaatColors.SoftGrey
         ),
         modifier = modifier
     ) {
@@ -3229,7 +3229,7 @@ private fun ReadingStyleCard(
                     Icon(
                         imageVector = Icons.Filled.Check,
                         contentDescription = null,
-                        tint = SaatColors.DeepEmerald,
+                        tint = SaatColors.Accent,
                         modifier = Modifier.size(16.dp)
                     )
                 }

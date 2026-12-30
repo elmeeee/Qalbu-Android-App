@@ -464,7 +464,7 @@ private fun RadioHeroPlayerCard(
                                             if (playbackState.isPlaying) R.drawable.ic_pause else R.drawable.ic_play
                                         ),
                                         contentDescription = if (playbackState.isPlaying) "Pause" else "Play",
-                                        tint = SaatColors.DeepEmerald,
+                                        tint = SaatColors.Accent,
                                         modifier = Modifier.size(26.dp)
                                     )
                                 }

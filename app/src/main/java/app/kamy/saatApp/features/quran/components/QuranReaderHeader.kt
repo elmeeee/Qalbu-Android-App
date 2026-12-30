@@ -71,7 +71,7 @@ fun QuranReaderHeader(
     }
     val canBlurBackdrop = backdropLayer != null && blurEffect != null && !isPageTurning
     val surface = MaterialTheme.colorScheme.surface
-    val darkSurface = backdropLayer != null && surface.luminance() < 0.5f
+    val darkSurface = surface.luminance() < 0.5f
     val titleColor = if (darkSurface) Color.White else SaatColors.Slate900
     val subtitleColor = if (darkSurface) Color.White.copy(alpha = 0.76f) else SaatColors.Slate500
 

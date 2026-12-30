@@ -90,7 +90,7 @@ fun SurahRemindersSheet(
                     Icon(
                         imageVector = Icons.Default.Add,
                         contentDescription = "Add Reminder",
-                        tint = SaatColors.DeepEmerald
+                        tint = SaatColors.Accent
                     )
                 }
             }
