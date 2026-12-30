@@ -170,9 +170,11 @@ class FidyahViewModel @Inject constructor(
     }
 
     fun incrementQadhaDay(record: FidyahRecord) {
-        val nextCompleted = (record.completedQadhaDays + 1).coerceAtMost(record.missedDays)
-        val isDone = nextCompleted >= record.missedDays
-        val updated = record.copy(
+        val current = _uiState.value.records.firstOrNull { it.id == record.id } ?: return
+        if (current.isQadhaCompleted || current.completedQadhaDays >= current.missedDays) return
+        val nextCompleted = (current.completedQadhaDays + 1).coerceAtMost(current.missedDays)
+        val isDone = nextCompleted >= current.missedDays
+        val updated = current.copy(
             completedQadhaDays = nextCompleted,
             isQadhaCompleted = isDone,
             updatedAtMillis = System.currentTimeMillis()

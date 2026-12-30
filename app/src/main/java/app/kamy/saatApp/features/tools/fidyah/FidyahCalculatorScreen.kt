@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
@@ -53,6 +54,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -67,6 +69,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -99,6 +102,7 @@ import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
 import app.kamy.saatApp.ui.layout.tabContentStatusBarInset
 import java.text.NumberFormat
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -114,6 +118,8 @@ fun FidyahCalculatorScreen(
     val currentLang = AppLanguageStore.from(context).current()
 
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         viewModel.toastMessage.collect { msg ->
@@ -144,10 +150,19 @@ fun FidyahCalculatorScreen(
         HorizontalDivider(color = SaatColors.SoftGrey.copy(alpha = 0.5f))
 
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = SaatSpacing.screenHorizontal, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
+            item(key = "qadha_overview") {
+                QadhaOverview(
+                    records = state.records,
+                    language = currentLang,
+                    onIncrement = { viewModel.incrementQadhaDay(it) },
+                    onAdd = { scope.launch { listState.animateScrollToItem(2) } }
+                )
+            }
             // 1. Madhhab Selector Tabs
             item {
                 MadhhabSelectorSection(
@@ -329,6 +344,79 @@ fun FidyahCalculatorScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
+            }
+        }
+    }
+}
+
+private fun FidyahRecord.needsQadha() =
+    reason != FidyahReason.ELDERLY_CHRONIC && reason != FidyahReason.DECEASED_BY_HEIR
+
+private fun FidyahRecord.qadhaDone() =
+    if (isQadhaCompleted) missedDays.coerceAtLeast(0) else completedQadhaDays.coerceIn(0, missedDays.coerceAtLeast(0))
+
+@Composable
+private fun QadhaOverview(
+    records: List<FidyahRecord>,
+    language: AppLanguage,
+    onIncrement: (FidyahRecord) -> Unit,
+    onAdd: () -> Unit
+) {
+    fun tr(id: String, en: String, ms: String) = when (language) {
+        AppLanguage.INDONESIAN -> id
+        AppLanguage.ENGLISH -> en
+        AppLanguage.MALAY -> ms
+    }
+    val qadha = records.filter { it.needsQadha() }
+    val total = qadha.sumOf { it.missedDays.coerceAtLeast(0) }
+    val done = qadha.sumOf { it.qadhaDone() }
+    val pending = qadha.filter { it.qadhaDone() < it.missedDays }
+        .minByOrNull { it.hijriYear.substringBefore(' ').toIntOrNull() ?: Int.MAX_VALUE }
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = Color(0xFFE4EBDD),
+        border = BorderStroke(1.dp, Color(0xFFCCD9C5))
+    ) {
+        Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Image(painterResource(R.drawable.worship_ui_fidyah), null, Modifier.size(46.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(tr("Qada puasa", "Qadha fasting", "Qada puasa"), color = SaatColors.DeepEmerald,
+                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    Text(tr("Ringkasan catatan puasa", "Fasting record overview", "Ringkasan rekod puasa"),
+                        color = SaatColors.Slate700, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Column {
+                    Text("${(total - done).coerceAtLeast(0)}", color = SaatColors.DeepEmerald,
+                        style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text(tr("Hari tersisa", "Days remaining", "Hari berbaki"), color = SaatColors.Slate700)
+                }
+                Column(horizontalAlignment = Alignment.End) {
+                    Text("$done / $total", color = SaatColors.DeepEmerald,
+                        style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                    Text(tr("Hari selesai", "Days completed", "Hari selesai"), color = SaatColors.Slate700)
+                }
+            }
+            LinearProgressIndicator(
+                progress = { if (total > 0) (done.toFloat() / total).coerceIn(0f, 1f) else 0f },
+                modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(8.dp)),
+                color = SaatColors.DeepEmerald, trackColor = Color(0xFFCBD8C5)
+            )
+            if (pending != null) {
+                val reason = tr(pending.reason.titleId, pending.reason.titleEn, pending.reason.titleMs)
+                Text(tr("Catatan berikutnya", "Next record", "Rekod seterusnya") + " · " + pending.hijriYear + "\n" + reason,
+                    color = SaatColors.Slate700, fontSize = 13.sp)
+                Button(onClick = { onIncrement(pending) }, modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(containerColor = SaatColors.DeepEmerald)) {
+                    Text(tr("+1 hari qada", "+1 qadha day", "+1 hari qada"))
+                }
+            }
+            TextButton(onClick = onAdd) {
+                Text(tr("Tambah catatan qada atau fidyah", "Add qadha or fidyah record", "Tambah rekod qada atau fidyah"),
+                    color = SaatColors.DeepEmerald)
             }
         }
     }
@@ -904,7 +992,7 @@ private fun FidyahRecordItem(
             record.reason != FidyahReason.TRAVELER_MUSAFIR &&
             record.reason != FidyahReason.PREGNANT_NURSING_SELF
 
-    val isQadhaRequired = record.reason != FidyahReason.ELDERLY_CHRONIC && record.reason != FidyahReason.DECEASED_BY_HEIR
+    val isQadhaRequired = record.needsQadha()
 
     val totalAmount = record.missedDays * record.delayedYears * pricePerDay
     val formattedAmount = NumberFormat.getNumberInstance(Locale.US).format(totalAmount.toLong())

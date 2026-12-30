@@ -568,31 +568,6 @@ private fun JourneyGenderSheet(onDismiss: () -> Unit) {
     }
 }
 
-data class JourneyWorshipTopic(val key: String, val title: String, val body: String, val source: String)
-
-private val JourneyWorshipTopic.icon: Int
-    get() = when (key) {
-        "prayerPeriod", "prayerPreg", "prayerPost" -> R.drawable.worship_ui_salat
-        "fastPeriod", "fastPreg", "fastPost" -> R.drawable.worship_ui_fasting
-        "quran" -> R.drawable.worship_ui_quran
-        else -> R.drawable.worship_ui_ibadah
-    }
-
-fun journeyWorshipTopics(kind: JourneyKind): List<JourneyWorshipTopic> {
-    val prayer = when (kind) {
-        JourneyKind.PERIOD -> JourneyWorshipTopic("prayerPeriod", "worshipPeriod", "prayerPeriodBody", "https://sunnah.com/muslim:335c")
-        JourneyKind.PREGNANCY -> JourneyWorshipTopic("prayerPreg", "worshipPregnancy", "prayerPregBody", "https://sunnah.com/bukhari:1117")
-        JourneyKind.POSTPARTUM -> JourneyWorshipTopic("prayerPost", "worshipPostpartum", "prayerPostBody", "https://sunnah.com/tirmidhi:139")
-    }
-    val fasting = when (kind) {
-        JourneyKind.PERIOD -> JourneyWorshipTopic("fastPeriod", "fastingTopic", "fastPeriodBody", "https://sunnah.com/muslim:335c")
-        JourneyKind.PREGNANCY -> JourneyWorshipTopic("fastPreg", "pregFasting", "fastPregBody", "https://sunnah.com/abudawud:2408")
-        JourneyKind.POSTPARTUM -> JourneyWorshipTopic("fastPost", "fastingTopic", "fastPostBody", "https://islam.nu.or.id/amp/bahtsul-masail/bolehkah-menunda-qadha-puasa-ramadhan-sebab-menyusui-hbSyI")
-    }
-    return listOf(prayer, fasting) + if (kind == JourneyKind.PREGNANCY) emptyList() else
-        listOf(JourneyWorshipTopic("quran", "quranTopic", "quranBody", "https://nu.or.id/amp/bahtsul-masail/bolehkan-wanita-haid-mengajar-al-qur-an-7Llbw"))
-}
-
 @Composable
 private fun JourneyRow(label: String, icon: Int, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFFFCF4E9))
@@ -602,17 +577,6 @@ private fun JourneyRow(label: String, icon: Int, onClick: () -> Unit) {
         Spacer(Modifier.width(12.dp))
         Text(label, Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
         Icon(Icons.Default.ChevronRight, null, tint = Forest)
-    }
-}
-
-@Composable
-fun JourneyWorshipSection(kind: JourneyKind, onTopic: (String) -> Unit, onDua: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(journeyText("worshipGuide"), color = Ink, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        journeyWorshipTopics(kind).forEach { topic ->
-            JourneyRow(journeyText(topic.title), topic.icon) { onTopic(topic.key) }
-        }
-        JourneyRow(journeyText("duaDhikr"), R.drawable.worship_ui_doa, onDua)
     }
 }
 
@@ -648,11 +612,6 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
     val store = remember(context) { PersonalJourneyStore.from(context) }
     val state = rememberJourneyState()
     var page by remember(initial) { mutableStateOf(initial) }
-    var topic by remember(initial) {
-        mutableStateOf(state.active()?.let { active ->
-            journeyWorshipTopics(active.kind).firstOrNull { initial == "topic:" + it.key }
-        })
-    }
     var editKind by remember { mutableStateOf<JourneyKind?>(null) }
     var editing by remember { mutableStateOf<JourneyRecord?>(null) }
     var editDate by remember { mutableStateOf(LocalDate.now()) }
@@ -662,8 +621,7 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
     var birthDate by remember { mutableStateOf(LocalDate.now()) }
     var birthError by remember { mutableStateOf(false) }
     fun back() {
-        if (topic != null) { topic = null; if (initial != "guide") onDismiss() }
-        else if (page == "history" && initial == "calendar") page = "calendar"
+        if (page == "history" && initial == "calendar") page = "calendar"
         else if (page != initial) page = initial
         else onDismiss()
     }
@@ -673,19 +631,6 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
     JourneyFullDialog(onDismiss) {
         val active = state.active()
         when {
-            topic != null -> {
-                val t = topic!!
-                JourneyPage(journeyText(t.title), { back() }) {
-                    Image(painterResource(active?.kind?.art() ?: R.drawable.journey_mascot), null,
-                        Modifier.align(Alignment.CenterHorizontally).size(140.dp))
-                    Text(journeyText(t.title), color = Forest, fontSize = 23.sp, fontWeight = FontWeight.Bold)
-                    Text(journeyText(t.body), color = Ink, fontSize = 16.sp, lineHeight = 24.sp)
-                    Text(journeyText("reference"), color = Forest, fontWeight = FontWeight.Bold)
-                    TextButton(onClick = { runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(t.source))) } }) {
-                        Text(journeyText("reference") + " · " + (Uri.parse(t.source).host ?: ""), color = Forest)
-                    }
-                }
-            }
             page == "calendar" -> JourneyCalendar(state, { back() }, { page = "history" },
                 onStart = { day -> edit(JourneyKind.PERIOD, date = day) },
                 onEnd = { record, day -> edit(JourneyKind.PERIOD, record, finish = day) },
@@ -710,11 +655,7 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                     JourneyPrimary(journeyText("endPostpartum")) { edit(active.kind, active, finish = LocalDate.now()) }
                 }
                 JourneyReminderSettings(state)
-                Text(journeyText("worshipGuide"), color = Ink, fontSize = 21.sp, fontWeight = FontWeight.Bold)
-                journeyWorshipTopics(active.kind).forEach { t ->
-                    JourneyRow(journeyText(t.title), t.icon) { topic = t }
-                }
-                JourneyRow(journeyText("duaDhikr"), R.drawable.worship_ui_doa) { onDismiss(); onOpenTool("doa-zikir") }
+                JourneyRow(journeyText("qadaFidyah"), R.drawable.worship_ui_fidyah) { onDismiss(); onOpenTool("fidyah") }
                 if (active.kind == JourneyKind.POSTPARTUM) {
                     JourneyRow(journeyText("recovery"), R.drawable.saat_nifas_active) {
                         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.who.int/health-topics/maternal-health"))) }
@@ -741,7 +682,7 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                         else if (selected == null && active != null) edit(active.kind, active, finish = LocalDate.now())
                         else selected?.let { kind -> edit(kind) }
                     }
-                    if (active != null) JourneyRow(journeyText("worshipGuide"), R.drawable.worship_ui_ibadah) { page = "guide" }
+                    if (active != null) JourneyRow(journeyText("guide"), R.drawable.worship_ui_ibadah) { page = "guide" }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(journeyText("pauseTracker"), Modifier.weight(1f), color = Ink)
                         Switch(state.pauseTracker, { store.setPreferences(it, state.pauseReminders) })

@@ -8,6 +8,7 @@ import app.kamy.saatApp.core.locale.AppLanguage
 import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
 
 private val journeyWords = mapOf(
+    "qadaFidyah" to listOf("Qada & Fidyah", "Qadha & Fidyah", "Qada dan Fidyah"),
     "chooseCondition" to listOf("Pilih kondisi", "Choose a condition", "Pilih keadaan"),
     "cycleLength" to listOf("Panjang siklus (hari)", "Cycle length (days)", "Panjang kitaran (hari)"),
     "cycleLengthHint" to listOf("Digunakan sampai tersedia riwayat siklus yang cukup.", "Used until enough cycle history is available.", "Digunakan sehingga sejarah kitaran mencukupi."),

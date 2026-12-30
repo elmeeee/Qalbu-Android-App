@@ -202,7 +202,7 @@
     <string name="optional_daily_charity">Daily Charity</string>
     <string name="optional_dhuha">Dhuha Prayer</string>
     <string name="optional_rawatib">Rawatib Sunnah</string>
-    <string name="fidyah_title">Fidyah Tracker</string>
+    <string name="fidyah_title">Qadha &amp; Fidyah</string>
     <string name="fidyah_subtitle">4 Madhhab Rules &amp; Qadha Tracker</string>
 
     <string name="juz_load_failed">Couldn\'t load juz list</string>
@@ -489,8 +489,8 @@
     <string name="tool_encyclopedia_title">Encyclopedia</string>
     <string name="tool_encyclopedia_desc">Explore Islamic knowledge</string>
 
-    <string name="tool_fidyah_tracker_title">Fidyah Tracker</string>
-    <string name="tool_fidyah_tracker_desc">Track your Fidyah payments</string>
+    <string name="tool_fidyah_tracker_title">Qadha &amp; Fidyah</string>
+    <string name="tool_fidyah_tracker_desc">Track missed fasts and fidyah payments</string>
 
     <string name="spiritual_tools_title">Spiritual tools</string>
     <string name="qibla_title">Qibla</string>

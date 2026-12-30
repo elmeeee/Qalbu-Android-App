@@ -117,8 +117,8 @@
     <string name="tool_encyclopedia_title">Ensiklopedia</string>
     <string name="tool_encyclopedia_desc">Jelajahi pengetahuan Islam</string>
 
-    <string name="tool_fidyah_tracker_title">Pelacak Fidyah</string>
-    <string name="tool_fidyah_tracker_desc">Catat pembayaran fidyahmu</string>
+    <string name="tool_fidyah_tracker_title">Qada &amp; Fidyah</string>
+    <string name="tool_fidyah_tracker_desc">Catat qada puasa dan pembayaran fidyah</string>
 
     <string name="spiritual_tools_tab_subtitle">Kiblat, doa, zikir, dan lainnya</string>
     <string name="spiritual_tools_title">Alat spiritual</string>

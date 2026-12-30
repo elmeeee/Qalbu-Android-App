@@ -72,7 +72,6 @@ private val toolGroups = listOf(
 @Composable
 fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
     val journey = rememberJourneyState()
-    var journeyPage by remember { mutableStateOf<String?>(null) }
     val haptic = rememberTapHaptic()
     val context = LocalContext.current
     val focus = LocalFocusManager.current
@@ -180,10 +179,13 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
 
     val byRoute = remember(allTools) { allTools.associateBy { it.route } }
     val matches = remember(allTools, query, context) {
-        val term = query.trim()
+        fun normalize(value: String) = value.trim()
+            .replace("qadha", "qada", ignoreCase = true)
+            .replace("fidiyah", "fidyah", ignoreCase = true)
+        val term = normalize(query)
         allTools.filter {
-            term.isEmpty() || context.getString(it.titleRes).contains(term, ignoreCase = true) ||
-                context.getString(it.descRes).contains(term, ignoreCase = true)
+            term.isEmpty() || normalize(context.getString(it.titleRes)).contains(term, ignoreCase = true) ||
+                normalize(context.getString(it.descRes)).contains(term, ignoreCase = true)
         }.map { it.route }.toSet()
     }
     val visibleGroups = toolGroups.filter { group -> group.routes.any { it in matches } }
@@ -225,12 +227,6 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
             }
         }
         if (query.isBlank()) {
-            journey.active()?.let { record ->
-                item(key = "personal_journey") {
-                    JourneyBanner(record, { journeyPage = "guide" }, compactGuide = true)
-                }
-
-            }
             item(key = "quick_access") {
                 val personal = journey.active() != null
                 Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
@@ -248,20 +244,20 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             val shortcuts = if (journey.active() == null) listOf(
-                                Triple("qibla", R.drawable.worship_ui_compass, "qibla"),
-                                Triple("doa-zikir", R.drawable.worship_ui_doa, "doa-zikir")
+                                "qibla" to R.drawable.worship_ui_compass,
+                                "doa-zikir" to R.drawable.worship_ui_doa
                             ) else listOf(
-                                Triple("doa-zikir", R.drawable.worship_ui_doa, "doa-zikir"),
-                                Triple("fidyah", R.drawable.worship_ui_fidyah, "fidyah")
+                                "qibla" to R.drawable.worship_ui_compass,
+                                "fidyah" to R.drawable.worship_ui_fidyah
                             )
-                            shortcuts.forEach { (route, icon, _) ->
+                            shortcuts.forEach { (route, icon) ->
                                 byRoute[route]?.let { tool ->
                                     Surface(onClick = { haptic(); onOpenTool(route) }, modifier = Modifier.weight(1f),
                                         color = Color(0xFFFFF7EB).copy(alpha = .94f), shape = RoundedCornerShape(16.dp)) {
                                         Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                             Image(painterResource(icon), null, Modifier.size(25.dp))
-                                            Text(stringResource(tool.titleRes), color = Color(0xFF142333),
+                                            Text(if (route == "fidyah") journeyText("qadaFidyah") else stringResource(tool.titleRes), color = Color(0xFF142333),
                                                 style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
                                         }
                                     }
@@ -319,17 +315,5 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                 }
             }
         }
-        if (query.isBlank()) {
-            journey.active()?.let { record ->
-                item(key = "personal_worship") {
-                    JourneyWorshipSection(record.kind,
-                        onTopic = { key -> journeyPage = "topic:$key" },
-                        onDua = { onOpenTool("doa-zikir") })
-                }
-            }
-        }
-    }
-    journeyPage?.let { page ->
-        PersonalJourneyHost(initial = page, onOpenTool = onOpenTool, onDismiss = { journeyPage = null })
     }
 }

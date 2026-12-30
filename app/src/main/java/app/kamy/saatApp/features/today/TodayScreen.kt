@@ -46,6 +46,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.offset
@@ -345,6 +349,20 @@ fun TodayScreen(
 
     val targetPrayer = prayerState.activePrayer ?: prayerState.nextPrayer
     val cardDrawable = getPrayerCardDrawable(targetPrayer)
+    val homeCondition = journey.active()?.kind
+    val backgroundTint by animateColorAsState(
+        targetValue = when (homeCondition) {
+            JourneyKind.PERIOD -> Color(0xFFC96D87)
+            JourneyKind.POSTPARTUM -> Color(0xFF8577AF)
+            JourneyKind.PREGNANCY -> Color(0xFF75A98C)
+            null -> Color(0xFF75A98C)
+        },
+        animationSpec = tween(900), label = "homeConditionTint"
+    )
+    val tintStrength by animateFloatAsState(
+        targetValue = if (homeCondition == null) 0f else .38f,
+        animationSpec = tween(900), label = "homeConditionStrength"
+    )
 
     val view = androidx.compose.ui.platform.LocalView.current
     val isHeaderLightBackground = isScrolled || cardDrawable == R.drawable.day
@@ -384,12 +402,19 @@ fun TodayScreen(
                     translationY = -offset * 0.45f
                 }
         ) {
-            AsyncImage(
-                model = cardDrawable,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
+            Crossfade(targetState = cardDrawable, animationSpec = tween(900), label = "prayerLandscape") { drawable ->
+                AsyncImage(
+                    model = drawable,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+            Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+                listOf(backgroundTint.copy(alpha = tintStrength),
+                    backgroundTint.copy(alpha = tintStrength * .75f),
+                    backgroundTint.copy(alpha = 0f))
+            )))
 
             // Subtle bottom smooth gradient fade into app background
             Box(
@@ -471,11 +496,6 @@ fun TodayScreen(
                 item(key = "top_header_spacer") {
                     Spacer(modifier = Modifier.height(77.dp))
                 }
-                if (journey.active() != null) {
-                    item(key = "active_personal_journey") {
-                        JourneyHomeCard(journey, { journeyPage = it }, Modifier.padding(horizontal = 20.dp))
-                    }
-                }
                 item(key = "prayer_card") {
                     PrayerDashboardCard(
                         state = prayerState,
@@ -533,7 +553,7 @@ fun TodayScreen(
                     }
                 }
 
-                if (journey.gender == JourneyGender.FEMALE && journey.active() == null) {
+                if (journey.gender == JourneyGender.FEMALE) {
                     item(key = "personal_journey") {
                         JourneyHomeCard(journey, { journeyPage = it }, Modifier.padding(horizontal = 20.dp))
                     }

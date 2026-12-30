@@ -199,7 +199,7 @@
     <string name="optional_daily_charity">Sedekah Harian</string>
     <string name="optional_dhuha">Solat Duha</string>
     <string name="optional_rawatib">Sunat Rawatib</string>
-    <string name="fidyah_title">Tracker Fidyah</string>
+    <string name="fidyah_title">Qada dan Fidyah</string>
     <string name="fidyah_subtitle">Kiraan Hukum 4 Mazhab &amp; Rekod Qada</string>
     <string name="juz_load_failed">Gagal memuat senarai juz</string>
     <string name="juz_starts_at">Bermula pada %1$s</string>
