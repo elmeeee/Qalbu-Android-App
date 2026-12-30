@@ -471,6 +471,11 @@ fun TodayScreen(
                 item(key = "top_header_spacer") {
                     Spacer(modifier = Modifier.height(77.dp))
                 }
+                if (journey.active() != null) {
+                    item(key = "active_personal_journey") {
+                        JourneyHomeCard(journey, { journeyPage = it }, Modifier.padding(horizontal = 20.dp))
+                    }
+                }
                 item(key = "prayer_card") {
                     PrayerDashboardCard(
                         state = prayerState,
@@ -528,9 +533,9 @@ fun TodayScreen(
                     }
                 }
 
-                journey.active()?.let { record ->
+                if (journey.gender == JourneyGender.FEMALE && journey.active() == null) {
                     item(key = "personal_journey") {
-                        JourneyBanner(record, { journeyPage = if (record.kind == JourneyKind.PERIOD) "calendar" else "guide" }, Modifier.padding(horizontal = 20.dp))
+                        JourneyHomeCard(journey, { journeyPage = it }, Modifier.padding(horizontal = 20.dp))
                     }
                 }
 

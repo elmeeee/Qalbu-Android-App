@@ -1,6 +1,7 @@
 package app.kamy.saatApp.features.personaljourney
 
 import java.time.LocalDate
+import app.kamy.saatApp.infrastructure.notifications.JourneyReminderScheduler
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -50,5 +51,36 @@ class PersonalJourneyStateTest {
             .copy(pauseReminders = true)
         assertFalse(s.trackingPaused)
         assertFalse(s.remindersPaused)
+    }
+
+    @Test fun firstCycleUsesConfiguredLengthAndHistoryOverridesIt() {
+        val first = JourneyRecord(kind = JourneyKind.PERIOD, start = day(-25), end = day(-21))
+        val single = state(first).copy(cycleLength = 30)
+        assertEquals(day(5), single.predictedPeriod())
+        assertEquals(day(3), JourneyReminderScheduler.next(single, today)?.notifyOn)
+        val older = JourneyRecord(kind = JourneyKind.PERIOD, start = day(-54), end = day(-50))
+        assertEquals(day(4), state(older, first).copy(cycleLength = 30).predictedPeriod())
+    }
+
+    @Test fun remindersDoNotChangeConditionsOrUseCyclesBeforePregnancy() {
+        val period = JourneyRecord(kind = JourneyKind.PERIOD, start = day(-56), end = day(-52))
+        val pregnancy = JourneyRecord(kind = JourneyKind.PREGNANCY, start = day(-20), due = day(5))
+        val pregnant = state(period, pregnancy)
+        assertNull(pregnant.predictedPeriod())
+        assertEquals(day(-2), JourneyReminderScheduler.next(pregnant, today)?.notifyOn)
+        assertEquals(pregnancy, pregnant.active())
+        val postpartum = JourneyRecord(kind = JourneyKind.POSTPARTUM, start = day(-3))
+        val after = state(period, pregnancy.copy(end = day(-4)), postpartum)
+        assertEquals(day(4), JourneyReminderScheduler.next(after, today)?.notifyOn)
+        assertNull(after.copy(records = after.records.map { if (it.id == postpartum.id) it.copy(end = today) else it }).predictedPeriod())
+        assertNull(JourneyReminderScheduler.next(pregnant.copy(journeyReminders = false), today))
+        assertNull(JourneyReminderScheduler.next(pregnant.copy(gender = JourneyGender.MALE), today))
+    }
+
+    @Test fun overdueEstimateDoesNotStartAPeriod() {
+        val period = JourneyRecord(kind = JourneyKind.PERIOD, start = day(-30), end = day(-26))
+        val s = state(period)
+        assertEquals(day(26), s.predictedPeriod())
+        assertNull(s.active())
     }
 }

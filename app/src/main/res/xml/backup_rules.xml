@@ -8,6 +8,7 @@
 <full-backup-content>
     <include domain="sharedpref" path="."/>
     <exclude domain="sharedpref" path="personal_journey_private.xml"/>
+    <exclude domain="sharedpref" path="journey_reminder_delivery.xml"/>
     <exclude domain="sharedpref" path="saat_onboarding.xml"/>
     <exclude domain="sharedpref" path="saat_reader_onboarding.xml"/>
 </full-backup-content>

@@ -24,6 +24,11 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import app.kamy.saatApp.ui.permissions.openAppNotificationSettings
+import app.kamy.saatApp.infrastructure.notifications.JourneyReminderScheduler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kamy.saatApp.R
 import java.time.LocalDate
@@ -125,6 +130,56 @@ fun JourneyBanner(record: JourneyRecord, onClick: () -> Unit, modifier: Modifier
             else record.subtitle()?.let { (unit, count) -> Text(journeyText(unit) + " " + count, color = Ink, fontSize = 14.sp) }
         }
         Icon(Icons.Default.ChevronRight, null, Modifier.align(Alignment.CenterEnd).padding(end = 4.dp), tint = Ink)
+    }
+}
+
+/** Home shows the recorded condition. Estimates never start a condition. */
+@Composable
+fun JourneyHomeCard(state: JourneyState, onOpen: (String) -> Unit, modifier: Modifier = Modifier) {
+    if (state.gender != JourneyGender.FEMALE) return
+    val record = state.active()
+    val today = state.displayDay
+    if (record == null) {
+        val predicted = state.predictedPeriod(today)?.takeUnless { it < today }
+        Column(modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
+            .background(Color(0xFFE8EFDF)).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(if (predicted != null) journeyText("predicted") else journeyText("personal"),
+                color = Forest, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+            if (predicted != null) {
+                Text(predicted.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)),
+                    color = Ink, fontWeight = FontWeight.SemiBold)
+                TextButton(onClick = { onOpen("calendar") }) { Text(journeyText("openCalendar"), color = Forest) }
+            }
+            TextButton(onClick = { onOpen("choose") }) { Text(journeyText("chooseCondition"), color = Forest) }
+        }
+        return
+    }
+    val elapsed = record.dayNumber(today).coerceAtLeast(1)
+    val gestation = record.due?.let { (280 - ChronoUnit.DAYS.between(today, it)).coerceAtLeast(0) }
+    Box(modifier.fillMaxWidth().height(176.dp).clip(RoundedCornerShape(24.dp))
+        .background(Brush.horizontalGradient(record.kind.colors()))
+        .clickable { onOpen(if (record.kind == JourneyKind.PERIOD) "calendar" else "guide") }) {
+        JourneyLandscape()
+        Image(painterResource(record.kind.art()), null,
+            Modifier.align(Alignment.BottomEnd).padding(end = 10.dp).size(136.dp))
+        Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.62f).padding(start = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(journeyText(record.kind.nameKey()), color = Forest, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+            Text(when (record.kind) {
+                JourneyKind.PERIOD -> journeyText("day") + " $elapsed"
+                JourneyKind.POSTPARTUM -> journeyText("day") + " $elapsed"
+                JourneyKind.PREGNANCY -> gestation?.let { journeyText("week") + " " + it / 7 } ?: journeyText("pregnancy")
+            }, color = Ink, fontSize = 27.sp, fontWeight = FontWeight.Bold)
+            if (record.kind == JourneyKind.PREGNANCY && record.due != null) {
+                Text(journeyText("due"), color = Forest, fontSize = 12.sp)
+                Text(record.due.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), color = Ink, fontSize = 14.sp)
+                LinearProgressIndicator(progress = { ((gestation ?: 0) / 280f).coerceIn(0f, 1f) },
+                    modifier = Modifier.fillMaxWidth(.85f).height(5.dp).clip(RoundedCornerShape(5.dp)), color = Forest)
+            } else Text(record.start.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), color = Ink, fontSize = 14.sp)
+            Text(journeyText(if (record.kind == JourneyKind.PERIOD) "openCalendar" else "guide") + " ›",
+                color = Forest, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        }
     }
 }
 
@@ -262,7 +317,7 @@ fun JourneyFullDialog(onDismiss: () -> Unit, content: @Composable (close: () -> 
 }
 
 @Composable
-private fun JourneyDate(label: String, date: LocalDate, onChange: (LocalDate) -> Unit, maxToday: Boolean = true) {
+private fun JourneyDate(label: String, date: LocalDate, onChange: (LocalDate) -> Unit, maxToday: Boolean = true, selected: Boolean = true) {
     val context = LocalContext.current
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Color(0xFFFFFBF4))
         .border(1.dp, Color(0xFFDFD2C1), RoundedCornerShape(14.dp)).clickable {
@@ -275,9 +330,94 @@ private fun JourneyDate(label: String, date: LocalDate, onChange: (LocalDate) ->
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(label, color = Forest, fontSize = 12.sp)
-            Text(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)), color = Ink, fontWeight = FontWeight.SemiBold)
+            Text(if (selected) date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)) else journeyText("selectDate"),
+                color = Ink, fontWeight = FontWeight.SemiBold)
         }
         Icon(Icons.Default.ChevronRight, null, tint = Forest)
+    }
+}
+
+@Composable
+private fun JourneyCycleLength(days: Int, onChange: (Int) -> Unit) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(Color(0xFFE9EBD5)).padding(12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(journeyText("cycleLength"), Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
+            TextButton(onClick = { onChange(days - 1) }, enabled = days > 15) { Text("−", fontSize = 20.sp) }
+            Text("$days", color = Forest, fontWeight = FontWeight.Bold)
+            TextButton(onClick = { onChange(days + 1) }, enabled = days < 60) { Text("+", fontSize = 20.sp) }
+        }
+        Text(journeyText("cycleLengthHint"), color = Forest, fontSize = 12.sp)
+    }
+}
+
+@Composable
+private fun JourneyReminderSettings(state: JourneyState) {
+    val context = LocalContext.current
+    val store = remember(context) { PersonalJourneyStore.from(context) }
+    fun permitted() = androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() &&
+        (android.os.Build.VERSION.SDK_INT < 33 ||
+        ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED)
+    var permission by remember { mutableStateOf(permitted()) }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        permission = granted
+        store.setJourneyReminders(granted)
+    }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        permission = permitted()
+        onPauseOrDispose {}
+    }
+    LaunchedEffect(permission) { if (permission) JourneyReminderScheduler.schedule(context) }
+    Column {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(journeyText("journeyReminder"), Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
+            Switch(state.journeyReminders && permission, { enabled ->
+                if (enabled && !permission) {
+                    if (android.os.Build.VERSION.SDK_INT >= 33) launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                    else context.openAppNotificationSettings()
+                }
+                else store.setJourneyReminders(enabled)
+            })
+        }
+        Text(journeyText("journeyReminderInfo"), color = Forest, fontSize = 13.sp)
+        if (!permission) {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                TextButton(onClick = { launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS) }) {
+                    Text(journeyText("notificationPermission"), color = Forest)
+                }
+            }
+            TextButton(onClick = { context.openAppNotificationSettings() }) {
+                Text(journeyText("notificationSettings"), color = Forest)
+            }
+        }
+    }
+}
+
+@Composable
+private fun JourneyConditionPicker(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val store = remember(context) { PersonalJourneyStore.from(context) }
+    var editing by remember { mutableStateOf<JourneyKind?>(null) }
+    var showCalendar by remember { mutableStateOf(false) }
+    if (showCalendar) {
+        PersonalJourneyHost(initial = "calendar", onDismiss = onDismiss)
+    } else if (editing != null) {
+        val kind = editing!!
+        JourneyFullDialog({ editing = null }) {
+            JourneyEditor(kind, null, {
+                if (kind == JourneyKind.PERIOD && store.state.value.active()?.kind == kind) showCalendar = true
+                else onDismiss()
+            }, requireDue = kind == JourneyKind.PREGNANCY)
+        }
+    } else Dialog(onDismissRequest = onDismiss) {
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Paper)
+            .verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(journeyText("currentCondition"), color = Forest, fontSize = 25.sp, fontWeight = FontWeight.Bold)
+            Text(journeyText("journeyIntro"), color = Ink)
+            JourneyKind.entries.forEach { kind ->
+                JourneyChoice(journeyText(kind.nameKey()), false, icon = kind.icon()) { editing = kind }
+            }
+            JourneyChoice(journeyText("normal"), true, "–", onClick = onDismiss)
+        }
     }
 }
 
@@ -289,7 +429,7 @@ private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: 
     var start by remember { mutableStateOf(existing?.start ?: initialDate) }
     var end by remember { mutableStateOf(finishOn ?: existing?.end ?: LocalDate.now()) }
     var closed by remember { mutableStateOf(finishOn != null || existing?.end != null) }
-    var due by remember { mutableStateOf(existing?.due ?: if (requireDue) initialDate.plusDays(280) else null) }
+    var due by remember { mutableStateOf(existing?.due) }
     var hasDue by remember { mutableStateOf(existing?.due != null || requireDue) }
     var error by remember { mutableStateOf(false) }
     var note by remember { mutableStateOf(existing?.note ?: "") }
@@ -297,6 +437,24 @@ private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: 
     var pendingTransition by remember { mutableStateOf<JourneyRecord?>(null) }
     var useLmp by remember { mutableStateOf(false) }
     var lmp by remember { mutableStateOf(existing?.due?.minusDays(280) ?: initialDate) }
+    var cycleLength by remember { mutableIntStateOf(store.state.value.cycleLength) }
+    var offerPermission by remember { mutableStateOf(false) }
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        store.setJourneyReminders(granted)
+        if (granted) JourneyReminderScheduler.schedule(context)
+        onClose()
+    }
+    fun saveCycle() {
+        if (kind == JourneyKind.PERIOD && cycleLength != store.state.value.cycleLength) store.setCycleLength(cycleLength)
+    }
+    fun completeSave() {
+        saveCycle()
+        if (existing == null && store.state.value.journeyReminders && !store.hasOfferedReminderPermission() &&
+            android.os.Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            offerPermission = true
+        } else onClose()
+    }
     JourneyPage(journeyText(if (finishOn != null && kind == JourneyKind.PERIOD) "logEnd" else if (kind == JourneyKind.PERIOD && existing == null) "logStart" else kind.nameKey()), onClose) {
         if (finishOn != null) {
             JourneyDate(journeyText("end"), end, { end = it })
@@ -307,23 +465,22 @@ private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: 
                 Text(journeyText("due") + " · " + journeyText("optional"), Modifier.weight(1f), color = Forest)
                 Switch(hasDue, { checked ->
                     hasDue = checked
-                    if (checked && due == null) due = start.plusDays(280)
                 })
             }
             if (hasDue) {
                 JourneyChoice(journeyText("dueOption"), !useLmp, icon = R.drawable.saat_calendar_active) {
-                    if (useLmp) due = lmp.plusDays(280)
                     useLmp = false
                 }
                 JourneyChoice(journeyText("lmp"), useLmp, icon = R.drawable.saat_haid_active) {
                     lmp = due?.minusDays(280) ?: lmp; useLmp = true
                 }
-                if (useLmp) JourneyDate(journeyText("lmp"), lmp, { lmp = it; due = it.plusDays(280) })
-                else JourneyDate(journeyText("dueOption"), due ?: start.plusDays(280), { due = it }, false)
+                if (useLmp) JourneyDate(journeyText("lmp"), lmp, { lmp = it; due = it.plusDays(280) }, selected = due != null)
+                else JourneyDate(journeyText("dueOption"), due ?: start.plusDays(280), { due = it }, false, selected = due != null)
             }
         } else {
             JourneyDate(journeyText("start"), start, { start = it })
             if (kind == JourneyKind.PERIOD) {
+                JourneyCycleLength(cycleLength) { cycleLength = it }
                 Text(journeyText("symptoms"), color = Ink, fontWeight = FontWeight.Bold)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("cramps", "tired", "headache").forEach { key ->
@@ -343,13 +500,14 @@ private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: 
             label = { Text(journeyText("notesHint")) }, modifier = Modifier.fillMaxWidth(), minLines = 2)
         if (error) Text(journeyText("invalid"), color = MaterialTheme.colorScheme.error)
         JourneyPrimary(journeyText(if (finishOn != null) "confirmEnd" else "save")) {
-            val savedDue = if (kind == JourneyKind.PREGNANCY && hasDue) (if (useLmp) lmp.plusDays(280) else due) else null
+            if (requireDue && due == null) { error = true; return@JourneyPrimary }
+            val savedDue = if (kind == JourneyKind.PREGNANCY && hasDue) due else null
             val record = existing?.copy(start = start, end = if (closed) end else null, due = savedDue, note = note, symptoms = symptoms.toList())
                 ?: JourneyRecord(kind = kind, start = start, end = if (closed) end else null, due = savedDue, note = note, symptoms = symptoms.toList())
             val active = store.state.value.active()
             if (existing == null && active != null && active.kind != kind && record.start > active.start) {
                 pendingTransition = record
-            } else if (store.put(record)) onClose() else error = true
+            } else if (store.put(record)) completeSave() else error = true
         }
         TextButton(onClick = onClose, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(journeyText("cancel"), color = Forest) }
     }
@@ -358,9 +516,25 @@ private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: 
             text = { Text(journeyText("transitionInfo")) },
             confirmButton = { TextButton(onClick = {
                 pendingTransition = null
-                if (store.transition(record)) onClose() else error = true
+                if (store.transition(record)) completeSave() else error = true
             }) { Text(journeyText("save")) } },
             dismissButton = { TextButton(onClick = { pendingTransition = null }) { Text(journeyText("cancel")) } })
+    }
+    if (offerPermission) {
+        fun skipPermission() {
+            store.markReminderPermissionOffered()
+            store.setJourneyReminders(false)
+            onClose()
+        }
+        AlertDialog(onDismissRequest = { skipPermission() },
+            title = { Text(journeyText("journeyReminder")) },
+            text = { Text(journeyText("journeyReminderInfo")) },
+            confirmButton = { TextButton(onClick = {
+                store.markReminderPermissionOffered()
+                offerPermission = false
+                if (android.os.Build.VERSION.SDK_INT >= 33) permissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+            }) { Text(journeyText("notificationPermission")) } },
+            dismissButton = { TextButton(onClick = { skipPermission() }) { Text(journeyText("skip")) } })
     }
 }
 
@@ -370,6 +544,8 @@ private fun JourneyGenderSheet(onDismiss: () -> Unit) {
     val context = LocalContext.current
     val store = remember(context) { PersonalJourneyStore.from(context) }
     var selected by remember { mutableStateOf(store.state.value.gender) }
+    var choosingCondition by remember { mutableStateOf(false) }
+    if (choosingCondition) { JourneyConditionPicker(onDismiss); return }
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = Paper) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -383,7 +559,10 @@ private fun JourneyGenderSheet(onDismiss: () -> Unit) {
                 }
                 JourneyChoice(journeyText(key), gender == selected, gender.symbol()) { selected = gender }
             }
-            Button(onClick = { store.setGender(selected); onDismiss() }, modifier = Modifier.fillMaxWidth(),
+            Button(onClick = {
+                store.setGender(selected)
+                if (selected == JourneyGender.FEMALE && store.state.value.active() == null) choosingCondition = true else onDismiss()
+            }, modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = Forest)) { Text(journeyText("save")) }
         }
     }
@@ -464,6 +643,7 @@ private fun JourneyHero(record: JourneyRecord) {
 @Composable
 fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit = {}, onDismiss: () -> Unit) {
     if (initial == "gender") { JourneyGenderSheet(onDismiss); return }
+    if (initial == "choose") { JourneyConditionPicker(onDismiss); return }
     val context = LocalContext.current
     val store = remember(context) { PersonalJourneyStore.from(context) }
     val state = rememberJourneyState()
@@ -529,6 +709,7 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                 } else {
                     JourneyPrimary(journeyText("endPostpartum")) { edit(active.kind, active, finish = LocalDate.now()) }
                 }
+                JourneyReminderSettings(state)
                 Text(journeyText("worshipGuide"), color = Ink, fontSize = 21.sp, fontWeight = FontWeight.Bold)
                 journeyWorshipTopics(active.kind).forEach { t ->
                     JourneyRow(journeyText(t.title), t.icon) { topic = t }
@@ -569,6 +750,7 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                         Text(journeyText("pauseReminders"), Modifier.weight(1f), color = Ink)
                         Switch(state.pauseReminders, { store.setPreferences(state.pauseTracker, it) })
                     }
+                    JourneyReminderSettings(state)
                 } else Text(journeyText("genderIntro"), color = Ink)
                 Text(journeyText("privateData"), color = Ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                 Text(journeyText("privacy"), color = Forest, fontSize = 14.sp)
@@ -607,13 +789,11 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
     var selected by remember { mutableStateOf(LocalDate.now()) }
     val starts = state.records.filter { it.kind == JourneyKind.PERIOD }.map { it.start }.sorted()
     val interval = starts.zipWithNext { a, b -> ChronoUnit.DAYS.between(a, b) }.filter { it in 15..60 }
-        .takeLast(6).takeIf { it.isNotEmpty() }?.average()?.toLong()
-    val lengths = state.records.filter { it.kind == JourneyKind.PERIOD && it.end != null }
-        .map { ChronoUnit.DAYS.between(it.start, it.end!!) + 1 }.takeLast(3)
-    val duration = lengths.takeIf { it.isNotEmpty() }?.average()?.toLong() ?: 1
+        .takeLast(6).takeIf { it.isNotEmpty() }?.average()?.toLong() ?: state.cycleLength.toLong()
+    val duration = state.estimatedPeriodDuration().coerceIn(1, interval - 1)
     fun predicted(d: LocalDate): Boolean {
         val last = starts.lastOrNull() ?: return false
-        return state.active() == null && interval != null && d.isAfter(LocalDate.now()) && d.isAfter(last) &&
+        return state.active() == null && state.predictedPeriod() != null && d.isAfter(state.displayDay) && d.isAfter(last) &&
             ChronoUnit.DAYS.between(last, d) % interval < duration
     }
     val record = state.records.firstOrNull { it.kind == JourneyKind.PERIOD && it.includes(selected) }
@@ -671,9 +851,14 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
         } else Text(selected.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG)), color = Ink, fontWeight = FontWeight.Bold)
         if (active != null) JourneyPrimary(journeyText("logEnd")) { onEnd(active, LocalDate.now()) }
         else if (record != null) JourneyPrimary(journeyText("edit")) { onEdit(record) }
-        else JourneyPrimary(journeyText("logStart")) { onStart(selected.coerceAtMost(LocalDate.now())) }
-        if (interval != null) Text(journeyText("cycleEstimate") + " · " + interval + " " + journeyText("day"),
+        else if (!selected.isAfter(state.displayDay)) JourneyPrimary(journeyText("logStart")) { onStart(selected) }
+        else {
+            Text(journeyText("predictionNote"), color = Forest, fontSize = 13.sp)
+            JourneyPrimary(journeyText("logStartToday")) { onStart(state.displayDay) }
+        }
+        Text(journeyText("cycleEstimate") + " · " + interval + " " + journeyText("day"),
             color = Forest, fontWeight = FontWeight.SemiBold)
+        JourneyReminderSettings(state)
         JourneyRow(journeyText("periodHistory"), R.drawable.saat_history_active, onHistory)
         Text(journeyText("predictionNote"), color = Forest, fontSize = 13.sp)
     }
@@ -687,14 +872,20 @@ fun JourneyProfilePrompt(onDone: () -> Unit) {
     var gender by remember { mutableStateOf<JourneyGender?>(null) }
     var conditionStep by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf<JourneyKind?>(null) }
+    var showCalendar by remember { mutableStateOf(false) }
     val close = {
         if (!store.state.value.profilePromptCompleted) store.setGender(gender ?: JourneyGender.UNSPECIFIED)
         onDone()
     }
-    if (editing != null) {
+    if (showCalendar) {
+        PersonalJourneyHost(initial = "calendar", onDismiss = close)
+    } else if (editing != null) {
         val kind = editing!!
         JourneyFullDialog({ editing = null }) {
-            JourneyEditor(kind, null, { close() }, requireDue = kind == JourneyKind.PREGNANCY)
+            JourneyEditor(kind, null, {
+                if (kind == JourneyKind.PERIOD && store.state.value.active()?.kind == kind) showCalendar = true
+                else close()
+            }, requireDue = kind == JourneyKind.PREGNANCY)
         }
     } else Dialog(onDismissRequest = close) {
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp))

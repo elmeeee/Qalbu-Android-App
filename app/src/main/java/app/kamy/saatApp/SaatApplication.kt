@@ -62,6 +62,7 @@ class SaatApplication : Application(), androidx.work.Configuration.Provider {
             runCatching { app.kamy.saatApp.infrastructure.notifications.RamadanCountdownNotificationScheduler.reschedule(this) }
             runCatching { app.kamy.saatApp.infrastructure.notifications.QuranLastReadReminderScheduler.enqueue(this) }
             runCatching { PrayerNotificationCoordinator.rescheduleFromCache(this) }
+            runCatching { app.kamy.saatApp.infrastructure.notifications.JourneyReminderScheduler.schedule(this) }
             runCatching {
                 app.kamy.saatApp.infrastructure.preferences.SurahReminderStore.from(this).let { store ->
                     store.rescheduleAlarms(store.getReminders())

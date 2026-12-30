@@ -56,6 +56,7 @@ class PrayerAlarmRescheduleReceiver : BroadcastReceiver() {
                     .let { store -> store.rescheduleAlarms(store.getReminders()) }
             }
             runCatching { LivePrayerCountdownManager.update(appContext) }
+            runCatching { JourneyReminderScheduler.schedule(appContext) }
         }
     }
 }

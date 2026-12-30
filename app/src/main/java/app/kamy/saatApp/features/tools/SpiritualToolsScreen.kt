@@ -320,17 +320,11 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
             }
         }
         if (query.isBlank()) {
-            item(key = "editorial") { WorshipEditorial(journey.active()?.kind, onOpenTool) }
             journey.active()?.let { record ->
                 item(key = "personal_worship") {
                     JourneyWorshipSection(record.kind,
                         onTopic = { key -> journeyPage = "topic:$key" },
                         onDua = { onOpenTool("doa-zikir") })
-                }
-            }
-            if (journey.gender == JourneyGender.FEMALE) {
-                item(key = "condition_settings") {
-                    TextButton(onClick = { journeyPage = "manage" }) { Text(journeyText("setupCondition")) }
                 }
             }
         }

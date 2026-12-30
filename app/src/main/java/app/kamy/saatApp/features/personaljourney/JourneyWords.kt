@@ -8,6 +8,15 @@ import app.kamy.saatApp.core.locale.AppLanguage
 import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
 
 private val journeyWords = mapOf(
+    "chooseCondition" to listOf("Pilih kondisi", "Choose a condition", "Pilih keadaan"),
+    "cycleLength" to listOf("Panjang siklus (hari)", "Cycle length (days)", "Panjang kitaran (hari)"),
+    "cycleLengthHint" to listOf("Digunakan sampai tersedia riwayat siklus yang cukup.", "Used until enough cycle history is available.", "Digunakan sehingga sejarah kitaran mencukupi."),
+    "journeyReminder" to listOf("Pengingat pribadi", "Personal reminders", "Peringatan peribadi"),
+    "journeyReminderInfo" to listOf("Pengingat lokal untuk perkiraan haid, mendekati persalinan, dan check-in nifas.", "Local reminders for estimated periods, approaching due dates, and postpartum check-ins.", "Peringatan setempat untuk anggaran haid, tarikh bersalin dan semakan nifas."),
+    "notificationPermission" to listOf("Aktifkan izin notifikasi", "Allow notifications", "Benarkan pemberitahuan"),
+    "notificationSettings" to listOf("Buka pengaturan notifikasi", "Open notification settings", "Buka tetapan pemberitahuan"),
+    "logStartToday" to listOf("Catat mulai hari ini", "Log start today", "Catat mula hari ini"),
+    "selectDate" to listOf("Pilih tanggal", "Select date", "Pilih tarikh"),
     "travelDistanceCalculator" to listOf("Kalkulator jarak safar", "Travel distance calculator", "Kalkulator jarak musafir"),
     "radioStations" to listOf("Stasiun radio", "Radio stations", "Stesen radio"),
     "playing" to listOf("Sedang diputar", "Playing", "Sedang dimainkan"),

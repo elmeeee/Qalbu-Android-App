@@ -2,6 +2,7 @@ package app.kamy.saatApp.features.personaljourney
 
 import android.content.Context
 import app.kamy.saatApp.infrastructure.notifications.PrayerNotificationCoordinator
+import app.kamy.saatApp.infrastructure.notifications.JourneyReminderScheduler
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
@@ -32,18 +33,31 @@ data class JourneyState(
     val pauseTracker: Boolean = true,
     val pauseReminders: Boolean = false,
     val displayDay: LocalDate = LocalDate.now(),
-    val profilePromptCompleted: Boolean = false
+    val profilePromptCompleted: Boolean = false,
+    val cycleLength: Int = 28,
+    val journeyReminders: Boolean = true
 ) {
     fun active(today: LocalDate = displayDay) = if (gender != JourneyGender.FEMALE) null else
         records.firstOrNull { it.end == null && !it.start.isAfter(today) }
 
     fun predictedPeriod(today: LocalDate = displayDay): LocalDate? {
         val starts = records.filter { it.kind == JourneyKind.PERIOD }.map { it.start }.distinct().sorted()
-        if (starts.size < 2 || active(today) != null) return null
+        if (gender != JourneyGender.FEMALE || starts.isEmpty() ||
+            active(today)?.kind in setOf(JourneyKind.PREGNANCY, JourneyKind.POSTPARTUM)) return null
+        if (records.any { it.kind != JourneyKind.PERIOD && it.start >= starts.last() }) return null
         val intervals = starts.zipWithNext { a, b -> ChronoUnit.DAYS.between(a, b) }.filter { it in 15..60 }
-        if (intervals.isEmpty()) return null
-        val estimate = starts.last().plusDays(intervals.takeLast(6).average().toLong())
-        return estimate.takeUnless { it.isBefore(today) }
+        val length = intervals.takeLast(6).takeIf { it.isNotEmpty() }?.average()?.toLong()
+            ?: cycleLength.coerceIn(15, 60).toLong()
+        val first = starts.last().plusDays(length)
+        if (!first.isBefore(today)) return first
+        val elapsed = ChronoUnit.DAYS.between(first, today)
+        return first.plusDays(((elapsed + length - 1) / length) * length)
+    }
+    fun estimatedPeriodDuration(): Long {
+        val lengths = records.filter { it.kind == JourneyKind.PERIOD && it.end != null }
+            .sortedBy { it.start }.takeLast(3)
+            .map { ChronoUnit.DAYS.between(it.start, it.end!!) + 1 }.filter { it in 1..15 }
+        return lengths.takeIf { it.isNotEmpty() }?.average()?.toLong() ?: 5
     }
     fun canSave(record: JourneyRecord, today: LocalDate = displayDay): Boolean {
         if (gender != JourneyGender.FEMALE || record.start.isAfter(today) ||
@@ -83,7 +97,9 @@ class PersonalJourneyStore private constructor(context: Context) {
         JourneyState(JourneyGender.valueOf(obj.optString("gender", "UNSPECIFIED")), records,
             obj.optBoolean("pauseTracker", true), obj.optBoolean("pauseReminders", false),
             profilePromptCompleted = obj.optBoolean("profilePromptCompleted",
-                obj.optString("gender", "UNSPECIFIED") != "UNSPECIFIED" || records.isNotEmpty()))
+                obj.optString("gender", "UNSPECIFIED") != "UNSPECIFIED" || records.isNotEmpty()),
+            cycleLength = obj.optInt("cycleLength", 28).coerceIn(15, 60),
+            journeyReminders = obj.optBoolean("journeyReminders", true))
     }.getOrDefault(JourneyState())
 
     @Synchronized private fun save(value: JourneyState) {
@@ -97,9 +113,11 @@ class PersonalJourneyStore private constructor(context: Context) {
         val obj = JSONObject().put("gender", value.gender.name).put("records", array)
             .put("pauseTracker", value.pauseTracker).put("pauseReminders", value.pauseReminders)
             .put("profilePromptCompleted", value.profilePromptCompleted)
+            .put("cycleLength", value.cycleLength).put("journeyReminders", value.journeyReminders)
         prefs.edit().putString("state", obj.toString()).apply()
         mutable.value = value
         PrayerNotificationCoordinator.rescheduleFromCache(app, force = true)
+        JourneyReminderScheduler.schedule(app, value)
     }
 
     fun setGender(gender: JourneyGender, completePrompt: Boolean = true) {
@@ -108,6 +126,10 @@ class PersonalJourneyStore private constructor(context: Context) {
     }
     fun setPreferences(tracker: Boolean, reminders: Boolean) =
         save(state.value.copy(pauseTracker = tracker, pauseReminders = reminders))
+    fun setCycleLength(days: Int) = save(state.value.copy(cycleLength = days.coerceIn(15, 60)))
+    fun setJourneyReminders(enabled: Boolean) = save(state.value.copy(journeyReminders = enabled))
+    fun hasOfferedReminderPermission() = prefs.getBoolean("reminderPermissionOffered", false)
+    fun markReminderPermissionOffered() { prefs.edit().putBoolean("reminderPermissionOffered", true).apply() }
 
     fun put(record: JourneyRecord): Boolean {
         if (!state.value.canSave(record, LocalDate.now())) return false
