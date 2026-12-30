@@ -231,10 +231,10 @@ internal fun PremiumHome(
                     Text(stringResource(R.string.premium_manage))
                 }
                 val language = context.resources.configuration.locales[0].toLanguageTag()
-                TextButton(onClick = { openUrl(context, "https://elmee.my/saat/terms?lang=" + language) }) {
+                TextButton(onClick = { openUrl(context, "https://saatnya-hijra.web.app/terms.html?lang=" + language) }) {
                     Text(stringResource(R.string.terms_and_conditions))
                 }
-                TextButton(onClick = { openUrl(context, "https://elmee.my/saat/privacy?lang=" + language) }) {
+                TextButton(onClick = { openUrl(context, "https://saatnya-hijra.web.app/privacy.html?lang=" + language) }) {
                     Text(stringResource(R.string.privacy_policy))
                 }
             }

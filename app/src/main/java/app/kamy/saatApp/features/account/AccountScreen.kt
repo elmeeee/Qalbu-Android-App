@@ -2752,7 +2752,7 @@ fun AboutSaatScreen(
 
         val langTag = appLanguage.tag.ifBlank { "id" }
         LegalWebView(
-            url = "https://elmee.my/saat/about?lang=${langTag}&version=${appVersion}",
+            url = "https://saatnya-hijra.web.app/?lang=${langTag}&version=${appVersion}",
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
@@ -2797,7 +2797,7 @@ fun PrivacyPolicyScreen(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
         LegalWebView(
-            url = "https://elmee.my/saat/privacy?lang=${langTag}",
+            url = "https://saatnya-hijra.web.app/privacy.html?lang=${langTag}",
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
@@ -2842,7 +2842,7 @@ fun TermsAndConditionsScreen(
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
 
         LegalWebView(
-            url = "https://elmee.my/saat/terms?lang=${langTag}",
+            url = "https://saatnya-hijra.web.app/terms.html?lang=${langTag}",
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
@@ -3426,6 +3426,44 @@ fun AccountDetailScreen(
 
     if (user == null) return
 
+    var showSensitiveConsent by remember { mutableStateOf(false) }
+    var showConflictChoice by remember { mutableStateOf(false) }
+    if (showConflictChoice) {
+        AlertDialog(
+            onDismissRequest = { showConflictChoice = false },
+            title = { Text(stringResource(R.string.sync_conflict_title)) },
+            text = { Text(stringResource(R.string.sync_conflict_desc)) },
+            confirmButton = {
+                TextButton(onClick = { showConflictChoice = false; vm.resolveSyncConflict(true) }) {
+                    Text(stringResource(R.string.sync_conflict_device))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showConflictChoice = false; vm.resolveSyncConflict(false) }) {
+                    Text(stringResource(R.string.sync_conflict_cloud))
+                }
+            }
+        )
+    }
+    if (showSensitiveConsent) {
+        AlertDialog(
+            onDismissRequest = { showSensitiveConsent = false },
+            title = { Text(stringResource(R.string.sensitive_sync_title)) },
+            text = { Text(stringResource(R.string.sensitive_sync_consent)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    showSensitiveConsent = false
+                    vm.setSensitiveSync(true)
+                }) { Text(stringResource(R.string.sensitive_sync_enable)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSensitiveConsent = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            }
+        )
+    }
+
     var displayNameInput by rememberSaveable(user.uid, user.displayName) {
         mutableStateOf(user.displayName ?: "")
     }
@@ -3897,6 +3935,23 @@ fun AccountDetailScreen(
                         ),
                         color = Color(0xFF64748B)
                     )
+                    Spacer(Modifier.height(12.dp))
+                    Text(stringResource(R.string.sensitive_sync_title),
+                        style = MaterialTheme.typography.titleSmall)
+                    Text(stringResource(R.string.sensitive_sync_summary),
+                        style = MaterialTheme.typography.bodySmall, color = Color(0xFF64748B))
+                    TextButton(onClick = {
+                        if (state.sensitiveSyncEnabled) vm.setSensitiveSync(false)
+                        else showSensitiveConsent = true
+                    }) {
+                        Text(stringResource(if (state.sensitiveSyncEnabled) R.string.sensitive_sync_disable
+                            else R.string.sensitive_sync_enable))
+                    }
+                    if (state.syncErrorMessage?.startsWith("Conflicting changes") == true) {
+                        TextButton(onClick = { showConflictChoice = true }) {
+                            Text(stringResource(R.string.sync_conflict_title))
+                        }
+                    }
                 }
             }
 

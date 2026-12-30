@@ -10,10 +10,10 @@ export const SUPPORT_EMAIL = 'hello@elmee.my'
 
 /** Same policy URLs the app opens from Settings (AccountScreen.kt). */
 export function privacyUrl(locale: Locale) {
-  return `https://elmee.my/saat/privacy?lang=${locale}`
+  return `/privacy${locale === 'id' ? '' : '-' + locale}.html`
 }
 export function termsUrl(locale: Locale) {
-  return `https://elmee.my/saat/terms?lang=${locale}`
+  return `/terms${locale === 'id' ? '' : '-' + locale}.html`
 }
 export function playUrl(locale: Locale) {
   return `${GOOGLE_PLAY_URL}&hl=${locale === 'ms' ? 'ms' : locale}`

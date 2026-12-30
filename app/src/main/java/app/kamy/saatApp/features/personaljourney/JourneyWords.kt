@@ -188,7 +188,7 @@ private val journeyWords = mapOf(
     "deleteConfirm" to listOf("Hapus catatan ini dari perangkat? Tindakan ini tidak dapat dibatalkan.", "Delete this data from this device? This cannot be undone.", "Padam data ini daripada peranti? Tindakan ini tidak boleh dibuat asal."),
     "cancel" to listOf("Batal", "Cancel", "Batal"),
     "invalid" to listOf("Periksa tanggal. Catatan tidak boleh bertumpang tindih atau berada di masa depan.", "Check the dates. Entries cannot overlap or start in the future.", "Semak tarikh. Catatan tidak boleh bertindih atau bermula pada masa hadapan."),
-    "privacy" to listOf("Catatan disimpan di perangkat ini. Kamu dapat menghapusnya kapan saja.", "Entries are stored on this device. You can delete them anytime.", "Catatan disimpan pada peranti ini. Anda boleh memadamnya bila-bila masa."),
+    "privacy" to listOf("Catatan disimpan di perangkat. Cadangan cloud dapat diaktifkan di pengaturan akun.", "Entries are stored on this device. You can enable cloud backup in account settings.", "Catatan disimpan pada peranti. Sandaran awan boleh diaktifkan dalam tetapan akaun."),
     "predicted" to listOf("Perkiraan haid", "Estimated period", "Anggaran haid"),
     "predictionNote" to listOf("Perkiraan berdasarkan riwayat dan tidak mengubah status secara otomatis.", "Estimates use your history and never change your status automatically.", "Anggaran menggunakan sejarah dan tidak mengubah status secara automatik."),
     "pauseTracker" to listOf("Jeda pelacak salat", "Pause prayer tracker", "Jeda penjejak solat"),

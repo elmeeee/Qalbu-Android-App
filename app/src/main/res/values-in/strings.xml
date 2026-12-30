@@ -1052,4 +1052,13 @@
     <string name="saat_daily_juz">Bacaan hari ini · Juz %1$d</string>
     <string name="reader_play_verse">Putar ayat</string>
     <string name="reader_audio_unavailable">Audio ayat ini belum tersedia.</string>
+    <string name="sensitive_sync_title">Cadangan data sensitif</string>
+    <string name="sensitive_sync_summary">Opsional untuk menyinkronkan catatan haid, kehamilan, nifas, dan kalkulator waris.</string>
+    <string name="sensitive_sync_consent">Aktifkan penyimpanan cloud dengan koneksi terenkripsi untuk catatan haid, kehamilan, nifas, dan skenario waris di akun Sāat? Data disimpan di Firebase. Menonaktifkannya akan menghapus salinan cloud akun ini.</string>
+    <string name="sensitive_sync_enable">Aktifkan cadangan</string>
+    <string name="sensitive_sync_disable">Nonaktifkan dan hapus salinan cloud</string>
+    <string name="sync_conflict_title">Selesaikan konflik sinkronisasi</string>
+    <string name="sync_conflict_desc">Data perangkat dan cloud berubah sejak sinkronisasi terakhir. Pilih salinan untuk bagian yang bertentangan. Salinan lainnya akan diganti.</string>
+    <string name="sync_conflict_device">Simpan data perangkat</string>
+    <string name="sync_conflict_cloud">Gunakan data cloud</string>
 </resources>

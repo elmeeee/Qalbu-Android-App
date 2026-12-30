@@ -3,6 +3,7 @@ import { I18nProvider, useI18n, type Locale } from './i18n'
 import { MotionProvider, useRevealObserver } from './motion/MotionContext'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { Highlights } from './components/Highlights'
 import { PrayerSection } from './components/PrayerSection'
 import { Features } from './components/Features'
 import { KimiSection } from './components/KimiSection'
@@ -37,6 +38,7 @@ function Page() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <Highlights />
         <PrayerSection />
         <Features />
         <KimiSection />

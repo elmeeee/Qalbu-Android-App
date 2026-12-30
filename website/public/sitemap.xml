@@ -10,4 +10,10 @@
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url><loc>https://saatnya-hijra.web.app/privacy.html</loc></url>
+  <url><loc>https://saatnya-hijra.web.app/privacy-en.html</loc></url>
+  <url><loc>https://saatnya-hijra.web.app/privacy-ms.html</loc></url>
+  <url><loc>https://saatnya-hijra.web.app/terms.html</loc></url>
+  <url><loc>https://saatnya-hijra.web.app/terms-en.html</loc></url>
+  <url><loc>https://saatnya-hijra.web.app/terms-ms.html</loc></url>
 </urlset>

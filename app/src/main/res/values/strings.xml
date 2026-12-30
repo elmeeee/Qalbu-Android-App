@@ -1535,4 +1535,13 @@
     <string name="saat_daily_juz">Today’s reading · Juz %1$d</string>
     <string name="reader_play_verse">Play verse</string>
     <string name="reader_audio_unavailable">Audio is unavailable for this verse.</string>
+    <string name="sensitive_sync_title">Sensitive data backup</string>
+    <string name="sensitive_sync_summary">Optionally sync menstrual, pregnancy, postpartum and inheritance calculator records.</string>
+    <string name="sensitive_sync_consent">Enable encrypted-in-transit cloud storage for your cycle, pregnancy, postpartum notes and inheritance scenarios in your Sāat account? These records will be stored in Firebase. Turning this off deletes the cloud copies for this account.</string>
+    <string name="sensitive_sync_enable">Enable backup</string>
+    <string name="sensitive_sync_disable">Disable and delete cloud copies</string>
+    <string name="sync_conflict_title">Resolve sync conflict</string>
+    <string name="sync_conflict_desc">Both the device and cloud changed since the last sync. Choose which copy to keep for conflicting sections. This replaces the other copy.</string>
+    <string name="sync_conflict_device">Keep device copy</string>
+    <string name="sync_conflict_cloud">Keep cloud copy</string>
 </resources>

@@ -271,6 +271,29 @@ service cloud.firestore {
           request.resource.data.payload.size() <= 500000;
       }
 
+      match /syncSettings/sensitive {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+          request.resource.data.keys().hasOnly(['uid', 'enabled']) &&
+          request.resource.data.uid == userId &&
+          request.resource.data.enabled is bool;
+      }
+
+      match /appBackup/{section} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) &&
+          section in ['saat_fidyah_store', 'saat_ramadan', 'saat_ten_last_nights',
+            'hajj_checklist_prefs', 'saat_ramadan_countdown', 'saat_prayer_tracker_prefs',
+            'quran_last_read_reminder_prefs', 'saat_local_reading',
+            'personal_journey_private', 'saat_faraidh_scenarios'] &&
+          request.resource.data.keys().hasOnly(['uid', 'payload']) &&
+          request.resource.data.uid == userId &&
+          request.resource.data.payload is string &&
+          request.resource.data.payload.size() <= 180000 &&
+          (!(section in ['personal_journey_private', 'saat_faraidh_scenarios']) ||
+            get(/databases/$(database)/documents/users/$(userId)/syncSettings/sensitive).data.enabled == true);
+      }
+
       // Semua subkoleksi pengguna: /users/{userId}/{subcollection}/{document=**}
       // Pemisahan eksplisit /{subcollection}/{document=**} mengeliminasi kerentanan Rules v2
       // di mana wildcard rekursif /{document=**} dapat mencocokkan 0-segmen (dokumen profil root).
@@ -280,11 +303,11 @@ service cloud.firestore {
         allow read: if isOwner(userId);
 
         allow create: if isOwner(userId) &&
-                         subcollection != 'private' && subcollection != 'devices' && subcollection != 'learning' &&
+                         !(subcollection in ['private', 'devices', 'learning', 'appBackup', 'syncSettings']) &&
                          isValidSubcollectionDoc(request.resource.data);
 
         allow update: if isOwner(userId) &&
-                         subcollection != 'private' && subcollection != 'devices' && subcollection != 'learning' &&
+                         !(subcollection in ['private', 'devices', 'learning', 'appBackup', 'syncSettings']) &&
                          isValidSubcollectionDoc(request.resource.data) &&
                          uidNotModified() &&
                          isCreatedAtImmutable();

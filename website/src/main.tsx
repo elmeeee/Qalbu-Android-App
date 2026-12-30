@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/playfair-display'
 import './styles/global.css'
+import './styles/landing.css'
 import App from './App'
 import { DEFAULT_LOCALE, detectLocale } from './i18n'
 

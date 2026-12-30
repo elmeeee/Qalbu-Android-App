@@ -33,6 +33,7 @@ import app.kamy.saatApp.domain.share.VerseShareTextComposer
 import app.kamy.saatApp.infrastructure.widget.WidgetCoordinator
 import app.kamy.saatApp.infrastructure.repository.AlAdhanRepository
 import app.kamy.saatApp.infrastructure.repository.QuranRepository
+import app.kamy.saatApp.infrastructure.repository.AdditionalCloudSync
 import app.kamy.saatApp.domain.model.AuthUser
 import app.kamy.saatApp.domain.repository.AuthRepository
 import app.kamy.saatApp.domain.repository.UserDataSyncRepository
@@ -45,6 +46,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 enum class EmailAuthMode { LOGIN, REGISTER, FORGOT_PASSWORD }
@@ -123,7 +126,8 @@ data class AccountUiState(
     val authSuccessMessage: String? = null,
     val isSyncing: Boolean = false,
     val lastSyncTimeMillis: Long? = null,
-    val syncErrorMessage: String? = null
+    val syncErrorMessage: String? = null,
+    val sensitiveSyncEnabled: Boolean = false
 ) {
     fun isPrayerNotificationEnabled(type: PrayerType): Boolean = when (type) {
         PrayerType.FAJR -> fajrNotificationEnabled
@@ -151,7 +155,8 @@ class AccountViewModel @Inject constructor(
     private val themeStore: ThemePreferencesStore,
     private val surahReminderStore: SurahReminderStore,
     private val authRepository: AuthRepository,
-    private val syncRepository: UserDataSyncRepository
+    private val syncRepository: UserDataSyncRepository,
+    private val additionalSync: AdditionalCloudSync
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AccountUiState())
@@ -162,7 +167,8 @@ class AccountViewModel @Inject constructor(
         viewModelScope.launch {
             authRepository.currentUser.collect { user ->
                 val prevUser = _state.value.authUser
-                _state.update { it.copy(authUser = user, isAuthLoading = false) }
+                _state.update { it.copy(authUser = user, isAuthLoading = false,
+                    sensitiveSyncEnabled = user?.let { account -> additionalSync.isSensitiveEnabled(account.uid) } ?: false) }
                 if (user != null && prevUser == null) {
                     syncRepository.syncAll(user.uid)
                 }
@@ -174,7 +180,8 @@ class AccountViewModel @Inject constructor(
                     it.copy(
                         isSyncing = syncState.status == SyncStatus.SYNCING,
                         lastSyncTimeMillis = syncState.lastSyncTimeMillis,
-                        syncErrorMessage = syncState.errorMessage
+                        syncErrorMessage = syncState.errorMessage,
+                        sensitiveSyncEnabled = it.authUser?.let { user -> additionalSync.isSensitiveEnabled(user.uid) } ?: false
                     )
                 }
             }
@@ -831,6 +838,7 @@ class AccountViewModel @Inject constructor(
                 if (cloudDeleted) syncRepository.finishAccountDeletion(user.uid)
             }
             result.onSuccess {
+                additionalSync.eraseLocalAccount(user.uid)
                 app.kamy.saatApp.premium.PremiumLearningStore.clearUser(context, user.uid)
                 _state.update {
                     it.copy(
@@ -934,6 +942,31 @@ class AccountViewModel @Inject constructor(
         val user = _state.value.authUser ?: return
         viewModelScope.launch {
             syncRepository.syncAll(user.uid)
+        }
+    }
+
+    fun setSensitiveSync(enabled: Boolean) {
+        val user = _state.value.authUser ?: return
+        viewModelScope.launch {
+            runCatching { additionalSync.setSensitiveEnabled(user.uid, enabled) }
+                .onSuccess {
+                    _state.update { it.copy(sensitiveSyncEnabled = enabled) }
+                    if (enabled) syncRepository.syncAll(user.uid)
+                }
+                .onFailure { error -> _state.update { it.copy(syncErrorMessage = error.localizedMessage ?: "Sync failed") } }
+        }
+    }
+
+    fun resolveSyncConflict(useDevice: Boolean) {
+        val user = _state.value.authUser ?: return
+        viewModelScope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    additionalSync.sync(user.uid, if (useDevice) AdditionalCloudSync.Resolution.DEVICE
+                        else AdditionalCloudSync.Resolution.CLOUD)
+                }
+            }.onSuccess { syncRepository.syncAll(user.uid) }
+                .onFailure { error -> _state.update { it.copy(syncErrorMessage = error.localizedMessage ?: "Sync failed") } }
         }
     }
 

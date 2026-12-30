@@ -1048,4 +1048,13 @@
     <string name="saat_daily_juz">Bacaan hari ini · Juz %1$d</string>
     <string name="reader_play_verse">Main ayat</string>
     <string name="reader_audio_unavailable">Audio ayat ini tidak tersedia.</string>
+    <string name="sensitive_sync_title">Sandaran data sensitif</string>
+    <string name="sensitive_sync_summary">Segerakkan rekod haid, kehamilan, nifas dan kalkulator faraid secara pilihan.</string>
+    <string name="sensitive_sync_consent">Aktifkan storan awan melalui sambungan disulitkan untuk rekod haid, kehamilan, nifas dan senario faraid dalam akaun Sāat? Data disimpan di Firebase. Mematikannya akan memadam salinan awan akaun ini.</string>
+    <string name="sensitive_sync_enable">Aktifkan sandaran</string>
+    <string name="sensitive_sync_disable">Matikan dan padam salinan awan</string>
+    <string name="sync_conflict_title">Selesaikan konflik penyegerakan</string>
+    <string name="sync_conflict_desc">Data peranti dan awan berubah sejak penyegerakan terakhir. Pilih salinan bagi bahagian yang bercanggah. Salinan lain akan diganti.</string>
+    <string name="sync_conflict_device">Kekalkan data peranti</string>
+    <string name="sync_conflict_cloud">Guna data awan</string>
 </resources>

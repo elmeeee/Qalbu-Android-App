@@ -81,13 +81,14 @@ class FirestoreUserDataSyncRepository @Inject constructor(
     private val prayerNotificationPrefs: PrayerNotificationPreferencesStore,
     private val adhanPrefs: AdhanPreferencesStore,
     private val dailyVerseStore: DailyVerseNotificationStore,
-    private val surahReminderStore: SurahReminderStore
+    private val surahReminderStore: SurahReminderStore,
+    private val additionalSync: AdditionalCloudSync
 ) : UserDataSyncRepository {
 
     private val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val changeTrigger = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
-    private var isApplyingCloudUpdate = false
+    @Volatile private var isApplyingCloudUpdate = false
     private val uploadMutex = Mutex()
     @Volatile private var deletingUserId: String? = null
 
@@ -108,7 +109,7 @@ class FirestoreUserDataSyncRepository @Inject constructor(
         "saat_daily_verse_notification",
         "saat_surah_reminders",
         "saat_encyclopedia_reading"
-    )
+    ) + additionalSync.sections
 
     private val prefChangeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
         if (!isApplyingCloudUpdate && auth.currentUser != null) {
@@ -143,6 +144,7 @@ class FirestoreUserDataSyncRepository @Inject constructor(
         // Keep activeUserId updated on auth state changes
         auth.addAuthStateListener { firebaseAuth ->
             val currentUser = firebaseAuth.currentUser
+            additionalSync.prepareAccount(currentUser?.uid)
             if (currentUser == null) {
                 activeUserId = null
                 _syncState.value = SyncState(status = SyncStatus.IDLE, lastSyncTimeMillis = null)
@@ -196,10 +198,6 @@ class FirestoreUserDataSyncRepository @Inject constructor(
             return@withContext Result.failure(IllegalArgumentException("ID Pengguna tidak valid"))
         }
 
-        // Account isolation check: if switching from Account A to Account B, reset local stores
-        if (activeUserId != null && activeUserId != userId) {
-            resetLocalUserStores()
-        }
         activeUserId = userId
 
         _syncState.value = _syncState.value.copy(
@@ -208,6 +206,8 @@ class FirestoreUserDataSyncRepository @Inject constructor(
         )
 
         runCatching {
+            require(auth.currentUser?.uid == userId)
+            additionalSync.prepareAccount(userId)
             // 1. Download & restore / merge from cloud to local
             downloadCloudToLocalInternal(userId)
 
@@ -247,13 +247,11 @@ class FirestoreUserDataSyncRepository @Inject constructor(
 
     override suspend fun downloadCloudToLocal(userId: String): Result<Unit> = withContext(Dispatchers.IO) {
         if (userId.isBlank()) return@withContext Result.failure(IllegalArgumentException("ID Pengguna tidak valid"))
-        // Account isolation check
-        if (activeUserId != null && activeUserId != userId) {
-            resetLocalUserStores()
-        }
         activeUserId = userId
 
         runCatching {
+            require(auth.currentUser?.uid == userId)
+            additionalSync.prepareAccount(userId)
             downloadCloudToLocalInternal(userId)
             val now = System.currentTimeMillis()
             saveLastSyncTime(userId, now)
@@ -262,14 +260,6 @@ class FirestoreUserDataSyncRepository @Inject constructor(
                 lastSyncTimeMillis = now
             )
         }
-    }
-
-    private fun resetLocalUserStores() {
-        QuranPersonalStore.clearAll(context)
-        LocalReadingProgressStore.clear(context)
-        PrayerTrackerStore.clearAll(context)
-        DhikrStore.clearAll(context)
-        EncyclopediaReadingProgressStore.clearAll(context)
     }
 
     private suspend fun downloadCloudToLocalInternal(userId: String) {
@@ -600,6 +590,8 @@ class FirestoreUserDataSyncRepository @Inject constructor(
             "Account sync is unavailable during deletion or after sign-out."
         }
         uploadLocalToCloudLocked(userId)
+        additionalSync.prepareAccount(userId)
+        additionalSync.sync(userId)
     }
 
     private suspend fun uploadLocalToCloudLocked(userId: String) {
@@ -816,8 +808,9 @@ class FirestoreUserDataSyncRepository @Inject constructor(
                         userDocRef.collection("encyclopedia").document("reading"),
                         userDocRef.collection("learning").document("premium"),
                         userDocRef.collection("devices").document("sync"),
+                        userDocRef.collection("syncSettings").document("sensitive"),
                         userDocRef
-                    )
+                    ) + additionalSync.deletionRefs(userId)
                     val batch = firestore.batch()
                     docsToDelete.forEach { batch.delete(it) }
                     batch.commit().await()

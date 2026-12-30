@@ -217,6 +217,7 @@ export function Footer() {
             <span className="brand__word">Sāat</span>
           </a>
           <p>{t.footer.tagline}</p>
+          <p>KaMy Space · In collaboration with Meditation LLC</p>
           <StoreButton variant="light" className="store-btn--compact" />
         </div>
         <nav className="footer__col" aria-labelledby="f-explore">

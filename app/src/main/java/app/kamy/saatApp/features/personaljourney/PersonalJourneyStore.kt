@@ -174,6 +174,14 @@ class PersonalJourneyStore private constructor(context: Context) {
     fun remove(id: String) = save(state.value.copy(records = state.value.records.filterNot { it.id == id }))
     fun clear() = save(state.value.copy(records = emptyList()))
 
+    /** Refresh the in-memory view after an account switch or a cloud restore. */
+    @Synchronized fun reloadFromStorage() {
+        val value = load()
+        mutable.value = value
+        PrayerNotificationCoordinator.rescheduleFromCache(app, force = true)
+        JourneyReminderScheduler.schedule(app, value)
+    }
+
     companion object {
         @Volatile private var instance: PersonalJourneyStore? = null
         fun from(context: Context) = instance ?: synchronized(this) {
