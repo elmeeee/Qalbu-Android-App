@@ -11,7 +11,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -25,7 +24,6 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.WorkspacePremium
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import app.kamy.saatApp.BuildConfig
 import app.kamy.saatApp.R
 import app.kamy.saatApp.design.theme.SaatColors
-import com.revenuecat.purchases.Package
 
 internal enum class MembershipStatus { FREE, PREMIUM, CHECKING, UNAVAILABLE }
 
@@ -151,14 +148,10 @@ private fun PremiumHero(status: MembershipStatus) {
 @Composable
 internal fun PremiumHome(
     access: PremiumState, signedIn: Boolean, onAccount: () -> Unit,
-    onPage: (PremiumPage) -> Unit, onPurchase: (Package) -> Unit
+    onPage: (PremiumPage) -> Unit
 ) {
     val status = membershipStatus(access, signedIn)
     val context = LocalContext.current
-    val packages = access.packages
-    var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
-    val selected = packages.firstOrNull { it.identifier == selectedId }
-        ?: packages.firstOrNull { it.product.period?.iso8601 == "P1Y" } ?: packages.firstOrNull()
     val features = buildList {
         add(Feature(PremiumPage.KHATAM, R.string.premium_khatam, R.string.premium_khatam_desc, Icons.Default.MenuBook))
         add(Feature(PremiumPage.HIFZ, R.string.premium_hifz, R.string.premium_hifz_desc, Icons.Default.School))
@@ -180,34 +173,16 @@ internal fun PremiumHome(
                 }
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(stringResource(R.string.membership_choose_plan), style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold, color = SaatColors.Slate900)
                     when {
                         !signedIn -> Button(onClick = onAccount, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                             shape = RoundedCornerShape(18.dp)) { Text(stringResource(R.string.premium_sign_in)) }
                         access.busy || status == MembershipStatus.CHECKING -> LinearProgressIndicator(Modifier.fillMaxWidth())
-                        packages.isEmpty() -> Surface(shape = RoundedCornerShape(18.dp), color = LightMint) {
+                        else -> Surface(shape = RoundedCornerShape(18.dp), color = LightMint) {
                             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Text(stringResource(R.string.premium_unavailable), color = Deep)
                                 if (access.configured) TextButton(onClick = { PremiumAccess.refresh() }) {
                                     Text(stringResource(R.string.premium_retry))
                                 }
-                            }
-                        }
-                        else -> {
-                            itemsForPlans(packages).forEach { pkg ->
-                                val option = pkg.product.defaultOption
-                                val period = subscriptionPeriodLabel(option?.billingPeriod ?: pkg.product.period) ?: pkg.product.title
-                                PlanChoice(period, pkg.product.price.formatted, selected?.identifier == pkg.identifier,
-                                    onClick = { selectedId = pkg.identifier })
-                            }
-                            selected?.product?.defaultOption?.let { option ->
-                                Text(stringResource(if (option.isPrepaid) R.string.premium_prepaid else R.string.premium_renewal),
-                                    style = MaterialTheme.typography.bodySmall, color = SaatColors.Slate500)
-                            }
-                            Button(onClick = { selected?.let(onPurchase) }, enabled = selected != null && !access.busy,
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp), shape = RoundedCornerShape(18.dp)) {
-                                Text(stringResource(R.string.membership_continue), fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -239,35 +214,6 @@ internal fun PremiumHome(
                 }
             }
         }
-    }
-}
-
-private fun itemsForPlans(packages: List<Package>): List<Package> =
-    packages.sortedBy { pkg ->
-        val period = pkg.product.defaultOption?.billingPeriod ?: pkg.product.period
-        val days = when (period?.unit) {
-            com.revenuecat.purchases.models.Period.Unit.DAY -> 1.0
-            com.revenuecat.purchases.models.Period.Unit.WEEK -> 7.0
-            com.revenuecat.purchases.models.Period.Unit.MONTH -> 30.0
-            com.revenuecat.purchases.models.Period.Unit.YEAR -> 365.0
-            else -> null
-        }
-        if (period == null || days == null) Double.MAX_VALUE else period.value * days
-    }
-
-@Composable
-private fun PlanChoice(period: String, price: String, selected: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
-    Row(Modifier.fillMaxWidth().clip(shape)
-        .background(if (selected) LightMint else Color.White)
-        .border(if (selected) 2.dp else 1.dp, if (selected) SaatColors.DeepEmerald else SaatColors.SoftGrey, shape)
-        .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
-        .padding(16.dp), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        RadioButton(selected = selected, onClick = null)
-        Text(period, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold, color = Deep)
-        Text(price, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Deep)
     }
 }
 

@@ -199,6 +199,7 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.firestore)
     implementation(libs.revenuecat.purchases)
+    implementation(libs.revenuecat.ui)
 
     // Credential Manager & Google Sign-In
     implementation(libs.androidx.credentials)

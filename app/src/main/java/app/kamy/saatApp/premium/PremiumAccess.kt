@@ -137,6 +137,13 @@ object PremiumAccess {
         }
     }
 
+    /** Apply the result returned by RevenueCat UI only to the same signed-in account. */
+    fun onPaywallCustomerInfo(uid: String?, info: CustomerInfo) {
+        if (uid == null || !isCurrent(uid) || !mutable.value.ready ||
+            Purchases.sharedInstance.appUserID != uid) return
+        mutable.value = mutable.value.copy(active = info.entitlements[ENTITLEMENT]?.isActive == true, busy = false)
+    }
+
     fun isActive(): Boolean = mutable.value.ready && mutable.value.active &&
         mutable.value.userId == FirebaseAuth.getInstance().currentUser?.uid
 

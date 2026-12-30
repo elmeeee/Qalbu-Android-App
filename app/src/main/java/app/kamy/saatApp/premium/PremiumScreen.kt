@@ -1,10 +1,5 @@
 package app.kamy.saatApp.premium
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
-import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -21,11 +16,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -37,7 +29,11 @@ import app.kamy.saatApp.BuildConfig
 import app.kamy.saatApp.core.config.LocalQuranConfig
 import app.kamy.saatApp.design.theme.SaatColors
 import com.google.firebase.auth.FirebaseAuth
-import com.revenuecat.purchases.models.Period
+import com.revenuecat.purchases.ui.revenuecatui.Paywall
+import com.revenuecat.purchases.ui.revenuecatui.PaywallOptions
+import com.revenuecat.purchases.ui.revenuecatui.PaywallListener
+import com.revenuecat.purchases.CustomerInfo
+import com.revenuecat.purchases.models.StoreTransaction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -58,12 +54,31 @@ fun PremiumScreen(
     val content by vm.state.collectAsStateWithLifecycle()
     val access by PremiumAccess.state.collectAsStateWithLifecycle()
     var page by rememberSaveable { mutableStateOf(PremiumPage.HOME) }
-    val context = LocalContext.current
     val signedIn = access.userId != null || FirebaseAuth.getInstance().currentUser != null
     val exit = { if (page == PremiumPage.HOME) onBack() else { page = PremiumPage.HOME } }
     BackHandler(enabled = page != PremiumPage.HOME, onBack = exit)
     LaunchedEffect(access.userId, access.ready) {
         if (access.ready) { PremiumAccess.refresh(); vm.reload() }
+    }
+    if (page == PremiumPage.HOME && signedIn && access.ready && !access.active && access.packages.isNotEmpty()) {
+        val dismiss by rememberUpdatedState(onBack)
+        val uid = access.userId
+        val options = remember(uid) {
+            PaywallOptions.Builder(dismissRequest = {
+                PremiumAccess.refresh()
+                dismiss()
+            }).setShouldDisplayDismissButton(true)
+                .setListener(object : PaywallListener {
+                    override fun onPurchaseCompleted(customerInfo: CustomerInfo, storeTransaction: StoreTransaction) {
+                        PremiumAccess.onPaywallCustomerInfo(uid, customerInfo)
+                    }
+                    override fun onRestoreCompleted(customerInfo: CustomerInfo) {
+                        PremiumAccess.onPaywallCustomerInfo(uid, customerInfo)
+                    }
+                }).build()
+        }
+        Paywall(options = options)
+        return
     }
     val title = when (page) {
         PremiumPage.HOME -> R.string.premium_title
@@ -86,7 +101,7 @@ fun PremiumScreen(
             } else when (page) {
                 PremiumPage.HOME -> PremiumHome(
                     access = access, signedIn = signedIn, onAccount = onAccount,
-                    onPage = { page = it }, onPurchase = { pkg -> context.activity()?.let { PremiumAccess.purchase(it, pkg) } }
+                    onPage = { page = it }
                 )
                 PremiumPage.AUDIO -> AudioPage(vm, content, access.active)
                 PremiumPage.KHATAM -> KhatamPage(vm, content, onOpenJuz)
@@ -96,25 +111,6 @@ fun PremiumScreen(
             }
         }
     }
-}
-
-private fun Context.activity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.activity()
-    else -> null
-}
-
-@Composable
-internal fun subscriptionPeriodLabel(period: Period?): String? {
-    if (period == null || period.value < 1) return null
-    val resource = when (period.unit) {
-        Period.Unit.DAY -> R.plurals.premium_period_days
-        Period.Unit.WEEK -> R.plurals.premium_period_weeks
-        Period.Unit.MONTH -> R.plurals.premium_period_months
-        Period.Unit.YEAR -> R.plurals.premium_period_years
-        else -> return null
-    }
-    return pluralStringResource(resource, period.value, period.value)
 }
 
 @Composable
