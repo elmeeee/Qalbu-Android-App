@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="membership_free">Pelan Percuma</string>
+    <string name="membership_premium">Premium aktif</string>
+    <string name="membership_checking">Menyemak status langganan</string>
+    <string name="membership_unavailable">Status langganan belum tersedia</string>
+    <string name="membership_explore">Terokai Premium</string>
+    <string name="membership_hero_subtitle">Alat untuk amalan al-Quran yang lebih peribadi</string>
+    <string name="membership_choose_plan">Pilih pelan</string>
+    <string name="membership_continue">Teruskan ke Google Play</string>
+    <string name="membership_benefits">Ciri Premium</string>
+</resources>

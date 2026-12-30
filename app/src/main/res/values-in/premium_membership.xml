@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="membership_free">Paket Free</string>
+    <string name="membership_premium">Premium aktif</string>
+    <string name="membership_checking">Memeriksa status langganan</string>
+    <string name="membership_unavailable">Status langganan belum tersedia</string>
+    <string name="membership_explore">Jelajahi Premium</string>
+    <string name="membership_hero_subtitle">Alat bantu untuk ibadah Al-Qur’an yang lebih personal</string>
+    <string name="membership_choose_plan">Pilih paket</string>
+    <string name="membership_continue">Lanjut ke Google Play</string>
+    <string name="membership_benefits">Fitur Premium</string>
+</resources>

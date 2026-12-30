@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="membership_free">Free plan</string>
+    <string name="membership_premium">Premium active</string>
+    <string name="membership_checking">Checking membership</string>
+    <string name="membership_unavailable">Membership status unavailable</string>
+    <string name="membership_explore">Explore Premium</string>
+    <string name="membership_hero_subtitle">Tools for a more personal Quran practice</string>
+    <string name="membership_choose_plan">Choose your plan</string>
+    <string name="membership_continue">Continue to Google Play</string>
+    <string name="membership_benefits">Premium features</string>
+</resources>
