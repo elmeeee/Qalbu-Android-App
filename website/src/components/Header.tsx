@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
 import { playUrl } from '../content/links'
+import { refreshCopy } from '../content/siteRefresh'
 import { LanguageSwitcher } from './LanguageSwitcher'
-import { MotionToggle } from './MotionToggle'
 import { CloseIcon, GooglePlayIcon, MenuIcon } from './Icons'
 
-export const SECTION_IDS = ['features', 'kimi', 'platforms', 'about', 'faq'] as const
+export const SECTION_IDS = ['features', 'journey', 'kimi', 'premium', 'faq'] as const
 type SectionId = (typeof SECTION_IDS)[number]
 
 function useActiveSection(): SectionId | null {
@@ -88,7 +88,7 @@ export function Header() {
       }
     }
     const onResize = () => {
-      if (window.innerWidth >= 1200) close(false)
+      if (window.innerWidth >= 1050) close(false)
     }
     document.addEventListener('keydown', onKey)
     window.addEventListener('resize', onResize)
@@ -99,13 +99,16 @@ export function Header() {
     }
   }, [open, close])
 
-  const links = SECTION_IDS.map((id) => ({ id, label: t.nav[id] }))
+  const links = SECTION_IDS.map((id) => ({
+    id, label: id === 'journey' ? refreshCopy[locale].journeyNav
+      : id === 'premium' ? refreshCopy[locale].premiumNav : t.nav[id],
+  }))
 
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="site-header__bar container">
         <a className="brand" href="#top" aria-label={t.nav.home}>
-          <img className="brand__icon" src="/assets/app/saat-icon.webp" alt="" width="36" height="36" />
+          <img className="brand__icon" src="/assets/app/saat-mark.webp" alt="" width="36" height="36" />
           <span className="brand__word">Sāat</span>
         </a>
 
@@ -125,7 +128,6 @@ export function Header() {
           <div className="hide-mobile">
             <LanguageSwitcher idPrefix="desk" />
           </div>
-          <MotionToggle className="hide-tablet" />
           <a className="btn btn--primary btn--sm hide-mobile" href={playUrl(locale)} target="_blank" rel="noopener">
             <GooglePlayIcon className="btn__icon" />
             {t.nav.download}
@@ -167,7 +169,6 @@ export function Header() {
         </nav>
         <div className="mobile-menu__footer">
           <LanguageSwitcher full idPrefix="mob" />
-          <MotionToggle />
           <a className="btn btn--primary btn--block" href={playUrl(locale)} target="_blank" rel="noopener">
             <GooglePlayIcon className="btn__icon" />
             {t.store.full}

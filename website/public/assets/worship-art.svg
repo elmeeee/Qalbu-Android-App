@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="jade" x2=".8" y2="1"><stop stop-color="#82c7a2"/><stop offset=".38" stop-color="#248461"/><stop offset="1" stop-color="#064632"/></linearGradient>
+  <linearGradient id="gold" x2=".7" y2="1"><stop stop-color="#fff3ad"/><stop offset=".37" stop-color="#edbd55"/><stop offset="1" stop-color="#9d6124"/></linearGradient>
+  <linearGradient id="paper" x2=".3" y2="1"><stop stop-color="#fffdf0"/><stop offset=".7" stop-color="#f0dfb6"/><stop offset="1" stop-color="#bf995a"/></linearGradient>
+  <linearGradient id="dark" x2="1" y2="1"><stop stop-color="#365d4b"/><stop offset="1" stop-color="#102c22"/></linearGradient>
+</defs>
+<symbol id="qibla" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="83" rx="32" ry="5" fill="#123e2b" opacity=".15"/>
+ <circle cx="48" cy="48" r="34" fill="url(#gold)"/><circle cx="48" cy="46" r="29" fill="url(#jade)"/>
+ <circle cx="48" cy="46" r="24" fill="url(#paper)"/>
+ <path d="M48 24v5m0 34v5M26 46h5m34 0h5" stroke="#81703c" stroke-width="2"/>
+ <path d="m60 31-8 20-17 12 9-21Z" fill="url(#jade)"/><path d="m60 31-12 16-4-5Z" fill="url(#gold)"/><circle cx="48" cy="47" r="3" fill="#a06b2e"/>
+</symbol>
+<symbol id="tasbih" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="84" rx="29" ry="4" fill="#123e2b" opacity=".14"/>
+ <path d="M48 68C3 54 20 13 48 16c34-2 42 37 0 52Z" fill="none" stroke="#ab843c" stroke-width="3"/>
+ <g fill="url(#jade)" stroke="#226746" stroke-width=".8">
+ <circle cx="48" cy="16" r="5"/><circle cx="37" cy="18" r="5"/><circle cx="28" cy="23" r="5"/><circle cx="22" cy="32" r="5"/><circle cx="21" cy="42" r="5"/><circle cx="25" cy="52" r="5"/><circle cx="33" cy="60" r="5"/><circle cx="44" cy="66" r="5"/>
+ <circle cx="57" cy="18" r="5"/><circle cx="66" cy="23" r="5"/><circle cx="73" cy="32" r="5"/><circle cx="75" cy="42" r="5"/><circle cx="71" cy="52" r="5"/><circle cx="63" cy="60" r="5"/><circle cx="52" cy="66" r="5"/>
+ </g><path d="M46 69h5l5 14-8-3-7 3Z" fill="url(#gold)"/>
+</symbol>
+<symbol id="book" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="81" rx="36" ry="5" fill="#123e2b" opacity=".15"/>
+ <path d="M12 29q20-7 36 5 16-12 36-5v40q-21-6-36 6-15-12-36-6Z" fill="url(#jade)"/>
+ <path d="M16 24q17-5 32 8 15-13 32-8v38q-19-4-32 8-14-12-32-8Z" fill="url(#paper)"/>
+ <path d="M48 32v38M22 35q12-1 21 7m-21 0q12-1 21 7m10-7q10-8 21-7m-21 14q10-8 21-7" fill="none" stroke="#b18a47" stroke-width="2"/>
+</symbol>
+<symbol id="mat" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="82" rx="33" ry="5" fill="#123e2b" opacity=".15"/>
+ <path d="m26 18 52 9-11 48-54-9Z" fill="url(#gold)"/><path d="m28 15 50 9-12 46-51-9Z" fill="url(#jade)"/>
+ <path d="m28 22 42 8-9 33-40-7Z" fill="none" stroke="#e8bf6c" stroke-width="2"/>
+ <path d="m34 54 5-19q8-8 16-6 8 4 9 11l-5 18Z" fill="none" stroke="#f4d589" stroke-width="2"/>
+ <path d="m17 63-2 6m8-5-2 6m8-4-2 6m8-4-2 6m8-4-2 6m8-4-2 6m8-4-2 6" stroke="#ad7d35" stroke-width="2"/>
+</symbol>
+<symbol id="calendar" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="83" rx="32" ry="4" fill="#123e2b" opacity=".15"/>
+ <rect x="17" y="23" width="62" height="55" rx="10" fill="url(#jade)"/><rect x="21" y="35" width="54" height="38" rx="5" fill="url(#paper)"/>
+ <path d="M32 17v15m32-15v15" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+ <g fill="#a47d3e"><circle cx="33" cy="46" r="3"/><circle cx="48" cy="46" r="3"/><circle cx="63" cy="46" r="3"/><circle cx="33" cy="59" r="3"/><circle cx="48" cy="59" r="3"/><circle cx="63" cy="59" r="3"/></g>
+</symbol>
+<symbol id="kaaba" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="82" rx="33" ry="5" fill="#123e2b" opacity=".15"/>
+ <path d="m17 30 32-13 31 13-31 15Z" fill="#456452"/><path d="m17 30 32 15v34L17 65Z" fill="url(#dark)"/><path d="m49 45 31-15v35L49 79Z" fill="#153728"/>
+ <path d="m17 39 32 15 31-15v6L49 60 17 45Z" fill="url(#gold)"/><path d="m60 58 9-4v15l-9 4Z" fill="url(#gold)"/>
+</symbol>
+<symbol id="scale" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="83" rx="29" ry="4" fill="#123e2b" opacity=".15"/>
+ <path d="M29 78q2-7 19-7t19 7Z" fill="url(#jade)"/><path d="M48 24v49M23 32q25-12 50 0" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+ <path d="m25 32-11 24h23Zm46 0L59 56h24Z" fill="none" stroke="#a87d3c" stroke-width="2"/><path d="M13 56q12 17 25 0Zm45 0q13 17 26 0Z" fill="url(#jade)"/><circle cx="48" cy="21" r="5" fill="url(#gold)"/>
+</symbol>
+<symbol id="star" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="82" rx="29" ry="4" fill="#123e2b" opacity=".14"/>
+ <path d="m48 12 10 14 17-2-2 17 13 10-14 10 2 16-17-2-9 13-10-14-17 2 2-17-13-10 14-10-2-16 16 2Z" fill="url(#gold)"/>
+ <path d="m48 20 9 13 13-2-2 14 11 7-12 9 2 12-14-2-7 11-9-12-13 2 2-14-11-7 12-9-2-12 13 2Z" fill="url(#jade)"/>
+ <path d="M55 36a14 14 0 1 0 7 20 15 15 0 0 1-7-20Z" fill="url(#gold)"/>
+</symbol>
+<symbol id="radio" viewBox="0 0 96 96">
+ <ellipse cx="48" cy="82" rx="32" ry="5" fill="#123e2b" opacity=".15"/>
+ <path d="m56 27 17-17" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"/>
+ <rect x="15" y="29" width="66" height="46" rx="10" fill="url(#jade)"/><circle cx="36" cy="52" r="15" fill="url(#paper)"/>
+ <path d="M26 45h20m-23 6h26m-23 6h20" stroke="#9f804a" stroke-width="2"/><circle cx="66" cy="46" r="6" fill="url(#gold)"/><circle cx="66" cy="62" r="4" fill="url(#gold)"/>
+</symbol>
+</svg>

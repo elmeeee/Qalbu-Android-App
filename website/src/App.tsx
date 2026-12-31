@@ -1,9 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { I18nProvider, useI18n, type Locale } from './i18n'
 import { MotionProvider, useRevealObserver } from './motion/MotionContext'
+import { PrayerProvider } from './motion/PrayerContext'
+import { ParallaxMotion } from './motion/ParallaxMotion'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Highlights } from './components/Highlights'
+import { JourneyShowcase } from './components/JourneyShowcase'
+import { PremiumShowcase } from './components/PremiumShowcase'
 import { PrayerSection } from './components/PrayerSection'
 import { Features } from './components/Features'
 import { KimiSection } from './components/KimiSection'
@@ -35,13 +39,16 @@ function Page() {
       <a className="skip-link" href="#main">
         {t.common.skip}
       </a>
+      <ParallaxMotion />
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
         <Highlights />
+        <JourneyShowcase />
         <PrayerSection />
         <Features />
         <KimiSection />
+        <PremiumShowcase />
         <Platforms />
         <About />
         <Faq />
@@ -57,7 +64,7 @@ export default function App({ initialLocale }: { initialLocale: Locale }) {
   return (
     <I18nProvider initial={initialLocale}>
       <MotionProvider>
-        <Page />
+        <PrayerProvider><Page /></PrayerProvider>
       </MotionProvider>
     </I18nProvider>
   )

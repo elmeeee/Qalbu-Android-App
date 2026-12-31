@@ -55,7 +55,7 @@ const ms: Messages = {
     explore: 'Terokai ciri-ciri',
     platformNote: 'Tersedia untuk Android. iOS, macOS, Huawei AppGallery dan Windows akan datang.',
     illustrationNote: 'Ilustrasi antara muka berdasarkan aplikasi Sāat. Jadual yang dipaparkan hanyalah contoh.',
-    phoneLabel: 'Ilustrasi skrin Laman Utama Sāat yang memaparkan contoh jadual solat',
+    phoneLabel: 'Ilustrasi skrin Laman Utama Sāat',
     momentLabel: 'Waktu dalam ilustrasi',
     moments: {
       morning: 'Pagi',
@@ -310,12 +310,12 @@ const ms: Messages = {
       },
       location: {
         q: 'Mengapakah Sāat menggunakan lokasi saya?',
-        a: 'Lokasi digunakan untuk menentukan waktu solat dan arah kiblat, dan tidak dihantar keluar dari peranti anda. Laman web ini sendiri tidak meminta lokasi anda.',
+        a: 'Di laman ini, lokasi diakses selepas anda memberi izin. Koordinat digunakan dalam pelayar untuk mengira waktu solat dan tidak dihantar ke pelayan.',
         link: '',
       },
       sample: {
         q: 'Adakah waktu solat di laman web ini tepat untuk lokasi saya?',
-        a: 'Tidak. Semua waktu solat di laman web ini hanyalah contoh paparan. Untuk jadual mengikut lokasi anda, gunakan aplikasi Sāat.',
+        a: 'Selepas akses lokasi dibenarkan, jadual anggaran dikira pada peranti anda. Semak dengan masjid atau pihak berkuasa setempat.',
         link: '',
       },
     },

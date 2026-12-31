@@ -2349,7 +2349,7 @@ html:not(.js) .tabs__list {
   max-width: 460px;
   padding: 26px 20px;
   border-radius: var(--r-lg);
-  background: url('/assets/app/day.webp') center/cover;
+  background: url('/assets/scene/lantern-landscape.webp') center/cover;
   display: grid;
   gap: 14px;
   position: relative;

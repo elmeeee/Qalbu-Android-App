@@ -1,3 +1,5 @@
+import { DepthBackdrop } from './DepthBackdrop'
+import { WorshipArt, type WorshipArtName } from './WorshipArt'
 import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
 import { DuaDemo, QiblaDemo, RemindersDemo, TasbihDemo, TrackerDemo, WidgetDemo } from './demos/Demos'
@@ -6,13 +8,8 @@ import { BellIcon, CheckIcon } from './Icons'
 const FEATURE_KEYS = ['reminders', 'qibla', 'tasbih', 'dua', 'tracker', 'widget'] as const
 type FeatureKey = (typeof FEATURE_KEYS)[number]
 
-const ICONS: Record<FeatureKey, string | null> = {
-  reminders: null,
-  qibla: '/assets/icons/qibla_3d.webp',
-  tasbih: '/assets/icons/tasbih_3d.webp',
-  dua: '/assets/icons/doazikir_3d.webp',
-  tracker: '/assets/icons/sunnah_3d.webp',
-  widget: null,
+const ICONS: Record<FeatureKey, WorshipArtName | null> = {
+  reminders: null, qibla: 'qibla', tasbih: 'tasbih', dua: 'book', tracker: 'mat', widget: null,
 }
 
 /** Verified against the Google Play listing (description + screenshots + "What's new"). */
@@ -35,17 +32,9 @@ const DEMOS: Record<FeatureKey, () => React.JSX.Element> = {
 }
 
 const TOOLS = ['faraidh', 'zakat', 'hajj', 'jamak', 'janazah', 'fidyah', 'encyclopedia', 'asmaulhusna', 'sunnah', 'radio'] as const
-const TOOL_ICON: Record<(typeof TOOLS)[number], string> = {
-  faraidh: 'faraidh_3d',
-  zakat: 'zakat_3d',
-  hajj: 'hajj_umrah_3d',
-  jamak: 'jamak_3d',
-  janazah: 'jenazah_3d',
-  fidyah: 'fidyah_3d',
-  encyclopedia: 'encyclopedia_3d',
-  asmaulhusna: 'asmaulhusna_3d',
-  sunnah: 'sunnah_3d',
-  radio: 'radio_3d',
+const TOOL_ICON: Record<(typeof TOOLS)[number], WorshipArtName> = {
+  faraidh: 'scale', zakat: 'scale', hajj: 'kaaba', jamak: 'mat', janazah: 'mat',
+  fidyah: 'scale', encyclopedia: 'book', asmaulhusna: 'star', sunnah: 'mat', radio: 'radio',
 }
 
 export function Features() {
@@ -72,7 +61,8 @@ export function Features() {
   }
 
   return (
-    <section className="section features" id="features" aria-labelledby="features-title">
+    <section className="section features" id="features" aria-labelledby="features-title" data-parallax>
+      <DepthBackdrop />
       <div className="container">
         <header className="section-head" data-reveal>
           <p className="eyebrow">
@@ -103,7 +93,7 @@ export function Features() {
                 onClick={() => setActive(k)}
               >
                 {ICONS[k] ? (
-                  <img src={ICONS[k]!} alt="" width="28" height="30" className="tabs__icon" />
+                  <WorshipArt name={ICONS[k]!} className="tabs__icon" />
                 ) : (
                   <span className="tabs__icon tabs__icon--glyph" aria-hidden="true">
                     {k === 'reminders' ? <BellIcon /> : <span className="tabs__widget-glyph" />}
@@ -154,7 +144,7 @@ export function Features() {
           <ul className="tools__grid">
             {TOOLS.map((k, i) => (
               <li key={k} className="tool" style={{ ['--i' as string]: i }}>
-                <img src={`/assets/icons/${TOOL_ICON[k]}.webp`} alt="" width="72" height="77" loading="lazy" decoding="async" />
+                <WorshipArt name={TOOL_ICON[k]} />
                 <strong>{t.features.tools[k].name}</strong>
                 <span>{t.features.tools[k].desc}</span>
               </li>

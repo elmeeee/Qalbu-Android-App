@@ -1,3 +1,4 @@
+import { DepthBackdrop } from './DepthBackdrop'
 import { useI18n } from '../i18n'
 import { DELETE_ACCOUNT_PATH, SUPPORT_EMAIL, playUrl, privacyUrl, termsUrl } from '../content/links'
 import { StoreButton } from './StoreButton'
@@ -18,7 +19,8 @@ const GLYPH = { phone: PhoneGlyph, laptop: LaptopGlyph, desktop: DesktopGlyph, s
 export function Platforms() {
   const { t, locale } = useI18n()
   return (
-    <section className="section platforms" id="platforms" aria-labelledby="platforms-title">
+    <section className="section platforms" id="platforms" aria-labelledby="platforms-title" data-parallax>
+      <DepthBackdrop />
       <div className="container">
         <header className="section-head" data-reveal>
           <p className="eyebrow">
@@ -44,7 +46,7 @@ export function Platforms() {
               >
                 <div className={`device device--${p.device}`} aria-hidden="true">
                   <span className="device__screen">
-                    <img src="/assets/app/saat-icon.webp" alt="" width="40" height="40" loading="lazy" />
+                    <img src="/assets/app/saat-mark.webp" alt="" width="40" height="40" loading="lazy" />
                   </span>
                 </div>
                 <div className="platform__body">
@@ -82,10 +84,11 @@ const VALUE_ICONS = [LeafIcon, HeartIcon, ShieldIcon]
 export function About() {
   const { t } = useI18n()
   return (
-    <section className="section about" id="about" aria-labelledby="about-title">
+    <section className="section about" id="about" aria-labelledby="about-title" data-parallax>
+      <DepthBackdrop />
       <div className="container about__grid">
         <figure className="about__art" data-reveal>
-          <img src="/assets/app/sunset.webp" alt={t.about.imageAlt} width="1200" height="730" loading="lazy" decoding="async" />
+          <img src="/assets/scene/lantern-landscape.webp" alt={t.about.imageAlt} width="1200" height="730" loading="lazy" decoding="async" />
         </figure>
         <div className="about__copy">
           <div data-reveal>
@@ -135,7 +138,8 @@ export function Faq() {
     support: { href: `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Sāat')}`, external: false },
   }
   return (
-    <section className="section faq" id="faq" aria-labelledby="faq-title">
+    <section className="section faq" id="faq" aria-labelledby="faq-title" data-parallax>
+      <DepthBackdrop />
       <div className="container faq__grid">
         <header className="section-head section-head--left" data-reveal>
           <p className="eyebrow">
@@ -145,7 +149,7 @@ export function Faq() {
           <h2 id="faq-title" className="h2">
             {t.faq.title}
           </h2>
-          <img className="faq__kimi" src="/assets/kimi/kimi-thinking-still.webp" alt="" width="160" height="160" loading="lazy" />
+          <img className="faq__kimi" src="/assets/mascot/lentera.webp" alt="" width="160" height="160" loading="lazy" />
         </header>
         <div className="faq__list">
           {FAQ_ORDER.map((k, i) => {
@@ -184,12 +188,13 @@ export function Faq() {
 export function FinalCta() {
   const { t } = useI18n()
   return (
-    <section className="cta" aria-labelledby="cta-title">
+    <section className="cta" aria-labelledby="cta-title" data-parallax>
+      <DepthBackdrop />
       <div className="container">
         <div className="cta__card" data-reveal>
-          <img className="cta__bg" src="/assets/app/night.webp" alt="" width="1200" height="730" loading="lazy" decoding="async" />
+          <img className="cta__bg" src="/assets/scene/lantern-landscape.webp" alt="" width="1200" height="730" loading="lazy" decoding="async" />
           <div className="cta__content">
-            <img className="cta__icon" src="/assets/app/saat-icon.webp" alt="" width="72" height="72" loading="lazy" />
+            <img className="cta__icon" src="/assets/app/saat-mark.webp" alt="" width="72" height="72" loading="lazy" />
             <Ornament className="cta__orn" />
             <h2 id="cta-title" className="h2 h2--light">
               {t.cta.title}
@@ -213,7 +218,7 @@ export function Footer() {
       <div className="container footer__grid">
         <div className="footer__brand">
           <a className="brand brand--footer" href="#top" aria-label={t.nav.home}>
-            <img className="brand__icon" src="/assets/app/saat-icon.webp" alt="" width="40" height="40" loading="lazy" />
+            <img className="brand__icon" src="/assets/app/saat-mark.webp" alt="" width="40" height="40" loading="lazy" />
             <span className="brand__word">Sāat</span>
           </a>
           <p>{t.footer.tagline}</p>

@@ -1,112 +1,65 @@
-import { useState } from 'react'
-import { fmt, useI18n } from '../i18n'
-import { OBLIGATORY, PRAYER_ART, SAMPLE_COUNTDOWN, sampleSource, type ObligatoryPrayer } from '../content/prayer'
-import { CheckIcon } from './Icons'
-import { Ornament } from './Ornament'
+import { useI18n } from '../i18n'
+import { usePrayer } from '../motion/PrayerContext'
+import { prayerCopy } from '../content/prayerCopy'
+import { locationCopy } from '../content/locationCopy'
+import { countdown, formatPrayerTime } from '../content/livePrayer'
+import { METHODS, METHOD_KEYS, type PrayerMethod } from '../content/prayerMethods'
+import { PRAYER_ORDER } from '../content/prayer'
+import { ClockIcon, PinIcon } from './Icons'
+import { LocationPicker } from './LocationPicker'
+import { DepthBackdrop } from './DepthBackdrop'
 
 export function PrayerSection() {
-  const { t } = useI18n()
-  const schedule = sampleSource.getSchedule()
-  const [selected, setSelected] = useState<ObligatoryPrayer>('asr')
-  const prayerName = t.prayers[selected]
-  const order = OBLIGATORY.indexOf(selected)
-
-  return (
-    <section className="section prayer" id="prayer-times" aria-labelledby="prayer-title">
-      <div className="container prayer__grid">
-        <div className="prayer__copy" data-reveal>
-          <p className="eyebrow">
-            <span className="eyebrow__dot" aria-hidden="true" />
-            {t.prayer.eyebrow}
-          </p>
-          <h2 id="prayer-title" className="h2">
-            {t.prayer.title}
-          </h2>
-          <p className="lead">{t.prayer.lead}</p>
-          <ul className="checklist">
-            {t.prayer.points.map((p) => (
-              <li key={p}>
-                <CheckIcon />
-                {p}
-              </li>
-            ))}
-          </ul>
-          <p className="note-box" role="note">
-            <span className="badge badge--sample">{t.common.sample}</span>
-            {t.prayer.sampleNote}
-          </p>
+  const { locale, t } = useI18n()
+  const c = prayerCopy[locale]
+  const l = locationCopy[locale]
+  const { status, requestLocation, schedule, now, zone, method, methodChoice, setMethod } = usePrayer()
+  const date = schedule ? new Intl.DateTimeFormat(locale === 'id' ? 'id-ID' : locale === 'ms' ? 'ms-MY' : 'en-US',
+    { timeZone: zone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now) : ''
+  const tomorrow = schedule && schedule.next.at > schedule.entries[schedule.entries.length - 1].at
+  const entries = schedule?.entries ?? PRAYER_ORDER.map(key => ({ key, at: null }))
+  return <section className="section local-prayer" id="prayer-times" aria-labelledby="prayer-title" data-parallax>
+    <DepthBackdrop />
+    <div className="container depth-content">
+      <header className="local-prayer__header">
+        <div><p className="refresh-kicker"><span />{c.eyebrow}</p>
+          <h2 id="prayer-title" className="refresh-title">{c.title}</h2><p className="refresh-lead">{c.lead}</p></div>
+        <LocationPicker />
+      </header>
+      <div className="local-prayer__body">
+        <div className="local-prayer__visual" data-parallax>
+          <img className="local-prayer__landscape" src="/assets/scene/lantern-landscape.webp" alt="" width="1600" height="900" loading="lazy" />
+          <div className="local-prayer__overlay" aria-hidden="true" />
+          {schedule ? <div className="local-prayer__next">
+            <span><ClockIcon />{c.next}{tomorrow ? ' · ' + c.tomorrow : ''}</span>
+            <strong>{t.prayers[schedule.next.key]}</strong><b>{countdown(schedule.next.at, now)}</b>
+          </div> : <div className="local-prayer__prompt">
+            <p role="status">{status === 'locating' ? c.locating : status === 'denied' ? c.denied
+              : status === 'unavailable' ? c.unavailable : status === 'ready' ? c.polar : c.idle}</p>
+            {status !== 'ready' && <button type="button" onClick={requestLocation} disabled={status === 'locating'}>
+              <PinIcon />{status === 'locating' ? c.locating : status === 'idle' ? c.enable : c.retry}
+            </button>}
+          </div>}
         </div>
-
-        <div className="prayer__panel" data-reveal style={{ ['--d' as string]: 1 }}>
-          <div className="prayer__art" aria-hidden="true">
-            {OBLIGATORY.map((k) => (
-              <img
-                key={k}
-                src={PRAYER_ART[k]}
-                alt=""
-                width="640"
-                height="1387"
-                loading="lazy"
-                decoding="async"
-                className={k === selected ? 'is-active' : ''}
-              />
-            ))}
-            <span className="prayer__art-shade" />
+        <div className="local-prayer__schedule">
+          <div className="local-prayer__schedule-head"><h3>{c.live}</h3>{date && <p>{date}</p>}</div>
+          <ul className="local-prayer__rows" aria-label={c.live}>
+            {entries.map(e => <li key={e.key} className={e.at !== null && e.at === schedule?.next.at ? 'is-next' : ''}>
+              <span className="local-prayer__dot" aria-hidden="true" /><span>{t.prayers[e.key]}</span>
+              <strong>{e.at === null ? '—' : formatPrayerTime(e.at, zone)}</strong>
+            </li>)}
+          </ul>
+          <div className="local-prayer__settings">
+            <label>{l.estimated}<select value={methodChoice} onChange={e => setMethod(e.target.value as PrayerMethod | 'auto')}>
+              <option value="auto">{l.auto} · {METHODS[method].name}</option>
+              {METHOD_KEYS.map(k => <option key={k} value={k}>{METHODS[k].name}</option>)}
+            </select></label>
+            <p>{method === 'karachi' ? 'Asr · Hanafi' : c.standard} · {c.zone} {zone.replaceAll('_', ' ')}</p>
+            <p>{l.methodNote}</p><p>{c.note}</p>
+            {schedule?.entries.some(e => e.adjusted) && <p>{c.adjusted}</p>}
           </div>
-
-          <div className="prayer__card">
-            <div className="prayer__card-head">
-              <span className="badge badge--sample badge--onlight">{t.common.sample}</span>
-              <Ornament className="prayer__orn" />
-            </div>
-
-            <div className="prayer__countdown" aria-live="polite">
-              <span className="prayer__count-label">{t.prayer.countdownLabel}</span>
-              <span className="prayer__count" key={selected}>
-                {SAMPLE_COUNTDOWN[selected]}
-              </span>
-              <span className="prayer__count-until">{fmt(t.prayer.countdownUntil, { prayer: prayerName })}</span>
-              <span className="prayer__count-note">{t.prayer.notLive}</span>
-            </div>
-
-            <p className="prayer__hint" id="prayer-hint">
-              {t.prayer.selectHint}
-            </p>
-            <ul className="prayer__list" aria-label={t.prayer.scheduleLabel} aria-describedby="prayer-hint">
-              {schedule.entries.map((e, i) => {
-                const isObligatory = e.key !== 'sunrise'
-                const key = e.key as ObligatoryPrayer
-                const isSel = isObligatory && key === selected
-                const isPast = isObligatory && OBLIGATORY.indexOf(key) < order
-                return (
-                  <li key={e.key} style={{ ['--i' as string]: i }}>
-                    {isObligatory ? (
-                      <button
-                        type="button"
-                        className={`prayer__row ${isSel ? 'is-selected' : ''} ${isPast ? 'is-past' : ''}`}
-                        aria-pressed={isSel}
-                        onClick={() => setSelected(key)}
-                      >
-                        <span className="prayer__dot" aria-hidden="true" />
-                        <span className="prayer__name">{t.prayers[e.key]}</span>
-                        <span className="prayer__time">{e.time}</span>
-                      </button>
-                    ) : (
-                      <div className="prayer__row prayer__row--static">
-                        <span className="prayer__dot" aria-hidden="true" />
-                        <span className="prayer__name">{t.prayers[e.key]}</span>
-                        <span className="prayer__time">{e.time}</span>
-                      </div>
-                    )}
-                  </li>
-                )
-              })}
-            </ul>
-            <p className="prayer__foot">{t.prayer.useApp}</p>
-          </div>
-          <p className="sr-only">{fmt(t.prayer.artAlt, { prayer: prayerName })}</p>
         </div>
       </div>
-    </section>
-  )
+    </div>
+  </section>
 }

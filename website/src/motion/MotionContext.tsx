@@ -1,94 +1,20 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode, type RefObject } from 'react'
-
-const MOTION_KEY = 'saat.motion'
-
-type MotionCtx = {
-  /** OS-level prefers-reduced-motion. */
-  reduced: boolean
-  /** Visitor pressed the pause button. */
-  paused: boolean
-  /** Tab is hidden. */
-  hidden: boolean
-  /** True when non-essential looping motion may run. */
-  animate: boolean
-  togglePaused: () => void
-}
-
-const Ctx = createContext<MotionCtx>({
-  reduced: false,
-  paused: false,
-  hidden: false,
-  animate: false,
-  togglePaused: () => {},
-})
+import { useEffect, type ReactNode } from 'react'
 
 export function MotionProvider({ children }: { children: ReactNode }) {
-  const [reduced, setReduced] = useState(false)
-  const [paused, setPaused] = useState(false)
-  const [hidden, setHidden] = useState(false)
-
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const onMq = () => setReduced(mq.matches)
-    onMq()
-    mq.addEventListener('change', onMq)
-    try {
-      setPaused(window.localStorage.getItem(MOTION_KEY) === 'paused')
-    } catch {
-      /* ignore */
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => {
+      document.documentElement.dataset.motion = media.matches ? 'reduced' : document.hidden ? 'paused' : 'on'
     }
-    const onVis = () => setHidden(document.visibilityState === 'hidden')
-    onVis()
-    document.addEventListener('visibilitychange', onVis)
+    update()
+    media.addEventListener('change', update)
+    document.addEventListener('visibilitychange', update)
     return () => {
-      mq.removeEventListener('change', onMq)
-      document.removeEventListener('visibilitychange', onVis)
+      media.removeEventListener('change', update)
+      document.removeEventListener('visibilitychange', update)
     }
   }, [])
-
-  const animate = !reduced && !paused && !hidden
-
-  useEffect(() => {
-    const root = document.documentElement
-    root.dataset.motion = reduced ? 'reduced' : paused || hidden ? 'paused' : 'on'
-  }, [reduced, paused, hidden])
-
-  const togglePaused = useCallback(() => {
-    setPaused((p) => {
-      const next = !p
-      try {
-        window.localStorage.setItem(MOTION_KEY, next ? 'paused' : 'on')
-      } catch {
-        /* ignore */
-      }
-      return next
-    })
-  }, [])
-
-  const value = useMemo(
-    () => ({ reduced, paused, hidden, animate, togglePaused }),
-    [reduced, paused, hidden, animate, togglePaused],
-  )
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
-}
-
-export const useMotion = () => useContext(Ctx)
-
-/** Visibility of an element in the viewport (used to pause off-screen loops / 3D). */
-export function useInView<T extends Element>(ref: RefObject<T | null>, rootMargin = '0px'): boolean {
-  const [inView, setInView] = useState(false)
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (!('IntersectionObserver' in window)) {
-      setInView(true)
-      return
-    }
-    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { rootMargin })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [ref, rootMargin])
-  return inView
+  return children
 }
 
 /**

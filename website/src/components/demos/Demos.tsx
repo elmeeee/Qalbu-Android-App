@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from 'react'
+import { useRef, useState, type PointerEvent as RPointerEvent } from 'react'
 import { fmt, useI18n } from '../../i18n'
-import { sampleSource } from '../../content/prayer'
+import { usePrayer } from '../../motion/PrayerContext'
+import { formatPrayerTime } from '../../content/livePrayer'
+import { OBLIGATORY } from '../../content/prayer'
 import { CheckIcon, ChevronLeft, ChevronRight, MosqueIcon, ResetIcon } from '../Icons'
+import { WorshipArt, type WorshipArtName } from '../WorshipArt'
 
 /* ---------------- Reminders ---------------- */
 export function RemindersDemo() {
   const { t } = useI18n()
   const d = t.demos.reminders
-  const [run, setRun] = useState(0)
   const items = [
     { title: fmt(d.prayerTitle, { prayer: t.prayers.dhuhr }), body: fmt(d.prayerBody, { prayer: t.prayers.dhuhr }), time: d.now, accent: true },
     { title: d.dhuhaTitle, body: d.dhuhaBody, time: '08:15' },
@@ -19,10 +21,10 @@ export function RemindersDemo() {
         <span className="badge badge--sample">{t.common.sample}</span>
         {d.label}
       </span>
-      <ul className="notif-stack" key={run}>
+      <ul className="notif-stack">
         {items.map((n, i) => (
           <li key={i} className={`notif ${n.accent ? 'notif--accent' : ''}`} style={{ ['--i' as string]: i }}>
-            <img src="/assets/app/saat-icon.webp" alt="" width="36" height="36" className="notif__icon" />
+            <img src="/assets/app/saat-mark.webp" alt="" width="36" height="36" className="notif__icon" />
             <div className="notif__body">
               <div className="notif__top">
                 <strong>Sāat</strong>
@@ -34,10 +36,6 @@ export function RemindersDemo() {
           </li>
         ))}
       </ul>
-      <button type="button" className="btn btn--soft btn--sm" onClick={() => setRun((r) => r + 1)}>
-        <ResetIcon className="btn__icon" />
-        {d.replay}
-      </button>
     </div>
   )
 }
@@ -220,7 +218,7 @@ export function TasbihDemo() {
 }
 
 /* ---------------- Du'a & Dhikr ---------------- */
-const DUA_ICONS = ['/assets/icons/doazikir_3d.webp', '/assets/icons/sunnah_3d.webp', '/assets/icons/doazikir_3d.webp', '/assets/icons/asmaulhusna_3d.webp']
+const DUA_ICONS: WorshipArtName[] = ['book', 'mat', 'tasbih', 'star']
 export function DuaDemo() {
   const { t } = useI18n()
   const d = t.demos.dua
@@ -233,7 +231,7 @@ export function DuaDemo() {
       <ul className="dua-list">
         {d.items.map((it, i) => (
           <li key={it.title} style={{ ['--i' as string]: i }}>
-            <img src={DUA_ICONS[i]} alt="" width="56" height="60" loading="lazy" />
+            <WorshipArt name={DUA_ICONS[i] ?? 'book'} />
             <span>
               <strong>{it.title}</strong>
               <em>{it.meta}</em>
@@ -299,18 +297,9 @@ export function TrackerDemo() {
 export function WidgetDemo() {
   const { t } = useI18n()
   const d = t.demos.widget
-  const entries = sampleSource.getSchedule().entries.filter((e) => e.key !== 'sunrise')
-  const [i, setI] = useState(1)
-  useEffect(() => {
-    // Highlight cycles only as a visual preview; not a clock.
-    const root = document.documentElement
-    if (root.dataset.motion !== 'on') return
-    const id = window.setInterval(() => {
-      if (document.documentElement.dataset.motion === 'on') setI((v) => (v + 1) % entries.length)
-    }, 3200)
-    return () => window.clearInterval(id)
-  }, [entries.length])
-  const next = entries[i]
+  const { schedule, zone } = usePrayer()
+  const next = schedule?.next
+  const entries = OBLIGATORY.map(key => schedule?.entries.find(e => e.key === key) ?? { key, at: null })
   return (
     <div className="demo demo--widget">
       <span className="demo__label">
@@ -322,17 +311,17 @@ export function WidgetDemo() {
           <span className="widget__badge">
             <MosqueIcon />
           </span>
-          <span className="widget__text" key={next.key}>
-            <span className="widget__title">{t.prayers[next.key]}</span>
-            <span className="widget__time">{next.time}</span>
+          <span className="widget__text">
+            <span className="widget__title">{next ? t.prayers[next.key] : "—"}</span>
+            <span className="widget__time">{next ? formatPrayerTime(next.at, zone) : "—"}</span>
             <span className="widget__sub">{d.nextLabel}</span>
           </span>
         </div>
         <div className="widget widget--times">
-          {entries.map((e, k) => (
-            <span key={e.key} className={k === i ? 'is-next' : ''}>
+          {entries.map((e) => (
+            <span key={e.key} className={e.key === next?.key ? 'is-next' : ''}>
               <em>{t.prayers[e.key]}</em>
-              <b>{e.time}</b>
+              <b>{e.at !== null ? formatPrayerTime(e.at, zone) : "—"}</b>
             </span>
           ))}
         </div>

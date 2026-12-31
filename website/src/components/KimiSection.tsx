@@ -1,20 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { DepthBackdrop } from './DepthBackdrop'
+import { useEffect, useState } from 'react'
 import { useI18n } from '../i18n'
-import { useInView, useMotion } from '../motion/MotionContext'
 import { BellIcon, CheckIcon, SparkIcon } from './Icons'
 
-/**
- * Kīmi uses only authentic app assets: the idle/thinking animations
- * (res/drawable/kimi_*_preview.gif, re-encoded as animated WebP) and mascot
- * stills. Motion is limited to gentle CSS transforms; the character itself is
- * never redrawn. When motion is paused/reduced we swap to still frames.
- */
+/** The current Sāat lantern artwork is animated with CSS. */
 export function KimiSection() {
   const { t } = useI18n()
-  const { animate } = useMotion()
-  const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, '80px')
-  const play = animate && inView
   const [greeting, setGreeting] = useState(false)
   const [topic, setTopic] = useState<number | null>(null)
   const [thinking, setThinking] = useState(false)
@@ -35,15 +26,16 @@ export function KimiSection() {
   const c = t.kimi.chat
 
   return (
-    <section ref={ref} className="section kimi" id="kimi" aria-labelledby="kimi-title">
+    <section className="section kimi" id="kimi" aria-labelledby="kimi-title" data-parallax>
+      <DepthBackdrop />
       <div className="kimi__stars" aria-hidden="true" />
       <div className="container kimi__grid">
         <div className="kimi__hero" data-reveal>
-          <div className={`kimi__stage ${greeting ? 'is-greeting' : ''}`}>
+          <div data-parallax className={`kimi__stage ${greeting ? 'is-greeting' : ''}`}>
             <span className="kimi__glow" aria-hidden="true" />
             <button type="button" className="kimi__mascot" onClick={() => setGreeting(true)} aria-describedby="kimi-bubble">
               <img
-                src={play ? '/assets/kimi/kimi-idle.webp' : '/assets/kimi/kimi-idle-still.webp'}
+                src="/assets/mascot/lentera.webp"
                 alt={t.kimi.imageAlt}
                 width="360"
                 height="360"
@@ -105,7 +97,7 @@ export function KimiSection() {
 
           <div className="chat" data-reveal style={{ ['--d' as string]: 3 }} role="group" aria-label={c.label}>
             <div className="chat__head">
-              <img src="/assets/kimi/kimi-thinking-still.webp" alt="" width="40" height="40" />
+              <img src="/assets/mascot/lentera.webp" alt="" width="40" height="40" />
               <div>
                 <strong>{t.kimi.cards.ask.title}</strong>
                 <span className="badge badge--sample badge--tiny">{t.common.sample}</span>
@@ -123,7 +115,7 @@ export function KimiSection() {
                   {thinking ? (
                     <>
                       <img
-                        src={animate ? '/assets/kimi/kimi-thinking.webp' : '/assets/kimi/kimi-thinking-still.webp'}
+                        src="/assets/mascot/lentera.webp"
                         alt=""
                         width="36"
                         height="36"
@@ -157,9 +149,9 @@ export function KimiSection() {
         <ul className="kimi__moments">
           {(
             [
-              ['prayer', '/assets/kimi/prayer.webp'],
-              ['lantern', '/assets/kimi/bawa_lentera.webp'],
-              ['announce', '/assets/kimi/toa.webp'],
+              ['prayer', '/assets/mascot/prayer.webp'],
+              ['lantern', '/assets/mascot/reading.webp'],
+              ['announce', '/assets/mascot/toa.webp'],
             ] as const
           ).map(([k, src], i) => (
             <li key={k} data-reveal style={{ ['--d' as string]: i }}>

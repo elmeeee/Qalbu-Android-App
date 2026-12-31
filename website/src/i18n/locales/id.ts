@@ -57,7 +57,7 @@ const id = {
     explore: 'Jelajahi fitur',
     platformNote: 'Tersedia untuk Android. iOS, macOS, Huawei AppGallery, dan Windows segera hadir.',
     illustrationNote: 'Ilustrasi antarmuka berdasarkan aplikasi Sāat. Jadwal yang tampil hanyalah contoh.',
-    phoneLabel: 'Ilustrasi layar Beranda Sāat yang menampilkan contoh jadwal shalat',
+    phoneLabel: 'Ilustrasi layar Beranda Sāat',
     momentLabel: 'Momen hari ini pada ilustrasi',
     moments: {
       morning: 'Pagi',
@@ -246,7 +246,7 @@ const id = {
     moments: 'Kīmi di berbagai momen',
     momentAlts: {
       prayer: 'Kīmi sedang berdoa di atas sajadah',
-      lantern: 'Kīmi membawa lentera dan bulan sabit',
+      lantern: 'Kīmi membaca Al-Qur’an',
       announce: 'Kīmi memegang pengeras suara dengan gembira',
     },
   },
@@ -312,12 +312,12 @@ const id = {
       },
       location: {
         q: 'Untuk apa Sāat menggunakan lokasi saya?',
-        a: 'Lokasi dipakai untuk menentukan waktu shalat dan arah kiblat, dan tidak dikirim keluar dari perangkatmu. Website ini sendiri tidak meminta lokasimu.',
+        a: 'Di website, lokasi hanya diakses setelah kamu memberi izin. Koordinat dipakai di browser untuk menghitung jadwal shalat dan tidak dikirim ke server.',
         link: '',
       },
       sample: {
         q: 'Apakah waktu shalat di website ini akurat untuk lokasi saya?',
-        a: 'Tidak. Semua waktu shalat di website ini hanyalah contoh tampilan. Untuk jadwal sesuai lokasimu, gunakan aplikasi Sāat.',
+        a: 'Jadwal dihitung dari lokasi perangkat setelah izin diberikan. Hasilnya berupa perkiraan, jadi cocokkan dengan jadwal masjid atau otoritas setempat.',
         link: '',
       },
     },

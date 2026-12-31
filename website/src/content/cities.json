@@ -1,0 +1,482 @@
+[
+  {
+    "name": "Jakarta",
+    "region": "DKI Jakarta",
+    "country": "ID",
+    "latitude": -6.2088,
+    "longitude": 106.8456,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Surabaya",
+    "region": "Jawa Timur",
+    "country": "ID",
+    "latitude": -7.2575,
+    "longitude": 112.7521,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Bandung",
+    "region": "Jawa Barat",
+    "country": "ID",
+    "latitude": -6.9175,
+    "longitude": 107.6191,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Medan",
+    "region": "Sumatera Utara",
+    "country": "ID",
+    "latitude": 3.5952,
+    "longitude": 98.6722,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Semarang",
+    "region": "Jawa Tengah",
+    "country": "ID",
+    "latitude": -6.9667,
+    "longitude": 110.4167,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Makassar",
+    "region": "Sulawesi Selatan",
+    "country": "ID",
+    "latitude": -5.1477,
+    "longitude": 119.4327,
+    "zone": "Asia/Makassar"
+  },
+  {
+    "name": "Palembang",
+    "region": "Sumatera Selatan",
+    "country": "ID",
+    "latitude": -2.9761,
+    "longitude": 104.7754,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Tangerang",
+    "region": "Banten",
+    "country": "ID",
+    "latitude": -6.1783,
+    "longitude": 106.6319,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Depok",
+    "region": "Jawa Barat",
+    "country": "ID",
+    "latitude": -6.4025,
+    "longitude": 106.7942,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Bekasi",
+    "region": "Jawa Barat",
+    "country": "ID",
+    "latitude": -6.2383,
+    "longitude": 106.9756,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Yogyakarta",
+    "region": "DI Yogyakarta",
+    "country": "ID",
+    "latitude": -7.7956,
+    "longitude": 110.3695,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Malang",
+    "region": "Jawa Timur",
+    "country": "ID",
+    "latitude": -7.9666,
+    "longitude": 112.6326,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Denpasar",
+    "region": "Bali",
+    "country": "ID",
+    "latitude": -8.6705,
+    "longitude": 115.2126,
+    "zone": "Asia/Makassar"
+  },
+  {
+    "name": "Banjarmasin",
+    "region": "Kalimantan Selatan",
+    "country": "ID",
+    "latitude": -3.3186,
+    "longitude": 114.5944,
+    "zone": "Asia/Makassar"
+  },
+  {
+    "name": "Pontianak",
+    "region": "Kalimantan Barat",
+    "country": "ID",
+    "latitude": -0.0263,
+    "longitude": 109.3425,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Balikpapan",
+    "region": "Kalimantan Timur",
+    "country": "ID",
+    "latitude": -1.2379,
+    "longitude": 116.8529,
+    "zone": "Asia/Makassar"
+  },
+  {
+    "name": "Pekanbaru",
+    "region": "Riau",
+    "country": "ID",
+    "latitude": 0.5071,
+    "longitude": 101.4478,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Padang",
+    "region": "Sumatera Barat",
+    "country": "ID",
+    "latitude": -0.9471,
+    "longitude": 100.4172,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Manado",
+    "region": "Sulawesi Utara",
+    "country": "ID",
+    "latitude": 1.4748,
+    "longitude": 124.8421,
+    "zone": "Asia/Makassar"
+  },
+  {
+    "name": "Mataram",
+    "region": "Nusa Tenggara Barat",
+    "country": "ID",
+    "latitude": -8.5833,
+    "longitude": 116.1167,
+    "zone": "Asia/Makassar"
+  },
+  {
+    "name": "Kupang",
+    "region": "Nusa Tenggara Timur",
+    "country": "ID",
+    "latitude": -10.1772,
+    "longitude": 123.607,
+    "zone": "Asia/Makassar"
+  },
+  {
+    "name": "Jayapura",
+    "region": "Papua",
+    "country": "ID",
+    "latitude": -2.5337,
+    "longitude": 140.7181,
+    "zone": "Asia/Jayapura"
+  },
+  {
+    "name": "Aceh",
+    "region": "Aceh",
+    "country": "ID",
+    "latitude": 5.5483,
+    "longitude": 95.3238,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Banda Aceh",
+    "region": "Aceh",
+    "country": "ID",
+    "latitude": 5.5483,
+    "longitude": 95.3238,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Lhokseumawe",
+    "region": "Aceh",
+    "country": "ID",
+    "latitude": 5.1801,
+    "longitude": 97.1507,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Batam",
+    "region": "Kepulauan Riau",
+    "country": "ID",
+    "latitude": 1.0456,
+    "longitude": 104.0305,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Cirebon",
+    "region": "Jawa Barat",
+    "country": "ID",
+    "latitude": -6.732,
+    "longitude": 108.5523,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Solo",
+    "region": "Jawa Tengah",
+    "country": "ID",
+    "latitude": -7.5755,
+    "longitude": 110.8243,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Samarinda",
+    "region": "Kalimantan Timur",
+    "country": "ID",
+    "latitude": -0.5022,
+    "longitude": 117.1536,
+    "zone": "Asia/Makassar"
+  },
+  {
+    "name": "Tasikmalaya",
+    "region": "Jawa Barat",
+    "country": "ID",
+    "latitude": -7.3274,
+    "longitude": 108.2207,
+    "zone": "Asia/Jakarta"
+  },
+  {
+    "name": "Kuala Lumpur",
+    "region": "Wilayah Persekutuan",
+    "country": "MY",
+    "latitude": 3.139,
+    "longitude": 101.6869,
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "name": "Johor Bahru",
+    "region": "Johor",
+    "country": "MY",
+    "latitude": 1.4927,
+    "longitude": 103.7414,
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "name": "Penang",
+    "region": "Pulau Pinang",
+    "country": "MY",
+    "latitude": 5.4141,
+    "longitude": 100.3288,
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "name": "Kota Kinabalu",
+    "region": "Sabah",
+    "country": "MY",
+    "latitude": 5.9804,
+    "longitude": 116.0735,
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "name": "Kuching",
+    "region": "Sarawak",
+    "country": "MY",
+    "latitude": 1.5535,
+    "longitude": 110.3593,
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "name": "Singapore",
+    "region": "",
+    "country": "SG",
+    "latitude": 1.3521,
+    "longitude": 103.8198,
+    "zone": "Asia/Singapore"
+  },
+  {
+    "name": "Bandar Seri Begawan",
+    "region": "Brunei",
+    "country": "BN",
+    "latitude": 4.9031,
+    "longitude": 114.9398,
+    "zone": "Asia/Brunei"
+  },
+  {
+    "name": "Makkah",
+    "region": "Makkah",
+    "country": "SA",
+    "latitude": 21.4225,
+    "longitude": 39.8262,
+    "zone": "Asia/Riyadh"
+  },
+  {
+    "name": "Madinah",
+    "region": "Madinah",
+    "country": "SA",
+    "latitude": 24.4672,
+    "longitude": 39.6111,
+    "zone": "Asia/Riyadh"
+  },
+  {
+    "name": "Riyadh",
+    "region": "Riyadh",
+    "country": "SA",
+    "latitude": 24.7136,
+    "longitude": 46.6753,
+    "zone": "Asia/Riyadh"
+  },
+  {
+    "name": "Jeddah",
+    "region": "Makkah",
+    "country": "SA",
+    "latitude": 21.4858,
+    "longitude": 39.1925,
+    "zone": "Asia/Riyadh"
+  },
+  {
+    "name": "Dubai",
+    "region": "Dubai",
+    "country": "AE",
+    "latitude": 25.2048,
+    "longitude": 55.2708,
+    "zone": "Asia/Dubai"
+  },
+  {
+    "name": "Doha",
+    "region": "Qatar",
+    "country": "QA",
+    "latitude": 25.2854,
+    "longitude": 51.531,
+    "zone": "Asia/Qatar"
+  },
+  {
+    "name": "Kuwait City",
+    "region": "Kuwait",
+    "country": "KW",
+    "latitude": 29.3759,
+    "longitude": 47.9774,
+    "zone": "Asia/Kuwait"
+  },
+  {
+    "name": "Istanbul",
+    "region": "Türkiye",
+    "country": "TR",
+    "latitude": 41.0082,
+    "longitude": 28.9784,
+    "zone": "Europe/Istanbul"
+  },
+  {
+    "name": "Cairo",
+    "region": "Egypt",
+    "country": "EG",
+    "latitude": 30.0444,
+    "longitude": 31.2357,
+    "zone": "Africa/Cairo"
+  },
+  {
+    "name": "Karachi",
+    "region": "Sindh",
+    "country": "PK",
+    "latitude": 24.8607,
+    "longitude": 67.0011,
+    "zone": "Asia/Karachi"
+  },
+  {
+    "name": "Lahore",
+    "region": "Punjab",
+    "country": "PK",
+    "latitude": 31.5204,
+    "longitude": 74.3587,
+    "zone": "Asia/Karachi"
+  },
+  {
+    "name": "Dhaka",
+    "region": "Bangladesh",
+    "country": "BD",
+    "latitude": 23.8103,
+    "longitude": 90.4125,
+    "zone": "Asia/Dhaka"
+  },
+  {
+    "name": "Tehran",
+    "region": "Iran",
+    "country": "IR",
+    "latitude": 35.6892,
+    "longitude": 51.389,
+    "zone": "Asia/Tehran"
+  },
+  {
+    "name": "Bangkok",
+    "region": "Thailand",
+    "country": "TH",
+    "latitude": 13.7563,
+    "longitude": 100.5018,
+    "zone": "Asia/Bangkok"
+  },
+  {
+    "name": "Manila",
+    "region": "Philippines",
+    "country": "PH",
+    "latitude": 14.5995,
+    "longitude": 120.9842,
+    "zone": "Asia/Manila"
+  },
+  {
+    "name": "Hong Kong",
+    "region": "Hong Kong",
+    "country": "HK",
+    "latitude": 22.3193,
+    "longitude": 114.1694,
+    "zone": "Asia/Hong_Kong"
+  },
+  {
+    "name": "Tokyo",
+    "region": "Japan",
+    "country": "JP",
+    "latitude": 35.6762,
+    "longitude": 139.6503,
+    "zone": "Asia/Tokyo"
+  },
+  {
+    "name": "London",
+    "region": "United Kingdom",
+    "country": "GB",
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "zone": "Europe/London"
+  },
+  {
+    "name": "Paris",
+    "region": "France",
+    "country": "FR",
+    "latitude": 48.8566,
+    "longitude": 2.3522,
+    "zone": "Europe/Paris"
+  },
+  {
+    "name": "New York",
+    "region": "New York",
+    "country": "US",
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "zone": "America/New_York"
+  },
+  {
+    "name": "Los Angeles",
+    "region": "California",
+    "country": "US",
+    "latitude": 34.0522,
+    "longitude": -118.2437,
+    "zone": "America/Los_Angeles"
+  },
+  {
+    "name": "Toronto",
+    "region": "Ontario",
+    "country": "CA",
+    "latitude": 43.6532,
+    "longitude": -79.3832,
+    "zone": "America/Toronto"
+  },
+  {
+    "name": "Sydney",
+    "region": "New South Wales",
+    "country": "AU",
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "zone": "Australia/Sydney"
+  }
+]

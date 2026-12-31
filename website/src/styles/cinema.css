@@ -1,0 +1,174 @@
+/* A full-width scene with independently moving foreground, scenery and light. */
+.cinema {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: clamp(590px, 48vw, 790px); display: grid; align-items: center;
+  background: #f8f1df; color: #123c2d;
+}
+.cinema__landscape, .cinema__veil, .cinema__light { position: absolute; inset: 0; pointer-events: none; }
+.cinema__landscape { left: 22%; overflow: hidden; z-index: -3; }
+.cinema__landscape img { width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
+.cinema__veil {
+  z-index: -2; background: linear-gradient(90deg,#fbf6e9 0%,#fbf6e9 23%,#fbf6e9f2 32%,#fbf6e999 44%,transparent 60%),
+    linear-gradient(0deg,#f4ebd52e,transparent 25%);
+}
+.cinema__inner {
+  width: min(1480px,92%); margin: auto; display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: center;
+  min-height: inherit; gap: 24px;
+}
+.cinema__copy { padding: 48px 0; max-width: 570px; }
+.cinema h1 {
+  font: 650 clamp(3.3rem,5.8vw,6.8rem)/1.02 var(--font-display);
+  letter-spacing: -.06em; color: #103d2b; margin: 0;
+}
+.cinema h1 span, .cinema h1 em { display: block; }
+.cinema h1 em { color: #397253; font-weight: 550; }
+.cinema__lead { color: #365343; font-size: clamp(1rem,1.35vw,1.25rem); line-height: 1.7; margin: 24px 0 28px; max-width: 480px; }
+.cinema__actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+.cinema__actions .store-btn { background: #07533b; color: #fff9e9; border-color: #07533b; }
+.cinema__location { margin-top: 26px; }
+.cinema__device { position: relative; align-self: stretch; display: grid; place-items: center; margin: 0; }
+.cinema__phone {
+  width: clamp(172px,16vw,270px); aspect-ratio: 360 / 777;
+  padding: 5px; border-radius: 10% / 5%; position: relative; margin-left: -31%;
+  background: linear-gradient(110deg,#f3d99f,#87734b 7%,#21382a 13%,#081b12 80%,#b29a62 96%,#e8c987);
+  box-shadow: 10px 10px 0 -4px #756344, 18px 28px 34px #23372155, 0 0 0 1px #e5c584;
+  transform: perspective(1000px) rotateY(-13deg) rotateZ(-6deg);
+}
+.cinema__phone .showcase__camera { width: 5%; top: 2.1%; }
+.cinema__device figcaption {
+  position: absolute; bottom: 24px; left: 16%; color: #214432; background: #fff8e9c9;
+  backdrop-filter: blur(12px); padding: 7px 14px; border-radius: 999px; font-size: .72rem; font-weight: 650;
+}
+.cinema__light {
+  z-index: -1; background: radial-gradient(ellipse at 73% 35%,#fff3c633,transparent 32%);
+  mix-blend-mode: screen;
+}
+.location-pill {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 9px 16px;
+  border-radius: 999px; border: 1px solid #c5d5bf; background: #edf2e3e8; color: #194b34;
+  font: 650 .91rem/1.3 var(--font-sans); cursor: pointer; text-align: left;
+}
+.location-pill svg, .location-dialog__device svg { width: 20px; height: 20px; flex: none; }
+.location-pill:hover { background: #dfead4; }
+.location-dialog {
+  width: min(460px,calc(100% - 32px)); max-height: min(75vh,650px); padding: 0;
+  border: 1px solid #c9d8c2; border-radius: 26px; background: #fffaf0; color: #173c2b;
+  box-shadow: 0 24px 70px #142a2055;
+}
+.location-dialog::backdrop { background: #10281e88; backdrop-filter: blur(5px); }
+.location-dialog__inner { padding: 24px; }
+.location-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.location-dialog h2 { font: 650 1.5rem/1.2 var(--font-display); }
+.location-dialog header button { border: 0; background: #e8efdd; color: #234735; border-radius: 50%; width: 40px; height: 40px; font-size: 1.6rem; cursor: pointer; }
+.location-dialog p { color: #4b6252; margin: 10px 0 16px; }
+.location-dialog__device {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 12px; border-radius: 14px;
+  background: #14583e; color: #fff9e9; border: 0; cursor: pointer; font: inherit;
+}
+.location-dialog label { display: grid; gap: 7px; font-weight: 650; margin-top: 18px; }
+.location-dialog input, .local-prayer__settings select { min-height: 44px; }
+.location-dialog input { border: 1px solid #bfceb8; border-radius: 12px; padding: 10px 12px; background: #fffdf6; color: #183a2b; font: inherit; }
+.location-dialog__cities { max-height: 260px; overflow: auto; margin-top: 8px; }
+.location-dialog__cities button { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 11px 8px; text-align: left; border: 0; border-bottom: 1px solid #dce4d5; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.location-dialog__cities button:hover { background: #e8efdd; }
+.location-dialog__cities small { color: #526857; }
+
+/* Architectural engraving and reflected light form the distant page layer. */
+main > section:has(> .depth-backdrop) { position: relative; isolation: isolate; overflow: clip; }
+.depth-backdrop { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.depth-backdrop__glow {
+  position: absolute; inset: -20%;
+  background: radial-gradient(ellipse at 12% 25%,#c0a86b14,transparent 32%),
+    radial-gradient(ellipse at 88% 72%,#91b78620,transparent 36%);
+}
+.depth-backdrop__engraving {
+  position: absolute; width: clamp(210px,30vw,520px); height: auto; right: -5%; top: 8%;
+  stroke: #638260; stroke-width: 1; opacity: .13;
+}
+.depth-backdrop__orb {
+  position: absolute; width: 23vw; aspect-ratio: 1; left: -10%; bottom: -55%;
+  background: radial-gradient(circle,#d3bd7840,transparent 68%); border-radius: 50%;
+}
+main > section:has(> .depth-backdrop) > .container,
+main > section:has(> .depth-backdrop) > .highlights__inner { position: relative; z-index: 1; }
+.premium-showcase .depth-backdrop__engraving, .kimi .depth-backdrop__engraving { stroke: #e7c583; opacity: .17; }
+.journey-showcase .depth-backdrop__engraving { right: auto; left: -7%; top: 22%; }
+.local-prayer .depth-backdrop__engraving { top: -4%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cinema__landscape img {
+    transform: translate3d(calc(var(--px,0) * -13px),calc(var(--py,0) * -9px + var(--ps,0) * 12px),0) scale(1.055);
+    transition: transform .65s cubic-bezier(.22,1,.36,1);
+    animation: scenery-breathe 15s ease-in-out infinite;
+  }
+  .cinema__phone {
+    transform: perspective(1000px) rotateY(calc(-13deg + var(--px,0) * 5deg)) rotateZ(calc(-6deg + var(--py,0) * 2deg));
+    animation: cinema-float 5s ease-in-out infinite;
+    transition: transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .cinema__light { animation: light-drift 9s ease-in-out infinite alternate; }
+  .depth-backdrop__engraving {
+    transform: translate3d(calc(var(--px,0) * -10px),calc(var(--ps,0) * 42px),0);
+    transition: transform .55s ease;
+  }
+  .depth-backdrop__glow { animation: ambient-drift 18s ease-in-out infinite alternate; }
+  .depth-backdrop__orb { animation: light-drift 11s ease-in-out infinite alternate-reverse; }
+  .highlight, .premium-tile, .tool, .platform, .kcard {
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+}
+@keyframes cinema-float { 50% { translate: 0 -12px; } }
+@keyframes scenery-breathe { 0%,100% { scale: 1; } 50% { scale: 1.025; } }
+@keyframes light-drift { from { translate: -2% 0; opacity: .65; } to { translate: 3% -2%; opacity: 1; } }
+@keyframes ambient-drift { from { translate: -2% -1%; } to { translate: 2% 2%; } }
+[data-motion="paused"] *, [data-motion="paused"] *::before, [data-motion="paused"] *::after { animation-play-state: paused !important; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .highlight:hover, .premium-tile:hover, .tool:hover, .platform:hover, .kcard:hover { transform: translateY(-4px); box-shadow: 0 14px 28px -16px #263f3655; }
+}
+@media (max-width: 900px) {
+  .cinema { min-height: 520px; }
+  .cinema h1 { font-size: clamp(2.7rem,5.5vw,4.5rem); }
+  .cinema__phone { width: clamp(145px,19vw,185px); }
+  .cinema__landscape { left: 14%; }
+}
+@media (max-width: 680px) {
+  .cinema { display: block; min-height: 0; background: #fbf6e9; }
+  .cinema__inner { display: flex; flex-direction: column; width: 100%; gap: 0; }
+  .cinema__copy { width: 90%; padding: 26px 0 12px; }
+  .cinema h1 { font-size: clamp(2.7rem,10.5vw,4.4rem); }
+  .cinema__lead { margin: 14px 0 18px; }
+  .cinema__location { margin-top: 14px; }
+  .cinema__device { width: 100%; height: 340px; overflow: hidden; }
+  .cinema__landscape { top: auto; bottom: 0; left: 0; height: 340px; }
+  .cinema__landscape img { object-position: 75% center; }
+  .cinema__veil { top: auto; height: 340px; background: linear-gradient(180deg,#fbf6e966,transparent 30%); }
+  .cinema__phone { width: 140px; margin-left: -31%; }
+  .cinema__device figcaption { bottom: 10px; left: 8%; }
+  .cinema__light { top: auto; height: 340px; }
+  .depth-backdrop__engraving { opacity: .08; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema *, .depth-backdrop * { animation: none !important; transition: none !important; }
+}
+/* Dimensional icons share the emerald, parchment and brass palette. */
+.worship-art { display: block; width: 100%; height: auto; overflow: visible; }
+.highlight--tools .worship-art { width: 32%; height: 78%; filter: drop-shadow(0 9px 8px #47664730); }
+.tabs__icon.worship-art { width: 30px; height: 30px; }
+.tool .worship-art { width: 72px; height: 72px; margin-inline: auto; }
+.premium-tile__art .worship-art { width: 54px; height: 54px; }
+.dua-list .worship-art { width: 56px; height: 56px; flex: none; }
+@media (max-width: 680px) { .premium-tile__art .worship-art { width: 40px; height: 40px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .journey-stage__art, .kimi__mascot img { animation: artwork-float 6s ease-in-out infinite; }
+  .highlight__art .worship-art, .premium-tile__art .worship-art {
+    translate: calc(var(--px,0) * 3px) calc(var(--ps,0) * 7px);
+    transition: translate .5s ease;
+  }
+}
+@keyframes artwork-float { 50% { transform: translateY(-7px); } }
+.location-pill__notice { display: block; max-width: 390px; color: #663e26; font-size: .85rem; line-height: 1.45; margin-top: 8px; }
+.screen__loc { max-width: 55%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.local-prayer__settings select {
+  appearance: none; cursor: pointer; padding: 10px 34px 10px 13px; border-radius: 12px;
+  background: #edf3e5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23214b36' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
+}

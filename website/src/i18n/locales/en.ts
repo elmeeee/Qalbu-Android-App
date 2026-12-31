@@ -52,7 +52,7 @@ const en: Messages = {
     explore: 'Explore features',
     platformNote: 'Available for Android. iOS, macOS, Huawei AppGallery, and Windows are coming soon.',
     illustrationNote: 'Interface illustration based on the Sāat app. The schedule shown is only an example.',
-    phoneLabel: 'Illustration of the Sāat Home screen showing an example prayer schedule',
+    phoneLabel: 'Illustration of the Sāat Home screen',
     momentLabel: 'Time of day in the illustration',
     moments: {
       morning: 'Morning',
@@ -241,7 +241,7 @@ const en: Messages = {
     moments: 'Kīmi through the moments',
     momentAlts: {
       prayer: 'Kīmi praying on a prayer mat',
-      lantern: 'Kīmi carrying a lantern and a crescent moon',
+      lantern: 'Kīmi reading the Quran',
       announce: 'Kīmi happily holding a megaphone',
     },
   },
@@ -307,12 +307,12 @@ const en: Messages = {
       },
       location: {
         q: 'Why does Sāat use my location?',
-        a: 'Your location is used to determine prayer times and Qibla direction, and it is not sent outside your device. This website itself never asks for your location.',
+        a: 'On this website, location is accessed only with your permission. Coordinates are used in your browser to calculate prayer times and are not sent to a server.',
         link: '',
       },
       sample: {
         q: 'Are the prayer times on this website accurate for my location?',
-        a: 'No. All prayer times on this website are example previews. For a schedule based on your location, use the Sāat app.',
+        a: 'After you grant location access, the website calculates an estimated schedule on your device. Check it against your local mosque or authority.',
         link: '',
       },
     },
