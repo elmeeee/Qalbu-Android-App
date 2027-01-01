@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manzil_section_count">%1$d bagian bacaan</string>
+    <string name="manzil_reading_list">Bagian bacaan</string>
+    <string name="manzil_next_section">Bagian berikutnya</string>
+    <string name="manzil_retry">Coba lagi</string>
+</resources>

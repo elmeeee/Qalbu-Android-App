@@ -1,9 +1,6 @@
 package app.kamy.saatApp.features.tools
 
-import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -28,23 +25,21 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,7 +50,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -64,89 +58,165 @@ import app.kamy.saatApp.R
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.domain.model.RandomAyahPayload
 import app.kamy.saatApp.domain.model.displayTransliteration
-import app.kamy.saatApp.domain.model.transliterationUsesHtml
-import app.kamy.saatApp.ui.common.ReaderHtmlView
 import app.kamy.saatApp.ui.common.TajweedHtmlView
-import app.kamy.saatApp.ui.common.TransliterationView
-import app.kamy.saatApp.ui.common.looksLikeHtml
-import app.kamy.saatApp.ui.common.toVerseTranslationPlainText
 import app.kamy.saatApp.ui.feedback.rememberConfirmHaptic
-import app.kamy.saatApp.ui.layout.floatingNavBottomPadding
-import app.kamy.saatApp.ui.layout.tabContentStatusBarInset
 
-private val ManzilExpandSpec = spring<IntSize>(
-    dampingRatio = Spring.DampingRatioNoBouncy,
-    stiffness = Spring.StiffnessMedium
-)
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material3.Button
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
+import app.kamy.saatApp.features.tools.components.SpiritualToolTopBar
+import app.kamy.saatApp.ui.common.TajweedTextAlign
+import app.kamy.saatApp.ui.common.toReaderPlainText
 
 @Composable
 fun ManzilScreen(
     onBack: () -> Unit,
     viewModel: ManzilViewModel = hiltViewModel()
 ) {
-    val uiState by viewModel.state.collectAsStateWithLifecycle()
-    var expandedIndex by remember { mutableIntStateOf(-1) }
-    val confirmHaptic = rememberConfirmHaptic()
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(SaatColors.HomeBg)
-    ) {
-        // ─── Top bar ───────────────────────────────────────────────────
-        app.kamy.saatApp.features.tools.components.SpiritualToolTopBar(
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    var selected by rememberSaveable { mutableIntStateOf(-1) }
+    val listState = rememberLazyListState()
+    val section = state.sections.getOrNull(selected)
+    val haptic = rememberConfirmHaptic()
+    BackHandler(enabled = section != null) { selected = -1 }
+    Column(Modifier.fillMaxSize().background(SaatColors.HomeBg)) {
+        SpiritualToolTopBar(
             title = stringResource(R.string.manzil_title),
-            subtitle = stringResource(R.string.manzil_subtitle),
-            onBack = onBack
+            subtitle = if (section == null) stringResource(R.string.manzil_subtitle)
+                else stringResource(section.def.titleRes),
+            onBack = { if (section != null) selected = -1 else onBack() }
         )
-
-        // ─── Premium Protection Header ──────────────────────────────────
-        ManzilProtectionHeader(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-        )
-
-        Spacer(Modifier.height(14.dp))
-
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(
-                start = 16.dp,
-                end = 16.dp,
-                bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 16.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            item(key = "manzil_info_card") {
-                ManzilInfoCard()
+        if (section == null) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp,
+                    bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                item(key = "hero") { ManzilIntro(state.sections.size) }
+                item(key = "list_title") {
+                    Text(stringResource(R.string.manzil_reading_list), Modifier.padding(top = 8.dp, bottom = 2.dp),
+                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
+                        color = SaatColors.ink(Color(0xFF173728)))
+                }
+                itemsIndexed(state.sections, key = { _, entry -> entry.def.key }) { index, entry ->
+                    ManzilListRow(index + 1, entry, onClick = { haptic(); selected = index })
+                }
+                item(key = "about") { ManzilInfoCard() }
             }
-            itemsIndexed(
-                uiState.sections,
-                key = { _, section -> section.def.key }
-            ) { index, section ->
-                val def = section.def
-                ManzilSectionCard(
-                    sectionNumber = index + 1,
-                    title = stringResource(def.titleRes),
-                    description = stringResource(def.descriptionRes),
-                    verseRangeLabel = stringResource(
-                        R.string.manzil_verse_range,
-                        def.surah,
-                        def.startAyah,
-                        if (def.startAyah == def.endAyah) "" else "–${def.endAyah}"
-                    ).trim(),
-                    verses = section.verses,
-                    loading = section.loading || uiState.loading,
-                    translationId = uiState.translationId,
-                    expanded = expandedIndex == index,
-                    onToggle = {
-                        confirmHaptic()
-                        expandedIndex = if (expandedIndex == index) -1 else index
-                    },
-                    index = index
-                )
+        } else {
+            key(section.def.key) {
+                LazyColumn(
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp,
+                        bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    item(key = "section_intro") {
+                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+                            .background(SaatColors.panel(Color(0xFFE3EBD8))).padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Text(stringResource(section.def.titleRes), style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold, color = SaatColors.ink(Color(0xFF173728)))
+                            Text(stringResource(section.def.descriptionRes), style = MaterialTheme.typography.bodyMedium,
+                                color = SaatColors.muted(Color(0xFF45584D)))
+                        }
+                    }
+                    when {
+                        section.loading || state.loading -> item {
+                            Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                                CircularProgressIndicator(color = SaatColors.DeepEmerald, modifier = Modifier.size(28.dp))
+                            }
+                        }
+                        section.verses.isEmpty() -> item {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(stringResource(R.string.manzil_verses_unavailable), color = SaatColors.Slate700)
+                                Button(onClick = viewModel::retry) { Text(stringResource(R.string.manzil_retry)) }
+                            }
+                        }
+                        else -> itemsIndexed(section.verses, key = { index, _ -> index }) { _, verse ->
+                            ManzilReadingVerse(verse, state.translationId)
+                        }
+                    }
+                    if (selected < state.sections.lastIndex) item(key = "next") {
+                        Button(onClick = { haptic(); selected += 1 }, modifier = Modifier.fillMaxWidth()) {
+                            Text(stringResource(R.string.manzil_next_section))
+                        }
+                    }
+                }
             }
+        }
+    }
+}
+
+@Composable
+private fun ManzilIntro(count: Int) {
+    Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+        .background(Brush.horizontalGradient(listOf(Color(0xFF164C38), Color(0xFF286B50))))) {
+        Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(stringResource(R.string.manzil_title), color = Color.White,
+                    style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.manzil_subtitle), color = Color(0xFFE2EEDC),
+                    style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.manzil_section_count, count), color = Color(0xFFF1D699),
+                    style = MaterialTheme.typography.labelMedium)
+            }
+            Image(painterResource(R.drawable.ic_manzil_3d), null, Modifier.size(76.dp), contentScale = ContentScale.Fit)
+        }
+    }
+}
+
+@Composable
+private fun ManzilListRow(number: Int, section: ManzilSectionUi, onClick: () -> Unit) {
+    val def = section.def
+    val range = if (def.startAyah == def.endAyah) "" else "–${def.endAyah}"
+    Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
+        .background(SaatColors.panel(Color(0xFFFFF8EF)))
+        .border(1.dp, SaatColors.panel(Color(0xFFE4D7C2)), RoundedCornerShape(18.dp))
+        .clickable(role = Role.Button, onClick = onClick).padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(Modifier.size(42.dp).clip(CircleShape).background(SaatColors.panel(Color(0xFFE4EBD8))),
+            contentAlignment = Alignment.Center) {
+            Text(number.toString().padStart(2, '0'), color = SaatColors.ink(Color(0xFF174C36)),
+                style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(stringResource(def.titleRes), color = SaatColors.ink(Color(0xFF173728)),
+                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.manzil_verse_range, def.surah, def.startAyah, range),
+                color = SaatColors.muted(Color(0xFF45584D)), style = MaterialTheme.typography.bodySmall)
+        }
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = SaatColors.Accent)
+    }
+}
+
+@Composable
+private fun ManzilReadingVerse(verse: RandomAyahPayload, translationId: Int) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp))
+        .background(SaatColors.panel(Color(0xFFFFF8EF)))
+        .border(1.dp, SaatColors.panel(Color(0xFFE4D7C2)), RoundedCornerShape(20.dp))
+        .padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(verse.verseKey ?: verse.resolvedVerseNumber.toString(), color = SaatColors.Accent, style = MaterialTheme.typography.labelMedium,
+            fontWeight = FontWeight.Bold)
+        TajweedHtmlView(textUthmani = verse.textUthmani, ayahNumber = verse.resolvedVerseNumber,
+            fontSizeSp = 28, textColor = SaatColors.ReaderInk, compact = true,
+            textAlign = TajweedTextAlign.Right, modifier = Modifier.fillMaxWidth())
+        verse.displayTransliteration(translationId)?.takeIf { it.isNotBlank() }?.let {
+            Text(it.toReaderPlainText(), style = MaterialTheme.typography.bodyMedium,
+                color = SaatColors.muted(Color(0xFF45584D)))
+        }
+        verse.translations?.firstOrNull()?.text?.toReaderPlainText()?.takeIf { it.isNotBlank() }?.let {
+            HorizontalDivider(color = SaatColors.SoftGrey)
+            Text(it, style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 26.sp),
+                color = SaatColors.ink(Color(0xFF173728)))
         }
     }
 }
@@ -192,10 +262,6 @@ private fun ManzilInfoCard() {
                 else SaatColors.SoftGrey.copy(alpha = 0.7f),
                 shape = RoundedCornerShape(18.dp)
             )
-            .animateContentSize(animationSpec = spring(
-                dampingRatio = Spring.DampingRatioNoBouncy,
-                stiffness = Spring.StiffnessMedium
-            ))
             .clickable { expanded = !expanded }
     ) {
         // Header row
@@ -470,394 +536,6 @@ private fun ManzilInfoCard() {
                     }
                 }
             }
-        }
-    }
-}
-
-/**
- * Premium "Protection from the Quran" header card with Islamic-inspired design.
- */
-@Composable
-private fun ManzilProtectionHeader(modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier
-            .shadow(
-                elevation = 12.dp,
-                shape = RoundedCornerShape(24.dp),
-                ambientColor = SaatColors.DeepEmerald.copy(alpha = 0.18f),
-                spotColor = SaatColors.DeepEmerald.copy(alpha = 0.25f),
-                clip = false
-            )
-            .clip(RoundedCornerShape(24.dp))
-            .background(
-                Brush.linearGradient(
-                    colorStops = arrayOf(
-                        0.0f to SaatColors.DeepEmerald,
-                        0.55f to SaatColors.TealDark,
-                        1.0f to SaatColors.EmeraldRich
-                    )
-                )
-            )
-    ) {
-        // Decorative arc overlay at top-right
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .size(120.dp)
-                .clip(CircleShape)
-                .background(SaatColors.PureWhite.copy(alpha = 0.05f))
-        )
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = 20.dp, end = 20.dp)
-                .size(80.dp)
-                .clip(CircleShape)
-                .background(SaatColors.PureWhite.copy(alpha = 0.04f))
-        )
-
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 18.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                // Shield icon in glowing circle
-                Box(
-                    modifier = Modifier
-                        .size(52.dp)
-                        .clip(CircleShape)
-                        .background(SaatColors.PureWhite.copy(alpha = 0.15f))
-                        .border(
-                            width = 1.5.dp,
-                            color = SaatColors.PureWhite.copy(alpha = 0.30f),
-                            shape = CircleShape
-                        ),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.Filled.Shield,
-                        contentDescription = null,
-                        tint = androidx.compose.ui.graphics.Color.White,
-                        modifier = Modifier.size(26.dp)
-                    )
-                }
-                Spacer(Modifier.width(14.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.manzil_header_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = androidx.compose.ui.graphics.Color.White
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    // Decorative gold accent line
-                    Box(
-                        modifier = Modifier
-                            .width(40.dp)
-                            .height(2.dp)
-                            .clip(RoundedCornerShape(999.dp))
-                            .background(SaatColors.GoldBright.copy(alpha = 0.85f))
-                    )
-                }
-            }
-            Spacer(Modifier.height(14.dp))
-            // Subtle divider
-            HorizontalDivider(
-                color = SaatColors.PureWhite.copy(alpha = 0.15f),
-                thickness = 1.dp
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(
-                text = stringResource(R.string.manzil_header_body),
-                style = MaterialTheme.typography.bodySmall.copy(lineHeight = 20.sp),
-                color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    }
-}
-
-@Composable
-private fun ManzilSectionCard(
-    sectionNumber: Int,
-    title: String,
-    description: String,
-    verseRangeLabel: String,
-    verses: List<RandomAyahPayload>,
-    loading: Boolean,
-    translationId: Int,
-    expanded: Boolean,
-    onToggle: () -> Unit,
-    index: Int
-) {
-    val gradientPairs = listOf(
-        SaatColors.DeepEmerald to SaatColors.Teal,
-        SaatColors.Teal to SaatColors.DeepEmerald,
-        SaatColors.GoldDeep to SaatColors.Gold,
-        SaatColors.Teal to SaatColors.GoldDeep,
-        SaatColors.IndigoAccent to SaatColors.Teal,
-        SaatColors.DeepEmerald to SaatColors.IndigoAccent
-    )
-    val (accentStart, accentEnd) = gradientPairs[index % gradientPairs.size]
-
-    // Chevron rotation animation
-    val chevronRotation by animateFloatAsState(
-        targetValue = if (expanded) 180f else 0f,
-        animationSpec = tween(durationMillis = 280),
-        label = "manzil_chevron"
-    )
-
-    // Chevron circle background scale/alpha animation
-    val chevronBgScale by animateFloatAsState(
-        targetValue = if (expanded) 1f else 0.82f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        ),
-        label = "manzil_chevron_scale"
-    )
-    val chevronBgAlpha by animateFloatAsState(
-        targetValue = if (expanded) 1f else 0f,
-        animationSpec = tween(durationMillis = 220),
-        label = "manzil_chevron_alpha"
-    )
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .shadow(
-                elevation = if (expanded) 8.dp else 2.dp,
-                shape = RoundedCornerShape(18.dp),
-                ambientColor = if (expanded) accentStart.copy(alpha = 0.14f) else SaatColors.Slate800.copy(alpha = 0.06f),
-                spotColor = if (expanded) accentStart.copy(alpha = 0.18f) else SaatColors.Slate800.copy(alpha = 0.08f),
-                clip = false
-            )
-            .clip(RoundedCornerShape(18.dp))
-            .background(SaatColors.PureWhite)
-            .border(
-                width = if (expanded) 1.5.dp else 1.dp,
-                color = if (expanded) accentStart.copy(alpha = 0.35f)
-                else SaatColors.SoftGrey.copy(alpha = 0.7f),
-                shape = RoundedCornerShape(18.dp)
-            )
-            .animateContentSize(animationSpec = ManzilExpandSpec)
-            .clickable(onClick = onToggle)
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Numbered frame badge using frame_number_icon
-            Box(
-                modifier = Modifier.size(40.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.frame_number_icon),
-                    contentDescription = null,
-                    tint = if (expanded) accentStart else SaatColors.DeepEmerald,
-                    modifier = Modifier.size(40.dp)
-                )
-                Text(
-                    text = sectionNumber.toString(),
-                    style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = if (expanded) accentStart else SaatColors.DeepEmerald
-                )
-            }
-            Spacer(Modifier.width(14.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = SaatColors.Slate800,
-                    maxLines = 2
-                )
-                Text(
-                    text = verseRangeLabel,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (expanded) accentStart.copy(alpha = 0.85f) else SaatColors.Slate500,
-                    modifier = Modifier.padding(top = 2.dp)
-                )
-            }
-
-            // Chevron with animated circular background
-            Box(
-                modifier = Modifier
-                    .size(34.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                // Animated circular highlight behind the chevron
-                Box(
-                    modifier = Modifier
-                        .size(34.dp)
-                        .clip(CircleShape)
-                        .graphicsLayer {
-                            scaleX = chevronBgScale
-                            scaleY = chevronBgScale
-                            alpha = chevronBgAlpha
-                        }
-                        .background(
-                            Brush.radialGradient(
-                                listOf(
-                                    accentStart.copy(alpha = 0.18f),
-                                    accentEnd.copy(alpha = 0.06f)
-                                )
-                            )
-                        )
-                        .border(
-                            width = 1.dp,
-                            color = accentStart.copy(alpha = 0.28f),
-                            shape = CircleShape
-                        )
-                )
-                Icon(
-                    Icons.Filled.ExpandMore,
-                    contentDescription = null,
-                    tint = if (expanded) accentStart else SaatColors.Teal,
-                    modifier = Modifier
-                        .size(22.dp)
-                        .graphicsLayer { rotationZ = chevronRotation }
-                )
-            }
-        }
-
-        if (expanded) {
-            Column(
-                modifier = Modifier.padding(
-                    start = 16.dp,
-                    end = 16.dp,
-                    bottom = 18.dp
-                )
-            ) {
-                HorizontalDivider(
-                    color = accentStart.copy(alpha = 0.12f),
-                    modifier = Modifier.padding(bottom = 14.dp)
-                )
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = SaatColors.Slate700,
-                    lineHeight = 22.sp
-                )
-
-                Spacer(Modifier.height(14.dp))
-
-                if (loading) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 24.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(28.dp),
-                            color = SaatColors.DeepEmerald,
-                            strokeWidth = 2.5.dp
-                        )
-                    }
-                } else if (verses.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.manzil_verses_unavailable),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = SaatColors.Slate500
-                    )
-                } else {
-                    verses.forEachIndexed { verseIndex, verse ->
-                        if (verseIndex > 0) {
-                            Spacer(Modifier.height(16.dp))
-                            HorizontalDivider(color = SaatColors.SoftGrey.copy(alpha = 0.5f))
-                            Spacer(Modifier.height(16.dp))
-                        }
-                        ManzilVerseBlock(verse = verse, translationId = translationId)
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun ManzilVerseBlock(
-    verse: RandomAyahPayload,
-    translationId: Int
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(14.dp))
-                .background(
-                    Brush.linearGradient(
-                        listOf(
-                            SaatColors.DeepEmerald.copy(alpha = 0.07f),
-                            SaatColors.Teal.copy(alpha = 0.03f)
-                        )
-                    )
-                )
-                .border(
-                    width = 1.dp,
-                    color = SaatColors.DeepEmerald.copy(alpha = 0.08f),
-                    shape = RoundedCornerShape(14.dp)
-                )
-                .padding(horizontal = 12.dp, vertical = 14.dp)
-        ) {
-            TajweedHtmlView(
-                textUthmani = verse.textUthmani,
-                ayahNumber = verse.resolvedVerseNumber,
-                fontSizeSp = 26,
-                compact = true,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-
-        verse.displayTransliteration(translationId)?.let { transliteration ->
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(SaatColors.LightGrey.copy(alpha = 0.45f))
-                    .padding(horizontal = 12.dp, vertical = 10.dp)
-            ) {
-                TransliterationView(
-                    text = transliteration,
-                    useHtml = verse.transliterationUsesHtml(translationId),
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center
-                )
-            }
-        }
-
-        verse.translations?.firstOrNull()?.text?.let { translation ->
-            val normalized = translation.trim()
-            if (normalized.isNotEmpty()) {
-                ManzilTranslationView(text = normalized)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ManzilTranslationView(text: String) {
-    if (text.looksLikeHtml()) {
-        ReaderHtmlView(
-            htmlBody = text,
-            modifier = Modifier.fillMaxWidth()
-        )
-    } else {
-        val plain = text.toVerseTranslationPlainText()
-        if (plain.isNotEmpty()) {
-            Text(
-                text = plain,
-                style = MaterialTheme.typography.bodyMedium.copy(lineHeight = 24.sp),
-                color = SaatColors.Slate800,
-                textAlign = TextAlign.Justify,
-                modifier = Modifier.fillMaxWidth()
-            )
         }
     }
 }

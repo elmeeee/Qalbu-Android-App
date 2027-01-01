@@ -21,11 +21,6 @@ class PageCurlView(context: Context) : View(context) {
     private val renderer = PageCurlRenderer()
     private val scroller = Scroller(context, DecelerateInterpolator())
     private val pages = mutableMapOf<Int, Bitmap>()
-    private val retired = ArrayList<Bitmap>()
-    private val recycleRetired = Runnable {
-        retired.forEach { if (!it.isRecycled) it.recycle() }
-        retired.clear()
-    }
     private var currentBitmap: Bitmap? = null
     private var targetBitmap: Bitmap? = null
     private val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
@@ -44,6 +39,7 @@ class PageCurlView(context: Context) : View(context) {
     private var dragging = false
     private var moved = false
     private var turning = false
+    private var awaitingPage = false
     private var finishTurn = false
     private var reducedMotion = false
     private var textTapHandled = false
@@ -55,9 +51,7 @@ class PageCurlView(context: Context) : View(context) {
                 updateProgress(scroller.currX / 1000f)
                 postOnAnimation(this)
             } else if (turning && !dragging) {
-                val destination = if (finishTurn) target else null
-                if (destination != null) onPageTurn(destination)
-                resetGesture()
+                if (finishTurn) commitTurn() else resetGesture()
             }
         }
     }
@@ -65,6 +59,7 @@ class PageCurlView(context: Context) : View(context) {
         override fun onChange(selfChange: Boolean) { readMotionSetting() }
     }
     private var cacheKey: Any? = null
+    private var retainedIndices: Set<Int> = emptySet()
     var onPageTurn: (Int) -> Unit = {}
     var onToggleToolbar: () -> Unit = {}
     var onTurningChanged: (Boolean) -> Unit = {}
@@ -109,10 +104,9 @@ class PageCurlView(context: Context) : View(context) {
     }
 
     /** Transfers ownership of the bitmap to this view. Called on the main thread. */
-    fun putPage(index: Int, bitmap: Bitmap) {
-        if (bitmap.isRecycled) return
-        val old = pages.put(index, bitmap)
-        if (old !== bitmap && old != null) retire(old)
+    fun putPage(index: Int, bitmap: Bitmap, key: Any) {
+        if (bitmap.isRecycled || key != cacheKey || index !in retainedIndices) return
+        pages[index] = bitmap
         refreshBitmaps()
         invalidate()
     }
@@ -120,7 +114,7 @@ class PageCurlView(context: Context) : View(context) {
     fun hasPage(index: Int) = pages[index]?.isRecycled == false
 
     fun discardPage(index: Int) {
-        pages.remove(index)?.let(::retire)
+        pages.remove(index)
         refreshBitmaps()
         invalidate()
     }
@@ -138,7 +132,7 @@ class PageCurlView(context: Context) : View(context) {
         if (cacheKey == key) return
         cacheKey = key
         if (turning) { scroller.forceFinished(true); resetGesture() }
-        pages.values.forEach(::retire)
+        // Drop references. Hardware display lists may still use the old bitmaps.
         pages.clear()
         refreshBitmaps()
         invalidate()
@@ -150,23 +144,25 @@ class PageCurlView(context: Context) : View(context) {
     }
 
     fun retainPages(indices: Set<Int>) {
+        retainedIndices = indices
         val iterator = pages.iterator()
         while (iterator.hasNext()) {
             val entry = iterator.next()
             if (entry.key !in indices) {
-                retire(entry.value)
                 iterator.remove()
             }
         }
     }
 
-    private fun retire(bitmap: Bitmap) {
-        if (bitmap.isRecycled) return
-        if (!isAttachedToWindow) { bitmap.recycle(); return }
-        // Let the hardware display list release the previous frame first.
-        retired.add(bitmap)
-        removeCallbacks(recycleRetired)
-        postDelayed(recycleRetired, 100)
+    private fun commitTurn() {
+        val destination = target ?: run { resetGesture(); return }
+        // Keep the destination frame visible until Compose supplies the new page.
+        // Clearing the overlay here briefly exposes the old live page.
+        awaitingPage = turning
+        progress = 1f
+        invalidate()
+        onPageTurn(destination)
+        if (!awaitingPage) resetGesture()
     }
 
     private fun setTurning(value: Boolean) {
@@ -179,6 +175,7 @@ class PageCurlView(context: Context) : View(context) {
     private fun resetGesture() {
         removeCallbacks(animateTurn)
         dragging = false
+        awaitingPage = false
         target = null
         targetBitmap = null
         progress = 0f
@@ -200,6 +197,7 @@ class PageCurlView(context: Context) : View(context) {
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (awaitingPage) return true
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
                 textTapHandled = false
@@ -284,9 +282,7 @@ class PageCurlView(context: Context) : View(context) {
     private fun settle(complete: Boolean) {
         dragging = false
         if (!turning || reducedMotion) {
-            val destination = if (complete) target else null
-            if (destination != null) onPageTurn(destination)
-            resetGesture()
+            if (complete) commitTurn() else resetGesture()
             return
         }
         val end = if (complete) 1000 else 0
@@ -300,6 +296,10 @@ class PageCurlView(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         if (turning) {
+            if (awaitingPage) {
+                renderer.drawPage(canvas, targetBitmap, width.toFloat(), height.toFloat())
+                return
+            }
             val backwards = (target ?: state.pageIndex) < state.pageIndex
             if (backwards) {
                 // Reverse the same right-hand fold when returning to the previous page.
@@ -314,12 +314,11 @@ class PageCurlView(context: Context) : View(context) {
 
     override fun onDetachedFromWindow() {
         runCatching { context.contentResolver.unregisterContentObserver(motionObserver) }
-        removeCallbacks(recycleRetired)
-        recycleRetired.run()
         scroller.forceFinished(true)
         resetGesture()
-        pages.values.forEach { if (!it.isRecycled) it.recycle() }
         pages.clear()
+        currentBitmap = null
+        targetBitmap = null
         super.onDetachedFromWindow()
     }
 }

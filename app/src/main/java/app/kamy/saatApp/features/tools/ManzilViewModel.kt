@@ -19,7 +19,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -49,34 +52,49 @@ class ManzilViewModel @Inject constructor(
         )
     )
     val state: StateFlow<ManzilUiState> = _state.asStateFlow()
+    private val reload = MutableStateFlow(0)
 
     init {
         viewModelScope.launch {
-            loadAll()
             combine(
                 translationStore.translationId,
-                appLanguageStore.currentFlow
-            ) { _, _ -> }.drop(1).collect {
+                appLanguageStore.currentFlow,
+                reload
+            ) { _, _, _ -> Unit }.collectLatest {
                 loadAll()
             }
         }
     }
+
+    fun retry() { reload.update { it + 1 } }
 
     private suspend fun loadAll() {
         val currentAppLang = appLanguageStore.current()
         val prefTranslationId = translationStore.currentTranslationId()
         val translationId = resolveEffectiveTranslationId(prefTranslationId, currentAppLang)
 
-        _state.update { it.copy(loading = true, translationId = translationId) }
+        _state.update {
+            it.copy(loading = true, translationId = translationId,
+                sections = sectionDefs.map { def -> ManzilSectionUi(def) })
+        }
+        val permits = Semaphore(4)
         val loaded = coroutineScope {
             sectionDefs.map { def ->
                 async {
-                    val verses = quranRepository.getVersesByRange(
-                        chapterNumber = def.surah,
-                        startAyah = def.startAyah,
-                        endAyah = def.endAyah,
-                        translationId = translationId
-                    )
+                    val verses = try {
+                        permits.withPermit {
+                            quranRepository.getVersesByRange(
+                                chapterNumber = def.surah,
+                                startAyah = def.startAyah,
+                                endAyah = def.endAyah,
+                                translationId = translationId
+                            )
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        emptyList()
+                    }
                     ManzilSectionUi(def = def, verses = verses, loading = false)
                 }
             }.awaitAll()

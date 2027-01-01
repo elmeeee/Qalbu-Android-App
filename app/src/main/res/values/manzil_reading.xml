@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="manzil_section_count">%1$d reading sections</string>
+    <string name="manzil_reading_list">Reading sections</string>
+    <string name="manzil_next_section">Next section</string>
+    <string name="manzil_retry">Try again</string>
+</resources>

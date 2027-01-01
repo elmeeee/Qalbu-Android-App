@@ -279,6 +279,24 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                                 }
                             }
                         }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf(
+                                Triple("dhikr", R.drawable.ic_tasbih_3d, R.string.tool_tasbih_title),
+                                Triple("manzil", R.drawable.ic_manzil_3d, R.string.tool_manzil_title)
+                            ).forEach { (route, icon, title) ->
+                                Surface(onClick = { haptic(); onOpenTool(route) }, modifier = Modifier.weight(1f),
+                                    color = SaatColors.panel(Color(0xFFFFF8EE)), shape = RoundedCornerShape(16.dp),
+                                    shadowElevation = 1.dp) {
+                                    Row(Modifier.heightIn(min = 54.dp).padding(horizontal = 8.dp, vertical = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                        Image(painterResource(icon), null, Modifier.size(32.dp), contentScale = ContentScale.Fit)
+                                        Text(stringResource(title), color = SaatColors.ink(Color(0xFF173728)),
+                                            fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -290,8 +308,7 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                 val (title, desc, icon) = display.getValue(group.id)
                 WorshipFeatureRow(journeyText(title), journeyText(desc), icon) {
                     haptic()
-                    if (group.id == "dhikr") onOpenTool("doa-zikir")
-                    else if (group.routes.size == 1) onOpenTool(if (group.id == "quran") "quran-audio" else group.routes.first())
+                    if (group.routes.size == 1) onOpenTool(if (group.id == "quran") "quran-audio" else group.routes.first())
                     else selectedGroup = group.id
                 }
             }

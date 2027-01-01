@@ -36,6 +36,12 @@ class PageCurlRenderer {
         )))
     }
 
+    fun drawPage(canvas: Canvas, page: Bitmap?, width: Float, height: Float) {
+        if (page == null || page.isRecycled || width <= 0 || height <= 0) return
+        bounds.set(0f, 0f, width, height)
+        canvas.drawBitmap(page, null, bounds, paint)
+    }
+
     fun draw(canvas: Canvas, current: Bitmap?, next: Bitmap?, width: Float, height: Float,
              geometry: CurlGeometry?, progress: Float) {
         if (width <= 0 || height <= 0 || current == null || current.isRecycled) return

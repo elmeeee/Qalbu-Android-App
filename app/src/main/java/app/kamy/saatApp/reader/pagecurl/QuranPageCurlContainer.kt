@@ -50,6 +50,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import app.kamy.saatApp.R
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.debounce
@@ -169,11 +171,13 @@ fun QuranPageCurlContainer(
             for (index in indices.filter { it != state.pageIndex } + listOf(state.pageIndex).filter { it in indices }) {
                 key(index, renderKey) {
                     val layer = rememberGraphicsLayer()
+                    val firstDraw = remember(layer) { CompletableDeferred<Unit>() }
                     Box(Modifier.fillMaxSize()
                         .then(if (index == state.pageIndex) Modifier else Modifier.clearAndSetSemantics {})
                         .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }
                         .drawWithContent {
                             layer.record { this@drawWithContent.drawContent() }
+                            if (!firstDraw.isCompleted) firstDraw.complete(Unit)
                             drawLayer(layer)
                         }) {
                         CompositionLocalProvider(LocalPageTextTap provides view::handleTextTap) {
@@ -183,12 +187,14 @@ fun QuranPageCurlContainer(
                     LaunchedEffect(view, layer, index, cacheKey, if (index == state.pageIndex) scrollRevision else 0) {
                         if (containerSize != IntSize.Zero && !view.hasPage(index) &&
                             (index != state.pageIndex || !scrolling[0])) {
-                            // Wait for the recorded layer to have a measured size and a draw pass.
-                            repeat(3) { withFrameNanos { } }
+                            // Capture only after this specific layer has actually been recorded.
+                            if (withTimeoutOrNull(1500) { firstDraw.await() } == null) return@LaunchedEffect
+                            withFrameNanos { }
                             try {
                                 val bitmap = layer.toImageBitmap().asAndroidBitmap()
-                                if (index == state.pageIndex && scrolling[0]) bitmap.recycle()
-                                else view.putPage(index, bitmap)
+                                if (!(index == state.pageIndex && scrolling[0])) {
+                                    view.putPage(index, bitmap, cacheKey)
+                                }
                             } catch (cancelled: CancellationException) {
                                 throw cancelled
                             } catch (_: Exception) {
