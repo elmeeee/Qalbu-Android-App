@@ -737,13 +737,42 @@ private fun KhatamPage(vm: PremiumViewModel, content: PremiumContent, onOpenJuz:
                 } else null,
                 bottomContent = if (plan != null) {
                     {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            PremiumStatTile("$completedCount", pText(lang, "Selesai", "Selesai", "Done"), Modifier.weight(1f))
-                            PremiumStatTile("$remainingCount", pText(lang, "Tersisa", "Berbaki", "Left"), Modifier.weight(1f))
-                            PremiumStatTile("$dailyPace", pText(lang, "Juz / hari", "Juz / hari", "Juz / day"), Modifier.weight(1f))
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                PremiumStatTile("$completedCount", pText(lang, "Juz Selesai", "Juz Selesai", "Juz Done"), Modifier.weight(1f))
+                                PremiumStatTile("${content.readChapters.size}/114", pText(lang, "Surah Dibaca", "Surah Dibaca", "Surah Read"), Modifier.weight(1f))
+                                PremiumStatTile("$dailyPace", pText(lang, "Juz / hari", "Juz / hari", "Juz / day"), Modifier.weight(1f))
+                            }
+                            Text(
+                                text = pText(
+                                    lang,
+                                    "Progres surah tercatat otomatis saat selesai membaca 1 surah (mis. Al-Fatihah). Juz tercentang saat 1 juz penuh selesai atau ditandai manual.",
+                                    "Kemajuan surah direkodkan apabila tamat 1 surah. Juz ditanda apabila tamat 1 juz penuh atau secara manual.",
+                                    "Surah count updates when you finish a surah (e.g. Al-Fatihah). Juz checks off when a full juz is read or toggled manually."
+                                ),
+                                color = Color(0xFFD5E9DC),
+                                fontSize = 11.sp,
+                                lineHeight = 15.sp
+                            )
                         }
                     }
-                } else null
+                } else {
+                    {
+                        if (content.readChapters.isNotEmpty()) {
+                            Text(
+                                text = pText(
+                                    lang,
+                                    "Sudah selesai membaca ${content.readChapters.size}/114 surah — buat rencana untuk melacak target juz harian.",
+                                    "Sudah tamat ${content.readChapters.size}/114 surah — bina pelan untuk sasaran juz harian.",
+                                    "You've finished ${content.readChapters.size}/114 surahs — create a plan to pace daily juz goals."
+                                ),
+                                color = PremiumPalette.Gold,
+                                fontSize = 12.sp,
+                                lineHeight = 16.sp
+                            )
+                        }
+                    }
+                }
             )
         }
 

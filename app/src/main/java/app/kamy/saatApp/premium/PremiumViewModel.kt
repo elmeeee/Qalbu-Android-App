@@ -27,6 +27,7 @@ import javax.inject.Inject
 data class PremiumContent(
     val chapters: List<QuranChapter> = emptyList(),
     val learning: LearningData = LearningData(),
+    val readChapters: Set<Int> = emptySet(),
     val notes: List<VerseNote> = emptyList(),
     val existingHifz: List<HifzEntry> = emptyList(),
     val devices: List<SyncDevice> = emptyList(),
@@ -75,6 +76,7 @@ class PremiumViewModel @Inject constructor(
         }
         mutable.value = mutable.value.copy(
             learning = syncedLearning,
+            readChapters = QuranPersonalStore.readChapters(context),
             notes = QuranPersonalStore.notes(context),
             existingHifz = QuranPersonalStore.hifzEntries(context),
             revision = mutable.value.revision + 1

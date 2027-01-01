@@ -62,15 +62,15 @@ private data class ToolGroup(
 
 private val toolGroups = listOf(
     ToolGroup("prayer", R.string.saat_group_prayer, R.string.saat_group_prayer_desc,
-        R.drawable.worship_ui_salat, listOf("qibla", "sunnah-prayer", "jamak-qashar", "jenazah", "worship-support")),
+        R.drawable.saat_salat_lentera, listOf("qibla", "sunnah-prayer", "jamak-qashar", "jenazah", "worship-support")),
     ToolGroup("dhikr", R.string.saat_group_dhikr, R.string.saat_group_dhikr_desc,
-        R.drawable.worship_ui_zikir, listOf("doa-zikir", "dhikr", "asmaul-husna", "manzil")),
+        R.drawable.saat_tasbih_lentera, listOf("doa-zikir", "dhikr", "asmaul-husna", "manzil")),
     ToolGroup("quran", R.string.saat_group_quran, R.string.saat_group_quran_desc,
-        R.drawable.worship_ui_quran, listOf("radio")),
+        R.drawable.saat_quran_lentera, listOf("radio")),
     ToolGroup("guide", R.string.saat_group_guide, R.string.saat_group_guide_desc,
-        R.drawable.worship_ui_guide, listOf("hajj-umrah", "encyclopedia")),
+        R.drawable.saat_guide_lentera, listOf("hajj-umrah", "encyclopedia")),
     ToolGroup("finance", R.string.saat_group_finance, R.string.saat_group_finance_desc,
-        R.drawable.worship_ui_zakat, listOf("zakat", "fidyah", "faraidh"))
+        R.drawable.saat_zakat_lentera, listOf("zakat", "fidyah", "faraidh"))
 )
 
 @Composable
@@ -87,25 +87,25 @@ fun SpiritualToolsScreen(
         listOf(
             // Prayer & Time
             SpiritualToolItem(
-                R.drawable.worship_ui_compass,
+                R.drawable.saat_qibla_lentera,
                 R.string.tool_qibla_title,
                 R.string.tool_qibla_desc,
                 "qibla"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_sunnah,
+                R.drawable.saat_sunnah_lentera,
                 R.string.tool_sunnah_practices_title,
                 R.string.tool_sunnah_practices_desc,
                 "sunnah-prayer"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_jamak,
+                R.drawable.saat_jamak_lentera,
                 R.string.tool_jamak_guide_title,
                 R.string.tool_jamak_guide_desc,
                 "jamak-qashar"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_radio,
+                R.drawable.saat_radio_lentera,
                 R.string.tool_radio_title,
                 R.string.tool_radio_desc,
                 "radio"
@@ -113,7 +113,7 @@ fun SpiritualToolsScreen(
 
             // Dhikr & Du'a
             SpiritualToolItem(
-                R.drawable.worship_ui_doa,
+                R.drawable.saat_doa_lentera,
                 R.string.tool_dua_dhikr_title,
                 R.string.tool_dua_dhikr_desc,
                 "doa-zikir"
@@ -125,7 +125,7 @@ fun SpiritualToolsScreen(
                 "dhikr"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_asmaul,
+                R.drawable.saat_asmaul_lentera,
                 R.string.tool_asmaul_husna_title,
                 R.string.tool_asmaul_husna_desc,
                 "asmaul-husna"
@@ -139,43 +139,43 @@ fun SpiritualToolsScreen(
 
             // Fiqh & Guides
             SpiritualToolItem(
-                R.drawable.worship_ui_worship,
+                R.drawable.saat_worship_lentera,
                 R.string.worship_support_title,
                 R.string.worship_support_desc,
                 "worship-support"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_zakat,
+                R.drawable.saat_zakat_lentera,
                 R.string.tool_zakah_title,
                 R.string.tool_zakah_desc,
                 "zakat"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_fidyah,
+                R.drawable.saat_fidyah_lentera,
                 R.string.tool_fidyah_tracker_title,
                 R.string.tool_fidyah_tracker_desc,
                 "fidyah"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_faraidh,
+                R.drawable.saat_faraidh_lentera,
                 R.string.tool_faraidh_title,
                 R.string.tool_faraidh_desc,
                 "faraidh"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_hajj,
+                R.drawable.saat_hajj_lentera,
                 R.string.tool_hajj_umrah_title,
                 R.string.tool_hajj_umrah_desc,
                 "hajj-umrah"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_jenazah,
+                R.drawable.saat_jenazah_lentera,
                 R.string.tool_janazah_guide_title,
                 R.string.tool_janazah_guide_desc,
                 "jenazah"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_encyclopedia,
+                R.drawable.saat_encyclopedia_lentera,
                 R.string.tool_encyclopedia_title,
                 R.string.tool_encyclopedia_desc,
                 "encyclopedia"
@@ -207,11 +207,11 @@ fun SpiritualToolsScreen(
     }
     val selected = toolGroups.firstOrNull { it.id == selectedGroup }
     val display = mapOf(
-        "prayer" to Triple("prayerGuide", "prayerGuideDesc", R.drawable.worship_ui_salat),
-        "dhikr" to Triple("duaDhikr", "periodDuaSubtitle", R.drawable.worship_ui_zikir),
-        "quran" to Triple("audioQuran", "audioQuranDesc", R.drawable.worship_ui_quran),
-        "guide" to Triple("islamGuide", "islamGuideDesc", R.drawable.worship_ui_guide),
-        "finance" to Triple("islamCalculator", "islamCalculatorDesc", R.drawable.worship_ui_zakat)
+        "prayer" to Triple("prayerGuide", "prayerGuideDesc", R.drawable.saat_salat_lentera),
+        "dhikr" to Triple("duaDhikr", "periodDuaSubtitle", R.drawable.saat_tasbih_lentera),
+        "quran" to Triple("audioQuran", "audioQuranDesc", R.drawable.saat_quran_lentera),
+        "guide" to Triple("islamGuide", "islamGuideDesc", R.drawable.saat_guide_lentera),
+        "finance" to Triple("islamCalculator", "islamCalculatorDesc", R.drawable.saat_zakat_lentera)
     )
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(SaatColors.panel(Color(0xFFF7EFE4))),
@@ -276,8 +276,8 @@ fun SpiritualToolsScreen(
                                 Modifier.align(Alignment.CenterEnd).size(42.dp))
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(Triple("qibla", R.drawable.worship_ui_compass, null),
-                                Triple("fidyah", R.drawable.worship_ui_fidyah, "qadaFidyah")).forEach { (route, icon, label) ->
+                            listOf(Triple("qibla", R.drawable.saat_qibla_lentera, null),
+                                Triple("fidyah", R.drawable.saat_fidyah_lentera, "qadaFidyah")).forEach { (route, icon, label) ->
                                 Surface(onClick = { haptic(); onOpenTool(route) }, modifier = Modifier.weight(1f),
                                     color = SaatColors.panel(Color(0xFFFFF8EE)), shape = RoundedCornerShape(16.dp), shadowElevation = 1.dp) {
                                     Row(Modifier.heightIn(min = 54.dp).padding(horizontal = 8.dp, vertical = 8.dp),

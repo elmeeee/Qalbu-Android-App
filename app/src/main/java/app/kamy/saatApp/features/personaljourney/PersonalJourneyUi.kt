@@ -406,6 +406,7 @@ private fun JourneyReminderSettings(state: JourneyState) {
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun JourneyConditionPicker(onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -425,9 +426,17 @@ private fun JourneyConditionPicker(onDismiss: () -> Unit) {
                 else onDismiss()
             }, requireDue = kind == JourneyKind.PREGNANCY)
         }
-    } else Dialog(onDismissRequest = onDismiss) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(Paper)
-            .verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    } else ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        containerColor = Paper
+    ) {
+        Column(
+            Modifier.fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 28.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
             Text(journeyText("currentCondition"), color = Forest, fontSize = 25.sp, fontWeight = FontWeight.Bold)
             Text(journeyText("journeyIntro"), color = Ink)
             JourneyKind.entries.forEach { kind ->
@@ -437,7 +446,10 @@ private fun JourneyConditionPicker(onDismiss: () -> Unit) {
                 if (active == null) onDismiss() else confirmNormal = true
             }
             if (state.records.any { it.kind == JourneyKind.PERIOD }) {
-                TextButton(onClick = { showCalendar = true }) {
+                TextButton(
+                    onClick = { showCalendar = true },
+                    modifier = Modifier.align(Alignment.CenterHorizontally)
+                ) {
                     Text(journeyText("openCalendar"), color = Forest)
                 }
             }

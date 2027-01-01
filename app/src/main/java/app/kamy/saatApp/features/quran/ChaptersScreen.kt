@@ -434,86 +434,108 @@ fun ChaptersScreen(
                                     item(key = "khatam_header") {
                                         val readCount = state.readJuzs.size
                                         val totalJuzs = 30
-                                        val progressFraction = readCount.toFloat() / totalJuzs.toFloat()
+                                        val progressFraction = (readCount.toFloat() / totalJuzs.toFloat()).coerceIn(0f, 1f)
                                         val percentage = (progressFraction * 100).toInt()
-                                        
-                                        Surface(
-                                            onClick = {
-                                                val targetJuz = state.lastReadJuz ?: 1
-                                                val targetKey = state.lastReadVerseKey
-                                                onOpenJuz(targetJuz, targetKey)
-                                            },
+                                        val cardShape = RoundedCornerShape(24.dp)
+
+                                        Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .padding(horizontal = SaatSpacing.screenHorizontal, vertical = 8.dp),
-                                            shape = RoundedCornerShape(16.dp),
-                                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
-                                            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.2f))
+                                                .padding(horizontal = SaatSpacing.screenHorizontal, vertical = 8.dp)
+                                                .clip(cardShape)
+                                                .background(
+                                                    Brush.linearGradient(
+                                                        listOf(Color(0xFF063A29), Color(0xFF0E5E42), Color(0xFF167353))
+                                                    )
+                                                )
+                                                .border(1.dp, Color(0xFFFFD88A).copy(alpha = 0.4f), cardShape)
+                                                .clickable {
+                                                    val targetJuz = state.lastReadJuz ?: 1
+                                                    val targetKey = state.lastReadVerseKey
+                                                    onOpenJuz(targetJuz, targetKey)
+                                                }
                                         ) {
-                                            Column(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .padding(16.dp)
-                                            ) {
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically
-                                                ) {
-                                                    Row(
-                                                        verticalAlignment = Alignment.CenterVertically,
-                                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                                                    ) {
-                                                        Icon(
-                                                            imageVector = androidx.compose.material.icons.Icons.Default.Bookmark,
-                                                            contentDescription = null,
-                                                            tint = MaterialTheme.colorScheme.primary,
-                                                            modifier = Modifier.size(18.dp)
-                                                        )
-                                                        Text(
-                                                            text = stringResource(R.string.khatam_progress_title),
-                                                            style = MaterialTheme.typography.titleSmall,
-                                                            fontWeight = FontWeight.Bold,
-                                                            color = MaterialTheme.colorScheme.onSurface
-                                                        )
-                                                    }
-                                                    Text(
-                                                        text = "$percentage%",
-                                                        style = MaterialTheme.typography.titleMedium,
-                                                        fontWeight = FontWeight.ExtraBold,
-                                                        color = MaterialTheme.colorScheme.primary
+                                            androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+                                                val center = androidx.compose.ui.geometry.Offset(size.width * 0.92f, size.height * 0.14f)
+                                                for (i in 1..3) {
+                                                    drawCircle(
+                                                        color = Color(0xFFFFD88A).copy(alpha = 0.10f),
+                                                        radius = size.minDimension * (0.24f + i * 0.22f),
+                                                        center = center,
+                                                        style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.dp.toPx())
                                                     )
                                                 }
-                                                Spacer(Modifier.height(10.dp))
-                                                androidx.compose.material3.LinearProgressIndicator(
-                                                    progress = { progressFraction },
-                                                    modifier = Modifier
-                                                        .fillMaxWidth()
-                                                        .height(8.dp)
-                                                        .clip(RoundedCornerShape(4.dp)),
-                                                    color = MaterialTheme.colorScheme.primary,
-                                                    trackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
+                                            }
+                                            Row(
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(18.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(14.dp)
+                                            ) {
+                                                app.kamy.saatApp.premium.PremiumProgressRing(
+                                                    progress = progressFraction,
+                                                    centerLabel = "$percentage%",
+                                                    subLabel = "$readCount/30",
+                                                    size = 66.dp,
+                                                    strokeWidth = 6.dp
                                                 )
-                                                Spacer(Modifier.height(8.dp))
-                                                Row(
-                                                    modifier = Modifier.fillMaxWidth(),
-                                                    horizontalArrangement = Arrangement.SpaceBetween,
-                                                    verticalAlignment = Alignment.CenterVertically
+                                                Column(
+                                                    modifier = Modifier.weight(1f),
+                                                    verticalArrangement = Arrangement.spacedBy(4.dp)
                                                 ) {
                                                     Text(
-                                                        text = stringResource(R.string.khatam_progress, readCount),
-                                                        style = MaterialTheme.typography.bodySmall,
-                                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                                        text = stringResource(R.string.khatam_progress_title).uppercase(),
+                                                        fontSize = 10.sp,
+                                                        fontWeight = FontWeight.Bold,
+                                                        letterSpacing = 0.8.sp,
+                                                        color = Color(0xFFFFD88A)
                                                     )
-                                                    state.lastReadJuz?.let { juz ->
+                                                    Text(
+                                                        text = stringResource(R.string.khatam_progress, readCount),
+                                                        style = MaterialTheme.typography.titleMedium,
+                                                        fontWeight = FontWeight.Bold,
+                                                        color = Color.White
+                                                    )
+                                                    state.lastReadJuz?.let { lastJuz ->
                                                         val ayahNum = state.lastReadVerseKey?.substringAfter(":")?.toIntOrNull() ?: 1
-                                                        Text(
-                                                            text = stringResource(R.string.khatam_last_read, juz, ayahNum),
-                                                            style = MaterialTheme.typography.bodySmall,
-                                                            fontWeight = FontWeight.SemiBold,
-                                                            color = MaterialTheme.colorScheme.primary
-                                                        )
+                                                        Row(
+                                                            modifier = Modifier
+                                                                .padding(top = 2.dp)
+                                                                .clip(RoundedCornerShape(10.dp))
+                                                                .background(Color.White.copy(alpha = 0.14f))
+                                                                .padding(horizontal = 9.dp, vertical = 4.dp),
+                                                            verticalAlignment = Alignment.CenterVertically,
+                                                            horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                                        ) {
+                                                            Icon(
+                                                                imageVector = androidx.compose.material.icons.Icons.Default.Bookmark,
+                                                                contentDescription = null,
+                                                                tint = Color(0xFFFFD88A),
+                                                                modifier = Modifier.size(13.dp)
+                                                            )
+                                                            Text(
+                                                                text = stringResource(R.string.khatam_last_read, lastJuz, ayahNum),
+                                                                style = MaterialTheme.typography.labelSmall,
+                                                                fontWeight = FontWeight.SemiBold,
+                                                                color = Color.White
+                                                            )
+                                                        }
                                                     }
+                                                }
+                                                Box(
+                                                    modifier = Modifier
+                                                        .size(34.dp)
+                                                        .clip(RoundedCornerShape(12.dp))
+                                                        .background(Color.White.copy(alpha = 0.14f)),
+                                                    contentAlignment = Alignment.Center
+                                                ) {
+                                                    Icon(
+                                                        imageVector = androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowForward,
+                                                        contentDescription = null,
+                                                        tint = Color(0xFFFFD88A),
+                                                        modifier = Modifier.size(18.dp)
+                                                    )
                                                 }
                                             }
                                         }
