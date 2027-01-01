@@ -21,7 +21,11 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.DownloadForOffline
+import androidx.compose.material.icons.rounded.ManageAccounts
 import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Restore
+import androidx.compose.material.icons.rounded.Description
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.WorkspacePremium
@@ -117,9 +121,20 @@ private fun PremiumHero(status: MembershipStatus) {
         .border(1.dp, Gold.copy(alpha = .35f), shape)
     ) {
         Canvas(Modifier.matchParentSize()) {
+            val step = 28.dp.toPx()
+            val dotColor = Gold.copy(alpha = 0.06f)
+            var y = step * 0.5f
+            while (y < size.height) {
+                var x = step * 0.5f
+                while (x < size.width) {
+                    drawCircle(dotColor, radius = 1.1.dp.toPx(), center = Offset(x, y))
+                    x += step
+                }
+                y += step
+            }
             val center = Offset(size.width * .91f, size.height * .12f)
             for (i in 1..5) {
-                drawCircle(Gold.copy(alpha = .10f), size.minDimension * (.18f + i * .14f), center,
+                drawCircle(Gold.copy(alpha = .11f), size.minDimension * (.18f + i * .14f), center,
                     style = Stroke(width = 1.dp.toPx()))
             }
         }
@@ -171,21 +186,35 @@ internal fun PremiumHome(
         item { PremiumHero(status) }
         item {
             if (status == MembershipStatus.PREMIUM) {
-                Button(onClick = { openUrl(context, "https://play.google.com/store/account/subscriptions") },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), shape = RoundedCornerShape(18.dp)) {
-                    Text(stringResource(R.string.premium_manage), fontWeight = FontWeight.SemiBold)
-                }
+                PremiumPrimaryButton(
+                    text = stringResource(R.string.premium_manage),
+                    onClick = { openUrl(context, "https://play.google.com/store/account/subscriptions") },
+                    icon = Icons.Rounded.ManageAccounts
+                )
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     when {
-                        !signedIn -> Button(onClick = onAccount, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                            shape = RoundedCornerShape(18.dp)) { Text(stringResource(R.string.premium_sign_in)) }
-                        access.busy || status == MembershipStatus.CHECKING -> LinearProgressIndicator(Modifier.fillMaxWidth())
-                        else -> Surface(shape = RoundedCornerShape(18.dp), color = LightMint) {
+                        !signedIn -> PremiumPrimaryButton(
+                            text = stringResource(R.string.premium_sign_in),
+                            onClick = onAccount
+                        )
+                        access.busy || status == MembershipStatus.CHECKING -> LinearProgressIndicator(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)),
+                            color = Deep,
+                            trackColor = LightMint
+                        )
+                        else -> Surface(
+                            shape = RoundedCornerShape(18.dp),
+                            color = LightMint,
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCDD9C1))
+                        ) {
                             Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text(stringResource(R.string.premium_unavailable), color = Deep)
-                                if (access.configured) TextButton(onClick = { PremiumAccess.refresh() }) {
-                                    Text(stringResource(R.string.premium_retry))
+                                Text(stringResource(R.string.premium_unavailable), color = Deep, fontWeight = FontWeight.Medium)
+                                if (access.configured) {
+                                    PremiumSecondaryButton(
+                                        text = stringResource(R.string.premium_retry),
+                                        onClick = { PremiumAccess.refresh() }
+                                    )
                                 }
                             }
                         }
@@ -194,27 +223,78 @@ internal fun PremiumHome(
             }
         }
         item {
-            Text(stringResource(R.string.membership_benefits), style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold, color = SaatColors.Slate900)
+            Text(
+                stringResource(R.string.membership_benefits),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = SaatColors.ink(Deep)
+            )
         }
         items(features) { feature ->
             val open = status == MembershipStatus.PREMIUM || feature.page == PremiumPage.DEVICES
             FeatureRow(feature, open, onClick = { onPage(feature.page) })
         }
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                if (signedIn && access.configured) TextButton(onClick = { PremiumAccess.restore() }, enabled = !access.busy) {
-                    Text(stringResource(R.string.premium_restore))
+            val language = context.resources.configuration.locales[0].toLanguageTag()
+            val lang = app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
+                .from(context).currentFlow.collectAsState().value
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 6.dp)) {
+                Text(
+                    text = pText(lang, "Langganan & Bantuan", "Langganan & Bantuan", "Subscription & Legal"),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = SaatColors.muted(SaatColors.Slate500),
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+                PremiumCard(padding = 0.dp) {
+                    if (signedIn && access.configured) {
+                        PremiumActionListRow(
+                            icon = Icons.Rounded.Restore,
+                            title = stringResource(R.string.premium_restore),
+                            subtitle = pText(
+                                lang,
+                                "Sinkronkan ulang status pembelian Google Play",
+                                "Segerakkan semula status pembelian Google Play",
+                                "Sync your Google Play subscription status"
+                            ),
+                            enabled = !access.busy,
+                            onClick = { PremiumAccess.restore() }
+                        )
+                        HorizontalDivider(
+                            color = SaatColors.panel(Color(0xFFEBECE7)),
+                            modifier = Modifier.padding(horizontal = 16.dp)
+                        )
+                    }
+                    PremiumActionListRow(
+                        icon = Icons.Rounded.ManageAccounts,
+                        title = stringResource(R.string.premium_manage),
+                        subtitle = pText(
+                            lang,
+                            "Ubah paket atau batalkan di Google Play",
+                            "Tukar pelan atau batal di Google Play",
+                            "Change plan or cancel in Google Play"
+                        ),
+                        onClick = { openUrl(context, "https://play.google.com/store/account/subscriptions") }
+                    )
                 }
-                TextButton(onClick = { openUrl(context, "https://play.google.com/store/account/subscriptions") }) {
-                    Text(stringResource(R.string.premium_manage))
-                }
-                val language = context.resources.configuration.locales[0].toLanguageTag()
-                TextButton(onClick = { openUrl(context, "https://saatnya-hijra.web.app/terms.html?lang=" + language) }) {
-                    Text(stringResource(R.string.terms_and_conditions))
-                }
-                TextButton(onClick = { openUrl(context, "https://saatnya-hijra.web.app/privacy.html?lang=" + language) }) {
-                    Text(stringResource(R.string.privacy_policy))
+
+                PremiumCard(padding = 0.dp) {
+                    PremiumActionListRow(
+                        icon = Icons.Rounded.Description,
+                        title = stringResource(R.string.terms_and_conditions),
+                        subtitle = null,
+                        onClick = { openUrl(context, "https://saatnya-hijra.web.app/terms.html?lang=$language") }
+                    )
+                    HorizontalDivider(
+                        color = SaatColors.panel(Color(0xFFEBECE7)),
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                    PremiumActionListRow(
+                        icon = Icons.Rounded.VerifiedUser,
+                        title = stringResource(R.string.privacy_policy),
+                        subtitle = null,
+                        onClick = { openUrl(context, "https://saatnya-hijra.web.app/privacy.html?lang=$language") }
+                    )
                 }
             }
         }
@@ -270,6 +350,57 @@ private fun FeatureRow(feature: Feature, open: Boolean, onClick: () -> Unit) {
                 tint = if (open) Deep else SaatColors.Slate500
             )
         }
+    }
+}
+
+@Composable
+private fun PremiumActionListRow(
+    icon: ImageVector,
+    title: String,
+    subtitle: String?,
+    enabled: Boolean = true,
+    onClick: () -> Unit
+) {
+    val interaction = remember { MutableInteractionSource() }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .pressScale(interaction, pressedScale = 0.99f)
+            .clickable(enabled = enabled, interactionSource = interaction, indication = null, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(38.dp)
+                .clip(RoundedCornerShape(11.dp))
+                .background(if (enabled) LightMint else Color(0xFFF1F3F0)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(icon, null, tint = if (enabled) Deep else SaatColors.Slate500, modifier = Modifier.size(19.dp))
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = SaatColors.ink(if (enabled) Deep else SaatColors.Slate500)
+            )
+            if (!subtitle.isNullOrBlank()) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = SaatColors.muted(SaatColors.Slate500)
+                )
+            }
+        }
+        Icon(
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            null,
+            tint = SaatColors.Slate500,
+            modifier = Modifier.size(19.dp)
+        )
     }
 }
 

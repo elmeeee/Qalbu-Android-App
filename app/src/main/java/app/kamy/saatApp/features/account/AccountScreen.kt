@@ -487,13 +487,6 @@ private fun AccountSettingsContent(
                 )
         ) {
             MembershipBanner(status = membership, onClick = onOpenPremium)
-            val rcIdMain = remember(state.authUser?.uid) {
-                PremiumAccess.currentAppUserId(state.authUser?.uid)
-            }
-            if (state.authUser != null && !rcIdMain.isNullOrBlank()) {
-                Spacer(Modifier.height(8.dp))
-                RevenueCatIdPill(appUserId = rcIdMain)
-            }
             Spacer(Modifier.height(16.dp))
 
             // 0. Account & Sync Card (Optional)
@@ -3790,47 +3783,50 @@ fun AccountDetailScreen(
                         }
                     }
                     Spacer(Modifier.height(8.dp))
-                    Row(
+                    val rcIdDetail = remember(user.uid) {
+                        PremiumAccess.currentAppUserId(user.uid) ?: user.uid
+                    }
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(14.dp))
                             .background(Color(0xFFF1F5F9))
-                            .padding(horizontal = 14.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                            .border(1.dp, Color(0xFFE2E8F0), RoundedCornerShape(14.dp))
                     ) {
-                        Icon(
-                            imageVector = Icons.Outlined.Mail,
-                            contentDescription = null,
-                            tint = Color(0xFF64748B),
-                            modifier = Modifier.size(20.dp)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Mail,
+                                contentDescription = null,
+                                tint = Color(0xFF64748B),
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                text = user.email ?: "-",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = Color(0xFF334155),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Icon(
+                                imageVector = Icons.Outlined.Lock,
+                                contentDescription = null,
+                                tint = Color(0xFF94A3B8),
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                        HorizontalDivider(
+                            color = Color(0xFFE2E8F0),
+                            modifier = Modifier.padding(horizontal = 14.dp)
                         )
-                        Spacer(Modifier.width(12.dp))
-                        Text(
-                            text = user.email ?: "-",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = Color(0xFF334155),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Icon(
-                            imageVector = Icons.Outlined.Lock,
-                            contentDescription = null,
-                            tint = Color(0xFF94A3B8),
-                            modifier = Modifier.size(16.dp)
-                        )
+                        RevenueCatIdInlineRow(appUserId = rcIdDetail)
                     }
-
-                    Spacer(Modifier.height(18.dp))
-                    HorizontalDivider(color = Color(0xFFF1F5F9))
-                    Spacer(Modifier.height(16.dp))
-
-                    val rcIdDetail = remember(user.uid) {
-                        PremiumAccess.currentAppUserId(user.uid) ?: user.uid
-                    }
-                    ProfileFieldLabel("RevenueCat ID (Support)")
-                    Spacer(Modifier.height(6.dp))
-                    RevenueCatIdPill(appUserId = rcIdDetail)
 
                     Spacer(Modifier.height(18.dp))
                     HorizontalDivider(color = Color(0xFFF1F5F9))
@@ -4853,7 +4849,7 @@ private fun EmailAuthBottomSheet(
 }
 
 @Composable
-private fun RevenueCatIdPill(appUserId: String) {
+private fun RevenueCatIdInlineRow(appUserId: String) {
     val context = LocalContext.current
     val lang by app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
         .from(context).currentFlow.collectAsStateWithLifecycle()
@@ -4865,15 +4861,12 @@ private fun RevenueCatIdPill(appUserId: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFFF1F5F9))
-            .border(1.dp, Color(0xFFE2E8F0), RoundedCornerShape(12.dp))
             .clickable {
                 val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
                 cm?.setPrimaryClip(android.content.ClipData.newPlainText("RevenueCat ID", appUserId))
                 android.widget.Toast.makeText(context, copiedMsg, android.widget.Toast.LENGTH_SHORT).show()
             }
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -4892,7 +4885,7 @@ private fun RevenueCatIdPill(appUserId: String) {
                 fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                 fontSize = 11.5.sp
             ),
-            color = Color(0xFF334155),
+            color = Color(0xFF475569),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f)

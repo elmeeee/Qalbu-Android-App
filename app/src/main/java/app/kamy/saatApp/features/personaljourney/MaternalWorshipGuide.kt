@@ -133,13 +133,19 @@ internal fun MaternalWorshipGuide(
                     )
                 }
             }
-            Column(Modifier.padding(horizontal = 20.dp)) {
+            Column(
+                Modifier.padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
                 WomenGuideProgressPill(
                     kind = record.kind,
                     record = record,
                     today = LocalDate.now(),
                     lang = lang
                 )
+                if (!pregnant) {
+                    AdzanPauseStatusBanner(lang = lang)
+                }
             }
             if (guide != null) {
                 WomenGuideTabBar(selected = selectedTab, onSelect = { selectedTab = it }, lang = lang)

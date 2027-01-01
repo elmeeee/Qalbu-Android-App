@@ -73,8 +73,16 @@ object PrayerNotificationCoordinator {
         val bundle = PrayerScheduleCache.load(appContext)
         val baseOptions = PrayerNotificationPreferencesStore.from(appContext).scheduleOptions()
         val options = if (PersonalJourneyStore.from(appContext).state.value.remindersPaused)
-            baseOptions.copy(suppressPrayerReminders = true, enabledAdzanPrayers = emptySet(), imsakEnabled = false,
-                midnightEnabled = false, firstThirdEnabled = false, lastThirdEnabled = false)
+            baseOptions.copy(
+                suppressPrayerReminders = true,
+                adhanSoundEnabled = false,
+                enabledAdzanPrayers = emptySet(),
+                imsakEnabled = false,
+                midnightEnabled = false,
+                firstThirdEnabled = false,
+                lastThirdEnabled = false,
+                dhuhaReminderEnabled = false
+            )
         else baseOptions
         PrayerNotificationScheduler.reschedule(appContext, bundle, options)
         runCatching { LivePrayerCountdownManager.update(appContext) }

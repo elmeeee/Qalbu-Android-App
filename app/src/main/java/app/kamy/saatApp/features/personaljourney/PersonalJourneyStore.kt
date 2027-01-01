@@ -31,7 +31,7 @@ data class JourneyState(
     val gender: JourneyGender = JourneyGender.UNSPECIFIED,
     val records: List<JourneyRecord> = emptyList(),
     val pauseTracker: Boolean = true,
-    val pauseReminders: Boolean = false,
+    val pauseReminders: Boolean = true,
     val displayDay: LocalDate = LocalDate.now(),
     val profilePromptCompleted: Boolean = false,
     val cycleLength: Int = 28,
@@ -107,7 +107,7 @@ class PersonalJourneyStore private constructor(context: Context) {
             }.getOrNull()
         }
         JourneyState(JourneyGender.valueOf(obj.optString("gender", "UNSPECIFIED")), records,
-            obj.optBoolean("pauseTracker", true), obj.optBoolean("pauseReminders", false),
+            obj.optBoolean("pauseTracker", true), obj.optBoolean("pauseReminders", true),
             profilePromptCompleted = obj.optBoolean("profilePromptCompleted",
                 obj.optString("gender", "UNSPECIFIED") != "UNSPECIFIED" || records.isNotEmpty()),
             cycleLength = obj.optInt("cycleLength", 28).coerceIn(15, 60),

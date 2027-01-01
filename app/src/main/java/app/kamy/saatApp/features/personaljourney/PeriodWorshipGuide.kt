@@ -180,13 +180,19 @@ internal fun PeriodWorshipGuide(
         ) {
             GuideHero()
             if (guide != null) {
-                Column(Modifier.padding(horizontal = 20.dp)) {
+                Column(
+                    Modifier.padding(horizontal = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
                     WomenGuideProgressPill(
                         kind = JourneyKind.PERIOD,
                         record = record,
                         today = LocalDate.now(),
                         lang = lang
                     )
+                    if (record != null) {
+                        AdzanPauseStatusBanner(lang = lang)
+                    }
                 }
                 WomenGuideTabBar(selected = selectedTab, onSelect = { selectedTab = it }, lang = lang)
                 WomenGuideContentBody(

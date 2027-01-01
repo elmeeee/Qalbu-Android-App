@@ -35,6 +35,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.ExpandLess
@@ -297,6 +299,83 @@ internal fun WomenGuideProgressPill(
                 trackColor = Color.White.copy(alpha = 0.65f)
             )
         }
+    }
+}
+
+@Composable
+internal fun AdzanPauseStatusBanner(
+    lang: AppLanguage,
+    modifier: Modifier = Modifier
+) {
+    val context = LocalContext.current
+    val store = remember(context) { PersonalJourneyStore.from(context) }
+    val state by store.state.collectAsStateWithLifecycle()
+    val paused = state.pauseReminders
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(if (paused) Color(0xFFF6EFE7) else WomenSoftGreen)
+            .border(1.dp, WomenBorder, RoundedCornerShape(16.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(36.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(if (paused) Color(0xFFEAD9CA) else Color.White.copy(alpha = 0.7f)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = if (paused) Icons.Outlined.NotificationsOff else Icons.Outlined.NotificationsActive,
+                contentDescription = null,
+                tint = if (paused) Color(0xFF7D4B2A) else WomenAccent,
+                modifier = Modifier.size(19.dp)
+            )
+        }
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = if (paused) localizedUi(
+                    lang,
+                    "Semua adzan dijeda sementara",
+                    "Semua azan dijeda sementara",
+                    "All adhan reminders paused"
+                ) else localizedUi(
+                    lang,
+                    "Pengingat adzan tetap aktif",
+                    "Peringatan azan masih aktif",
+                    "Adhan reminders stay active"
+                ),
+                color = WomenInk,
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.5.sp
+            )
+            Text(
+                text = if (paused) localizedUi(
+                    lang,
+                    "Aktif otomatis saat kamu tandai suci / selesai.",
+                    "Aktif semula apabila ditanda suci / tamat.",
+                    "Resumes automatically once you mark ended."
+                ) else localizedUi(
+                    lang,
+                    "Aktifkan sakelar untuk jeda adzan sampai bersih.",
+                    "Aktifkan suis untuk jeda azan hingga suci.",
+                    "Toggle on to pause adhan until ended."
+                ),
+                color = WomenMuted,
+                fontSize = 11.5.sp,
+                lineHeight = 15.sp
+            )
+        }
+        androidx.compose.material3.Switch(
+            checked = paused,
+            onCheckedChange = { store.setPreferences(state.pauseTracker, it) },
+            colors = androidx.compose.material3.SwitchDefaults.colors(
+                checkedTrackColor = WomenAccent
+            )
+        )
     }
 }
 

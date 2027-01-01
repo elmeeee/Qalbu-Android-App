@@ -103,10 +103,21 @@ internal fun PremiumFeatureHero(
             .border(1.dp, PremiumPalette.Gold.copy(alpha = 0.35f), shape)
     ) {
         Canvas(Modifier.matchParentSize()) {
+            val step = 28.dp.toPx()
+            val dotColor = PremiumPalette.Gold.copy(alpha = 0.055f)
+            var y = step * 0.5f
+            while (y < size.height) {
+                var x = step * 0.5f
+                while (x < size.width) {
+                    drawCircle(dotColor, radius = 1.dp.toPx(), center = Offset(x, y))
+                    x += step
+                }
+                y += step
+            }
             val center = Offset(size.width * 0.92f, size.height * 0.14f)
             for (i in 1..4) {
                 drawCircle(
-                    color = PremiumPalette.Gold.copy(alpha = 0.09f),
+                    color = PremiumPalette.Gold.copy(alpha = 0.095f),
                     radius = size.minDimension * (0.20f + i * 0.17f),
                     center = center,
                     style = Stroke(width = 1.dp.toPx())
