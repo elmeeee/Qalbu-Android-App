@@ -104,9 +104,14 @@ object QuranPersonalStore {
         loadList(context, KEY_KHATAM, KhatamList()).juzs.toSet()
 
     fun markJuzRead(context: Context, juzNumber: Int) {
+        setJuzRead(context, juzNumber, true)
+    }
+
+    fun setJuzRead(context: Context, juzNumber: Int, isRead: Boolean) {
         val data = loadList(context, KEY_KHATAM, KhatamList())
         val current = data.juzs.toMutableSet()
-        if (current.add(juzNumber)) {
+        val changed = if (isRead) current.add(juzNumber) else current.remove(juzNumber)
+        if (changed) {
             saveList(context, KEY_KHATAM, data.copy(juzs = current.toList()))
         }
     }

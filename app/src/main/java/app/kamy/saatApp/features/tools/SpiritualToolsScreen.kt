@@ -74,7 +74,10 @@ private val toolGroups = listOf(
 )
 
 @Composable
-fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
+fun SpiritualToolsScreen(
+    onOpenTool: (String) -> Unit,
+    onDetailOpenChanged: (Boolean) -> Unit = {}
+) {
     val haptic = rememberTapHaptic()
     val context = LocalContext.current
     val focus = LocalFocusManager.current
@@ -116,7 +119,7 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                 "doa-zikir"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_zikir,
+                R.drawable.saat_tasbih_lentera,
                 R.string.tool_tasbih_title,
                 R.string.tool_tasbih_desc,
                 "dhikr"
@@ -128,7 +131,7 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                 "asmaul-husna"
             ),
             SpiritualToolItem(
-                R.drawable.worship_ui_manzil,
+                R.drawable.saat_manzil_lentera,
                 R.string.tool_manzil_title,
                 R.string.tool_manzil_desc,
                 "manzil"
@@ -196,6 +199,12 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
         }.map { it.route }.toSet()
     }
     androidx.activity.compose.BackHandler(enabled = selectedGroup != null) { selectedGroup = null }
+    LaunchedEffect(selectedGroup) {
+        onDetailOpenChanged(selectedGroup != null)
+    }
+    DisposableEffect(Unit) {
+        onDispose { onDetailOpenChanged(false) }
+    }
     val selected = toolGroups.firstOrNull { it.id == selectedGroup }
     val display = mapOf(
         "prayer" to Triple("prayerGuide", "prayerGuideDesc", R.drawable.worship_ui_salat),
@@ -206,8 +215,11 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
     )
     LazyColumn(
         modifier = Modifier.fillMaxSize().background(SaatColors.panel(Color(0xFFF7EFE4))),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp,
-            bottom = floatingNavBottomPadding() + 24.dp),
+        contentPadding = PaddingValues(
+            start = 20.dp,
+            end = 20.dp,
+            bottom = if (selected != null) 28.dp else floatingNavBottomPadding() + 24.dp
+        ),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item(key = "heading") {
@@ -275,24 +287,6 @@ fun SpiritualToolsScreen(onOpenTool: (String) -> Unit) {
                                         Text(if (label != null) journeyText(label) else stringResource(R.string.tool_qibla_title),
                                             color = SaatColors.ink(Color(0xFF173728)), fontWeight = FontWeight.Bold,
                                             style = MaterialTheme.typography.labelLarge)
-                                    }
-                                }
-                            }
-                        }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            listOf(
-                                Triple("dhikr", R.drawable.ic_tasbih_3d, R.string.tool_tasbih_title),
-                                Triple("manzil", R.drawable.ic_manzil_3d, R.string.tool_manzil_title)
-                            ).forEach { (route, icon, title) ->
-                                Surface(onClick = { haptic(); onOpenTool(route) }, modifier = Modifier.weight(1f),
-                                    color = SaatColors.panel(Color(0xFFFFF8EE)), shape = RoundedCornerShape(16.dp),
-                                    shadowElevation = 1.dp) {
-                                    Row(Modifier.heightIn(min = 54.dp).padding(horizontal = 8.dp, vertical = 8.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        Image(painterResource(icon), null, Modifier.size(32.dp), contentScale = ContentScale.Fit)
-                                        Text(stringResource(title), color = SaatColors.ink(Color(0xFF173728)),
-                                            fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelLarge)
                                     }
                                 }
                             }

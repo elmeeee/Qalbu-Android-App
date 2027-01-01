@@ -9,4 +9,11 @@
     <string name="membership_choose_plan">Pilih pelan</string>
     <string name="membership_continue">Teruskan ke Google Play</string>
     <string name="membership_benefits">Ciri Premium</string>
+    <string name="premium_purchase_success">Pembelian berjaya</string>
+    <string name="premium_access_active">Premium aktif</string>
+    <string name="premium_purchase_success_message">Akses Sāat Premium anda sedia digunakan.</string>
+    <string name="premium_access_pending">Akses Premium belum aktif</string>
+    <string name="premium_access_pending_message">Akses Premium belum dapat disahkan. Semak akses sebelum membuat pembelian lain.</string>
+    <string name="premium_check_access">Semak akses</string>
+    <string name="premium_continue">Teruskan</string>
 </resources>

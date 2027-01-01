@@ -9,4 +9,11 @@
     <string name="membership_choose_plan">Choose your plan</string>
     <string name="membership_continue">Continue to Google Play</string>
     <string name="membership_benefits">Premium features</string>
+    <string name="premium_purchase_success">Purchase successful</string>
+    <string name="premium_access_active">Premium is active</string>
+    <string name="premium_purchase_success_message">Your Sāat Premium access is ready to use.</string>
+    <string name="premium_access_pending">Premium access is not active yet</string>
+    <string name="premium_access_pending_message">We could not confirm Premium access. Check your access before making another purchase.</string>
+    <string name="premium_check_access">Check access</string>
+    <string name="premium_continue">Continue</string>
 </resources>

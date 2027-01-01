@@ -59,8 +59,22 @@ class PremiumViewModel @Inject constructor(
     }
 
     fun reload() {
+        val stored = PremiumLearningStore.read(context)
+        val readJuzs = QuranPersonalStore.readJuzs(context)
+        val syncedLearning = if (stored.plan != null && !readJuzs.all { it in stored.plan.completedJuz }) {
+            val mergedPlan = stored.plan.copy(completedJuz = stored.plan.completedJuz + readJuzs)
+            stored.copy(plan = mergedPlan)
+        } else {
+            stored
+        }
+        if (syncedLearning !== stored && FirebaseAuth.getInstance().currentUser != null) {
+            PremiumLearningStore.update(context) { data ->
+                val p = data.plan ?: return@update data
+                data.copy(plan = p.copy(completedJuz = p.completedJuz + readJuzs))
+            }
+        }
         mutable.value = mutable.value.copy(
-            learning = PremiumLearningStore.read(context),
+            learning = syncedLearning,
             notes = QuranPersonalStore.notes(context),
             existingHifz = QuranPersonalStore.hifzEntries(context),
             revision = mutable.value.revision + 1
@@ -78,9 +92,15 @@ class PremiumViewModel @Inject constructor(
 
     fun toggleJuz(juz: Int) {
         if (!PremiumAccess.isActive() || juz !in 1..30) return
+        var nowCompleted: Boolean? = null
         PremiumLearningStore.update(context) { data ->
-            data.copy(plan = data.plan?.let { it.copy(completedJuz = if (juz in it.completedJuz) it.completedJuz - juz else it.completedJuz + juz) })
+            data.copy(plan = data.plan?.let {
+                val shouldComplete = juz !in it.completedJuz
+                nowCompleted = shouldComplete
+                it.copy(completedJuz = if (shouldComplete) it.completedJuz + juz else it.completedJuz - juz)
+            })
         }
+        nowCompleted?.let { QuranPersonalStore.setJuzRead(context, juz, it) }
         reload()
     }
 

@@ -70,6 +70,10 @@ android {
 
     buildTypes {
         debug {
+            // RevenueCat Test Store is for local debuggable builds only.
+            val testStoreKey = secret("REVENUECAT_TEST_KEY")
+            val debugRevenueCatKey = testStoreKey.ifBlank { secret("REVENUECAT_GOOGLE_KEY") }
+            buildConfigField("String", "REVENUECAT_GOOGLE_KEY", "\"${debugRevenueCatKey}\"")
             buildConfigField("String", "API_KEY_GROQ", "\"${secret("API_KEY_GROQ")}\"")
             buildConfigField("String", "AI_MODEL", "\"${secret("AI_MODEL", "openai/gpt-oss-20b")}\"")
         }

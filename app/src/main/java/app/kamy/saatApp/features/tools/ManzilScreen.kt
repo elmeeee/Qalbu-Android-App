@@ -169,7 +169,7 @@ private fun ManzilIntro(count: Int) {
                 Text(stringResource(R.string.manzil_section_count, count), color = Color(0xFFF1D699),
                     style = MaterialTheme.typography.labelMedium)
             }
-            Image(painterResource(R.drawable.ic_manzil_3d), null, Modifier.size(76.dp), contentScale = ContentScale.Fit)
+            Image(painterResource(R.drawable.saat_manzil_lentera), null, Modifier.size(76.dp), contentScale = ContentScale.Fit)
         }
     }
 }

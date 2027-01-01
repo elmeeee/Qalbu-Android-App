@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -15,13 +16,16 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Devices
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.rounded.AutoStories
+import androidx.compose.material.icons.rounded.Devices
+import androidx.compose.material.icons.rounded.DownloadForOffline
+import androidx.compose.material.icons.rounded.Psychology
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.WorkspacePremium
+import app.kamy.saatApp.design.components.pressScale
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -153,12 +157,12 @@ internal fun PremiumHome(
     val status = membershipStatus(access, signedIn)
     val context = LocalContext.current
     val features = buildList {
-        add(Feature(PremiumPage.KHATAM, R.string.premium_khatam, R.string.premium_khatam_desc, Icons.Default.MenuBook))
-        add(Feature(PremiumPage.HIFZ, R.string.premium_hifz, R.string.premium_hifz_desc, Icons.Default.School))
-        add(Feature(PremiumPage.STUDY, R.string.premium_study, R.string.premium_study_desc, Icons.Default.Star))
-        add(Feature(PremiumPage.DEVICES, R.string.premium_devices, R.string.premium_devices_desc, Icons.Default.Devices))
+        add(Feature(PremiumPage.KHATAM, R.string.premium_khatam, R.string.premium_khatam_desc, Icons.AutoMirrored.Rounded.MenuBook))
+        add(Feature(PremiumPage.HIFZ, R.string.premium_hifz, R.string.premium_hifz_desc, Icons.Rounded.Psychology))
+        add(Feature(PremiumPage.STUDY, R.string.premium_study, R.string.premium_study_desc, Icons.Rounded.AutoStories))
+        add(Feature(PremiumPage.DEVICES, R.string.premium_devices, R.string.premium_devices_desc, Icons.Rounded.Devices))
         if (BuildConfig.LICENSED_QURAN_DOWNLOADS)
-            add(Feature(PremiumPage.AUDIO, R.string.premium_audio, R.string.premium_audio_desc, Icons.Default.MenuBook))
+            add(Feature(PremiumPage.AUDIO, R.string.premium_audio, R.string.premium_audio_desc, Icons.Rounded.DownloadForOffline))
     }
     LazyColumn(
         contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 32.dp),
@@ -221,23 +225,51 @@ private data class Feature(val page: PremiumPage, val title: Int, val descriptio
 
 @Composable
 private fun FeatureRow(feature: Feature, open: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(20.dp)
-    Row(Modifier.fillMaxWidth().clip(shape).background(Color.White)
-        .border(1.dp, SaatColors.SoftGrey, shape)
-        .then(if (open) Modifier.clickable(onClick = onClick) else Modifier)
-        .padding(14.dp), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-        Box(Modifier.size(46.dp).background(LightMint, RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
-            Icon(feature.icon, null, Modifier.size(23.dp), tint = SaatColors.DeepEmerald)
+    val shape = RoundedCornerShape(22.dp)
+    val interaction = remember { MutableInteractionSource() }
+    val tint = when (feature.page) {
+        PremiumPage.KHATAM -> Color(0xFF0E5E42)
+        PremiumPage.HIFZ -> Color(0xFF1F5D78)
+        PremiumPage.STUDY -> Color(0xFF6B4C93)
+        PremiumPage.DEVICES -> Color(0xFF9E6B14)
+        PremiumPage.AUDIO -> Color(0xFF0B6E68)
+        PremiumPage.HOME -> SaatColors.DeepEmerald
+    }
+    val badgeBg = tint.copy(alpha = 0.11f)
+    Row(
+        Modifier.fillMaxWidth()
+            .pressScale(interaction, pressedScale = 0.985f)
+            .clip(shape)
+            .background(SaatColors.panel(Color.White))
+            .border(1.dp, SaatColors.panel(Color(0xFFE4E7DF)), shape)
+            .then(if (open) Modifier.clickable(interactionSource = interaction, indication = null, onClick = onClick) else Modifier)
+            .padding(horizontal = 14.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Box(
+            Modifier.size(48.dp).background(badgeBg, RoundedCornerShape(15.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(feature.icon, null, Modifier.size(24.dp), tint = tint)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(stringResource(feature.title), style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold, color = Deep)
+                fontWeight = FontWeight.Bold, color = SaatColors.ink(Deep))
             Text(stringResource(feature.description), style = MaterialTheme.typography.bodySmall,
-                color = SaatColors.Slate500)
+                color = SaatColors.muted(SaatColors.Slate500))
         }
-        Icon(if (open) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Outlined.Lock, null,
-            Modifier.size(19.dp), tint = SaatColors.Slate500)
+        Box(
+            Modifier.size(32.dp).clip(CircleShape).background(if (open) LightMint else Color(0xFFF1F3F0)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                if (open) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Outlined.Lock,
+                null,
+                Modifier.size(18.dp),
+                tint = if (open) Deep else SaatColors.Slate500
+            )
+        }
     }
 }
 

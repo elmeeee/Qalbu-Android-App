@@ -142,8 +142,14 @@ fun RootScreen(
     val isReaderRoute = currentRoute?.startsWith("quran/reader") == true ||
         currentRoute?.startsWith("quran/juz") == true
     var isAccountDetailScreen by rememberSaveable { mutableStateOf(false) }
+    var isToolsDetailOpen by rememberSaveable { mutableStateOf(false) }
     var isTanyaSaatOpen by remember { mutableStateOf(false) }
-    val showBottomBar = shouldShowBottomBar(currentRoute, isAccountDetailScreen) && !isTanyaSaatOpen
+    LaunchedEffect(currentRoute) {
+        if (currentRoute != RootTab.Tools.route) isToolsDetailOpen = false
+    }
+    val showBottomBar = shouldShowBottomBar(currentRoute, isAccountDetailScreen) &&
+        !isTanyaSaatOpen &&
+        !(currentRoute == RootTab.Tools.route && isToolsDetailOpen)
     val showAudioBar = audioState.currentUrl != null && !isTanyaSaatOpen && !isReaderRoute
     val audioBarBottomPadding = if (showBottomBar) {
         floatingNavBottomPadding() + FloatingAudioBarMetrics.bottomGap
@@ -313,7 +319,8 @@ fun RootScreen(
                 SpiritualToolsScreen(
                     onOpenTool = { tool ->
                         navController.navigate("tools/$tool") { launchSingleTop = true }
-                    }
+                    },
+                    onDetailOpenChanged = { isToolsDetailOpen = it }
                 )
             }
             composable("tools/qibla") {

@@ -36,7 +36,7 @@ data class PremiumState(
 
 /** Firebase owns identity. RevenueCat owns subscription state. No entitlement is read from Firestore. */
 object PremiumAccess {
-    const val ENTITLEMENT = "saat_premium"
+    const val ENTITLEMENT = "sāatnya_pro"
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val identities = Channel<String?>(Channel.CONFLATED)
     private val mutable = MutableStateFlow(PremiumState())
@@ -138,14 +138,29 @@ object PremiumAccess {
     }
 
     /** Apply the result returned by RevenueCat UI only to the same signed-in account. */
-    fun onPaywallCustomerInfo(uid: String?, info: CustomerInfo) {
+    fun onPaywallCustomerInfo(uid: String?, info: CustomerInfo): Boolean? {
         if (uid == null || !isCurrent(uid) || !mutable.value.ready ||
-            Purchases.sharedInstance.appUserID != uid) return
-        mutable.value = mutable.value.copy(active = info.entitlements[ENTITLEMENT]?.isActive == true, busy = false)
+            Purchases.sharedInstance.appUserID != uid) return null
+        val active = info.entitlements[ENTITLEMENT]?.isActive == true
+        if (BuildConfig.DEBUG) {
+            android.util.Log.d("SaatPremium", "Paywall result: $ENTITLEMENT active=$active")
+        }
+        mutable.value = mutable.value.copy(active = active, busy = false)
+        return active
     }
 
     fun isActive(): Boolean = mutable.value.ready && mutable.value.active &&
         mutable.value.userId == FirebaseAuth.getInstance().currentUser?.uid
+
+    /** Safe accessor for support/email display; falls back to Firebase UID when RC isn't configured. */
+    fun currentAppUserId(fallbackUid: String? = null): String? {
+        if (mutable.value.configured) {
+            runCatching { Purchases.sharedInstance.appUserID }.getOrNull()
+                ?.takeIf { it.isNotBlank() }
+                ?.let { return it }
+        }
+        return mutable.value.userId ?: fallbackUid ?: FirebaseAuth.getInstance().currentUser?.uid
+    }
 
     private fun isCurrent(uid: String) = mutable.value.userId == uid &&
         FirebaseAuth.getInstance().currentUser?.uid == uid

@@ -54,6 +54,7 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.outlined.CloudSync
+import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.Check
@@ -486,6 +487,13 @@ private fun AccountSettingsContent(
                 )
         ) {
             MembershipBanner(status = membership, onClick = onOpenPremium)
+            val rcIdMain = remember(state.authUser?.uid) {
+                PremiumAccess.currentAppUserId(state.authUser?.uid)
+            }
+            if (state.authUser != null && !rcIdMain.isNullOrBlank()) {
+                Spacer(Modifier.height(8.dp))
+                RevenueCatIdPill(appUserId = rcIdMain)
+            }
             Spacer(Modifier.height(16.dp))
 
             // 0. Account & Sync Card (Optional)
@@ -3817,6 +3825,17 @@ fun AccountDetailScreen(
                     HorizontalDivider(color = Color(0xFFF1F5F9))
                     Spacer(Modifier.height(16.dp))
 
+                    val rcIdDetail = remember(user.uid) {
+                        PremiumAccess.currentAppUserId(user.uid) ?: user.uid
+                    }
+                    ProfileFieldLabel("RevenueCat ID (Support)")
+                    Spacer(Modifier.height(6.dp))
+                    RevenueCatIdPill(appUserId = rcIdDetail)
+
+                    Spacer(Modifier.height(18.dp))
+                    HorizontalDivider(color = Color(0xFFF1F5F9))
+                    Spacer(Modifier.height(16.dp))
+
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -4830,5 +4849,59 @@ private fun EmailAuthBottomSheet(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun RevenueCatIdPill(appUserId: String) {
+    val context = LocalContext.current
+    val lang by app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
+        .from(context).currentFlow.collectAsStateWithLifecycle()
+    val copiedMsg = when (lang) {
+        app.kamy.saatApp.core.locale.AppLanguage.INDONESIAN -> "ID RevenueCat disalin"
+        app.kamy.saatApp.core.locale.AppLanguage.MALAY -> "ID RevenueCat disalin"
+        else -> "RevenueCat ID copied"
+    }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color(0xFFF1F5F9))
+            .border(1.dp, Color(0xFFE2E8F0), RoundedCornerShape(12.dp))
+            .clickable {
+                val cm = context.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                cm?.setPrimaryClip(android.content.ClipData.newPlainText("RevenueCat ID", appUserId))
+                android.widget.Toast.makeText(context, copiedMsg, android.widget.Toast.LENGTH_SHORT).show()
+            }
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = "RC ID",
+            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
+            color = SaatColors.DeepEmerald,
+            modifier = Modifier
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color(0xFFE6EEDC))
+                .padding(horizontal = 6.dp, vertical = 2.dp)
+        )
+        Text(
+            text = appUserId,
+            style = MaterialTheme.typography.bodySmall.copy(
+                fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                fontSize = 11.5.sp
+            ),
+            color = Color(0xFF334155),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        Icon(
+            imageVector = androidx.compose.material.icons.Icons.Outlined.ContentCopy,
+            contentDescription = copiedMsg,
+            tint = SaatColors.DeepEmerald,
+            modifier = Modifier.size(16.dp)
+        )
     }
 }

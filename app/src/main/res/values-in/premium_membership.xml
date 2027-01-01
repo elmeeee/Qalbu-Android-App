@@ -9,4 +9,11 @@
     <string name="membership_choose_plan">Pilih paket</string>
     <string name="membership_continue">Lanjut ke Google Play</string>
     <string name="membership_benefits">Fitur Premium</string>
+    <string name="premium_purchase_success">Pembelian berhasil</string>
+    <string name="premium_access_active">Premium aktif</string>
+    <string name="premium_purchase_success_message">Akses Sāat Premium kamu siap digunakan.</string>
+    <string name="premium_access_pending">Akses Premium belum aktif</string>
+    <string name="premium_access_pending_message">Akses Premium belum bisa dikonfirmasi. Periksa akses sebelum melakukan pembelian lagi.</string>
+    <string name="premium_check_access">Periksa akses</string>
+    <string name="premium_continue">Lanjutkan</string>
 </resources>

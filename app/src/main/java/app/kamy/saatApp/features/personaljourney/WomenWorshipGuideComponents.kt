@@ -1204,11 +1204,12 @@ internal fun WomenGuideBrowserScreen(
             .background(SaatColors.panel(Color(0xFFFAF2E6)))
             .statusBarsPadding()
             .navigationBarsPadding()
-            .verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(SaatColors.panel(Color(0xFFFAF2E6)))
+                .padding(horizontal = 12.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
@@ -1221,52 +1222,61 @@ internal fun WomenGuideBrowserScreen(
                 fontSize = 20.sp
             )
         }
-        Box(modifier = Modifier.fillMaxWidth().height(152.dp).background(heroBg)) {
-            Image(
-                painter = painterResource(heroArt),
-                contentDescription = null,
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 10.dp).size(136.dp)
-            )
-            Column(
-                modifier = Modifier.align(Alignment.CenterStart).fillMaxWidth(0.60f).padding(start = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                if (guide != null) {
-                    Text(
-                        text = guide.heroBadge(lang),
-                        color = WomenAccent,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = guide.subtitle(lang),
-                        color = WomenInk,
-                        fontSize = 13.sp,
-                        lineHeight = 18.sp
+        HorizontalDivider(color = WomenBorder.copy(alpha = 0.7f))
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(modifier = Modifier.fillMaxWidth().height(152.dp).background(heroBg)) {
+                Image(
+                    painter = painterResource(heroArt),
+                    contentDescription = null,
+                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 10.dp).size(136.dp)
+                )
+                Column(
+                    modifier = Modifier.align(Alignment.CenterStart).fillMaxWidth(0.60f).padding(start = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (guide != null) {
+                        Text(
+                            text = guide.heroBadge(lang),
+                            color = WomenAccent,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = guide.subtitle(lang),
+                            color = WomenInk,
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp
+                        )
+                    }
+                }
+            }
+            if (matchingRecord != null) {
+                Column(Modifier.padding(horizontal = 20.dp)) {
+                    WomenGuideProgressPill(
+                        kind = kind,
+                        record = matchingRecord,
+                        today = LocalDate.now(),
+                        lang = lang
                     )
                 }
             }
-        }
-        if (matchingRecord != null) {
-            Column(Modifier.padding(horizontal = 20.dp)) {
-                WomenGuideProgressPill(
-                    kind = kind,
-                    record = matchingRecord,
-                    today = LocalDate.now(),
-                    lang = lang
+            if (guide != null) {
+                WomenGuideTabBar(selected = selectedTab, onSelect = { selectedTab = it }, lang = lang)
+                WomenGuideContentBody(
+                    guide = guide,
+                    selectedTab = selectedTab,
+                    lang = lang,
+                    onOpenTool = onOpenTool,
+                    onOpenVerse = onOpenVerse
                 )
             }
+            GuideLandscape()
         }
-        if (guide != null) {
-            WomenGuideTabBar(selected = selectedTab, onSelect = { selectedTab = it }, lang = lang)
-            WomenGuideContentBody(
-                guide = guide,
-                selectedTab = selectedTab,
-                lang = lang,
-                onOpenTool = onOpenTool,
-                onOpenVerse = onOpenVerse
-            )
-        }
-        GuideLandscape()
     }
 }
