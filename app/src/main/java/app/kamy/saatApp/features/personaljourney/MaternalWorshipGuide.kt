@@ -22,7 +22,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kamy.saatApp.R
+import app.kamy.saatApp.core.config.LocalWomenWorshipGuideCatalog
+import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
 import java.time.LocalDate
 
 private val MaternalInk get() = SaatColors.ink(Color(0xFF173728))
@@ -81,11 +84,16 @@ internal fun MaternalWorshipGuide(
     onFinish: () -> Unit,
     onBirth: (LocalDate) -> Boolean,
     onRecovery: () -> Unit,
+    onOpenVerse: (Int, Int) -> Unit = { _, _ -> },
     reminders: @Composable () -> Unit
 ) {
     val pregnant = record.kind == JourneyKind.PREGNANCY
     val context = LocalContext.current
-    var info by remember { mutableStateOf<String?>(null) }
+    val lang by AppLanguageStore.from(context).currentFlow.collectAsStateWithLifecycle()
+    val guide = remember(context, record.kind) {
+        LocalWomenWorshipGuideCatalog.getGuide(context, record.kind)
+    }
+    var selectedTab by remember(record.kind) { mutableStateOf(WomenGuideTab.OVERVIEW) }
     var birthDate by remember { mutableStateOf<LocalDate?>(null) }
     var birthError by remember { mutableStateOf(false) }
     val colors = if (pregnant) listOf(SaatColors.panel(Color(0xFFF3EED9)), SaatColors.panel(Color(0xFFDDE7C5)))
@@ -95,7 +103,12 @@ internal fun MaternalWorshipGuide(
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = MaternalInk) }
-            Text(journeyText(record.kind.guideTitleKey()), color = MaternalInk, fontSize = 21.sp, fontWeight = FontWeight.Bold)
+            Text(
+                guide?.title(lang) ?: journeyText(record.kind.guideTitleKey()),
+                color = MaternalInk,
+                fontSize = 21.sp,
+                fontWeight = FontWeight.Bold
+            )
         }
         Box(Modifier.fillMaxWidth().height(174.dp).background(Brush.horizontalGradient(colors))) {
             Image(painterResource(if (pregnant) R.drawable.journey_pregnancy else R.drawable.journey_postpartum),
@@ -104,55 +117,89 @@ internal fun MaternalWorshipGuide(
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(journeyText("periodHeroTitle"), color = MaternalInk, fontFamily = FontFamily.Serif,
                     fontWeight = FontWeight.Bold, fontSize = 27.sp, lineHeight = 31.sp)
-                Text(journeyText(record.kind.guideSubtitleKey()), color = MaternalInk, fontSize = 14.sp, lineHeight = 19.sp)
+                Text(
+                    guide?.subtitle(lang) ?: journeyText(record.kind.guideSubtitleKey()),
+                    color = MaternalInk,
+                    fontSize = 13.sp,
+                    lineHeight = 18.sp
+                )
             }
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(journeyText("maternalActions"), color = MaternalInk, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            GuideRow(journeyText("prayerTopic"), journeyText("maternalPrayerSubtitle"), R.drawable.period_ui_mosque,
-                { info = "prayer" })
-            GuideRow(journeyText(if (pregnant) "pregFasting" else "fastingTopic"), journeyText("maternalFastSubtitle"),
-                R.drawable.period_ui_calendar, { info = "fast" })
-            GuideRow(journeyText("duaDhikr"), journeyText("periodDuaSubtitle"), R.drawable.period_ui_lantern,
-                { onOpenTool("doa-zikir") })
-            GuideRow(journeyText("periodListen"), journeyText("periodListenSubtitle"), R.drawable.period_ui_quran,
-                { onOpenTool("quran-audio") })
-            Text(journeyText("periodNotes"), color = MaternalInk, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            GuideRow(journeyText("qadaFidyah"), journeyText("maternalFastSubtitle"), R.drawable.period_ui_calendar,
-                { onOpenTool("fidyah") }, highlighted = true)
-            GuideRow(journeyText(if (pregnant) "changeDue" else "endPostpartum"),
-                journeyText(if (pregnant) "due" else "endInfo"),
-                R.drawable.period_ui_calendar, if (pregnant) onEdit else onFinish, highlighted = true)
-            if (pregnant) {
-                GuideRow(journeyText("birth"), journeyText("recordBirthInfo"), R.drawable.journey_postpartum, {
-                    val initial = birthDate ?: LocalDate.now()
-                    DatePickerDialog(context, { _, y, m, d -> birthDate = LocalDate.of(y, m + 1, d) },
-                        initial.year, initial.monthValue - 1, initial.dayOfMonth).apply {
-                        datePicker.maxDate = System.currentTimeMillis()
-                    }.show()
-                })
-            } else {
-                GuideRow(journeyText("recovery"), journeyText("postpartumGuideSubtitle"),
-                    R.drawable.journey_postpartum, onRecovery)
+        Column(Modifier.padding(horizontal = 20.dp)) {
+            WomenGuideProgressPill(
+                kind = record.kind,
+                record = record,
+                today = LocalDate.now(),
+                lang = lang
+            )
+        }
+        if (guide != null) {
+            WomenGuideTabBar(selected = selectedTab, onSelect = { selectedTab = it }, lang = lang)
+            WomenGuideContentBody(
+                guide = guide,
+                selectedTab = selectedTab,
+                lang = lang,
+                onOpenTool = onOpenTool,
+                onOpenVerse = onOpenVerse,
+                extraActionsSlot = {
+                    Text(journeyText("periodNotes"), color = MaternalInk, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    GuideRow(
+                        journeyText(if (pregnant) "changeDue" else "endPostpartum"),
+                        journeyText(if (pregnant) "due" else "endInfo"),
+                        R.drawable.period_ui_calendar,
+                        if (pregnant) onEdit else onFinish,
+                        highlighted = true
+                    )
+                    if (pregnant) {
+                        GuideRow(journeyText("birth"), journeyText("recordBirthInfo"), R.drawable.journey_postpartum, {
+                            val initial = birthDate ?: LocalDate.now()
+                            DatePickerDialog(context, { _, y, m, d -> birthDate = LocalDate.of(y, m + 1, d) },
+                                initial.year, initial.monthValue - 1, initial.dayOfMonth).apply {
+                                datePicker.maxDate = System.currentTimeMillis()
+                            }.show()
+                        })
+                    } else {
+                        GuideRow(journeyText("recovery"), journeyText("sourceHealth"),
+                            R.drawable.journey_postpartum, onRecovery)
+                    }
+                    GuideRow(journeyText("notes"), journeyText("journeyNotes"), R.drawable.period_ui_book, { onEdit() })
+                    Column(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
+                            .background(SaatColors.panel(Color(0xFFE5E9D5))).padding(14.dp)
+                    ) { reminders() }
+                }
+            )
+        } else {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(journeyText("maternalActions"), color = MaternalInk, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                GuideRow(journeyText("duaDhikr"), journeyText("periodDuaSubtitle"), R.drawable.period_ui_lantern,
+                    { onOpenTool("doa-zikir") })
+                GuideRow(journeyText("periodListen"), journeyText("periodListenSubtitle"), R.drawable.period_ui_quran,
+                    { onOpenTool("quran-audio") })
+                Text(journeyText("periodNotes"), color = MaternalInk, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                GuideRow(journeyText("qadaFidyah"), journeyText("maternalFastSubtitle"), R.drawable.period_ui_calendar,
+                    { onOpenTool("fidyah") }, highlighted = true)
+                GuideRow(journeyText(if (pregnant) "changeDue" else "endPostpartum"),
+                    journeyText(if (pregnant) "due" else "endInfo"),
+                    R.drawable.period_ui_calendar, if (pregnant) onEdit else onFinish, highlighted = true)
+                if (pregnant) {
+                    GuideRow(journeyText("birth"), journeyText("recordBirthInfo"), R.drawable.journey_postpartum, {
+                        val initial = birthDate ?: LocalDate.now()
+                        DatePickerDialog(context, { _, y, m, d -> birthDate = LocalDate.of(y, m + 1, d) },
+                            initial.year, initial.monthValue - 1, initial.dayOfMonth).apply {
+                            datePicker.maxDate = System.currentTimeMillis()
+                        }.show()
+                    })
+                } else {
+                    GuideRow(journeyText("recovery"), journeyText("postpartumGuideSubtitle"),
+                        R.drawable.journey_postpartum, onRecovery)
+                }
+                GuideRow(journeyText("notes"), journeyText("journeyNotes"), R.drawable.period_ui_book, { onEdit() })
+                Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
+                    .background(SaatColors.panel(Color(0xFFE5E9D5))).padding(14.dp)) { reminders() }
             }
-            GuideRow(journeyText("notes"), journeyText("journeyNotes"), R.drawable.period_ui_book, { onEdit() })
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-                .background(SaatColors.panel(Color(0xFFE5E9D5))).padding(14.dp)) { reminders() }
         }
         GuideLandscape()
-    }
-    info?.let { topic ->
-        AlertDialog(onDismissRequest = { info = null },
-            title = { Text(journeyText(if (topic == "prayer") "prayerTopic" else if (pregnant) "pregFasting" else "fastingTopic")) },
-            text = { Text(journeyText(if (topic == "prayer") {
-                if (pregnant) "prayerPregBody" else "prayerPostBody"
-            } else if (pregnant) "fastPregBody" else "fastPostBody")) },
-            confirmButton = { TextButton(onClick = { info = null }) { Text(journeyText("close")) } },
-            dismissButton = {
-                if (topic == "fast") TextButton(onClick = { info = null; onOpenTool("fidyah") }) {
-                    Text(journeyText("qadaFidyah"))
-                }
-            })
     }
     birthDate?.let { day ->
         AlertDialog(onDismissRequest = { birthDate = null; birthError = false },

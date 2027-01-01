@@ -29,11 +29,21 @@ class AdditionalCloudSync @Inject constructor(
     val sections = setOf(
         "saat_fidyah_store", "saat_ramadan", "saat_ten_last_nights",
         "hajj_checklist_prefs", "saat_ramadan_countdown", "saat_prayer_tracker_prefs",
-        "quran_last_read_reminder_prefs", "saat_local_reading",
+        "saat_local_reading",
         "personal_journey_private", "saat_faraidh_scenarios"
+    )
+    private val ephemeralKeys = setOf(
+        "reminderPermissionOffered",
+        "countdown_last_shown_date",
+        "last_read_ts_3d",
+        "reminder_3d_sent",
+        "last_read_ts_7d",
+        "reminder_7d_sent",
+        "last_notif_date"
     )
     private val sensitive = setOf("personal_journey_private", "saat_faraidh_scenarios")
     private val accountStores = sections + setOf(
+        "quran_last_read_reminder_prefs",
         "saat_quran_personal", "saat_prayer_tracker", "saat_dhikr", "saat_encyclopedia_reading"
     )
     private val meta = context.getSharedPreferences("saat_additional_sync_meta", Context.MODE_PRIVATE)
@@ -119,7 +129,17 @@ class AdditionalCloudSync @Inject constructor(
                     }
                     BackupDecision.Action.PULL -> remote
                     BackupDecision.Action.SAME -> local
-                    BackupDecision.Action.CONFLICT -> null
+                    BackupDecision.Action.CONFLICT -> {
+                        if (section == "saat_local_reading" && remote != null) {
+                            val winner = pickNewerReadingProgress(local, remote)
+                            if (winner == local) {
+                                transaction.set(ref, mapOf("uid" to uid, "payload" to local))
+                            }
+                            winner
+                        } else {
+                            null
+                        }
+                    }
                 }
             }.await()
             if (result == null) {
@@ -132,7 +152,7 @@ class AdditionalCloudSync @Inject constructor(
             meta.edit().putString(key, result).apply()
         }
         check(conflicts.isEmpty()) {
-            "Conflicting changes in ${conflicts.size} data sections. Both copies were retained."
+            "Conflicting changes in ${conflicts.size} data sections (${conflicts.joinToString()}). Both copies were retained."
         }
         Unit
     }
@@ -159,10 +179,23 @@ class AdditionalCloudSync @Inject constructor(
         forgetAccount(uid)
     }
 
+    private fun isEphemeralKey(key: String): Boolean =
+        key.startsWith("force_") || key in ephemeralKeys
+
+    private fun pickNewerReadingProgress(local: String, remote: String): String {
+        val localUpdated = runCatching {
+            JSONObject(local).optJSONObject("updated_at")?.optLong("v", 0L) ?: 0L
+        }.getOrDefault(0L)
+        val remoteUpdated = runCatching {
+            JSONObject(remote).optJSONObject("updated_at")?.optLong("v", 0L) ?: 0L
+        }.getOrDefault(0L)
+        return if (localUpdated >= remoteUpdated) local else remote
+    }
+
     private fun encode(prefs: SharedPreferences, enforceLimit: Boolean = true): String {
         val obj = JSONObject()
         prefs.all.toSortedMap().forEach { (key, value) ->
-            if (key.startsWith("force_") || key == "reminderPermissionOffered") return@forEach
+            if (isEphemeralKey(key)) return@forEach
             val type = when (value) {
                 is String -> "s"
                 is Boolean -> "b"
@@ -182,11 +215,14 @@ class AdditionalCloudSync @Inject constructor(
 
     private fun restore(section: String, raw: String) {
         require(section in accountStores)
+        val target = prefs(section)
+        val preserved = target.all.filterKeys(::isEphemeralKey)
         val obj = JSONObject(raw)
-        val editor = prefs(section).edit().clear()
+        val editor = target.edit().clear()
         val keys = obj.keys()
         while (keys.hasNext()) {
             val key = keys.next()
+            if (isEphemeralKey(key)) continue
             val entry = obj.getJSONObject(key)
             when (entry.getString("t")) {
                 "s" -> editor.putString(key, entry.getString("v"))
@@ -198,6 +234,16 @@ class AdditionalCloudSync @Inject constructor(
                     val array = entry.getJSONArray("v")
                     editor.putStringSet(key, (0 until array.length()).map { array.getString(it) }.toSet())
                 }
+            }
+        }
+        preserved.forEach { (key, value) ->
+            when (value) {
+                is String -> editor.putString(key, value)
+                is Boolean -> editor.putBoolean(key, value)
+                is Int -> editor.putInt(key, value)
+                is Long -> editor.putLong(key, value)
+                is Float -> editor.putFloat(key, value)
+                is Set<*> -> editor.putStringSet(key, value.filterIsInstance<String>().toSet())
             }
         }
         check(editor.commit())

@@ -632,7 +632,12 @@ fun TodayScreen(
         }
 
         journeyPage?.let { page ->
-            PersonalJourneyHost(initial = page, onOpenTool = onOpenJourneyTool, onDismiss = { journeyPage = null })
+            PersonalJourneyHost(
+                initial = page,
+                onOpenTool = onOpenJourneyTool,
+                onOpenVerse = onOpenChapterReader,
+                onDismiss = { journeyPage = null }
+            )
         }
         SnackbarHost(
             hostState = snackbarHostState,

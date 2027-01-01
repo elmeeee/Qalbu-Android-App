@@ -490,7 +490,10 @@ fun RootScreen(
                     onBack = null,
                     onAccountDetailScreenChanged = { isAccountDetailScreen = it },
                     onOpenPremium = { navController.navigate("quran/premium") { launchSingleTop = true } },
-                    onOpenJourneyTool = { tool -> navController.navigate("tools/$tool") { launchSingleTop = true } }
+                    onOpenJourneyTool = { tool -> navController.navigate("tools/$tool") { launchSingleTop = true } },
+                    onOpenVerse = { chapter, ayah ->
+                        navController.navigate("quran/reader/$chapter?ayah=$ayah") { launchSingleTop = true }
+                    }
                 )
             }
         }

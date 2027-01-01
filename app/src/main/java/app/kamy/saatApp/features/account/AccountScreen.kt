@@ -161,6 +161,7 @@ fun AccountScreen(
     onBack: (() -> Unit)? = null,
     onAccountDetailScreenChanged: (Boolean) -> Unit = {},
     onOpenJourneyTool: (String) -> Unit = {},
+    onOpenVerse: (Int, Int) -> Unit = { _, _ -> },
     onOpenPremium: () -> Unit = {}
 ) {
     val vm: AccountViewModel = hiltViewModel()
@@ -197,7 +198,12 @@ fun AccountScreen(
     }
 
     journeyPage?.let { page ->
-        PersonalJourneyHost(initial = page, onOpenTool = onOpenJourneyTool, onDismiss = { journeyPage = null })
+        PersonalJourneyHost(
+            initial = page,
+            onOpenTool = onOpenJourneyTool,
+            onOpenVerse = onOpenVerse,
+            onDismiss = { journeyPage = null }
+        )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {

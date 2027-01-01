@@ -636,7 +636,12 @@ private fun JourneyHero(record: JourneyRecord) {
 }
 
 @Composable
-fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit = {}, onDismiss: () -> Unit) {
+fun PersonalJourneyHost(
+    initial: String = "manage",
+    onOpenTool: (String) -> Unit = {},
+    onOpenVerse: (Int, Int) -> Unit = { _, _ -> },
+    onDismiss: () -> Unit
+) {
     if (initial == "gender") { JourneyGenderSheet(onDismiss); return }
     if (initial == "choose") { JourneyConditionPicker(onDismiss); return }
     val context = LocalContext.current
@@ -648,8 +653,10 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
     var editDate by remember { mutableStateOf(LocalDate.now()) }
     var finishDate by remember { mutableStateOf<LocalDate?>(null) }
     var deleting by remember { mutableStateOf<String?>(null) }
+    var browseGuideKind by remember { mutableStateOf<JourneyKind?>(null) }
     var selected by remember(state.active()?.id) { mutableStateOf(state.active()?.kind) }
     fun back() {
+        if (browseGuideKind != null) { browseGuideKind = null; return }
         if (page == "history" && initial == "calendar") page = "calendar"
         else if (page != initial) page = initial
         else onDismiss()
@@ -660,6 +667,13 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
     JourneyFullDialog(onDismiss) {
         val active = state.active()
         when {
+            browseGuideKind != null -> WomenGuideBrowserScreen(
+                kind = browseGuideKind!!,
+                activeRecord = active,
+                onBack = { browseGuideKind = null },
+                onOpenTool = { tool -> onDismiss(); onOpenTool(tool) },
+                onOpenVerse = { chapter, ayah -> onDismiss(); onOpenVerse(chapter, ayah) }
+            )
             page == "calendar" -> JourneyCalendar(state, { back() }, { page = "history" },
                 onStart = { day -> edit(JourneyKind.PERIOD, date = day) },
                 onEnd = { record, day -> edit(JourneyKind.PERIOD, record, finish = day) },
@@ -671,7 +685,12 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                     r.kind.icon()) { edit(r.kind, r) } }
             }
             page == "guide" && active?.kind == JourneyKind.PERIOD ->
-                PeriodWorshipGuide(onBack = { back() }, onOpenTool = { tool -> onDismiss(); onOpenTool(tool) })
+                PeriodWorshipGuide(
+                    onBack = { back() },
+                    onOpenTool = { tool -> onDismiss(); onOpenTool(tool) },
+                    record = active,
+                    onOpenVerse = { chapter, ayah -> onDismiss(); onOpenVerse(chapter, ayah) }
+                )
             page == "guide" && active != null -> MaternalWorshipGuide(
                 record = active, onBack = { back() },
                 onOpenTool = { tool -> onDismiss(); onOpenTool(tool) },
@@ -681,6 +700,7 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                 onRecovery = {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.who.int/health-topics/maternal-health"))) }
                 },
+                onOpenVerse = { chapter, ayah -> onDismiss(); onOpenVerse(chapter, ayah) },
                 reminders = { JourneyReminderSettings(state) }
             )
             else -> JourneyPage(journeyText("personal"), { back() }) {
@@ -701,6 +721,12 @@ fun PersonalJourneyHost(initial: String = "manage", onOpenTool: (String) -> Unit
                         else selected?.let { kind -> edit(kind) }
                     }
                     if (active != null) JourneyRow(journeyText("guide"), R.drawable.worship_ui_ibadah) { page = "guide" }
+                    Text(journeyText("worshipGuide"), color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    JourneyKind.entries.forEach { kind ->
+                        JourneyRow(journeyText(kind.guideTitleKey()), kind.icon()) {
+                            if (active?.kind == kind) page = "guide" else browseGuideKind = kind
+                        }
+                    }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(journeyText("pauseTracker"), Modifier.weight(1f), color = Ink)
                         Switch(state.pauseTracker, { store.setPreferences(it, state.pauseReminders) })

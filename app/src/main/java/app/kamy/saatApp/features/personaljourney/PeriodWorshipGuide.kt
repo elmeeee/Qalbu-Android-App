@@ -23,7 +23,11 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kamy.saatApp.R
+import app.kamy.saatApp.core.config.LocalWomenWorshipGuideCatalog
+import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
+import java.time.LocalDate
 
 private val GuideInk get() = SaatColors.ink(Color(0xFF173728))
 private val GuidePaper get() = SaatColors.panel(Color(0xFFFAF2E6))
@@ -142,30 +146,70 @@ internal fun GuideLandscape() {
 }
 
 @Composable
-internal fun PeriodWorshipGuide(onBack: () -> Unit, onOpenTool: (String) -> Unit) {
+internal fun PeriodWorshipGuide(
+    onBack: () -> Unit,
+    onOpenTool: (String) -> Unit,
+    record: JourneyRecord? = null,
+    onOpenVerse: (Int, Int) -> Unit = { _, _ -> }
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val lang by AppLanguageStore.from(context).currentFlow.collectAsStateWithLifecycle()
+    val guide = remember(context) { LocalWomenWorshipGuideCatalog.getGuide(context, JourneyKind.PERIOD) }
+    var selectedTab by remember { mutableStateOf(WomenGuideTab.OVERVIEW) }
     var info by remember { mutableStateOf<String?>(null) }
-    Column(Modifier.fillMaxSize().background(GuidePaper).statusBarsPadding().navigationBarsPadding()
-        .verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically) {
+
+    Column(
+        Modifier.fillMaxSize().background(GuidePaper).statusBarsPadding().navigationBarsPadding()
+            .verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = GuideInk) }
-            Text(journeyText("periodGuideTitle"), color = GuideInk, fontWeight = FontWeight.Bold, fontSize = 21.sp)
+            Text(
+                guide?.title(lang) ?: journeyText("periodGuideTitle"),
+                color = GuideInk,
+                fontWeight = FontWeight.Bold,
+                fontSize = 21.sp
+            )
         }
         GuideHero()
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(journeyText("periodActions"), color = GuideInk, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-            GuideRow(journeyText("duaDhikr"), journeyText("periodDuaSubtitle"), R.drawable.period_ui_lantern,
-                { onOpenTool("doa-zikir") })
-            GuideRow(journeyText("periodListen"), journeyText("periodListenSubtitle"), R.drawable.period_ui_quran,
-                { onOpenTool("quran-audio") })
-            GuideRow(journeyText("periodCharity"), journeyText("periodCharitySubtitle"), R.drawable.period_ui_charity,
-                { info = "periodCharity" })
-            Spacer(Modifier.height(4.dp))
-            Text(journeyText("periodNotes"), color = GuideInk, fontWeight = FontWeight.Bold, fontSize = 20.sp)
-            GuideRow(journeyText("periodQada"), journeyText("periodQadaSubtitle"), R.drawable.period_ui_calendar,
-                { onOpenTool("fidyah") }, highlighted = true)
-            TextButton(onClick = { info = "periodDifferences" }, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text("ⓘ  " + journeyText("periodDifferences"), color = GuideInk, fontSize = 13.sp)
+        if (guide != null) {
+            Column(Modifier.padding(horizontal = 20.dp)) {
+                WomenGuideProgressPill(
+                    kind = JourneyKind.PERIOD,
+                    record = record,
+                    today = LocalDate.now(),
+                    lang = lang
+                )
+            }
+            WomenGuideTabBar(selected = selectedTab, onSelect = { selectedTab = it }, lang = lang)
+            WomenGuideContentBody(
+                guide = guide,
+                selectedTab = selectedTab,
+                lang = lang,
+                onOpenTool = onOpenTool,
+                onOpenVerse = onOpenVerse
+            )
+        } else {
+            // Safe fallback if asset fails to load
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(journeyText("periodActions"), color = GuideInk, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                GuideRow(journeyText("duaDhikr"), journeyText("periodDuaSubtitle"), R.drawable.period_ui_lantern,
+                    { onOpenTool("doa-zikir") })
+                GuideRow(journeyText("periodListen"), journeyText("periodListenSubtitle"), R.drawable.period_ui_quran,
+                    { onOpenTool("quran-audio") })
+                GuideRow(journeyText("periodCharity"), journeyText("periodCharitySubtitle"), R.drawable.period_ui_charity,
+                    { info = "periodCharity" })
+                Spacer(Modifier.height(4.dp))
+                Text(journeyText("periodNotes"), color = GuideInk, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                GuideRow(journeyText("periodQada"), journeyText("periodQadaSubtitle"), R.drawable.period_ui_calendar,
+                    { onOpenTool("fidyah") }, highlighted = true)
             }
         }
         GuideLandscape()

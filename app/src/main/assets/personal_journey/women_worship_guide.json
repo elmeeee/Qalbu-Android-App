@@ -1,0 +1,1698 @@
+{
+  "version": 1,
+  "guides": [
+    {
+      "kind": "PERIOD",
+      "heroBadgeId": "Fikih & Ibadah Muslimah",
+      "heroBadgeMs": "Fikah & Ibadah Muslimah",
+      "heroBadgeEn": "Muslimah Fiqh & Worship",
+      "titleId": "Panduan Saat Haid",
+      "titleMs": "Panduan Semasa Haid",
+      "titleEn": "Guide During Menstruation",
+      "subtitleId": "Hukum bersuci, ibadah yang tetap berpahala besar, dalil sahih, doa, dan tanya jawab praktis.",
+      "subtitleMs": "Hukum bersuci, ibadah yang tetap berpahala besar, dalil sahih, doa dan soal jawab praktikal.",
+      "subtitleEn": "Purification rulings, rewarding acts of worship, authentic evidence, duas, and practical FAQs.",
+      "encouragementId": "Haid bukan penghalang untuk dekat dengan Allah. Istirahat dari salat adalah bentuk kasih sayang dan ketaatan.",
+      "encouragementMs": "Haid bukan penghalang untuk dekat dengan Allah. Rehat daripada solat ialah bentuk rahmat dan ketaatan.",
+      "encouragementEn": "Menstruation never distances you from Allah. Pausing prayer is itself an act of mercy and obedience.",
+      "disclaimerId": "Panduan ini bersifat edukasi umum dan merangkum pandangan ulama. Untuk kasus perdarahan tidak biasa atau hukum khusus, konsultasikan dengan ulama/ustazah tepercaya dan tenaga kesehatan.",
+      "disclaimerMs": "Panduan ini bersifat pendidikan umum dan merangkumkan pandangan ulama. Untuk pendarahan luar biasa atau hukum khusus, rujuk ulama/ustazah bertauliah dan petugas kesihatan.",
+      "disclaimerEn": "This guide is for general education and summarizes scholarly views. For unusual bleeding or specific rulings, consult a trusted scholar and healthcare professional.",
+      "overview": [
+        {
+          "id": "period_prayer",
+          "icon": "prayer",
+          "status": "PAUSED",
+          "labelId": "Salat Wajib & Sunnah",
+          "labelMs": "Solat Wajib & Sunat",
+          "labelEn": "Obligatory & Sunnah Prayer",
+          "summaryId": "Ditinggalkan dan tidak perlu diqada",
+          "summaryMs": "Ditinggalkan dan tidak perlu diqada",
+          "summaryEn": "Paused with no make-up required"
+        },
+        {
+          "id": "period_fast",
+          "icon": "fast",
+          "status": "MAKEUP",
+          "labelId": "Puasa Ramadan",
+          "labelMs": "Puasa Ramadan",
+          "labelEn": "Ramadan Fasting",
+          "summaryId": "Tidak berpuasa, wajib qada setelah suci",
+          "summaryMs": "Tidak berpuasa, wajib qada selepas suci",
+          "summaryEn": "Paused; make up missed days later"
+        },
+        {
+          "id": "period_dhikr",
+          "icon": "dhikr",
+          "status": "ALLOWED",
+          "labelId": "Doa, Zikir & Selawat",
+          "labelMs": "Doa, Zikir & Selawat",
+          "labelEn": "Dua, Dhikr & Salawat",
+          "summaryId": "Sangat dianjurkan setiap hari",
+          "summaryMs": "Sangat digalakkan setiap hari",
+          "summaryEn": "Strongly encouraged daily"
+        },
+        {
+          "id": "period_quran",
+          "icon": "quran",
+          "status": "DIFFERING",
+          "labelId": "Membaca / Menyentuh Mushaf",
+          "labelMs": "Membaca / Menyentuh Mushaf",
+          "labelEn": "Reading / Touching Mushaf",
+          "summaryId": "Mendengar murottal boleh; baca mushaf berbeda pendapat",
+          "summaryMs": "Dengar murottal boleh; baca mushaf berbeza pandangan",
+          "summaryEn": "Listening allowed; recitation/touching differs"
+        },
+        {
+          "id": "period_charity",
+          "icon": "charity",
+          "status": "ALLOWED",
+          "labelId": "Sedekah & Amal Kebaikan",
+          "labelMs": "Sedekah & Amal Kebaikan",
+          "labelEn": "Charity & Good Deeds",
+          "summaryId": "Tetap berpahala penuh sesuai kemampuan",
+          "summaryMs": "Tetap berpahala penuh mengikut kemampuan",
+          "summaryEn": "Fully rewarded according to means"
+        },
+        {
+          "id": "period_mosque",
+          "icon": "mosque",
+          "status": "DIFFERING",
+          "labelId": "Menetap di Masjid & Thawaf",
+          "labelMs": "Menetap di Masjid & Tawaf",
+          "labelEn": "Staying in Mosque & Tawaf",
+          "summaryId": "Thawaf ditunda hingga suci; iktikaf berbeda pendapat",
+          "summaryMs": "Tawaf ditangguh sehingga suci; iktikaf berbeza pandangan",
+          "summaryEn": "Tawaf waits until pure; mosque stay differs"
+        }
+      ],
+      "quickActions": [
+        {
+          "id": "act_period_dua",
+          "route": "doa-zikir",
+          "icon": "lantern",
+          "titleId": "Doa & Zikir Harian",
+          "titleMs": "Doa & Zikir Harian",
+          "titleEn": "Daily Duas & Dhikr",
+          "subtitleId": "Al-Ma'tsurat, doa pagi & petang",
+          "subtitleMs": "Al-Ma'thurat, doa pagi & petang",
+          "subtitleEn": "Morning, evening & daily remembrance"
+        },
+        {
+          "id": "act_period_audio",
+          "route": "quran-audio",
+          "icon": "quran",
+          "titleId": "Dengarkan Murottal",
+          "titleMs": "Dengar Murottal",
+          "titleEn": "Listen to Quran Audio",
+          "subtitleId": "Putar bacaan Al-Qur'an untuk ketenangan",
+          "subtitleMs": "Putar bacaan al-Quran untuk ketenangan",
+          "subtitleEn": "Play recitations for calm reflection"
+        },
+        {
+          "id": "act_period_tasbih",
+          "route": "dhikr",
+          "icon": "dhikr",
+          "titleId": "Tasbih Digital",
+          "titleMs": "Tasbih Digital",
+          "titleEn": "Digital Tasbih",
+          "subtitleId": "Isi waktu dengan istighfar & tasbih",
+          "subtitleMs": "Isi masa dengan istighfar & tasbih",
+          "subtitleEn": "Fill your moments with tasbih"
+        },
+        {
+          "id": "act_period_fidyah",
+          "route": "fidyah",
+          "icon": "calendar",
+          "titleId": "Catat Qada Puasa",
+          "titleMs": "Catat Qada Puasa",
+          "titleEn": "Track Make-Up Fasts",
+          "subtitleId": "Hitung hari puasa Ramadan yang tertinggal",
+          "subtitleMs": "Kira hari puasa Ramadan yang tertinggal",
+          "subtitleEn": "Log Ramadan fasts to make up"
+        }
+      ],
+      "topics": [
+        {
+          "id": "period_duration",
+          "icon": "calendar",
+          "titleId": "Batas Waktu & Ciri Darah Haid",
+          "titleMs": "Tempoh & Ciri Darah Haid",
+          "titleEn": "Duration & Signs of Menstruation",
+          "summaryId": "Ringkasan masa minimal, umum, dan maksimal haid menurut 4 mazhab.",
+          "summaryMs": "Ringkasan tempoh minimum, lazim dan maksimum haid mengikut 4 mazhab.",
+          "summaryEn": "Minimum, typical, and maximum period durations across schools.",
+          "bulletsId": [
+            "Mazhab Syafi'i & Hanbali: minimal 1 hari 1 malam (24 jam), umumnya 6–7 hari, maksimal 15 hari 15 malam.",
+            "Mazhab Hanafi: minimal 3 hari 3 malam, maksimal 10 hari 10 malam.",
+            "Mazhab Maliki: tidak ada batas minimal mutlak untuk haid dalam ibadah, maksimal 15 hari (untuk kebiasaan berbeda dirinci ulama).",
+            "Ciri umum darah haid berbeda dari darah luka: warnanya cenderung lebih gelap/merah tua, agak kental, dan mengikuti pola siklus."
+          ],
+          "bulletsMs": [
+            "Mazhab Syafi'i & Hanbali: minimum 1 hari 1 malam (24 jam), lazimnya 6–7 hari, maksimum 15 hari 15 malam.",
+            "Mazhab Hanafi: minimum 3 hari 3 malam, maksimum 10 hari 10 malam.",
+            "Mazhab Maliki: tiada had minimum mutlak bagi ibadah tertentu, maksimum 15 hari.",
+            "Ciri lazim darah haid berbeza daripada darah luka: warnanya lebih gelap/merah tua, agak pekat dan mengikut pola kitaran."
+          ],
+          "bulletsEn": [
+            "Shafi'i & Hanbali: minimum 24 hours, typically 6–7 days, maximum 15 days.",
+            "Hanafi: minimum 3 days and nights, maximum 10 days and nights.",
+            "Maliki: no strict minimum for prayer exemption, maximum 15 days.",
+            "Menstrual blood typically differs from wound bleeding in color, consistency, and recurring cycle pattern."
+          ],
+          "noteId": "Tanda suci biasanya terlihat dari berhentinya darah atau keluarnya cairan putih bening (al-qassah al-baidha) atau kapas yang tetap bersih.",
+          "noteMs": "Tanda suci biasanya dilihat apabila darah berhenti atau keluar cairan putih jernih (al-qassah al-baidha) atau kapas kekal bersih.",
+          "noteEn": "Purity is typically marked by bleeding stopping, clear white discharge (al-qassah al-baidha), or complete dryness on a cloth.",
+          "dalil": {
+            "arabic": "وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ ۖ قُلْ هُوَ أَذًى فَاعْتَزِلُوا النِّسَاءَ فِي الْمَحِيضِ ۖ وَلَا تَقْرَبُوهُنَّ حَتَّىٰ يَطْهُرْنَ",
+            "transliteration": "Wa yas'alūnaka 'anil-maḥīḍ, qul huwa adzan fa'tazilun-nisā'a fil-maḥīḍ, wa lā taqrabūhunna ḥattā yaṭhurn.",
+            "translationId": "Mereka bertanya kepadamu tentang haid. Katakanlah, \"Itu adalah sesuatu yang kotor.\" Maka jauhilah istri pada waktu haid dan jangan dekati mereka sebelum mereka suci.",
+            "translationMs": "Mereka bertanya kepadamu tentang haid. Katakanlah: \"Ia adalah keadaan yang kotor/menyakitkan.\" Maka jauhilah isteri semasa haid sehingga mereka suci.",
+            "translationEn": "They ask you about menstruation. Say, \"It is harm, so keep away from wives during menstruation and do not approach them until they are pure.\"",
+            "referenceId": "QS. Al-Baqarah: 222",
+            "referenceMs": "QS. Al-Baqarah: 222",
+            "referenceEn": "Quran 2:222",
+            "quranChapter": 2,
+            "quranAyah": 222
+          }
+        },
+        {
+          "id": "period_prayer_fasting",
+          "icon": "prayer",
+          "titleId": "Salat, Puasa & Qada",
+          "titleMs": "Solat, Puasa & Qada",
+          "titleEn": "Prayer, Fasting & Make-Up Rules",
+          "summaryId": "Mengapa puasa wajib diqada sedangkan salat tidak.",
+          "summaryMs": "Mengapa puasa wajib diqada manakala solat tidak.",
+          "summaryEn": "Why missed fasts are made up while missed prayers are not.",
+          "bulletsId": [
+            "Salat fardu yang ditinggalkan selama haid tidak perlu diqada — ini adalah ijma' (kesepakatan) ulama sebagai bentuk kemudahan dari Allah.",
+            "Puasa wajib Ramadan yang ditinggalkan saat haid wajib diqada di hari lain sebelum Ramadan berikutnya tiba.",
+            "Tidak ada kewajiban membayar fidyah bila kamu hanya meninggalkan puasa karena haid dan masih mampu mengqada.",
+            "Jika haid datang bahkan beberapa menit sebelum Magrib, puasa hari itu batal dan diganti 1 hari di luar Ramadan."
+          ],
+          "bulletsMs": [
+            "Solat fardu yang ditinggalkan semasa haid tidak perlu diqada — ini ialah ijmak ulama sebagai kemudahan daripada Allah.",
+            "Puasa wajib Ramadan yang ditinggalkan semasa haid wajib diqada sebelum Ramadan berikutnya.",
+            "Tiada kewajipan fidyah jika hanya meninggalkan puasa kerana haid dan masih mampu mengqada.",
+            "Jika haid datang walaupun beberapa minit sebelum Maghrib, puasa hari itu batal dan perlu diganti 1 hari."
+          ],
+          "bulletsEn": [
+            "Missed obligatory prayers during menstruation are never made up — a unanimous scholarly consensus.",
+            "Missed Ramadan fasts must be made up before the next Ramadan arrives.",
+            "Fidyah is not due merely for menstruation as long as you remain able to make up the days.",
+            "If menstruation begins even minutes before Maghrib, that fast is invalid and made up later."
+          ],
+          "noteId": "Tunda niat dan pelaksanaan salat fardu tidak berdosa selama masih dalam masa haid; begitu yakin suci, segera mandi wajib.",
+          "noteMs": "Meninggalkan solat fardu tidak berdosa selagi masih dalam tempoh haid; sebaik yakin suci, segeralah mandi wajib.",
+          "noteEn": "Once you are certain menstruation has ended, perform ghusl promptly to resume prayer.",
+          "dalil": {
+            "arabic": "كَانَ يُصِيبُنَا ذَلِكَ، فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ، وَلَا نُؤْمَرُ بِقَضَاءِ الصَّلَاةِ",
+            "transliteration": "Kāna yuṣībunā dzālika, fa nu'maru biqaḍā'iṣ-ṣawmi, wa lā nu'maru biqaḍā'iṣ-ṣalāh.",
+            "translationId": "Aisyah r.a. berkata: \"Hal itu (haid) menimpa kami, maka kami diperintahkan mengqada puasa dan tidak diperintahkan mengqada salat.\"",
+            "translationMs": "Aisyah r.a. berkata: \"Perkara itu (haid) menimpa kami, maka kami diperintahkan mengqada puasa dan tidak diperintahkan mengqada solat.\"",
+            "translationEn": "Aishah said: \"That used to happen to us, and we were commanded to make up fasts, not prayers.\"",
+            "referenceId": "Sahih Muslim 335",
+            "referenceMs": "Sahih Muslim 335",
+            "referenceEn": "Sahih Muslim 335"
+          }
+        },
+        {
+          "id": "period_quran_views",
+          "icon": "quran",
+          "titleId": "Membaca & Menyentuh Al-Qur'an",
+          "titleMs": "Membaca & Menyentuh al-Quran",
+          "titleEn": "Reading & Touching the Quran",
+          "summaryId": "Perbedaan pendapat mazhab agar kamu bisa beramal dengan tenang.",
+          "summaryMs": "Perbezaan pandangan mazhab agar anda dapat beramal dengan tenang.",
+          "summaryEn": "Scholarly differences presented clearly for peace of mind.",
+          "bulletsId": [
+            "Mendengarkan murottal Al-Qur'an dan menyimak tafsirnya dibolehkan oleh seluruh mazhab.",
+            "Mayoritas mazhab (Syafi'i, Hanafi, Hanbali) melarang menyentuh mushaf fisik langsung dan membaca ayat Al-Qur'an dengan niat tilawah saat haid; zikir yang berasal dari ayat (seperti Bismillah atau doa safar) tetap boleh.",
+            "Mazhab Maliki (dan sebagian ulama kontemporer) membolehkan membaca Al-Qur'an tanpa menyentuh mushaf bagi yang memiliki kebutuhan, seperti menjaga hafalan atau proses belajar/mengajar.",
+            "Untuk Al-Qur'an digital di ponsel, mayoritas ulama masa kini membolehkan karena layar bukan mushaf fisik yang tercetak — tetap utamakan adab dan hormat."
+          ],
+          "bulletsMs": [
+            "Mendengar murottal al-Quran dan meneliti tafsirnya dibolehkan oleh semua mazhab.",
+            "Majoriti mazhab (Syafi'i, Hanafi, Hanbali) melarang menyentuh mushaf fizikal dan membaca ayat dengan niat tilawah; zikir berbentuk ayat (seperti Bismillah atau doa) tetap boleh.",
+            "Mazhab Maliki membolehkan membaca al-Quran tanpa menyentuh mushaf bagi keperluan seperti menjaga hafazan atau belajar/mengajar.",
+            "Bagi aplikasi al-Quran di telefon, ramai ulama masa kini membolehkannya kerana skrin bukan mushaf fizikal — tetap jaga adab."
+          ],
+          "bulletsEn": [
+            "Listening to Quran recitation and studying tafsir are permitted across all schools.",
+            "The majority (Shafi'i, Hanafi, Hanbali) prohibit directly touching the physical mushaf and reciting with the intent of tilawah; Quranic phrases used as dua/dhikr remain permitted.",
+            "The Maliki school permits recitation without touching the mushaf when needed, such as preserving memorization or teaching.",
+            "Many contemporary scholars allow reading from a phone screen since it is not a printed mushaf — maintain respect and good manners."
+          ],
+          "noteId": "Pilih pendapat mazhab yang kamu pelajari bersama guru/ulama setempat agar hati tenang.",
+          "noteMs": "Ikuti pandangan mazhab yang anda pelajari bersama guru/ulama setempat supaya hati tenang.",
+          "noteEn": "Follow the opinion taught by your trusted local teacher or scholar.",
+          "dalil": {
+            "arabic": "لَّا يَمَسُّهُ إِلَّا الْمُطَهَّرُونَ",
+            "transliteration": "Lā yamassuhu illal-muṭahharūn.",
+            "translationId": "Tidak menyentuhnya kecuali hamba-hamba yang disucikan.",
+            "translationMs": "Tidak menyentuhnya melainkan hamba-hamba yang disucikan.",
+            "translationEn": "None touch it except the purified.",
+            "referenceId": "QS. Al-Waqi'ah: 79",
+            "referenceMs": "QS. Al-Waqi'ah: 79",
+            "referenceEn": "Quran 56:79",
+            "quranChapter": 56,
+            "quranAyah": 79
+          }
+        },
+        {
+          "id": "period_istihadhah",
+          "icon": "info",
+          "titleId": "Membedakan Haid & Istihadhah",
+          "titleMs": "Membezakan Haid & Istihadah",
+          "titleEn": "Menstruation vs Istihadhah",
+          "summaryId": "Apa yang dilakukan bila darah keluar di luar kebiasaan atau melebihi batas maksimal.",
+          "summaryMs": "Apa yang perlu dilakukan jika darah keluar di luar kebiasaan atau melebihi had maksimum.",
+          "summaryEn": "What to do when bleeding falls outside your cycle or exceeds maximum length.",
+          "bulletsId": [
+            "Istihadhah adalah perdarahan di luar waktu haid/nifas atau yang berlanjut melewati batas maksimal (mis. >15 hari pada Syafi'i).",
+            "Wanita yang mengalami istihadhah tetap wajib salat dan berpuasa seperti biasa.",
+            "Setiap masuk waktu salat fardu: bersihkan area, gunakan pembalut bersih, berwudu, lalu langsung salat (menurut mayoritas mazhab).",
+            "Bila perdarahan sangat deras, berkepanjangan, atau disertai pusing/demam, segera periksakan ke dokter kandungan."
+          ],
+          "bulletsMs": [
+            "Istihadah ialah pendarahan di luar tempoh haid/nifas atau berterusan melebihi had maksimum (contoh >15 hari bagi Syafi'i).",
+            "Wanita yang mengalami istihadah tetap wajib solat dan berpuasa seperti biasa.",
+            "Setiap masuk waktu solat fardu: bersihkan diri, pakai tuala wanita bersih, berwuduk dan terus solat.",
+            "Jika pendarahan terlalu banyak, berpanjangan atau disertai pening/demam, segera rujuk doktor."
+          ],
+          "bulletsEn": [
+            "Istihadhah is non-menstrual bleeding occurring outside valid period/nifas days or exceeding maximum duration.",
+            "A woman experiencing istihadhah continues to pray and fast normally.",
+            "At each obligatory prayer time: cleanse, use fresh protection, perform wudu, and pray promptly.",
+            "Seek medical care if bleeding is unusually heavy, prolonged, or accompanied by dizziness or fever."
+          ],
+          "noteId": "Mencatat tanggal mulai dan selesai haid tiap bulan sangat membantu membedakan siklus normal dari istihadhah.",
+          "noteMs": "Mencatat tarikh mula dan tamat haid setiap bulan amat membantu membezakan kitaran biasa daripada istihadah.",
+          "noteEn": "Logging cycle dates monthly makes it much easier to distinguish normal periods from istihadhah.",
+          "dalil": {
+            "arabic": "فَإِذَا أَقْبَلَتِ الْحَيْضَةُ فَدَعِي الصَّلَاةَ، وَإِذَا أَدْبَرَتْ فَاغْسِلِي عَنْكِ الدَّمَ وَصَلِّي",
+            "transliteration": "Fa idzā aqbalatil-ḥaiḍatu fa da'iṣ-ṣalāta, wa idzā adbarat faghsilī 'ankid-dama wa ṣallī.",
+            "translationId": "Apabila datang masa haid maka tinggalkanlah salat, dan apabila ia berlalu maka bersihkanlah darah darimu lalu salatlah.",
+            "translationMs": "Apabila datang masa haid maka tinggalkanlah solat, dan apabila berlalu maka bersihkan darah darimu lalu solatlah.",
+            "translationEn": "When menstruation arrives, leave prayer; when it passes, wash away the blood and pray.",
+            "referenceId": "Sahih al-Bukhari 306; Sahih Muslim 333",
+            "referenceMs": "Sahih al-Bukhari 306; Sahih Muslim 333",
+            "referenceEn": "Sahih al-Bukhari 306; Sahih Muslim 333"
+          }
+        },
+        {
+          "id": "period_rewarding_acts",
+          "icon": "charity",
+          "titleId": "Amalan Pengganti yang Berpahala Besar",
+          "titleMs": "Amalan Pengganti yang Berpahala Besar",
+          "titleEn": "Rewarding Worship Alternatives",
+          "summaryId": "Cara menjaga koneksi spiritual tetap hangat selama haid.",
+          "summaryMs": "Cara mengekalkan hubungan rohani agar sentiasa hangat semasa haid.",
+          "summaryEn": "Meaningful ways to stay spiritually connected during your period.",
+          "bulletsId": [
+            "Zikir pagi dan petang, istighfar, tasbih, tahmid, takbir, dan memperbanyak selawat Nabi ﷺ.",
+            "Berdoa di waktu-waktu mustajab (sepertiga malam terakhir, antara azan dan iqamah, Jumat sore, saat hujan).",
+            "Bersedekah, membantu keluarga/orang lain, menyiapkan hidangan buka puasa (berpahala besar saat Ramadan).",
+            "Mendengarkan murottal, membaca sirah Nabi, tafsir, atau menghadiri kajian ilmu agama."
+          ],
+          "bulletsMs": [
+            "Zikir pagi dan petang, istighfar, tasbih, tahmid, takbir dan memperbanyakkan selawat Nabi ﷺ.",
+            "Berdoa pada waktu mustajab (sepertiga akhir malam, antara azan dan iqamah, petang Jumaat, ketika hujan).",
+            "Bersedekah, membantu keluarga/orang lain, menyediakan juadah berbuka (ganjaran besar semasa Ramadan).",
+            "Mendengar murottal, membaca sirah Nabi, tafsir atau mengikuti kuliah ilmu agama."
+          ],
+          "bulletsEn": [
+            "Morning and evening dhikr, istighfar, tasbih, tahmid, takbir, and abundant salawat upon the Prophet ﷺ.",
+            "Making dua during blessed times (last third of the night, between adhan and iqamah, Friday afternoon, rainfall).",
+            "Giving charity, helping loved ones, and preparing iftar meals during Ramadan.",
+            "Listening to Quran recitation, studying seerah and tafsir, or attending beneficial classes."
+          ],
+          "noteId": "Di sepuluh malam terakhir Ramadan, wanita haid tetap bisa menghidupkan Lailatul Qadr dengan zikir, doa, dan sedekah.",
+          "noteMs": "Pada sepuluh malam terakhir Ramadan, wanita haid tetap boleh menghidupkan Lailatul Qadr dengan zikir, doa dan sedekah.",
+          "noteEn": "Even during the last ten nights of Ramadan, you can fully engage in Laylatul Qadr through dua, dhikr, and charity.",
+          "dalil": {
+            "arabic": "افْعَلِي مَا يَفْعَلُ الْحَاجُّ غَيْرَ أَنْ لَا تَطُوفِي بِالْبَيْتِ حَتَّى تَطْهُرِي",
+            "transliteration": "If'alī mā yaf'alul-ḥājju ghaira an lā taṭūfī bil-baiti ḥattā taṭhurī.",
+            "translationId": "Lakukanlah semua amalan yang dilakukan orang yang berhaji, kecuali jangan thawaf di Ka'bah sampai engkau suci.",
+            "translationMs": "Lakukanlah segala amalan jemaah haji, kecuali jangan tawaf di Kaabah sehingga engkau suci.",
+            "translationEn": "Do everything a pilgrim does, except do not perform Tawaf around the House until pure.",
+            "referenceId": "Sahih al-Bukhari 294; Sahih Muslim 1211",
+            "referenceMs": "Sahih al-Bukhari 294; Sahih Muslim 1211",
+            "referenceEn": "Sahih al-Bukhari 294; Sahih Muslim 1211"
+          }
+        },
+        {
+          "id": "period_ghusl",
+          "icon": "water",
+          "titleId": "Tata Cara Mandi Wajib Setelah Haid",
+          "titleMs": "Tatacara Mandi Wajib Selepas Haid",
+          "titleEn": "Ghusl After Menstruation",
+          "summaryId": "Langkah ringkas bersuci agar kembali sah untuk salat dan puasa.",
+          "summaryMs": "Langkah ringkas bersuci agar kembali sah untuk solat dan puasa.",
+          "summaryEn": "Step-by-step purification to resume prayer and fasting.",
+          "bulletsId": [
+            "1. Niat dalam hati untuk mengangkat hadas besar karena haid (contoh lafaz: Nawaitul ghusla liraf'il hadatsil akbari minal haidhi fardhan lillahi ta'ala).",
+            "2. Membasuh kedua telapak tangan dan membersihkan area kemaluan dari sisa darah.",
+            "3. Berwudu seperti wudu untuk salat.",
+            "4. Menyiram kepala 3 kali hingga air meresap sampai ke kulit kepala dan pangkal rambut.",
+            "5. Meratakan air ke seluruh tubuh dari sisi kanan lalu kiri, pastikan lipatan kulit dan area tersembunyi basah sempurna."
+          ],
+          "bulletsMs": [
+            "1. Niat dalam hati untuk mengangkat hadas besar kerana haid (contoh lafaz: Nawaitul ghusla liraf'il hadatsil akbari minal haidhi fardhan lillahi ta'ala).",
+            "2. Membasuh kedua-dua tapak tangan dan membersihkan bahagian sulit daripada sisa darah.",
+            "3. Berwuduk seperti wuduk untuk solat.",
+            "4. Menyiram kepala 3 kali sehingga air meresap ke kulit kepala dan pangkal rambut.",
+            "5. Meratakan air ke seluruh badan dari kanan kemudian kiri termasuk semua lipatan kulit."
+          ],
+          "bulletsEn": [
+            "1. Make the intention in the heart to lift the major ritual impurity from menstruation.",
+            "2. Wash both hands and cleanse the private area thoroughly.",
+            "3. Perform wudu as you would for prayer.",
+            "4. Pour water over the head three times so it reaches the scalp and roots of the hair.",
+            "5. Wash the entire body thoroughly, starting with the right side then the left, ensuring water reaches all skin folds."
+          ],
+          "noteId": "Rukun inti mandi wajib menurut mayoritas ulama adalah niat dan meratakan air ke seluruh permukaan tubuh.",
+          "noteMs": "Rukun utama mandi wajib ialah niat dan meratakan air ke seluruh tubuh.",
+          "noteEn": "The core pillars of ghusl are intention and ensuring water reaches every part of the body.",
+          "dalil": {
+            "arabic": "تَأْخُذُ إِحْدَاكُنَّ مَاءَهَا وَسِدْرَتَهَا فَتَطَهَّرُ فَتُحْسِنُ الطُّهُورَ، ثُمَّ تَصُبُّ عَلَى رَأْسِهَا فَتَدْلُكُهُ دَلْكًا شَدِيدًا... ثُمَّ تَصُبُّ عَلَيْهَا الْمَاءَ، ثُمَّ تَأْخُذُ فِرْصَةً مُمَسَّكَةً فَتَطَهَّرُ بِهَا",
+            "transliteration": "Ta'khudzu iḥdākunna mā'ahā wa sidratahā fa tataṭahharu fa tuḥsinuṭ-ṭuhūr, tsumma taṣubbu 'alā ra'sihā fa tadlukuhu dalkan syadīdan... tsumma taṣubbu 'alaihal-mā', tsumma ta'khudzu firṣatan mumassakatan fa tataṭahharu bihā.",
+            "translationId": "Nabi ﷺ mengajarkan mandi wajib haid: bersuci sebaik mungkin dengan air (dan daun bidara/sabun), siram kepala dan gosok hingga ke pangkal rambut, siramkan air ke seluruh tubuh, lalu bersihkan sisa bau dengan kapas/kain berwewangian.",
+            "translationMs": "Nabi ﷺ mengajar mandi wajib haid: bersuci dengan sempurna menggunakan air (dan daun bidara/sabun), siram kepala serta gosok hingga ke kulit kepala, ratakan air ke seluruh tubuh, lalu bersihkan dengan kain/kapas wangian.",
+            "translationEn": "The Prophet ﷺ taught ghusl after menstruation: purify well with water (and lotus/cleanser), pour water over the head and rub to the roots, pour water over the entire body, then cleanse lightly with a scented cloth.",
+            "referenceId": "Sahih Muslim 332; Sahih al-Bukhari 314",
+            "referenceMs": "Sahih Muslim 332; Sahih al-Bukhari 314",
+            "referenceEn": "Sahih Muslim 332; Sahih al-Bukhari 314"
+          }
+        }
+      ],
+      "dalilList": [
+        {
+          "id": "period_dalil_baqarah_222",
+          "titleId": "Haid sebagai Ketetapan Alami & Kesucian",
+          "titleMs": "Haid sebagai Ketetapan Semula Jadi & Kesucian",
+          "titleEn": "Menstruation as a Natural State & Purity",
+          "arabic": "وَيَسْأَلُونَكَ عَنِ الْمَحِيضِ ۖ قُلْ هُوَ أَذًى فَاعْتَزِلُوا النِّسَاءَ فِي الْمَحِيضِ ۖ وَلَا تَقْرَبُوهُنَّ حَتَّىٰ يَطْهُرْنَ ۖ فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ مِنْ حَيْثُ أَمَرَكُمُ اللَّهُ ۚ إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ",
+          "transliteration": "Wa yas'alūnaka 'anil-maḥīḍ, qul huwa adzan fa'tazilun-nisā'a fil-maḥīḍ, wa lā taqrabūhunna ḥattā yaṭhurn, fa idzā taṭahharna fa'tūhunna min ḥaitsu amarakumullāh. Innallāha yuḥibbut-tawwābīna wa yuḥibbul-mutaṭahhirīn.",
+          "translationId": "Mereka bertanya kepadamu (Nabi Muhammad) tentang haid. Katakanlah, \"Itu adalah sesuatu yang kotor.\" Maka jauhilah istri pada waktu haid dan jangan kamu dekati mereka sebelum mereka suci. Apabila mereka telah suci (mandi wajib), campurilah mereka sesuai ketentuan Allah. Sesungguhnya Allah menyukai orang-orang yang bertobat dan menyukai orang-orang yang menyucikan diri.",
+          "translationMs": "Mereka bertanya kepadamu tentang haid. Katakanlah: \"Ia adalah suatu keadaan yang menyakitkan/kotor.\" Oleh itu jauhilah isteri semasa haid dan janganlah hampiri mereka sehingga mereka suci. Apabila mereka telah bersuci (mandi wajib), maka datangilah mereka sebagaimana yang diperintahkan Allah. Sesungguhnya Allah mengasihi orang-orang yang bertaubat dan menyucikan diri.",
+          "translationEn": "They ask you about menstruation. Say, \"It is harm, so keep away from wives during menstruation. And do not approach them until they are pure. And when they have purified themselves, then come to them from where Allah has ordained for you. Indeed, Allah loves those who repent and loves those who purify themselves.\"",
+          "referenceId": "QS. Al-Baqarah: 222",
+          "referenceMs": "QS. Al-Baqarah: 222",
+          "referenceEn": "Quran 2:222",
+          "explanationId": "Kata 'adza' menegaskan kondisi fisik yang butuh istirahat dan menjaga kebersihan, bukan bahwa seorang muslimah menjadi najis atau dijauhi secara sosial.",
+          "explanationMs": "Perkataan 'adza' menegaskan keadaan fizikal yang memerlukan rehat dan kebersihan, bukan bermaksud wanita itu najis atau perlu dijauhi secara sosial.",
+          "explanationEn": "This verse establishes physical rest and hygiene, never social isolation — a menstruating woman remains completely dignified and pure in her person.",
+          "quranChapter": 2,
+          "quranAyah": 222
+        },
+        {
+          "id": "period_dalil_muslim_335",
+          "titleId": "Mengapa Puasa Diqada dan Salat Tidak",
+          "titleMs": "Mengapa Puasa Diqada dan Solat Tidak",
+          "titleEn": "Why Fasting Is Made Up and Prayer Is Not",
+          "arabic": "كَانَ يُصِيبُنَا ذَلِكَ، فَنُؤْمَرُ بِقَضَاءِ الصَّوْمِ، وَلَا نُؤْمَرُ بِقَضَاءِ الصَّلَاةِ",
+          "transliteration": "Kāna yuṣībunā dzālika, fa nu'maru biqaḍā'iṣ-ṣawmi, wa lā nu'maru biqaḍā'iṣ-ṣalāh.",
+          "translationId": "Sayyidah Aisyah r.a. berkata: \"Hal itu (haid) juga menimpa kami, maka kami diperintahkan untuk mengqada puasa dan tidak diperintahkan untuk mengqada salat.\"",
+          "translationMs": "Sayyidah Aisyah r.a. berkata: \"Perkara itu (haid) juga menimpa kami, maka kami diperintahkan mengqada puasa dan tidak diperintahkan mengqada solat.\"",
+          "translationEn": "Aishah (may Allah be pleased with her) said: \"That used to happen to us, and we were commanded to make up the fasts, and we were not commanded to make up the prayers.\"",
+          "referenceId": "Sahih Muslim 335",
+          "referenceMs": "Sahih Muslim 335",
+          "referenceEn": "Sahih Muslim 335",
+          "explanationId": "Salat terjadi lima kali sehari sehingga mengqadanya akan memberatkan; Allah memberikan keringanan penuh dengan menghapus kewajiban qada salat.",
+          "explanationMs": "Solat dilakukan lima kali sehari sehingga mengqadanya amat membebankan; Allah memberikan kemudahan dengan menggugurkan kewajipan qada solat.",
+          "explanationEn": "Because prayer occurs five times daily, making it up would cause immense hardship; Allah graciously waives make-up prayers."
+        },
+        {
+          "id": "period_dalil_bukhari_294",
+          "titleId": "Pintu Ibadah Tetap Terbuka Saat Haid",
+          "titleMs": "Pintu Ibadah Tetap Terbuka Semasa Haid",
+          "titleEn": "Worship Remains Open During Menstruation",
+          "arabic": "افْعَلِي مَا يَفْعَلُ الْحَاجُّ غَيْرَ أَنْ لَا تَطُوفِي بِالْبَيْتِ حَتَّى تَطْهُرِي",
+          "transliteration": "If'alī mā yaf'alul-ḥājju ghaira an lā taṭūfī bil-baiti ḥattā taṭhurī.",
+          "translationId": "Nabi ﷺ bersabda kepada Aisyah r.a.: \"Lakukanlah semua amalan yang dilakukan orang yang berhaji, kecuali jangan engkau thawaf di Ka'bah sampai engkau suci.\"",
+          "translationMs": "Nabi ﷺ bersabda kepada Aisyah r.a.: \"Lakukanlah segala amalan yang dilakukan orang yang menunaikan haji, kecuali jangan engkau tawaf di Kaabah sehingga engkau suci.\"",
+          "translationEn": "The Prophet ﷺ said to Aishah: \"Do everything that a pilgrim does, except do not perform Tawaf around the House until you become pure.\"",
+          "referenceId": "Sahih al-Bukhari 294; Sahih Muslim 1211",
+          "referenceMs": "Sahih al-Bukhari 294; Sahih Muslim 1211",
+          "referenceEn": "Sahih al-Bukhari 294; Sahih Muslim 1211",
+          "explanationId": "Hadis ini menghibur hati Aisyah yang sedih saat haid: hampir seluruh bentuk ibadah, zikir, doa, dan ketaatan tetap bisa dikerjakan.",
+          "explanationMs": "Hadis ini menenangkan hati Aisyah yang sedih ketika haid: hampir semua amalan zikir, doa dan ketaatan tetap boleh dilakukan.",
+          "explanationEn": "This narration comforted Aishah when she wept during Hajj — nearly every form of remembrance, supplication, and devotion remains wide open."
+        },
+        {
+          "id": "period_dalil_maidah_6",
+          "titleId": "Perintah Bersuci & Mandi Wajib (Hadas Besar)",
+          "titleMs": "Perintah Bersuci & Mandi Wajib (Hadas Besar)",
+          "titleEn": "Command to Purify & Perform Ghusl",
+          "arabic": "وَإِن كُنتُمْ جُنُبًا فَاطَّهَّرُوا",
+          "transliteration": "Wa in kuntum junuban faṭṭahharū.",
+          "translationId": "Dan jika kamu junub (berhadas besar), maka mandilah (bersucilah).",
+          "translationMs": "Dan jika kamu berjunub (berhadas besar), maka mandilah (bersucilah).",
+          "translationEn": "And if you are in a state of major impurity, then purify yourselves.",
+          "referenceId": "QS. Al-Ma'idah: 6",
+          "referenceMs": "QS. Al-Ma'idah: 6",
+          "referenceEn": "Quran 5:6",
+          "explanationId": "Menjadi dasar wajibnya mandi besar untuk mengangkat hadas besar sebelum kembali salat dan thawaf.",
+          "explanationMs": "Menjadi asas kewajipan mandi wajib untuk mengangkat hadas besar sebelum kembali solat dan tawaf.",
+          "explanationEn": "Establishes the obligation of full-body purification (ghusl) before resuming prayer.",
+          "quranChapter": 5,
+          "quranAyah": 6
+        },
+        {
+          "id": "period_dalil_bukhari_314",
+          "titleId": "Tata Cara Mandi Wajib Setelah Haid",
+          "titleMs": "Tatacara Mandi Wajib Selepas Haid",
+          "titleEn": "Prophetic Method of Ghusl After Period",
+          "arabic": "خُذِي فِرْصَةً مِنْ مِسْكٍ فَتَطَهَّرِي بِهَا",
+          "transliteration": "Khudzī firṣatan min miskin fa taṭahharī bihā.",
+          "translationId": "Nabi ﷺ bersabda: \"Ambillah sepotong kain/kapas bermisk (wewangian) lalu bersucilah dengannya.\"",
+          "translationMs": "Nabi ﷺ bersabda: \"Ambillah sepotong kapas/kain berwangian kasturi lalu bersucilah dengannya.\"",
+          "translationEn": "The Prophet ﷺ said: \"Take a piece of musk-scented cloth and purify yourself with it.\"",
+          "referenceId": "Sahih al-Bukhari 314; Sahih Muslim 332",
+          "referenceMs": "Sahih al-Bukhari 314; Sahih Muslim 332",
+          "referenceEn": "Sahih al-Bukhari 314; Sahih Muslim 332",
+          "explanationId": "Dalam Sahih Muslim 332 dijelaskan pula langkah lengkap: siram kepala 3 kali hingga pangkal rambut, lalu ratakan air ke seluruh tubuh.",
+          "explanationMs": "Dalam Sahih Muslim 332 turut diterangkan langkah lengkap: siram kepala 3 kali hingga pangkal rambut, kemudian ratakan air ke seluruh badan.",
+          "explanationEn": "Sahih Muslim 332 adds pouring water over the head three times to reach the roots, then washing the entire body."
+        }
+      ],
+      "duas": [
+        {
+          "id": "period_dua_pain",
+          "titleId": "Doa Saat Kram / Nyeri Haid",
+          "titleMs": "Doa Ketika Senggugut / Sakit",
+          "titleEn": "Dua for Cramps & Physical Pain",
+          "arabic": "بِسْمِ اللَّهِ (٣×) أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ (٧×)",
+          "transliteration": "Bismillāh (3×). A'ūdzu billāhi wa qudratihi min syarri mā ajidu wa uḥādzir (7×).",
+          "translationId": "Dengan nama Allah (3×). Aku berlindung kepada Allah dan kekuasaan-Nya dari keburukan apa yang aku rasakan dan aku khawatirkan (7×).",
+          "translationMs": "Dengan nama Allah (3×). Aku berlindung dengan Allah dan kekuasaan-Nya daripada keburukan yang aku rasai dan aku bimbangkan (7×).",
+          "translationEn": "In the name of Allah (3×). I seek refuge in Allah and His power from the evil of what I find and fear (7×).",
+          "noteId": "Letakkan tangan di area yang terasa sakit sambil membaca doa ini dengan tenang.",
+          "noteMs": "Letakkan tangan pada bahagian yang sakit sambil membaca doa ini dengan tenang.",
+          "noteEn": "Place your hand on the area of discomfort while reciting this prophetic supplication.",
+          "reference": "Sahih Muslim 2202"
+        },
+        {
+          "id": "period_dua_steadfast",
+          "titleId": "Doa Keteguhan Hati & Zikir",
+          "titleMs": "Doa Keteguhan Hati & Zikir",
+          "titleEn": "Dua for a Steadfast Heart",
+          "arabic": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ",
+          "transliteration": "Allāhumma a'innī 'alā dzikrika, wa syukrika, wa ḥusni 'ibādatik.",
+          "translationId": "Ya Allah, tolonglah aku untuk selalu mengingat-Mu, bersyukur kepada-Mu, dan memperbagus ibadahku kepada-Mu.",
+          "translationMs": "Ya Allah, bantulah aku untuk sentiasa mengingati-Mu, bersyukur kepada-Mu dan memperbaiki ibadahku kepada-Mu.",
+          "translationEn": "O Allah, help me to remember You, to be grateful to You, and to worship You in the best manner.",
+          "noteId": "Sangat cocok dibaca sebagai pengganti momen dzikir setelah salat.",
+          "noteMs": "Sesuai dibaca sebagai pengganti detik zikir selepas solat.",
+          "noteEn": "A beautiful daily reminder to anchor your heart during rest days.",
+          "reference": "Sunan Abi Dawud 1522"
+        },
+        {
+          "id": "period_dua_patience",
+          "titleId": "Doa Ketenangan & Kelapangan Hati",
+          "titleMs": "Doa Ketenangan & Kelapangan Hati",
+          "titleEn": "Dua for Calmness & Relief",
+          "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+          "transliteration": "Allāhumma innī as'alukal-'afwa wal-'āfiyata fid-dunyā wal-ākhirah.",
+          "translationId": "Ya Allah, sesungguhnya aku memohon kepada-Mu ampunan dan kesehatan/keselamatan di dunia dan di akhirat.",
+          "translationMs": "Ya Allah, sesungguhnya aku memohon keampunan dan kesihatan/kesejahteraan daripada-Mu di dunia dan akhirat.",
+          "translationEn": "O Allah, I ask You for pardon and well-being in this world and the Hereafter.",
+          "noteId": "Dibaca setiap pagi dan petang sebagai pelindung jiwa dan raga.",
+          "noteMs": "Dibaca setiap pagi dan petang sebagai pelindung jiwa dan raga.",
+          "noteEn": "Recited morning and evening for holistic peace and well-being.",
+          "reference": "Sunan Ibn Majah 3871"
+        }
+      ],
+      "faqs": [
+        {
+          "id": "period_faq_1",
+          "questionId": "Kalau darah berhenti di waktu Asar, apakah wajib salat Zuhur juga?",
+          "questionMs": "Jika darah berhenti pada waktu Asar, adakah wajib solat Zuhur juga?",
+          "questionEn": "If bleeding stops during Asr time, do I also pray Dhuhr?",
+          "answerId": "Dalam mazhab Syafi'i dan Hanbali, jika darah berhenti saat waktu Asar (atau Isya) masih cukup untuk takbiratul ihram, maka wajib mandi dan mengqada salat yang bisa dijamak dengannya (Zuhur bersama Asar, atau Magrib bersama Isya). Dalam mazhab Hanafi, cukup mengerjakan salat pada waktu saat suci (Asar saja).",
+          "answerMs": "Dalam mazhab Syafi'i dan Hanbali, jika suci pada waktu Asar (atau Isyak), wajib mandi dan menunaikan Asar serta Zuhur (atau Isyak serta Maghrib). Dalam mazhab Hanafi, cukup solat waktu semasa suci sahaja.",
+          "answerEn": "In the Shafi'i and Hanbali schools, becoming pure during Asr or Isha also entails praying the paired earlier prayer (Dhuhr or Maghrib). In the Hanafi school, only the current prayer is owed."
+        },
+        {
+          "id": "period_faq_2",
+          "questionId": "Bolehkah memotong kuku atau menyisir/membuang rambut saat haid?",
+          "questionMs": "Bolehkah memotong kuku atau memotong rambut semasa haid?",
+          "questionEn": "May I cut nails or hair during menstruation?",
+          "answerId": "Mayoritas ulama kontemporer dan mazhab Hanafi, Maliki, Hanbali, serta pendapat kuat Imam al-Ghazali/Ibnu Taimiyah membolehkannya karena tidak ada dalil sahih yang melarang. Sebagian pendapat dalam Syafi'i menganjurkan menunggu suci sebagai kehati-hatian (makruh), bukan haram.",
+          "answerMs": "Majoriti ulama membolehkannya kerana tiada dalil sahih yang melarang. Sebahagian pandangan dalam Syafi'i menggalakkan menunggu suci sebagai langkah berhati-hati.",
+          "answerEn": "Most scholars permit cutting nails and hair during menstruation, as there is no authentic prohibition against it."
+        },
+        {
+          "id": "period_faq_3",
+          "questionId": "Apakah flek cokelat sebelum atau sesudah haid termasuk haid?",
+          "questionMs": "Adakah tompokan coklat sebelum atau selepas haid dikira haid?",
+          "questionEn": "Does brown or yellow spotting count as menstruation?",
+          "answerId": "Jika keluar di dalam rentang masa kebiasaan/maksimal haid dan masih tersambung dengan darah haid, mayoritas ulama (termasuk Syafi'i) menghitungnya sebagai bagian dari haid. Jika keluar di luar masa haid setelah tanda suci benar-benar terlihat, sebagian besar hadis (Ummu Athiyah) menyebut ia tidak dianggap haid.",
+          "answerMs": "Jika keluar dalam tempoh kitaran haid, ia lazimnya dikira haid. Jika keluar selepas tanda suci benar-benar jelas, riwayat Ummu Athiyah menyatakan ia tidak dikira haid.",
+          "answerEn": "If spotting falls within your normal cycle window and connects to period bleeding, it is generally counted as menstruation. Spotting after clear purity is typically not counted as menstruation."
+        },
+        {
+          "id": "period_faq_4",
+          "questionId": "Bolehkah memakai aplikasi Al-Qur'an di HP saat haid?",
+          "questionMs": "Bolehkah menggunakan aplikasi al-Quran di telefon semasa haid?",
+          "questionEn": "Can I use a Quran app on my phone during my period?",
+          "answerId": "Mayoritas ulama masa kini membolehkan menyentuh dan membaca dari layar ponsel karena teks tersimpan sebagai sinyal elektronik, bukan mushaf fisik. Bagi yang mengikuti pendapat larangan tilawah selama haid, kamu tetap bebas menyimak audio murottal dan membaca terjemahan/tafsir.",
+          "answerMs": "Ramai ulama masa kini membolehkan kerana skrin telefon bukan mushaf fizikal. Bagi yang berhati-hati tentang bacaan tilawah, anda boleh mendengar murottal dan membaca terjemahan/tafsir.",
+          "answerEn": "Most contemporary scholars allow reading from a phone because a screen is not a physical mushaf. If following the stricter view on recitation, you can freely listen to audio and read translation/tafsir."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "period_chk_log",
+          "titleId": "Catat tanggal mulai haid di kalender",
+          "titleMs": "Catat tarikh mula haid dalam kalendar",
+          "titleEn": "Log your period start date"
+        },
+        {
+          "id": "period_chk_dhikr",
+          "titleId": "Jaga zikir pagi & petang walau singkat",
+          "titleMs": "Kekalkan zikir pagi & petang walaupun ringkas",
+          "titleEn": "Keep up a brief morning & evening dhikr"
+        },
+        {
+          "id": "period_chk_listen",
+          "titleId": "Dengarkan 1 surah murottal pilihan",
+          "titleMs": "Dengar 1 surah murottal pilihan",
+          "titleEn": "Listen to one surah recitation"
+        },
+        {
+          "id": "period_chk_qada",
+          "titleId": "Catat hari puasa yang perlu diqada (jika Ramadan)",
+          "titleMs": "Catat hari puasa untuk diqada (jika Ramadan)",
+          "titleEn": "Note missed fast days (if Ramadan)"
+        },
+        {
+          "id": "period_chk_care",
+          "titleId": "Minum cukup air & istirahat saat nyeri",
+          "titleMs": "Minum air secukupnya & berehat jika sakit",
+          "titleEn": "Hydrate well and rest if experiencing cramps"
+        },
+        {
+          "id": "period_chk_ghusl",
+          "titleId": "Lakukan mandi wajib begitu yakin sudah suci",
+          "titleMs": "Lakukan mandi wajib sebaik yakin telah suci",
+          "titleEn": "Perform ghusl once clearly pure"
+        }
+      ]
+    },
+    {
+      "kind": "PREGNANCY",
+      "heroBadgeId": "Ibadah & Keringanan Ibu Hamil",
+      "heroBadgeMs": "Ibadah & Kelonggaran Ibu Hamil",
+      "heroBadgeEn": "Pregnancy Worship & Concessions",
+      "titleId": "Panduan Saat Hamil",
+      "titleMs": "Panduan Semasa Hamil",
+      "titleEn": "Guide During Pregnancy",
+      "subtitleId": "Keringanan salat, fikih puasa & fidyah ibu hamil, doa untuk janin, dan persiapan persalinan.",
+      "subtitleMs": "Kelonggaran solat, fikah puasa & fidyah ibu hamil, doa untuk bayi dan persediaan bersalin.",
+      "subtitleEn": "Prayer accommodations, fasting & fidyah guidance, duas for baby, and birth preparation.",
+      "encouragementId": "Setiap rasa lelah, mual, dan perjuanganmu membawa amanah kehidupan adalah ibadah yang sangat dicintai Allah.",
+      "encouragementMs": "Setiap keletihan, loya dan pengorbanan membawa amanah kehidupan adalah ibadah yang sangat dicintai Allah.",
+      "encouragementEn": "Every ounce of fatigue and care you give while carrying life is deeply honored and rewarded by Allah.",
+      "disclaimerId": "Untuk keputusan berpuasa dan keluhan fisik saat hamil, selalu diskusikan bersama dokter kandungan atau bidan serta ulama setempat terkait qada/fidyah.",
+      "disclaimerMs": "Bagi keputusan berpuasa dan gejala fizikal semasa hamil, sentiasa rujuk doktor/bidan serta ulama setempat berkaitan qada/fidyah.",
+      "disclaimerEn": "Always discuss fasting safety and physical symptoms with your obstetrician or midwife, and consult a trusted scholar on qada/fidyah.",
+      "overview": [
+        {
+          "id": "preg_prayer",
+          "icon": "prayer",
+          "status": "CONCESSION",
+          "labelId": "Salat Wajib & Sunnah",
+          "labelMs": "Solat Wajib & Sunat",
+          "labelEn": "Obligatory & Sunnah Prayer",
+          "summaryId": "Tetap wajib; boleh duduk/berbaring bila tak mampu berdiri",
+          "summaryMs": "Tetap wajib; boleh duduk/baring jika sukar berdiri",
+          "summaryEn": "Required; sitting or lying is permitted if needed"
+        },
+        {
+          "id": "preg_fast",
+          "icon": "fast",
+          "status": "CONCESSION",
+          "labelId": "Puasa Ramadan",
+          "labelMs": "Puasa Ramadan",
+          "labelEn": "Ramadan Fasting",
+          "summaryId": "Boleh berbuka bila khawatir bagi ibu atau janin",
+          "summaryMs": "Boleh berbuka jika khuatir keselamatan ibu atau bayi",
+          "summaryEn": "May break fast if fearing harm to mother or baby"
+        },
+        {
+          "id": "preg_quran",
+          "icon": "quran",
+          "status": "ALLOWED",
+          "labelId": "Al-Qur'an & Murottal",
+          "labelMs": "Al-Quran & Murottal",
+          "labelEn": "Quran Reading & Audio",
+          "summaryId": "Bebas membaca & memperdengarkan untuk ketenangan",
+          "summaryMs": "Bebas membaca & memperdengarkan untuk ketenangan",
+          "summaryEn": "Fully allowed for spiritual calm"
+        },
+        {
+          "id": "preg_dhikr",
+          "icon": "dhikr",
+          "status": "ALLOWED",
+          "labelId": "Doa & Zikir Hamil",
+          "labelMs": "Doa & Zikir Hamil",
+          "labelEn": "Pregnancy Duas & Dhikr",
+          "summaryId": "Perbanyak doa kebaikan untuk diri dan janin",
+          "summaryMs": "Perbanyakkan doa kebaikan untuk diri dan bayi",
+          "summaryEn": "Abundant duas for mother and baby"
+        },
+        {
+          "id": "preg_wudu",
+          "icon": "water",
+          "status": "CONCESSION",
+          "labelId": "Wudu & Kebersihan",
+          "labelMs": "Wuduk & Kebersihan",
+          "labelEn": "Wudu & Purification",
+          "summaryId": "Boleh duduk saat berwudu; tayamum jika darurat medis",
+          "summaryMs": "Boleh duduk semasa berwuduk; tayamum jika darurat",
+          "summaryEn": "Sit safely for wudu; tayammum if medically needed"
+        },
+        {
+          "id": "preg_charity",
+          "icon": "charity",
+          "status": "ALLOWED",
+          "labelId": "Sedekah & Kebaikan",
+          "labelMs": "Sedekah & Kebaikan",
+          "labelEn": "Charity & Kindness",
+          "summaryId": "Amalan ringan yang mendatangkan keberkahan lahir batin",
+          "summaryMs": "Amalan ringan yang membawa keberkatan",
+          "summaryEn": "Brings blessings and ease for birth"
+        }
+      ],
+      "quickActions": [
+        {
+          "id": "act_preg_fidyah",
+          "route": "fidyah",
+          "icon": "calendar",
+          "titleId": "Kalkulator Qada & Fidyah",
+          "titleMs": "Kalkulator Qada & Fidyah",
+          "titleEn": "Qada & Fidyah Calculator",
+          "subtitleId": "Catat puasa hamil sesuai pendapat mazhabmu",
+          "subtitleMs": "Catat puasa hamil mengikut mazhab anda",
+          "subtitleEn": "Calculate fasts & fidyah by school"
+        },
+        {
+          "id": "act_preg_dua",
+          "route": "doa-zikir",
+          "icon": "lantern",
+          "titleId": "Doa & Zikir Harian",
+          "titleMs": "Doa & Zikir Harian",
+          "titleEn": "Daily Duas & Dhikr",
+          "subtitleId": "Doa ketenangan jiwa & pagi-petang",
+          "subtitleMs": "Doa ketenangan jiwa & pagi-petang",
+          "subtitleEn": "Calm morning & evening remembrance"
+        },
+        {
+          "id": "act_preg_audio",
+          "route": "quran-audio",
+          "icon": "quran",
+          "titleId": "Dengarkan Murottal",
+          "titleMs": "Dengar Murottal",
+          "titleEn": "Listen to Quran Audio",
+          "subtitleId": "Bacaan lembut untuk ibu dan janin",
+          "subtitleMs": "Bacaan lembut untuk ibu dan bayi",
+          "subtitleEn": "Soothing recitations for mother & baby"
+        },
+        {
+          "id": "act_preg_sunnah",
+          "route": "sunnah-prayer",
+          "icon": "mosque",
+          "titleId": "Panduan Salat Sunnah",
+          "titleMs": "Panduan Solat Sunat",
+          "titleEn": "Sunnah Prayer Guide",
+          "subtitleId": "Shalat dhuha, tahajud & hajat sesuai kemampuan",
+          "subtitleMs": "Solat dhuha, tahajud & hajat mengikut kemampuan",
+          "subtitleEn": "Voluntary prayers at your pace"
+        }
+      ],
+      "topics": [
+        {
+          "id": "preg_prayer_positions",
+          "icon": "prayer",
+          "titleId": "Tata Cara Salat Saat Hamil",
+          "titleMs": "Tatacara Solat Semasa Hamil",
+          "titleEn": "Prayer Accommodations During Pregnancy",
+          "summaryId": "Salat dipermudah dari berdiri hingga duduk atau berbaring.",
+          "summaryMs": "Solat dipermudahkan daripada berdiri hingga duduk atau berbaring.",
+          "summaryEn": "Flexible positions according to physical comfort and ability.",
+          "bulletsId": [
+            "Jika mampu berdiri dengan aman, berdirilah seperti biasa. Bila pusing, sesak, atau nyeri punggung hebat, kamu boleh salat sambil duduk di kursi atau di lantai.",
+            "Saat duduk, rukuk dengan sedikit membungkuk dan sujud seperti biasa bila mampu; bila tidak mampu sujud di lantai, bungkukkan badan lebih dalam daripada rukuk.",
+            "Jika tidak mampu duduk, boleh salat sambil berbaring miring menghadap kiblat dengan isyarat kepala atau pandangan.",
+            "Gunakan sandaran atau bantal bila perlu — Allah tidak membebani hamba di luar kemampuannya."
+          ],
+          "bulletsMs": [
+            "Jika mampu berdiri dengan selamat, berdirilah seperti biasa. Jika pening, sesak atau sakit belakang teruk, boleh solat duduk di kerusi atau lantai.",
+            "Ketika duduk, rukuk dengan sedikit membongkok; jika sukar sujud di lantai, tundukkan badan lebih rendah daripada rukuk.",
+            "Jika tidak mampu duduk, boleh solat berbaring mengiring menghadap kiblat dengan isyarat.",
+            "Gunakan sokongan atau bantal jika perlu — Allah tidak membebani hamba melebihi kemampuannya."
+          ],
+          "bulletsEn": [
+            "Stand if safe and comfortable. If dizziness, breathlessness, or severe back pain prevents standing, pray seated on a chair or the floor.",
+            "When seated, bow slightly for ruku and lower yourself further for sujud if unable to prostrate on the floor.",
+            "If unable to sit, pray lying on your side facing the Qibla using head or eye gestures.",
+            "Prioritize safety against falls — Allah does not burden any soul beyond its capacity."
+          ],
+          "noteId": "Salat sambil duduk karena uzur kesehatan tetap mendapat pahala sempurna seperti salat berdiri.",
+          "noteMs": "Solat duduk kerana keuzuran kesihatan tetap mendapat ganjaran sempurna seperti berdiri.",
+          "noteEn": "Praying seated due to a valid hardship receives the full reward of standing.",
+          "dalil": {
+            "arabic": "صَلِّ قَائِمًا، فَإِنْ لَمْ تَسْتَطِعْ فَقَاعِدًا، فَإِنْ لَمْ تَسْتَطِعْ فَعَلَى جَنْبٍ",
+            "transliteration": "Ṣalli qā'iman, fa in lam tastaṭi' fa qā'idan, fa in lam tastaṭi' fa 'alā janb.",
+            "translationId": "Salatlah sambil berdiri; jika tidak mampu, duduklah; jika tidak mampu juga, berbaringlah miring.",
+            "translationMs": "Solatlah berdiri; jika tidak mampu, duduklah; jika tidak mampu, berbaringlah mengiring.",
+            "translationEn": "Pray standing; if unable, sitting; if unable, lying on your side.",
+            "referenceId": "Sahih al-Bukhari 1117",
+            "referenceMs": "Sahih al-Bukhari 1117",
+            "referenceEn": "Sahih al-Bukhari 1117"
+          }
+        },
+        {
+          "id": "preg_fasting_schools",
+          "icon": "fast",
+          "titleId": "Qada & Fidyah Puasa Ibu Hamil (4 Mazhab)",
+          "titleMs": "Qada & Fidyah Puasa Ibu Hamil (4 Mazhab)",
+          "titleEn": "Fasting, Qada & Fidyah Across Schools",
+          "summaryId": "Ringkasan jernih perbedaan pendapat tentang alasan berbuka.",
+          "summaryMs": "Ringkasan jelas perbezaan pandangan mengikut sebab berbuka.",
+          "summaryEn": "Clear overview depending on whether you fear for yourself or your baby.",
+          "bulletsId": [
+            "Mazhab Syafi'i & Hanbali: bila khawatir terhadap diri sendiri saja → wajib qada saja. Bila khawatir terhadap keselamatan janin saja → wajib qada DAN fidyah (1 mud/hari ≈ ±675g–750g makanan pokok).",
+            "Mazhab Hanafi: baik khawatir pada diri sendiri maupun janin → wajib qada saja tanpa fidyah.",
+            "Mazhab Maliki: untuk ibu hamil → wajib qada saja (fidyah berlaku pada ibu menyusui menurut rincian tertentu).",
+            "Sebagian pendapat sahabat (Ibnu Abbas & Ibnu Umar r.a.): membolehkan cukup fidyah tanpa qada bagi yang sangat berat — tanyakan kepada ulama setempat sebelum memilih pendapat ini."
+          ],
+          "bulletsMs": [
+            "Mazhab Syafi'i & Hanbali: jika bimbang diri sendiri → qada sahaja. Jika bimbang keselamatan bayi sahaja → wajib qada DAN fidyah.",
+            "Mazhab Hanafi: sama ada bimbang diri atau bayi → qada sahaja tanpa fidyah.",
+            "Mazhab Maliki: bagi ibu hamil → wajib qada sahaja.",
+            "Sebahagian pandangan sahabat (Ibnu Abbas & Ibnu Umar r.a.): membolehkan fidyah sahaja dalam keadaan tertentu — rujuk ulama setempat sebelum mengamalkannya."
+          ],
+          "bulletsEn": [
+            "Shafi'i & Hanbali: fearing only for yourself → qada only; fearing solely for the baby → qada PLUS fidyah.",
+            "Hanafi: whether fearing for yourself or the baby → qada only, no fidyah.",
+            "Maliki: pregnant women owe qada only.",
+            "A view narrated from Ibn Abbas & Ibn Umar allows fidyah without qada in certain cases — verify with a trusted local scholar."
+          ],
+          "noteId": "Di Indonesia & Malaysia umumnya menggunakan standar mazhab Syafi'i; gunakan kalkulator fidyah di aplikasi setelah memastikan ketentuannya.",
+          "noteMs": "Di Malaysia & Indonesia lazimnya mengikut mazhab Syafi'i; guna kalkulator fidyah selepas memastikan hukum keadaan anda.",
+          "noteEn": "In Indonesia and Malaysia, Shafi'i guidance is commonly practiced. Use the app's Fidyah calculator once your ruling is clear.",
+          "dalil": {
+            "arabic": "إِنَّ اللَّهَ عَزَّ وَجَلَّ وَضَعَ عَنِ الْمُسَافِرِ الصَّوْمَ وَشَطْرَ الصَّلَاةِ، وَعَنِ الْحُبْلَى وَالْمُرْضِعِ الصَّوْمَ",
+            "transliteration": "Innallāha 'azza wa jalla waḍa'a 'anil-musāfiriṣ-ṣawma wa syaṭraṣ-ṣalāh, wa 'anil-ḥublā wal-murḍi'iṣ-ṣawm.",
+            "translationId": "Sesungguhnya Allah meringankan puasa dan separuh salat bagi musafir, serta meringankan puasa bagi wanita hamil dan menyusui.",
+            "translationMs": "Sesungguhnya Allah meringankan puasa dan separuh solat bagi musafir, serta meringankan puasa bagi wanita hamil dan menyusu.",
+            "translationEn": "Indeed Allah has lifted fasting and half of prayer from the traveler, and lifted fasting from the pregnant and nursing woman.",
+            "referenceId": "Sunan Abi Dawud 2408; Sunan an-Nasa'i 2274",
+            "referenceMs": "Sunan Abi Dawud 2408; Sunan an-Nasa'i 2274",
+            "referenceEn": "Sunan Abi Dawud 2408; Sunan an-Nasa'i 2274"
+          }
+        },
+        {
+          "id": "preg_medical_signs",
+          "icon": "info",
+          "titleId": "Kapan Tidak Dianjurkan Berpuasa?",
+          "titleMs": "Bila Tidak Digalakkan Berpuasa?",
+          "titleEn": "When Fasting May Not Be Safe",
+          "summaryId": "Tanda praktis yang perlu segera dikonsultasikan dengan dokter/bidan.",
+          "summaryMs": "Tanda praktikal yang perlu segera dirujuk kepada doktor/bidan.",
+          "summaryEn": "Practical warning signs requiring immediate medical advice.",
+          "bulletsId": [
+            "Mual/muntah berat (hiperemesis) sehingga tidak bisa menjaga cairan tubuh.",
+            "Pusing berat, pingsan, jantung berdebar, atau dehidrasi (urine pekat & jarang buang air kecil).",
+            "Gerakan janin berkurang drastis, kontraksi dini, atau nyeri perut bawah.",
+            "Riwayat diabetes gestasional, anemia berat, tekanan darah tinggi, atau berat janin kurang."
+          ],
+          "bulletsMs": [
+            "Loya/muntah teruk sehingga sukar mengekalkan hidrasi badan.",
+            "Pening melampau, pitam, degupan jantung laju atau dehidrasi.",
+            "Gerakan bayi berkurang ketara, kontraksi awal atau sakit bawah perut.",
+            "Masalah kencing manis kehamilan, anemia teruk, darah tinggi atau berat bayi rendah."
+          ],
+          "bulletsEn": [
+            "Severe nausea or vomiting causing inability to keep fluids down.",
+            "Extreme dizziness, fainting, rapid heartbeat, or dehydration (dark, infrequent urine).",
+            "Noticeably reduced fetal movement, early contractions, or lower abdominal pain.",
+            "Gestational diabetes, severe anemia, hypertension, or low fetal growth."
+          ],
+          "noteId": "Mengambil keringanan (rukhsah) saat dibutuhkan adalah ketaatan kepada Allah, bukan kelemahan iman.",
+          "noteMs": "Mengambil kelonggaran (rukhsah) ketika diperlukan adalah ketaatan kepada Allah, bukan kelemahan iman.",
+          "noteEn": "Taking Allah's concession to protect yourself and your baby is faithfulness, never weakness.",
+          "dalil": {
+            "arabic": "وَلَا تُلْقُوا بِأَيْدِيكُمْ إِلَى التَّهْلُكَةِ",
+            "transliteration": "Wa lā tulqū bi'aidīkum ilat-tahlukah.",
+            "translationId": "Dan janganlah kamu menjatuhkan dirimu sendiri ke dalam kebinasaan.",
+            "translationMs": "Dan janganlah kamu mencampakkan diri kamu ke dalam kebinasaan.",
+            "translationEn": "And do not throw yourselves into destruction.",
+            "referenceId": "QS. Al-Baqarah: 195",
+            "referenceMs": "QS. Al-Baqarah: 195",
+            "referenceEn": "Quran 2:195",
+            "quranChapter": 2,
+            "quranAyah": 195
+          }
+        },
+        {
+          "id": "preg_trimester_worship",
+          "icon": "heart",
+          "titleId": "Amalan & Fokus Spiritual Per Trimester",
+          "titleMs": "Amalan & Fokus Rohani Mengikut Trimester",
+          "titleEn": "Spiritual Focus by Trimester",
+          "summaryId": "Menyesuaikan ritme ibadah dengan energi tubuh yang berubah.",
+          "summaryMs": "Menyesuaikan rentak ibadah mengikut tenaga tubuh yang berubah.",
+          "summaryEn": "Matching your worship rhythm to your changing energy levels.",
+          "bulletsId": [
+            "Trimester 1 (minggu 1–12): saat mual & mudah lelah, prioritaskan salat fardu tepat waktu, doa singkat, dan istirahat cukup tanpa rasa bersalah.",
+            "Trimester 2 (minggu 13–27): saat energi lebih stabil, nikmati tilawah Al-Qur'an rutin, dzikir pagi-petang, serta belajar fikih nifas & pengasuhan Islami.",
+            "Trimester 3 (minggu 28–40): perbanyak doa kelancaran persalinan, shalawat, sedekah, dan tawakal penuh. Salat duduk bila perut makin berat.",
+            "Sertakan pasangan dalam doa bersama untuk menyambut amanah kecil dengan hati lapang."
+          ],
+          "bulletsMs": [
+            "Trimester 1 (minggu 1–12): utamakan solat fardu, doa ringkas dan rehat secukupnya tanpa rasa bersalah.",
+            "Trimester 2 (minggu 13–27): manfaatkan tenaga yang stabil untuk tilawah, zikir dan mempelajari ilmu nifas serta keibubapaan Islam.",
+            "Trimester 3 (minggu 28–40): perbanyakkan doa kemudahan bersalin, selawat, sedekah dan tawakal.",
+            "Ajak pasangan berdoa bersama menyambut amanah zuriat dengan penuh syukur."
+          ],
+          "bulletsEn": [
+            "Trimester 1 (weeks 1–12): prioritize obligatory prayers, brief heartfelt duas, and guilt-free rest during fatigue.",
+            "Trimester 2 (weeks 13–27): enjoy steadier energy with gentle Quran reading, morning/evening dhikr, and learning postpartum basics.",
+            "Trimester 3 (weeks 28–40): focus on ease-of-birth duas, salawat, charity, and deep tawakkul. Pray seated when heavy.",
+            "Involve your spouse in shared supplications as you prepare to welcome your baby."
+          ],
+          "noteId": "Kualitas kehadiran hati jauh lebih utama daripada banyaknya kuantitas bacaan.",
+          "noteMs": "Kualiti kehadiran hati jauh lebih utama daripada banyaknya bilangan bacaan.",
+          "noteEn": "Sincere presence of heart outweighs sheer quantity.",
+          "dalil": {
+            "arabic": "حَمَلَتْهُ أُمُّهُ وَهْنًا عَلَىٰ وَهْنٍ",
+            "transliteration": "Ḥamalathu ummuhu wahnan 'alā wahn.",
+            "translationId": "Ibunya telah mengandungnya dalam keadaan lemah yang bertambah-tambah.",
+            "translationMs": "Ibunya telah mengandungnya dalam keadaan lemah yang bertambah-tambah.",
+            "translationEn": "His mother carried him in weakness upon weakness.",
+            "referenceId": "QS. Luqman: 14",
+            "referenceMs": "QS. Luqman: 14",
+            "referenceEn": "Quran 31:14",
+            "quranChapter": 31,
+            "quranAyah": 14
+          }
+        },
+        {
+          "id": "preg_bleeding",
+          "icon": "calendar",
+          "titleId": "Jika Keluar Darah Saat Hamil",
+          "titleMs": "Jika Keluar Darah Semasa Hamil",
+          "titleEn": "If Bleeding Occurs During Pregnancy",
+          "summaryId": "Langkah medis pertama dan ringkasan pandangan fikih.",
+          "summaryMs": "Langkah perubatan pertama dan ringkasan pandangan fikah.",
+          "summaryEn": "Medical safety first, plus a brief overview of fiqh views.",
+          "bulletsId": [
+            "Langkah pertama selalu medis: segera periksakan setiap flek atau perdarahan selama kehamilan ke dokter/bidan.",
+            "Mazhab Hanafi & Hanbali memandang darah saat hamil bukanlah haid (melainkan istihadhah/fasad), sehingga tetap wajib salat.",
+            "Mazhab Syafi'i (pendapat mu'tamad) dan Maliki dapat memandangnya sebagai haid apabila memenuhi syarat waktu & ciri darah haid.",
+            "Karena perbedaan ini penting dalam praktik salat, konsultasikan langsung dengan ustazah/ulama tepercaya setelah kondisi medis stabil."
+          ],
+          "bulletsMs": [
+            "Langkah pertama sentiasa perubatan: segera periksa sebarang pendarahan kehamilan dengan doktor/bidan.",
+            "Mazhab Hanafi & Hanbali menganggap darah semasa hamil bukan haid (tetap wajib solat).",
+            "Mazhab Syafi'i & Maliki boleh mengiranya sebagai haid jika memenuhi syarat dan ciri haid.",
+            "Rujuk ustazah/ulama bertauliah selepas mendapatkan pemeriksaan perubatan."
+          ],
+          "bulletsEn": [
+            "First step is always medical: promptly have any pregnancy bleeding evaluated by a doctor or midwife.",
+            "Hanafi & Hanbali schools generally view bleeding during pregnancy as non-menstrual (prayers continue).",
+            "Shafi'i & Maliki schools may count it as menstruation if it satisfies the duration and characteristics of haid.",
+            "Consult a trusted scholar after your medical checkup."
+          ],
+          "noteId": "Jangan panik; utamakan keselamatan ibu dan janin terlebih dahulu.",
+          "noteMs": "Jangan panik; utamakan keselamatan ibu dan bayi terlebih dahulu.",
+          "noteEn": "Stay calm and prioritize the health of both mother and baby first.",
+          "dalil": {
+            "arabic": "وَمَا جَعَلَ عَلَيْكُمْ فِي الدِّينِ مِنْ حَرَجٍ",
+            "transliteration": "Wa mā ja'ala 'alaikum fid-dīni min ḥaraj.",
+            "translationId": "Dan Dia tidak menjadikan kesukaran untukmu dalam agama.",
+            "translationMs": "Dan Dia tidak menjadikan kesukaran bagi kamu dalam agama.",
+            "translationEn": "And He has not placed upon you in the religion any hardship.",
+            "referenceId": "QS. Al-Hajj: 78",
+            "referenceMs": "QS. Al-Hajj: 78",
+            "referenceEn": "Quran 22:78",
+            "quranChapter": 22,
+            "quranAyah": 78
+          }
+        }
+      ],
+      "dalilList": [
+        {
+          "id": "preg_dalil_baqarah_185",
+          "titleId": "Allah Menghendaki Kemudahan, Bukan Kesulitan",
+          "titleMs": "Allah Menghendaki Kemudahan, Bukan Kesukaran",
+          "titleEn": "Allah Intends Ease, Not Hardship",
+          "arabic": "يُرِيدُ اللَّهُ بِكُمُ الْيُسْرَ وَلَا يُرِيدُ بِكُمُ الْعُسْرَ",
+          "transliteration": "Yurīdullāhu bikumul-yusra wa lā yurīdu bikumul-'usr.",
+          "translationId": "Allah menghendaki kemudahan bagimu, dan tidak menghendaki kesukaran bagimu.",
+          "translationMs": "Allah menghendaki kemudahan bagimu dan tidak menghendaki kesukaran bagimu.",
+          "translationEn": "Allah intends for you ease and does not intend for you hardship.",
+          "referenceId": "QS. Al-Baqarah: 185",
+          "referenceMs": "QS. Al-Baqarah: 185",
+          "referenceEn": "Quran 2:185",
+          "explanationId": "Prinsip utama seluruh rukhsah dalam Islam, termasuk keringanan puasa dan salat bagi ibu hamil.",
+          "explanationMs": "Prinsip utama semua rukhsah dalam Islam termasuk kelonggaran puasa dan solat bagi ibu hamil.",
+          "explanationEn": "The foundational principle behind all concessions in Islam, including pregnancy fasting and prayer ease.",
+          "quranChapter": 2,
+          "quranAyah": 185
+        },
+        {
+          "id": "preg_dalil_bukhari_1117",
+          "titleId": "Keringanan Posisi Salat",
+          "titleMs": "Kelonggaran Posisi Solat",
+          "titleEn": "Flexibility in Prayer Positions",
+          "arabic": "صَلِّ قَائِمًا، فَإِنْ لَمْ تَسْتَطِعْ فَقَاعِدًا، فَإِنْ لَمْ تَسْتَطِعْ فَعَلَى جَنْبٍ",
+          "transliteration": "Ṣalli qā'iman, fa in lam tastaṭi' fa qā'idan, fa in lam tastaṭi' fa 'alā janb.",
+          "translationId": "Nabi ﷺ bersabda: \"Salatlah dalam keadaan berdiri. Jika engkau tidak mampu, maka duduklah. Jika tidak mampu juga, maka berbaringlah miring.\"",
+          "translationMs": "Nabi ﷺ bersabda: \"Solatlah sambil berdiri. Jika tidak mampu, duduklah. Jika tidak mampu juga, berbaringlah mengiring.\"",
+          "translationEn": "The Prophet ﷺ said: \"Pray standing; if you cannot, then sitting; and if you cannot, then lying on your side.\"",
+          "referenceId": "Sahih al-Bukhari 1117",
+          "referenceMs": "Sahih al-Bukhari 1117",
+          "referenceEn": "Sahih al-Bukhari 1117",
+          "explanationId": "Ibu hamil yang merasa berat berdiri, sujud, atau rukuk sangat dianjurkan memanfaatkan keringanan ini dengan aman.",
+          "explanationMs": "Ibu hamil yang sukar berdiri, rukuk atau sujud digalakkan menggunakan kelonggaran ini dengan selamat.",
+          "explanationEn": "Expectant mothers experiencing dizziness, pain, or difficulty may fully use this compassionate flexibility."
+        },
+        {
+          "id": "preg_dalil_luqman_14",
+          "titleId": "Kemuliaan Perjuangan Ibu Mengandung",
+          "titleMs": "Kemuliaan Pengorbanan Ibu Mengandung",
+          "titleEn": "The Honor of Carrying a Child",
+          "arabic": "وَوَصَّيْنَا الْإِنسَانَ بِوَالِدَيْهِ حَمَلَتْهُ أُمُّهُ وَهْنًا عَلَىٰ وَهْنٍ",
+          "transliteration": "Wa waṣṣainal-insāna biwālidaihi ḥamalathu ummuhu wahnan 'alā wahn.",
+          "translationId": "Dan Kami perintahkan kepada manusia agar berbuat baik kepada kedua orang tuanya; ibunya telah mengandungnya dalam keadaan lemah yang bertambah-tambah.",
+          "translationMs": "Dan Kami perintahkan manusia berbuat baik kepada ibu bapanya; ibunya telah mengandungnya dalam keadaan lemah yang bertambah-tambah.",
+          "translationEn": "And We have enjoined upon man care for his parents. His mother carried him in weakness upon weakness.",
+          "referenceId": "QS. Luqman: 14",
+          "referenceMs": "QS. Luqman: 14",
+          "referenceEn": "Quran 31:14",
+          "explanationId": "Allah sendiri mengabadikan betapa berat dan mulianya setiap tahap kehamilanmu.",
+          "explanationMs": "Allah sendiri merakamkan betapa berat dan mulianya setiap fasa kehamilan anda.",
+          "explanationEn": "Allah Himself immortalizes the tenderness, strength, and dignity of every stage of pregnancy.",
+          "quranChapter": 31,
+          "quranAyah": 14
+        },
+        {
+          "id": "preg_dalil_maryam_25",
+          "titleId": "Penghibur & Kasih Sayang Allah Saat Melahirkan",
+          "titleMs": "Penghibur & Kasih Sayang Allah Saat Bersalin",
+          "titleEn": "Allah's Comfort in Childbirth",
+          "arabic": "وَهُزِّي إِلَيْكِ بِجِذْعِ النَّخْلَةِ تُسَاقِطْ عَلَيْكِ رُطَبًا جَنِيًّا",
+          "transliteration": "Wa huzzī ilaiki bijidz'in-nakhlati tusāqiṭ 'alaiki ruṭaban janiyyā.",
+          "translationId": "Dan goyanglah pangkal pohon kurma itu ke arahmu, niscaya ia akan menggugurkan buah kurma yang masak kepadamu.",
+          "translationMs": "Dan goncangkanlah pangkal pokok kurma itu ke arahmu, nescaya ia menggugurkan buah kurma yang masak kepadamu.",
+          "translationEn": "And shake toward you the trunk of the palm tree; it will drop upon you ripe, fresh dates.",
+          "referenceId": "QS. Maryam: 25",
+          "referenceMs": "QS. Maryam: 25",
+          "referenceEn": "Quran 19:25",
+          "explanationId": "Allah menghibur Maryam dengan makanan terbaik dan ketenangan hati; pengingat bahwa ibu hamil berhak menjaga nutrisi dan ketenangan.",
+          "explanationMs": "Allah menenangkan Maryam dengan nutrisi terbaik; peringatan bahawa ibu hamil wajar menjaga pemakanan dan ketenangan.",
+          "explanationEn": "Allah comforted Maryam with nourishment and calm — a tender reminder to care for your strength.",
+          "quranChapter": 19,
+          "quranAyah": 25
+        }
+      ],
+      "duas": [
+        {
+          "id": "preg_dua_zakaria",
+          "titleId": "Doa Keturunan yang Baik (Nabi Zakaria)",
+          "titleMs": "Doa Zuriat yang Baik (Nabi Zakaria)",
+          "titleEn": "Prophet Zakariya's Dua for Good Offspring",
+          "arabic": "رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ",
+          "transliteration": "Rabbi hab lī mil ladunka dzurriyyatan ṭayyibah, innaka samī'ud-du'ā'.",
+          "translationId": "Ya Tuhanku, berilah aku keturunan yang baik dari sisi-Mu. Sesungguhnya Engkau Maha Mendengar doa.",
+          "translationMs": "Ya Tuhanku, kurniakanlah kepadaku zuriat yang baik dari sisi-Mu. Sesungguhnya Engkau Maha Mendengar doa.",
+          "translationEn": "My Lord, grant me from Yourself a good offspring. Indeed, You are the Hearer of supplication.",
+          "noteId": "Salah satu doa terbaik sepanjang masa kehamilan.",
+          "noteMs": "Antara doa terbaik sepanjang tempoh kehamilan.",
+          "noteEn": "A timeless Quranic prayer throughout pregnancy.",
+          "reference": "QS. Ali 'Imran: 38",
+          "quranChapter": 3,
+          "quranAyah": 38
+        },
+        {
+          "id": "preg_dua_furqan",
+          "titleId": "Doa Penyejuk Mata & Pemimpin Kebaikan",
+          "titleMs": "Doa Penyejuk Mata & Pemimpin Kebaikan",
+          "titleEn": "Dua for Comfort of the Eyes",
+          "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+          "transliteration": "Rabbanā hab lanā min azwājinā wa dzurriyyātinā qurrata a'yunin waj'alnā lil-muttaqīna imāmā.",
+          "translationId": "Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyenang hati (kami), dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.",
+          "translationMs": "Ya Tuhan kami, anugerahkanlah kepada kami isteri/suami dan zuriat kami sebagai penyejuk mata, serta jadikanlah kami pemimpin bagi orang yang bertakwa.",
+          "translationEn": "Our Lord, grant us from among our spouses and offspring comfort to our eyes and make us an example for the righteous.",
+          "noteId": "Sangat indah dibaca bersama pasangan setiap selesai salat.",
+          "noteMs": "Indah dibaca bersama pasangan selepas solat.",
+          "noteEn": "Wonderful to recite together with your spouse.",
+          "reference": "QS. Al-Furqan: 74",
+          "quranChapter": 25,
+          "quranAyah": 74
+        },
+        {
+          "id": "preg_dua_saffat",
+          "titleId": "Doa Anak yang Saleh (Nabi Ibrahim)",
+          "titleMs": "Doa Anak yang Soleh (Nabi Ibrahim)",
+          "titleEn": "Prophet Ibrahim's Dua for Righteous Child",
+          "arabic": "رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ",
+          "transliteration": "Rabbi hab lī minaṣ-ṣāliḥīn.",
+          "translationId": "Ya Tuhanku, anugerahkanlah kepadaku (seorang anak) yang termasuk orang-orang yang saleh.",
+          "translationMs": "Ya Tuhanku, kurniakanlah kepadaku anak yang termasuk orang-orang yang soleh.",
+          "translationEn": "My Lord, grant me a child from among the righteous.",
+          "noteId": "Singkat, mudah dihafal, dan penuh keberkahan.",
+          "noteMs": "Ringkas, mudah dihafal dan penuh keberkatan.",
+          "noteEn": "Short, memorable, and deeply heartfelt.",
+          "reference": "QS. As-Saffat: 100",
+          "quranChapter": 37,
+          "quranAyah": 100
+        },
+        {
+          "id": "preg_dua_ease",
+          "titleId": "Doa Kemudahan Persalinan",
+          "titleMs": "Doa Kemudahan Bersalin",
+          "titleEn": "Dua for Ease in Delivery",
+          "arabic": "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا",
+          "transliteration": "Allāhumma lā sahla illā mā ja'altahu sahlā, wa anta taj'alul-ḥazna idzā syi'ta sahlā.",
+          "translationId": "Ya Allah, tidak ada kemudahan kecuali yang Engkau jadikan mudah. Dan Engkau menjadikan kesulitan, jika Engkau kehendaki, menjadi mudah.",
+          "translationMs": "Ya Allah, tiada kemudahan melainkan yang Engkau mudahkan. Engkau mampu menjadikan perkara sukar menjadi mudah jika Engkau kehendaki.",
+          "translationEn": "O Allah, there is no ease except in that which You have made easy, and You make difficulty easy if You will.",
+          "noteId": "Ulangi saat memasuki trimester akhir dan menjelang persalinan.",
+          "noteMs": "Ulangi apabila memasuki trimester akhir dan menjelang bersalin.",
+          "noteEn": "Repeat often during the third trimester and labor.",
+          "reference": "Sahih Ibn Hibban 974"
+        }
+      ],
+      "faqs": [
+        {
+          "id": "preg_faq_1",
+          "questionId": "Bolehkah salat sambil duduk walau baru trimester 1?",
+          "questionMs": "Bolehkah solat duduk walaupun baru trimester 1?",
+          "questionEn": "Can I pray seated even in the first trimester?",
+          "answerId": "Ya, bila pusing, mual berat, tekanan darah rendah, atau risiko jatuh membuatmu tidak mampu berdiri dengan aman, keringanan salat duduk berlaku di trimester mana pun.",
+          "answerMs": "Ya, jika pening, loya teruk, tekanan darah rendah atau risiko jatuh menghalang anda berdiri dengan selamat, kelonggaran solat duduk boleh digunakan pada mana-mana trimester.",
+          "answerEn": "Yes. Whenever dizziness, severe nausea, low blood pressure, or fall risk prevents safe standing, seated prayer is permitted in any trimester."
+        },
+        {
+          "id": "preg_faq_2",
+          "questionId": "Apakah muntah karena morning sickness membatalkan puasa?",
+          "questionMs": "Adakah muntah akibat alahan mengandung membatalkan puasa?",
+          "questionEn": "Does unintentional vomiting from morning sickness break the fast?",
+          "answerId": "Muntah yang tidak disengaja tidak membatalkan puasa (HR. Tirmidhi 720, Abu Dawud 2380). Namun bila muntah berulang dan membuatmu lemas/dehidrasi, segera batalkan puasa demi keselamatan diri dan janin.",
+          "answerMs": "Muntah tidak sengaja tidak membatalkan puasa. Namun jika muntah berulang hingga menyebabkan lemah atau dehidrasi, segeralah berbuka demi keselamatan ibu dan bayi.",
+          "answerEn": "Involuntary vomiting does not break the fast. However, if repeated vomiting causes weakness or dehydration, break your fast for safety."
+        },
+        {
+          "id": "preg_faq_3",
+          "questionId": "Apakah ada surah wajib tertentu yang harus dibaca ibu hamil?",
+          "questionMs": "Adakah surah wajib tertentu yang perlu dibaca ibu hamil?",
+          "questionEn": "Are there specific mandatory surahs for pregnant women?",
+          "answerId": "Tidak ada dalil yang mewajibkan surah tertentu (seperti Yusuf atau Maryam) secara khusus, tetapi membaca surah apa pun dari Al-Qur'an — termasuk Maryam, Yusuf, Luqman, Ar-Rahman, atau Yasin — adalah ibadah yang sangat baik dan menenangkan jiwa.",
+          "answerMs": "Tiada dalil mewajibkan surah tertentu, namun membaca mana-mana surah al-Quran seperti Maryam, Yusuf, Luqman atau Ar-Rahman sangat baik untuk ketenangan jiwa.",
+          "answerEn": "No specific surah is mandated, though reading any part of the Quran — including Maryam, Yusuf, Luqman, or Ar-Rahman — is deeply rewarding and soothing."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "preg_chk_due",
+          "titleId": "Simpan perkiraan persalinan (HPL) di aplikasi",
+          "titleMs": "Simpan anggaran tarikh bersalin dalam aplikasi",
+          "titleEn": "Save your estimated due date in the app"
+        },
+        {
+          "id": "preg_chk_doctor",
+          "titleId": "Diskusikan keamanan puasa dengan dokter/bidan",
+          "titleMs": "Bincang keselamatan berpuasa dengan doktor/bidan",
+          "titleEn": "Discuss fasting safety with your doctor/midwife"
+        },
+        {
+          "id": "preg_chk_dua",
+          "titleId": "Baca 1 doa kehamilan hari ini",
+          "titleMs": "Baca 1 doa kehamilan hari ini",
+          "titleEn": "Recite one pregnancy dua today"
+        },
+        {
+          "id": "preg_chk_qada",
+          "titleId": "Catat jika ada hari puasa yang perlu diganti",
+          "titleMs": "Catat jika ada hari puasa yang perlu diganti",
+          "titleEn": "Log any missed Ramadan fasting days"
+        },
+        {
+          "id": "preg_chk_nifas",
+          "titleId": "Pelajari dasar bersuci & nifas sebelum melahirkan",
+          "titleMs": "Pelajari asas bersuci & nifas sebelum bersalin",
+          "titleEn": "Review postpartum purification basics beforehand"
+        },
+        {
+          "id": "preg_chk_bag",
+          "titleId": "Siapkan tas persalinan & daftar doa kemudahan",
+          "titleMs": "Sediakan beg bersalin & senarai doa kemudahan",
+          "titleEn": "Prepare birth bag & printed labor duas"
+        }
+      ]
+    },
+    {
+      "kind": "POSTPARTUM",
+      "heroBadgeId": "Fikih Nifas & Pemulihan Ibu",
+      "heroBadgeMs": "Fikah Nifas & Pemulihan Ibu",
+      "heroBadgeEn": "Postpartum Fiqh & Recovery",
+      "titleId": "Panduan Saat Nifas",
+      "titleMs": "Panduan Semasa Nifas",
+      "titleEn": "Guide During Postpartum (Nifas)",
+      "subtitleId": "Masa nifas, tanda suci & mandi wajib, ibadah setelah melahirkan, doa perlindungan bayi, dan dukungan pemulihan.",
+      "subtitleMs": "Tempoh nifas, tanda suci & mandi wajib, ibadah selepas bersalin, doa perlindungan bayi dan sokongan pemulihan.",
+      "subtitleEn": "Nifas duration, ghusl after bleeding stops, worship guidance, newborn protection duas, and recovery care.",
+      "encouragementId": "Selamat atas amanah barumu. Beri ruang bagi tubuh dan hatimu untuk pulih — istirahatmu juga bagian dari syukur kepada Allah.",
+      "encouragementMs": "Tahniah atas amanah baharu anda. Beri ruang untuk tubuh dan hati pulih — rehat anda juga tanda syukur kepada Allah.",
+      "encouragementEn": "Warmest congratulations on your newborn. Give your body and heart grace to heal — caring for yourself is gratitude to Allah.",
+      "disclaimerId": "Durasi dan pola perdarahan nifas tiap ibu berbeda. Bila muncul demam tinggi, perdarahan sangat deras, bau tidak biasa, atau kesedihan berat berkepanjangan, segera hubungi tenaga kesehatan.",
+      "disclaimerMs": "Tempoh dan corak pendarahan nifas berbeza bagi setiap ibu. Jika berlaku demam tinggi, pendarahan terlalu banyak, bau tidak biasa atau kesedihan berpanjangan, segera rujuk petugas kesihatan.",
+      "disclaimerEn": "Postpartum bleeding patterns vary widely. Seek prompt medical support for fever, heavy bleeding, foul odor, or persistent low mood.",
+      "overview": [
+        {
+          "id": "post_prayer",
+          "icon": "prayer",
+          "status": "PAUSED",
+          "labelId": "Salat Wajib & Sunnah",
+          "labelMs": "Solat Wajib & Sunat",
+          "labelEn": "Obligatory & Sunnah Prayer",
+          "summaryId": "Ditinggalkan saat nifas dan tidak perlu diqada",
+          "summaryMs": "Ditinggalkan semasa nifas dan tidak perlu diqada",
+          "summaryEn": "Paused during nifas with no make-up"
+        },
+        {
+          "id": "post_fast",
+          "icon": "fast",
+          "status": "MAKEUP",
+          "labelId": "Puasa Ramadan",
+          "labelMs": "Puasa Ramadan",
+          "labelEn": "Ramadan Fasting",
+          "summaryId": "Tidak berpuasa; wajib qada setelah Ramadan",
+          "summaryMs": "Tidak berpuasa; wajib qada selepas Ramadan",
+          "summaryEn": "Paused; make up missed days later"
+        },
+        {
+          "id": "post_dhikr",
+          "icon": "dhikr",
+          "status": "ALLOWED",
+          "labelId": "Doa, Zikir & Syukur",
+          "labelMs": "Doa, Zikir & Syukur",
+          "labelEn": "Dua, Dhikr & Gratitude",
+          "summaryId": "Sangat dianjurkan sambil merawat bayi",
+          "summaryMs": "Sangat digalakkan sambil menjaga bayi",
+          "summaryEn": "Encouraged gently while resting with baby"
+        },
+        {
+          "id": "post_quran",
+          "icon": "quran",
+          "status": "DIFFERING",
+          "labelId": "Membaca / Menyentuh Mushaf",
+          "labelMs": "Membaca / Menyentuh Mushaf",
+          "labelEn": "Reading / Touching Mushaf",
+          "summaryId": "Murottal boleh; hukum mushaf sama seperti haid",
+          "summaryMs": "Murottal boleh; hukum mushaf sama seperti haid",
+          "summaryEn": "Audio allowed; mushaf rules mirror period"
+        },
+        {
+          "id": "post_clean",
+          "icon": "water",
+          "status": "ALLOWED",
+          "labelId": "Suci Sebelum 40 Hari",
+          "labelMs": "Suci Sebelum 40 Hari",
+          "labelEn": "Purifying Before Day 40",
+          "summaryId": "Langsung mandi wajib & salat jika darah berhenti",
+          "summaryMs": "Terus mandi wajib & solat jika darah berhenti",
+          "summaryEn": "Perform ghusl & pray as soon as bleeding stops"
+        },
+        {
+          "id": "post_care",
+          "icon": "heart",
+          "status": "ALLOWED",
+          "labelId": "Pemulihan & Bantuan Medis",
+          "labelMs": "Pemulihan & Sokongan Perubatan",
+          "labelEn": "Rest & Emotional Support",
+          "summaryId": "Bagian dari menjaga amanah Allah",
+          "summaryMs": "Sebahagian daripada menjaga amanah Allah",
+          "summaryEn": "An essential part of caring for yourself"
+        }
+      ],
+      "quickActions": [
+        {
+          "id": "act_post_dua",
+          "route": "doa-zikir",
+          "icon": "lantern",
+          "titleId": "Doa & Zikir Harian",
+          "titleMs": "Doa & Zikir Harian",
+          "titleEn": "Daily Duas & Dhikr",
+          "subtitleId": "Temani momen menyusui & istirahat",
+          "subtitleMs": "Temani detik menyusu & berehat",
+          "subtitleEn": "Gentle companion while nursing & resting"
+        },
+        {
+          "id": "act_post_audio",
+          "route": "quran-audio",
+          "icon": "quran",
+          "titleId": "Dengarkan Murottal",
+          "titleMs": "Dengar Murottal",
+          "titleEn": "Listen to Quran Audio",
+          "subtitleId": "Menenangkan ibu dan bayi baru lahir",
+          "subtitleMs": "Menenangkan ibu dan bayi baharu lahir",
+          "subtitleEn": "Soothing for mother and newborn"
+        },
+        {
+          "id": "act_post_fidyah",
+          "route": "fidyah",
+          "icon": "calendar",
+          "titleId": "Catat Qada & Fidyah",
+          "titleMs": "Catat Qada & Fidyah",
+          "titleEn": "Track Qada & Fidyah",
+          "subtitleId": "Hitung puasa nifas & menyusui",
+          "subtitleMs": "Kira puasa nifas & penyusuan",
+          "subtitleEn": "Log nifas & breastfeeding fasts"
+        },
+        {
+          "id": "act_post_tasbih",
+          "route": "dhikr",
+          "icon": "dhikr",
+          "titleId": "Tasbih Ringan",
+          "titleMs": "Tasbih Ringan",
+          "titleEn": "Simple Tasbih",
+          "subtitleId": "Zikir singkat tanpa perlu membuka mushaf",
+          "subtitleMs": "Zikir ringkas tanpa membuka mushaf",
+          "subtitleEn": "Quick one-handed remembrance"
+        }
+      ],
+      "topics": [
+        {
+          "id": "post_duration",
+          "icon": "calendar",
+          "titleId": "Batas Waktu & Masa Maksimal Nifas",
+          "titleMs": "Tempoh & Had Maksimum Nifas",
+          "titleEn": "Duration & Maximum Limit of Nifas",
+          "summaryId": "Tidak harus menunggu 40 hari jika darah sudah benar-benar berhenti.",
+          "summaryMs": "Tidak wajib menunggu 40 hari jika darah telah benar-benar berhenti.",
+          "summaryEn": "You don't wait 40 days if bleeding stops earlier.",
+          "bulletsId": [
+            "Nifas tidak memiliki batas minimal — jika darah hanya keluar beberapa hari lalu benar-benar berhenti, maka ibu langsung mandi wajib dan kembali salat.",
+            "Umumnya nifas berlangsung sekitar 40 hari.",
+            "Batas maksimal nifas: 40 hari menurut mazhab Hanafi & Hanbali; 60 hari menurut mazhab Syafi'i & Maliki.",
+            "Jika darah terus mengalir melampaui batas maksimal, sisanya dihukumi istihadhah (atau haid bila sesuai syarat) — segera tanyakan ulama tepercaya dan cek dokter."
+          ],
+          "bulletsMs": [
+            "Nifas tiada had minimum — jika darah berhenti awal, ibu terus mandi wajib dan kembali solat.",
+            "Kebiasaannya nifas berlangsung sekitar 40 hari.",
+            "Had maksimum nifas: 40 hari menurut Hanafi & Hanbali; 60 hari menurut Syafi'i & Maliki.",
+            "Jika darah berterusan melebihi had maksimum, selebihnya dikira istihadah atau mengikut hukum haid — rujuk ulama dan doktor."
+          ],
+          "bulletsEn": [
+            "There is no minimum length for nifas — if bleeding genuinely stops early, perform ghusl and resume prayer.",
+            "Nifas commonly lasts around 40 days.",
+            "Maximum duration: 40 days in Hanafi & Hanbali schools; 60 days in Shafi'i & Maliki schools.",
+            "Bleeding continuing beyond the maximum is generally treated as istihadhah — check with both a scholar and doctor."
+          ],
+          "noteId": "Gunakan catatan harian di aplikasi untuk memantau kapan darah berhenti dan kapan keluar kembali.",
+          "noteMs": "Gunakan catatan harian dalam aplikasi untuk memantau bila darah berhenti atau keluar semula.",
+          "noteEn": "Use daily notes in the app to track when bleeding stops or resumes.",
+          "dalil": {
+            "arabic": "كَانَتِ النُّفَسَاءُ تَجْلِسُ عَلَى عَهْدِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَرْبَعِينَ يَوْمًا",
+            "transliteration": "Kānatin-nufasā'u tajlisu 'alā 'ahdi Rasūlillāhi ṣallallāhu 'alaihi wa sallama arba'īna yawmā.",
+            "translationId": "Pada masa Rasulullah ﷺ, para wanita nifas menahan diri (dari salat) selama empat puluh hari.",
+            "translationMs": "Pada zaman Rasulullah ﷺ, wanita nifas berehat daripada solat selama empat puluh hari.",
+            "translationEn": "In the time of the Messenger of Allah ﷺ, postpartum women abstained from prayer for forty days.",
+            "referenceId": "Jami' at-Tirmidhi 139; Sunan Abi Dawud 311",
+            "referenceMs": "Jami' at-Tirmidhi 139; Sunan Abi Dawud 311",
+            "referenceEn": "Jami' at-Tirmidhi 139; Sunan Abi Dawud 311"
+          }
+        },
+        {
+          "id": "post_interrupted_bleeding",
+          "icon": "info",
+          "titleId": "Darah Berhenti Lalu Keluar Lagi (Masa Jeda)",
+          "titleMs": "Darah Berhenti Kemudian Keluar Semula",
+          "titleEn": "When Bleeding Stops and Returns",
+          "summaryId": "Aturan praktis menghadapi darah nifas yang berhenti sementara.",
+          "summaryMs": "Panduan praktikal menghadapi darah nifas yang berhenti sementara.",
+          "summaryEn": "What to do during dry gaps in postpartum bleeding.",
+          "bulletsId": [
+            "Di tengah masa nifas (sebelum batas maksimal), darah bisa berhenti 1–2 hari lalu keluar lagi.",
+            "Selama benar-benar kering/suci, lakukan mandi wajib dan salat seperti biasa (menurut pendapat hati-hati dalam mazhab Syafi'i/Maliki/Hanbali).",
+            "Jika darah keluar kembali dan masih di dalam batas maksimal nifas (mis. ≤60 hari Syafi'i atau ≤40 hari Hanbali/Hanafi), umumnya kembali dihukumi nifas.",
+            "Apabila jarak bersihnya mencapai 15 hari penuh (dalam Syafi'i), darah baru berikutnya dianggap haid, bukan nifas lagi."
+          ],
+          "bulletsMs": [
+            "Dalam tempoh nifas, darah kadangkala berhenti 1–2 hari kemudian keluar semula.",
+            "Semasa benar-benar kering/suci, mandilah wajib dan solat seperti biasa.",
+            "Jika darah keluar semula dalam had maksimum nifas, ia lazimnya kembali dikira nifas.",
+            "Jika tempoh bersih mencapai 15 hari penuh (Syafi'i), darah baharu selepas itu dikira haid."
+          ],
+          "bulletsEn": [
+            "Within the nifas window, bleeding may pause for a day or two and then return.",
+            "During genuinely dry days, perform ghusl and pray as usual.",
+            "If bleeding resumes within the maximum nifas limit, it is generally counted as nifas again.",
+            "In the Shafi'i school, a clean gap of 15 full days resets the next bleeding as menstruation (haid)."
+          ],
+          "noteId": "Jangan ragu bertanya kepada ustazah bila pola jeda darah membuat bingung.",
+          "noteMs": "Jangan ragu bertanya kepada ustazah jika corak jeda darah mengelirukan.",
+          "noteEn": "Never hesitate to ask a trusted female scholar when bleeding gaps feel confusing.",
+          "dalil": {
+            "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+            "transliteration": "Lā yukallifullāhu nafsan illā wus'ahā.",
+            "translationId": "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.",
+            "translationMs": "Allah tidak membebani seseorang melainkan sesuai dengan kemampuannya.",
+            "translationEn": "Allah does not charge a soul except with that within its capacity.",
+            "referenceId": "QS. Al-Baqarah: 286",
+            "referenceMs": "QS. Al-Baqarah: 286",
+            "referenceEn": "Quran 2:286",
+            "quranChapter": 2,
+            "quranAyah": 286
+          }
+        },
+        {
+          "id": "post_nursing_fast",
+          "icon": "fast",
+          "titleId": "Puasa Nifas & Ibu Menyusui",
+          "titleMs": "Puasa Nifas & Ibu Menyusukan",
+          "titleEn": "Fasting During Nifas & Breastfeeding",
+          "summaryId": "Aturan qada nifas serta keringanan bagi ibu yang menyusui.",
+          "summaryMs": "Aturan qada nifas serta kelonggaran bagi ibu yang menyusukan.",
+          "summaryEn": "Making up nifas fasts and breastfeeding concessions.",
+          "bulletsId": [
+            "Seluruh hari puasa Ramadan yang ditinggalkan selama nifas wajib diqada setelah Ramadan (tanpa fidyah bila hanya karena nifas).",
+            "Setelah nifas selesai, jika sedang menyusui dan khawatir kekurangan ASI atau kesehatan bayi/ibu, Islam membolehkan tidak berpuasa.",
+            "Dalam mazhab Syafi'i & Hanbali: bila khawatir semata-mata pada bayi → wajib qada dan fidyah; bila khawatir pada diri sendiri → qada saja. Dalam Hanafi: qada saja.",
+            "Catat jumlah hari dengan rapi agar mudah dicicil bertahap setelah tubuh pulih."
+          ],
+          "bulletsMs": [
+            "Semua hari puasa Ramadan yang ditinggalkan semasa nifas wajib diqada (tanpa fidyah jika semata-mata kerana nifas).",
+            "Selepas tamat nifas, ibu menyusu yang bimbang kesihatan diri atau bayi diberi rukhsah tidak berpuasa.",
+            "Syafi'i & Hanbali: bimbang bayi semata → qada dan fidyah; bimbang diri sendiri → qada sahaja. Hanafi: qada sahaja.",
+            "Rekod jumlah hari dengan kemas supaya mudah diganti secara berperingkat."
+          ],
+          "bulletsEn": [
+            "All Ramadan fasts missed due to nifas are made up later (no fidyah is due solely for nifas).",
+            "After nifas ends, nursing mothers who fear harm to themselves or their baby may postpone fasting.",
+            "Shafi'i & Hanbali: fearing solely for baby → qada + fidyah; fearing for self → qada only. Hanafi: qada only.",
+            "Track your days gently so you can make them up gradually once stronger."
+          ],
+          "noteId": "Diskusikan kebutuhan nutrisi & hidrasi menyusui dengan tenaga kesehatan sebelum memutuskan berpuasa.",
+          "noteMs": "Bincang keperluan nutrisi & hidrasi penyusuan dengan petugas kesihatan sebelum berpuasa.",
+          "noteEn": "Discuss hydration and milk supply with your healthcare provider before fasting.",
+          "dalil": {
+            "arabic": "لَا تُكَلَّفُ نَفْسٌ إِلَّا وُسْعَهَا ۚ لَا تُضَارَّ وَالِدَةٌ بِوَلَدِهَا",
+            "transliteration": "Lā tukallafu nafsun illā wus'ahā, lā tuḍārra wālidatun biwaladihā.",
+            "translationId": "Seseorang tidak dibebani lebih dari kesanggupannya. Janganlah seorang ibu menderita karena anaknya.",
+            "translationMs": "Seseorang tidak dibebani melebihi kemampuannya. Janganlah seorang ibu menderita kerana anaknya.",
+            "translationEn": "No soul is charged beyond its capacity. No mother should be harmed through her child.",
+            "referenceId": "QS. Al-Baqarah: 233",
+            "referenceMs": "QS. Al-Baqarah: 233",
+            "referenceEn": "Quran 2:233",
+            "quranChapter": 2,
+            "quranAyah": 233
+          }
+        },
+        {
+          "id": "post_ghusl",
+          "icon": "water",
+          "titleId": "Mandi Wajib Setelah Nifas",
+          "titleMs": "Mandi Wajib Selepas Nifas",
+          "titleEn": "Ghusl After Postpartum Bleeding",
+          "summaryId": "Langkah bersuci sederhana untuk kembali salat.",
+          "summaryMs": "Langkah bersuci ringkas untuk kembali solat.",
+          "summaryEn": "Gentle purification steps to resume prayer.",
+          "bulletsId": [
+            "1. Pastikan darah sudah benar-benar berhenti dan luka persalinan aman terkena air hangat.",
+            "2. Niat di dalam hati untuk mengangkat hadas besar nifas (contoh lafaz: Nawaitul ghusla liraf'il hadatsil akbari minan nifaasi fardhan lillahi ta'ala).",
+            "3. Bersihkan tangan dan area kewanitaan dengan lembut.",
+            "4. Berwudu seperti biasa, siram kepala 3 kali hingga merata.",
+            "5. Siram seluruh tubuh kanan lalu kiri dengan air hangat yang nyaman."
+          ],
+          "bulletsMs": [
+            "1. Pastikan darah benar-benar berhenti dan luka bersalin selamat terkena air suam.",
+            "2. Niat di dalam hati mengangkat hadas besar nifas.",
+            "3. Bersihkan tangan dan bahagian sulit dengan lembut.",
+            "4. Berwuduk seperti biasa dan siram kepala 3 kali.",
+            "5. Ratakan air ke seluruh badan dari kanan kemudian kiri."
+          ],
+          "bulletsEn": [
+            "1. Confirm bleeding has fully stopped and any delivery wound is safe for warm water.",
+            "2. Make the intention in the heart to lift the major ritual impurity of nifas.",
+            "3. Cleanse hands and private area gently.",
+            "4. Perform wudu and pour water over the head three times.",
+            "5. Wash the entire body gently from the right side then the left with comfortable warm water."
+          ],
+          "noteId": "Bila secara medis belum boleh mandi siram penuh pada area tertentu, tanyakan kepada ulama tentang keringanan tayamum/usap.",
+          "noteMs": "Jika atas sebab perubatan tidak boleh terkena air di bahagian tertentu, rujuk ulama tentang kelonggaran tayamum.",
+          "noteEn": "If a doctor restricts water over a surgical incision, ask a scholar about tayammum/wiping accommodations.",
+          "dalil": {
+            "arabic": "وَإِن كُنتُمْ جُنُبًا فَاطَّهَّرُوا",
+            "transliteration": "Wa in kuntum junuban faṭṭahharū.",
+            "translationId": "Dan jika kamu junub (berhadas besar), maka mandilah (bersucilah).",
+            "translationMs": "Dan jika kamu berjunub (berhadas besar), maka bersucilah (mandi wajib).",
+            "translationEn": "And if you are in a state of major ritual impurity, then purify yourselves (perform ghusl).",
+            "referenceId": "QS. Al-Ma'idah: 6",
+            "referenceMs": "QS. Al-Ma'idah: 6",
+            "referenceEn": "Quran 5:6",
+            "quranChapter": 5,
+            "quranAyah": 6
+          }
+        },
+        {
+          "id": "post_newborn_sunnah",
+          "icon": "heart",
+          "titleId": "Sunnah Penyambutan Bayi & Pemulihan Ibu",
+          "titleMs": "Sunah Menyambut Bayi & Pemulihan Ibu",
+          "titleEn": "Welcoming Baby & Mother's Recovery",
+          "summaryId": "Amalan hangat menyambut si kecil sekaligus menjaga kesehatan mental ibu.",
+          "summaryMs": "Amalan indah menyambut si kecil sambil menjaga kesihatan mental ibu.",
+          "summaryEn": "Prophetic traditions for newborns alongside compassionate maternal care.",
+          "bulletsId": [
+            "Memberi nama yang baik (disunnahkan hari ke-7) dan memohon perlindungan Allah dengan doa untuk bayi.",
+            "Tahnik (mengoles sedikit kurma lembut pada langit-langit bayi) dan mencukur rambut bayi serta bersedekah seberat rambutnya sesuai kemampuan.",
+            "Aqiqah disunnahkan pada hari ke-7 bila lapang (2 kambing untuk laki-laki, 1 untuk perempuan — 1 pun sah menurut sebagian ulama).",
+            "Wajar merasa lelah, sensitif, atau menangis (baby blues) pada minggu-minggu awal. Ceritakan perasaanmu pada pasangan, keluarga, atau tenaga kesehatan."
+          ],
+          "bulletsMs": [
+            "Memberi nama yang baik dan mendoakan perlindungan Allah untuk bayi.",
+            "Tahnik, mencukur rambut bayi serta bersedekah mengikut kemampuan.",
+            "Aqiqah disunatkan pada hari ke-7 jika berkemampuan.",
+            "Wajar berasa letih atau emosi tidak stabil (baby blues) pada minggu awal. Kongsi perasaan dengan pasangan, keluarga atau petugas kesihatan."
+          ],
+          "bulletsEn": [
+            "Giving a good name and reciting prophetic prayers of protection over your newborn.",
+            "Tahnik (touching a tiny softened date to baby's palate), shaving the hair, and giving charity as able.",
+            "Aqiqah on day 7 if financially able.",
+            "Feeling tearful, exhausted, or overwhelmed (baby blues) is common in early weeks. Share openly with your spouse, loved ones, or doctor."
+          ],
+          "noteId": "Mencari bantuan medis untuk baby blues atau depresi pascapersalinan bukan tanda kurang iman — itu ikhtiar menjaga amanah.",
+          "noteMs": "Mendapatkan bantuan kesihatan bagi baby blues atau kemurungan selepas bersalin bukan tanda lemah iman.",
+          "noteEn": "Seeking support for postpartum sadness or anxiety is wisdom and self-care, never a lack of faith.",
+          "dalil": {
+            "arabic": "أُعِيذُكَ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+            "transliteration": "U'īdzuka bikalimātillāhit-tāmmati min kulli syaiṭānin wa hāmmah wa min kulli 'ainin lāmmah.",
+            "translationId": "Aku memohon perlindungan bagimu dengan kalimat Allah yang sempurna dari segala godaan setan, binatang berbisa, dan pandangan mata yang jahat.",
+            "translationMs": "Aku memohon perlindungan untukmu dengan kalimah Allah yang sempurna daripada segala syaitan, haiwan berbisa dan pandangan mata yang jahat.",
+            "translationEn": "I seek refuge for you in the perfect words of Allah from every devil, poisonous creature, and envious eye.",
+            "referenceId": "Sahih al-Bukhari 3371",
+            "referenceMs": "Sahih al-Bukhari 3371",
+            "referenceEn": "Sahih al-Bukhari 3371"
+          }
+        }
+      ],
+      "dalilList": [
+        {
+          "id": "post_dalil_tirmidhi_139",
+          "titleId": "Tradisi Masa Nifas 40 Hari",
+          "titleMs": "Tradisi Tempoh Nifas 40 Hari",
+          "titleEn": "The 40-Day Postpartum Practice",
+          "arabic": "كَانَتِ النُّفَسَاءُ تَجْلِسُ عَلَى عَهْدِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ أَرْبَعِينَ يَوْمًا",
+          "transliteration": "Kānat-in-nufasā'u tajlisu 'alā 'ahdi Rasūlillāhi ṣallallāhu 'alaihi wa sallama arba'īna yawmā.",
+          "translationId": "Ummu Salamah r.a. berkata: \"Pada masa Rasulullah ﷺ, para wanita yang sedang nifas menahan diri (dari salat) selama empat puluh hari.\"",
+          "translationMs": "Ummu Salamah r.a. berkata: \"Pada zaman Rasulullah ﷺ, wanita nifas berehat daripada solat selama empat puluh hari.\"",
+          "translationEn": "Umm Salamah reported: \"In the time of the Messenger of Allah ﷺ, women experiencing postpartum bleeding would sit (not pray) for forty days.\"",
+          "referenceId": "Jami' at-Tirmidhi 139; Sunan Abi Dawud 311",
+          "referenceMs": "Jami' at-Tirmidhi 139; Sunan Abi Dawud 311",
+          "referenceEn": "Jami' at-Tirmidhi 139; Sunan Abi Dawud 311",
+          "explanationId": "Hadis ini menggambarkan kebiasaan umum nifas (40 hari). Bila darah berhenti lebih awal, ibu langsung mandi wajib dan kembali salat tanpa menunggu hari ke-40.",
+          "explanationMs": "Hadis ini menggambarkan kelaziman nifas (40 hari). Jika darah berhenti lebih awal, ibu terus mandi wajib dan solat.",
+          "explanationEn": "This reflects the typical 40-day duration. If bleeding genuinely ends sooner, ghusl and prayer resume right away."
+        },
+        {
+          "id": "post_dalil_baqarah_286",
+          "titleId": "Allah Tidak Membebani Di Luar Kemampuan",
+          "titleMs": "Allah Tidak Membebani Melebihi Kemampuan",
+          "titleEn": "No Soul Is Burdened Beyond Capacity",
+          "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+          "transliteration": "Lā yukallifullāhu nafsan illā wus'ahā.",
+          "translationId": "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.",
+          "translationMs": "Allah tidak membebani seseorang melainkan sesuai dengan kemampuannya.",
+          "translationEn": "Allah does not charge a soul except with that within its capacity.",
+          "referenceId": "QS. Al-Baqarah: 286",
+          "referenceMs": "QS. Al-Baqarah: 286",
+          "referenceEn": "Quran 2:286",
+          "explanationId": "Di masa begadang, pemulihan luka, dan menyusui, cukupkan amalan sesuai tenagamu.",
+          "explanationMs": "Dalam fasa berjaga malam, pemulihan luka dan penyusuan, memadailah amalan mengikut tenaga anda.",
+          "explanationEn": "During sleepless nights and physical recovery, gentle devotion within your strength is enough.",
+          "quranChapter": 2,
+          "quranAyah": 286
+        },
+        {
+          "id": "post_dalil_ahqaf_15",
+          "titleId": "Syukur Atas Amanah Kelahiran",
+          "titleMs": "Syukur Atas Amanah Kelahiran",
+          "titleEn": "Gratitude for the Gift of Parenthood",
+          "arabic": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي",
+          "transliteration": "Rabbi awzi'nī an asykura ni'matakal-latī an'amta 'alayya wa 'alā wālidayya wa an a'mala ṣāliḥan tarḍāhu wa aṣliḥ lī fī dzurriyyatī.",
+          "translationId": "Ya Tuhanku, berilah aku petunjuk agar dapat mensyukuri nikmat-Mu yang telah Engkau anugerahkan kepadaku dan kepada kedua orang tuaku, serta beramal saleh yang Engkau ridai; dan berilah kebaikan kepadaku dengan (memberi kebaikan) kepada anak cucuku.",
+          "translationMs": "Ya Tuhanku, ilhamkan daku agar tetap bersyukur atas nikmat-Mu kepada daku dan ibu bapaku, beramal soleh yang Engkau redai dan kurniakan kebaikan kepada zuriatku.",
+          "translationEn": "My Lord, enable me to be grateful for Your favor which You have bestowed upon me and upon my parents and to work righteousness of which You will approve and make righteous for me my offspring.",
+          "referenceId": "QS. Al-Ahqaf: 15",
+          "referenceMs": "QS. Al-Ahqaf: 15",
+          "referenceEn": "Quran 46:15",
+          "explanationId": "Ayat yang tepat setelah ayat tentang beratnya mengandung dan melahirkan dengan penuh perjuangan.",
+          "explanationMs": "Ayat yang hadir sejurus selepas kisah beratnya mengandung dan melahirkan.",
+          "explanationEn": "Revealed right after mentioning the immense hardship of carrying and giving birth.",
+          "quranChapter": 46,
+          "quranAyah": 15
+        },
+        {
+          "id": "post_dalil_bukhari_248",
+          "titleId": "Langkah Mandi Wajib Nabi ﷺ",
+          "titleMs": "Langkah Mandi Wajib Nabi ﷺ",
+          "titleEn": "The Prophet's ﷺ Steps of Ghusl",
+          "arabic": "أَفْرَغَ عَلَى يَدَيْهِ فَاغْتَسَلَهُمَا... ثُمَّ أَفَاضَ عَلَى رَأْسِهِ ثَلَاثًا، ثُمَّ غَسَلَ سَائِرَ جَسَدِهِ",
+          "transliteration": "Afragha 'alā yadaihi faghtasalahumā... tsumma afāḍa 'alā ra'sihi tsalātsan, tsumma ghasala sā'ira jasadih.",
+          "translationId": "Nabi ﷺ menuangkan air ke kedua tangannya lalu mencucinya, membersihkan bagian sulit, berwudu seperti salat, menyiram kepala 3 kali, lalu membasuh seluruh tubuh.",
+          "translationMs": "Nabi ﷺ membasuh kedua tangan, membersihkan bahagian sulit, berwuduk seperti solat, menyiram kepala 3 kali, lalu membasuh seluruh badan.",
+          "translationEn": "The Prophet ﷺ washed his hands, cleansed the private area, performed wudu as for prayer, poured water over his head three times, then washed his entire body.",
+          "referenceId": "Sahih al-Bukhari 248; Sahih Muslim 316",
+          "referenceMs": "Sahih al-Bukhari 248; Sahih Muslim 316",
+          "referenceEn": "Sahih al-Bukhari 248; Sahih Muslim 316",
+          "explanationId": "Sunnah mandi wajib yang ringkas dan mudah diikuti saat bersih dari nifas maupun haid.",
+          "explanationMs": "Sunah mandi wajib yang ringkas dan mudah diikuti selepas suci daripada nifas mahupun haid.",
+          "explanationEn": "The clear, gentle prophetic routine for ghusl after both postpartum bleeding and menstruation."
+        }
+      ],
+      "duas": [
+        {
+          "id": "post_dua_protection",
+          "titleId": "Doa Perlindungan untuk Bayi Baru Lahir",
+          "titleMs": "Doa Perlindungan untuk Bayi Baharu Lahir",
+          "titleEn": "Dua of Protection for a Newborn",
+          "arabic": "أُعِيذُكَ بِكَلِمَاتِ اللَّهِ التَّامَّةِ، مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
+          "transliteration": "U'īdzuka bikalimātillāhit-tāmmati, min kulli syaiṭānin wa hāmmah, wa min kulli 'ainin lāmmah.",
+          "translationId": "Aku memohon perlindungan bagimu (laki-laki; ganti 'u'īdzuki' untuk perempuan) dengan kalimat-kalimat Allah yang sempurna, dari setiap godaan setan dan binatang berbisa, serta dari setiap pandangan mata yang jahat.",
+          "translationMs": "Aku memohon perlindungan untukmu ('u'īdzuki' untuk bayi perempuan) dengan kalimah Allah yang sempurna daripada segala syaitan, haiwan berbisa dan pandangan mata yang jahat.",
+          "translationEn": "I seek refuge for you (use 'u'idhuki' for a baby girl) in the perfect words of Allah from every devil and poisonous creature, and from every envious eye.",
+          "noteId": "Diadaptasi dari doa Nabi ﷺ untuk Hasan dan Husain r.a.",
+          "noteMs": "Diadaptasi daripada doa Nabi ﷺ untuk Hasan dan Husain r.a.",
+          "noteEn": "Adapted from the Prophet's ﷺ prayer over Hasan and Husain.",
+          "reference": "Sahih al-Bukhari 3371"
+        },
+        {
+          "id": "post_dua_recovery",
+          "titleId": "Doa Kesembuhan & Kekuatan Tubuh",
+          "titleMs": "Doa Kesembuhan & Kekuatan Tubuh",
+          "titleEn": "Dua for Healing & Strength",
+          "arabic": "اللَّهُمَّ رَبَّ النَّاسِ، أَذْهِبِ الْبَأْسَ، اشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",
+          "transliteration": "Allāhumma rabban-nās, adzhibil-ba'sa, isyfi antasy-syāfī, lā syifā'a illā syifā'uka, syifā'an lā yughādiru saqamā.",
+          "translationId": "Ya Allah, Tuhan seluruh manusia, hilangkanlah rasa sakit ini, sembuhkanlah. Engkau Maha Penyembuh, tiada kesembuhan selain kesembuhan-Mu, kesembuhan yang tidak meninggalkan penyakit.",
+          "translationMs": "Ya Allah, Tuhan sekalian manusia, hilangkanlah sakit ini, sembuhkanlah. Engkau Maha Penyembuh, tiada kesembuhan melainkan kesembuhan-Mu.",
+          "translationEn": "O Allah, Lord of mankind, remove the hardship and heal; You are the Healer. There is no healing except Your healing, a healing that leaves no illness behind.",
+          "noteId": "Cocok dibaca saat pemulihan pasca persalinan normal maupun caesar.",
+          "noteMs": "Sesuai dibaca semasa pemulihan bersalin biasa mahupun pembedahan.",
+          "noteEn": "Comforting during recovery from either natural birth or C-section.",
+          "reference": "Sahih al-Bukhari 5675"
+        },
+        {
+          "id": "post_dua_gratitude",
+          "titleId": "Doa Syukur & Keberkahan Keluarga",
+          "titleMs": "Doa Syukur & Keberkatan Keluarga",
+          "titleEn": "Dua of Gratitude & Family Blessing",
+          "arabic": "الْحَمْدُ لِلَّهِ الَّذِي بِنِعْمَتِهِ تَتِمُّ الصَّالِحَاتُ",
+          "transliteration": "Alḥamdulillāhilladzī bini'matihi tatimmuṣ-ṣāliḥāt.",
+          "translationId": "Segala puji bagi Allah yang dengan nikmat-Nya segala kebaikan menjadi sempurna.",
+          "translationMs": "Segala puji bagi Allah yang dengan nikmat-Nya segala kebaikan menjadi sempurna.",
+          "translationEn": "All praise is due to Allah by Whose favor good things are accomplished.",
+          "noteId": "Zikir ringan kapan saja saat menatap si kecil.",
+          "noteMs": "Zikir ringkas bila-bila masa ketika menatap si kecil.",
+          "noteEn": "A simple whisper of gratitude whenever holding your baby.",
+          "reference": "Sunan Ibn Majah 3803"
+        }
+      ],
+      "faqs": [
+        {
+          "id": "post_faq_1",
+          "questionId": "Hari ke-25 darah sudah berhenti total, apakah wajib tunggu 40 hari?",
+          "questionMs": "Hari ke-25 darah sudah berhenti sepenuhnya, perlu tunggu 40 hari?",
+          "questionEn": "If bleeding stops completely on day 25, must I wait until day 40?",
+          "answerId": "Tidak perlu menunggu 40 hari. Begitu yakin darah benar-benar berhenti (cek tanda suci), segera mandi wajib dan kembali salat fardu serta boleh berpuasa.",
+          "answerMs": "Tidak perlu tunggu 40 hari. Sebaik yakin darah benar-benar berhenti, segeralah mandi wajib dan kembali solat serta berpuasa.",
+          "answerEn": "No. As soon as bleeding genuinely stops, perform ghusl and resume obligatory prayers and fasting right away."
+        },
+        {
+          "id": "post_faq_2",
+          "questionId": "Apakah keguguran juga termasuk nifas?",
+          "questionMs": "Adakah keguguran juga dikira nifas?",
+          "questionEn": "Does miscarriage count as nifas?",
+          "answerId": "Tergantung usia kandungan dan bentuk janin menurut mazhab. Jika janin sudah mulai terbentuk wujudnya (umumnya ≥81 hari menurut banyak ulama Hanbali/Syafi'i tertentu), darah sesudahnya dihukumi nifas. Jika keguguran sangat awal sebelum terbentuk, banyak ulama menilainya sebagai darah istihadhah/fasad (tetap wajib salat) atau haid bila memenuhi syarat. Konsultasikan ke ulama tepercaya.",
+          "answerMs": "Bergantung pada usia kandungan mengikut mazhab. Jika janin telah berbentuk (lazimnya sekitar 81 hari ke atas), darah dikira nifas. Jika terlalu awal, rujuk ulama bertauliah untuk kepastian hukum solat anda.",
+          "answerEn": "It depends on gestational stage and school of law. When the fetus has begun forming (often around 81+ days), bleeding is generally ruled nifas. Earlier miscarriages may be treated as istihadhah — please consult a trusted scholar."
+        },
+        {
+          "id": "post_faq_3",
+          "questionId": "Jika lewat 40 (atau 60) hari darah masih keluar, bagaimana salatnya?",
+          "questionMs": "Jika melebihi 40 (atau 60) hari darah masih keluar, bagaimana solatnya?",
+          "questionEn": "What if bleeding continues past day 40 (or 60)?",
+          "answerId": "Jika mengikuti batas 40 hari (Hanafi/Hanbali) atau 60 hari (Syafi'i/Maliki), lewat dari batas tersebut umumnya tidak lagi dianggap nifas. Bila berlanjut karena istihadhah, wajib mandi wajib dan kembali salat dengan berwudu tiap masuk waktu. Segera periksakan juga ke dokter kandungan.",
+          "answerMs": "Melebihi had 40 atau 60 hari (mengikut mazhab), ia lazimnya bukan lagi nifas. Mandilah wajib dan solat seperti hukum istihadah serta rujuk doktor segera.",
+          "answerEn": "Beyond the maximum limit (40 days Hanafi/Hanbali; 60 days Shafi'i/Maliki), perform ghusl and resume prayer as istihadhah, and consult your doctor promptly."
+        }
+      ],
+      "checklist": [
+        {
+          "id": "post_chk_date",
+          "titleId": "Catat tanggal persalinan di aplikasi",
+          "titleMs": "Catat tarikh bersalin dalam aplikasi",
+          "titleEn": "Record your birth date in the app"
+        },
+        {
+          "id": "post_chk_dua_baby",
+          "titleId": "Bacakan doa perlindungan untuk bayi",
+          "titleMs": "Bacakan doa perlindungan untuk bayi",
+          "titleEn": "Recite the protection dua for your baby"
+        },
+        {
+          "id": "post_chk_rest",
+          "titleId": "Istirahat cukup & penuhi cairan/nutrisi",
+          "titleMs": "Rehat secukupnya & jaga air/nutrisi",
+          "titleEn": "Prioritize rest, fluids & nourishment"
+        },
+        {
+          "id": "post_chk_qada",
+          "titleId": "Catat puasa Ramadan yang tertinggal (jika ada)",
+          "titleMs": "Catat puasa Ramadan tertinggal (jika ada)",
+          "titleEn": "Log any missed Ramadan fasts"
+        },
+        {
+          "id": "post_chk_checkup",
+          "titleId": "Jadwalkan kontrol pascapersalinan ke dokter/bidan",
+          "titleMs": "Jadualkan semakan selepas bersalin dengan doktor/bidan",
+          "titleEn": "Schedule your postpartum medical checkup"
+        },
+        {
+          "id": "post_chk_ghusl",
+          "titleId": "Mandi wajib & tandai selesai nifas saat sudah suci",
+          "titleMs": "Mandi wajib & tanda tamat nifas apabila suci",
+          "titleEn": "Perform ghusl & mark nifas ended once pure"
+        }
+      ]
+    }
+  ]
+}
