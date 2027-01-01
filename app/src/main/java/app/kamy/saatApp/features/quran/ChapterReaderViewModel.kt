@@ -131,6 +131,10 @@ class ChapterReaderViewModel @Inject constructor(
     private val _events = MutableSharedFlow<ReaderEvent>(extraBufferCapacity = 1)
     val events = _events.asSharedFlow()
 
+    private val initialSavedKhatamJuz: Int? = QuranPersonalStore.lastReadJuz(appContext)
+    private val preserveProgress: Boolean =
+        savedStateHandle.get<Boolean>("peek") ?: false
+
     private var lastStartedVerseKey: String? = null
     private var lastLoggedReadingKey: String? = null
     private var pendingScrollVerseKey: String? =
@@ -603,19 +607,24 @@ class ChapterReaderViewModel @Inject constructor(
         val chapterNum = page.chapterNumber ?: s.chapterNumber
         val ayah = page.resolvedVerseNumber ?: return
 
-        // Always persist to local store immediately — this is what drives "Continue Reading".
-        // Do not rely solely on logScrollPosition which queues a network call.
-        LocalReadingProgressStore.save(appContext, chapterNum, ayah)
+        // Book-style flexible reading:
+        // 1. When opened in peek/reference mode (e.g. from Haid/Hamil/Nifas guide, Study, Hifz,
+        //    Encyclopedia, Faraidh), never overwrite Continue Reading or Khatam bookmark.
+        // 2. When reading a different Juz than the user's saved Khatam Juz, keep the Khatam
+        //    bookmark anchored unless the user explicitly marks last read (onTapAyah / markAsLastRead).
+        val activeJuz = s.juzNumber
+        val isPeekingDifferentJuz = activeJuz != null &&
+            initialSavedKhatamJuz != null &&
+            activeJuz != initialSavedKhatamJuz
 
-        logScrollPosition(chapterNum, ayah)
-
-        // Track last read Juz and VerseKey for Khatam progress.
-        // In surah mode, juzNumber may come from the verse payload; use the state juzNumber as
-        // fallback, and if both are null derive a best-effort juz number from chapterNumber.
-        val vKey = page.verseKey
-        if (vKey != null) {
-            val jNum = page.juzNumber ?: s.juzNumber ?: deriveJuzFromChapter(chapterNum)
-            QuranPersonalStore.updateLastReadJuz(appContext, jNum, vKey)
+        if (!preserveProgress && !isPeekingDifferentJuz) {
+            LocalReadingProgressStore.save(appContext, chapterNum, ayah)
+            logScrollPosition(chapterNum, ayah)
+            val vKey = page.verseKey
+            if (vKey != null) {
+                val jNum = page.juzNumber ?: activeJuz ?: deriveJuzFromChapter(chapterNum)
+                QuranPersonalStore.updateLastReadJuz(appContext, jNum, vKey)
+            }
         }
 
         // Auto-mark chapter or juz as read when user reaches the last verse
@@ -652,7 +661,12 @@ class ChapterReaderViewModel @Inject constructor(
     }
 
     private fun logCurrentVerseReading(force: Boolean = false) {
+        if (preserveProgress) return
         val s = _state.value
+        val activeJuz = s.juzNumber
+        if (activeJuz != null && initialSavedKhatamJuz != null && activeJuz != initialSavedKhatamJuz) {
+            return
+        }
         val index = s.currentVerseIndex.coerceIn(0, (s.verses.size - 1).coerceAtLeast(0))
         val page = s.verses.getOrNull(index) ?: return
         val chapterNum = page.chapterNumber ?: s.chapterNumber

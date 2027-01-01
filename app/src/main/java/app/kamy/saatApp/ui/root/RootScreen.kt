@@ -294,7 +294,7 @@ fun RootScreen(
                     onBack = { navController.popBackStack() },
                     onAccount = { navController.navigate(RootTab.Account.route) { launchSingleTop = true } },
                     onOpenVerse = { chapter, ayah ->
-                        navController.navigate("quran/reader/$chapter?ayah=$ayah") { launchSingleTop = true }
+                        navController.navigate("quran/reader/$chapter?ayah=$ayah&peek=true") { launchSingleTop = true }
                     },
                     onOpenJuz = { juz ->
                         navController.navigate("quran/juz/$juz?verseKey=") { launchSingleTop = true }
@@ -305,7 +305,7 @@ fun RootScreen(
                 QuranBookmarksScreen(
                     onBack = { navController.popBackStack() },
                     onOpenVerse = { chapter, ayah ->
-                        navController.navigate("quran/reader/$chapter?ayah=$ayah") { launchSingleTop = true }
+                        navController.navigate("quran/reader/$chapter?ayah=$ayah&peek=true") { launchSingleTop = true }
                     }
                 )
             }
@@ -402,7 +402,7 @@ fun RootScreen(
                 app.kamy.saatApp.features.tools.encyclopedia.EncyclopediaDetailScreen(
                     onBack = { navController.popBackStack() },
                     onOpenVerse = { surah, ayah ->
-                        navController.navigate("quran/reader/$surah?ayah=$ayah") { launchSingleTop = true }
+                        navController.navigate("quran/reader/$surah?ayah=$ayah&peek=true") { launchSingleTop = true }
                     }
                 )
             }
@@ -416,15 +416,16 @@ fun RootScreen(
                 FaraidhCalculatorScreen(
                     onBack = { navController.popBackStack() },
                     onOpenVerse = { surah, ayah ->
-                        navController.navigate("quran/reader/$surah?ayah=$ayah") { launchSingleTop = true }
+                        navController.navigate("quran/reader/$surah?ayah=$ayah&peek=true") { launchSingleTop = true }
                     }
                 )
             }
             composable(
-                route = "quran/reader/{chapter}?ayah={ayah}",
+                route = "quran/reader/{chapter}?ayah={ayah}&peek={peek}",
                 arguments = listOf(
                     navArgument("chapter") { type = NavType.IntType },
-                    navArgument("ayah") { type = NavType.IntType; defaultValue = -1 }
+                    navArgument("ayah") { type = NavType.IntType; defaultValue = -1 },
+                    navArgument("peek") { type = NavType.BoolType; defaultValue = false }
                 )
             ) { entry ->
                 val initialAyah = entry.arguments?.getInt("ayah")?.takeIf { it > 0 }
@@ -499,7 +500,7 @@ fun RootScreen(
                     onOpenPremium = { navController.navigate("quran/premium") { launchSingleTop = true } },
                     onOpenJourneyTool = { tool -> navController.navigate("tools/$tool") { launchSingleTop = true } },
                     onOpenVerse = { chapter, ayah ->
-                        navController.navigate("quran/reader/$chapter?ayah=$ayah") { launchSingleTop = true }
+                        navController.navigate("quran/reader/$chapter?ayah=$ayah&peek=true") { launchSingleTop = true }
                     }
                 )
             }
