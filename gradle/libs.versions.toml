@@ -25,7 +25,7 @@ accompanistPermissions = "0.34.0"
 
 
 # DI
-hilt = "2.59"
+hilt = "2.60.1"
 hiltNavigationCompose = "1.2.0"
 
 # Networking
