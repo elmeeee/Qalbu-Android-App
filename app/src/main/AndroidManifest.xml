@@ -209,7 +209,7 @@
         <receiver
             android:name=".infrastructure.widget.QuickAttendWidgetProvider"
             android:exported="false"
-            android:label="Absen Cepat Salat">
+            android:label="@string/widget_quick_attend_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -221,7 +221,7 @@
         <receiver
             android:name=".infrastructure.widget.TasbihWidgetProvider"
             android:exported="false"
-            android:label="Tasbih Cepat">
+            android:label="@string/widget_tasbih_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -233,7 +233,7 @@
         <receiver
             android:name=".infrastructure.widget.ReadingStreakWidgetProvider"
             android:exported="false"
-            android:label="Terakhir Dibaca &amp; Streak">
+            android:label="@string/widget_reading_streak_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -245,7 +245,7 @@
         <receiver
             android:name=".infrastructure.widget.NextPrayerClearWidgetProvider"
             android:exported="false"
-            android:label="Salat Berikutnya (Transparan)">
+            android:label="@string/widget_next_prayer_clear_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

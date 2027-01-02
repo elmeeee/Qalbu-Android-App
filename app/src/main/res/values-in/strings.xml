@@ -1170,4 +1170,8 @@
     <string name="notif_section_recap">REKAP IBADAH</string>
     <string name="notif_recap_monthly_title">Rekap Ibadah Bulanan</string>
     <string name="notif_recap_monthly_subtitle">Ringkasan salat, tilawah, dzikir &amp; sunnah</string>
+    <string name="widget_quick_attend_title">Absen Cepat Salat</string>
+    <string name="widget_tasbih_title">Tasbih Cepat</string>
+    <string name="widget_reading_streak_title">Terakhir Dibaca &amp; Streak</string>
+    <string name="widget_next_prayer_clear_title">Salat Berikutnya (Transparan)</string>
 </resources>

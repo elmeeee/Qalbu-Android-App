@@ -1166,4 +1166,8 @@
     <string name="notif_section_recap">REKAP IBADAH</string>
     <string name="notif_recap_monthly_title">Rekap Ibadah Bulanan</string>
     <string name="notif_recap_monthly_subtitle">Ringkasan solat, tilawah, zikir &amp; sunat</string>
+    <string name="widget_quick_attend_title">Daftar Pantas Solat</string>
+    <string name="widget_tasbih_title">Tasbih Pantas</string>
+    <string name="widget_reading_streak_title">Terakhir Dibaca &amp; Streak</string>
+    <string name="widget_next_prayer_clear_title">Solat Seterusnya (Lut Sinar)</string>
 </resources>

@@ -1653,4 +1653,8 @@
     <string name="notif_section_recap">WORSHIP RECAP</string>
     <string name="notif_recap_monthly_title">Monthly Worship Recap</string>
     <string name="notif_recap_monthly_subtitle">Summary of prayers, reading, dhikr &amp; sunnah</string>
+    <string name="widget_quick_attend_title">Quick Prayer Check-in</string>
+    <string name="widget_tasbih_title">Quick Tasbih</string>
+    <string name="widget_reading_streak_title">Last Read &amp; Streak</string>
+    <string name="widget_next_prayer_clear_title">Next Prayer (Transparent)</string>
 </resources>
