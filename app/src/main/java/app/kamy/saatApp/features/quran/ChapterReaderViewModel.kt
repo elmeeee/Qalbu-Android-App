@@ -591,7 +591,7 @@ class ChapterReaderViewModel @Inject constructor(
         _state.update { it.copy(arabicTextType = type) }
     }
 
-    fun onPageChanged(index: Int) {
+    fun onPageChanged(index: Int, fromAudio: Boolean = false) {
         val s = _state.value
         if (index !in s.verses.indices) return
         val page = s.verses[index]
@@ -627,9 +627,10 @@ class ChapterReaderViewModel @Inject constructor(
             }
         }
 
-        // Auto-mark chapter or juz as read when user reaches the last verse
+        // Only mark chapter or juz as read when the user actually reads/scrolls to the last verse,
+        // NOT when audio playback auto-advances the page.
         val isLastVerse = !s.hasMore && index == s.verses.size - 1
-        if (isLastVerse) {
+        if (isLastVerse && !fromAudio) {
             if (s.juzNumber != null) {
                 QuranPersonalStore.markJuzRead(appContext, s.juzNumber)
             } else {

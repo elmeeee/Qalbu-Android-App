@@ -85,6 +85,16 @@ class ChaptersViewModel @Inject constructor(
                 refresh(force = true)
             }
         }
+        viewModelScope.launch {
+            app.kamy.saatApp.infrastructure.preferences.QuranPersonalStore.khatamVersion.drop(1).collect {
+                _state.update {
+                    it.copy(
+                        readChapters = app.kamy.saatApp.infrastructure.preferences.QuranPersonalStore.readChapters(appContext),
+                        readJuzs = app.kamy.saatApp.infrastructure.preferences.QuranPersonalStore.readJuzs(appContext)
+                    )
+                }
+            }
+        }
     }
 
     fun onScreenVisible() {

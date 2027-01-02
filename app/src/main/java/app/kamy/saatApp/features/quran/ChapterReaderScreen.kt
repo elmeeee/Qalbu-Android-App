@@ -347,12 +347,15 @@ fun ChapterReaderScreen(
             pagerPage = (s.currentVerseIndex + pageOffset).coerceIn(0, (totalPageCount - 1).coerceAtLeast(0))
         }
     }
+    var pendingAudioAdvanceIndex by remember { mutableStateOf<Int?>(null) }
     LaunchedEffect(pagerPage, verseCount, pageOffset, s.readingStyle) {
         if (s.readingStyle != QuranReadingStyle.PAGER) return@LaunchedEffect
         val index = pagerPage - pageOffset
         if (index in 0 until verseCount) {
+            val fromAudio = pendingAudioAdvanceIndex == index
+            if (fromAudio) pendingAudioAdvanceIndex = null
             vm.onPageSettled(index)
-            vm.onPageChanged(index)
+            vm.onPageChanged(index, fromAudio = fromAudio)
             vm.loadMoreIfNeeded(index)
         }
     }
@@ -397,7 +400,10 @@ fun ChapterReaderScreen(
                         val previousPage = event.previousIndex + latestPageOffset
                         if (kotlin.math.abs(pagerPage - previousPage) <= 1) {
                             scope.launch {
-                                runCatching { run { pagerPage = target } }
+                                runCatching {
+                                    pendingAudioAdvanceIndex = event.nextIndex
+                                    pagerPage = target
+                                }
                             }
                         }
                     }

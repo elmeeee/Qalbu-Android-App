@@ -5,11 +5,17 @@ import app.kamy.saatApp.domain.model.HifzEntry
 import app.kamy.saatApp.domain.model.HifzStatus
 import app.kamy.saatApp.domain.model.VerseBookmark
 import app.kamy.saatApp.domain.model.VerseNote
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 object QuranPersonalStore {
+    private val _khatamVersion = MutableStateFlow(0)
+    /** Increments whenever readChapters / readJuzs changes so open screens refresh live. */
+    val khatamVersion: StateFlow<Int> = _khatamVersion.asStateFlow()
     private const val PREFS = "saat_quran_personal"
     private const val KEY_BOOKMARKS = "bookmarks_json"
     private const val KEY_NOTES = "notes_json"
@@ -97,6 +103,7 @@ object QuranPersonalStore {
         val current = data.chapters.toMutableSet()
         if (current.add(chapterNumber)) {
             saveList(context, KEY_KHATAM, data.copy(chapters = current.toList()))
+            _khatamVersion.value += 1
         }
     }
 
@@ -113,6 +120,7 @@ object QuranPersonalStore {
         val changed = if (isRead) current.add(juzNumber) else current.remove(juzNumber)
         if (changed) {
             saveList(context, KEY_KHATAM, data.copy(juzs = current.toList()))
+            _khatamVersion.value += 1
         }
     }
 
