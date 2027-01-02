@@ -20,7 +20,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthException
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
-import com.google.firebase.auth.userProfileChangeRequest
+import com.google.firebase.auth.UserProfileChangeRequest
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.SetOptions
@@ -195,9 +195,9 @@ class FirebaseAuthRepository @Inject constructor(
                     val authResult = auth.createUserWithEmailAndPassword(cleanEmail, password).await()
                     val firebaseUser = authResult.user ?: throw Exception(appContext.getString(R.string.auth_error_create_account_failed))
 
-                    val profileUpdates = userProfileChangeRequest {
-                        displayName = cleanName
-                    }
+                    val profileUpdates = UserProfileChangeRequest.Builder()
+                        .setDisplayName(cleanName)
+                        .build()
                     firebaseUser.updateProfile(profileUpdates).await()
                     firebaseUser.reload().await()
 
@@ -235,9 +235,9 @@ class FirebaseAuthRepository @Inject constructor(
                 if (cleanName.isBlank()) {
                     throw Exception(appContext.getString(R.string.auth_error_empty_name))
                 }
-                val profileUpdates = userProfileChangeRequest {
-                    this.displayName = cleanName
-                }
+                val profileUpdates = UserProfileChangeRequest.Builder()
+                    .setDisplayName(cleanName)
+                    .build()
                 firebaseUser.updateProfile(profileUpdates).await()
                 firebaseUser.reload().await()
                 // Keep the brand avatar: a name change must not reset it.
