@@ -743,6 +743,11 @@ fun NotificationAdhanScreen(
     var showTahajudTimePicker by remember { mutableStateOf(false) }
     var showDhuhaTimePicker by remember { mutableStateOf(false) }
     val notifContext = LocalContext.current
+    val adhanPrefs = remember(notifContext) {
+        app.kamy.saatApp.infrastructure.preferences.AdhanPreferencesStore(notifContext.applicationContext)
+    }
+    val quietOnSilent by adhanPrefs.quietOnSilentRinger.collectAsStateWithLifecycle()
+    val quietOnFriday by adhanPrefs.quietOnFridayJumuah.collectAsStateWithLifecycle()
     val journeyStore = remember(notifContext) { PersonalJourneyStore.from(notifContext) }
     val journeyState by journeyStore.state.collectAsStateWithLifecycle()
     fun hasJourneyNotifPermission() = NotificationManagerCompat.from(notifContext).areNotificationsEnabled() &&
@@ -851,6 +856,22 @@ fun NotificationAdhanScreen(
                     subtitle = if (ishaOn) stringResource(R.string.state_on) else stringResource(R.string.notif_off_default_sound_hint),
                     checked = ishaOn,
                     onCheckedChange = { vm.setPrayerNotificationEnabled(PrayerType.ISHA, it) },
+                    showDivider = true
+                )
+                SettingsCustomRow(
+                    iconRes = R.drawable.settings_ui_notification,
+                    title = stringResource(R.string.notif_respect_silent_title),
+                    subtitle = stringResource(R.string.notif_respect_silent_subtitle),
+                    checked = quietOnSilent,
+                    onCheckedChange = { adhanPrefs.setQuietOnSilentRinger(it) },
+                    showDivider = true
+                )
+                SettingsCustomRow(
+                    iconRes = R.drawable.settings_ui_reminder,
+                    title = stringResource(R.string.notif_friday_quiet_title),
+                    subtitle = stringResource(R.string.notif_friday_quiet_subtitle),
+                    checked = quietOnFriday,
+                    onCheckedChange = { adhanPrefs.setQuietOnFridayJumuah(it) },
                     showDivider = false
                 )
             }
@@ -1019,18 +1040,12 @@ fun NotificationAdhanScreen(
             }
 
             Spacer(Modifier.height(16.dp))
-            SettingsSectionHeader("RELIABILITAS & VOLUME ADZAN")
-            AdhanReliabilitySettingsCard(
-                modifier = Modifier.padding(horizontal = 0.dp, vertical = 4.dp)
-            )
-
-            Spacer(Modifier.height(12.dp))
-            SettingsSectionHeader("REKAP IBADAH")
+            SettingsSectionHeader(stringResource(R.string.notif_section_recap))
             SettingsCard {
                 SettingsCustomRow(
                     iconRes = R.drawable.settings_ui_reminder,
-                    title = "Rekap Ibadah Bulanan",
-                    subtitle = "Ringkasan salat, tilawah, dzikir, & sunnah gratis",
+                    title = stringResource(R.string.notif_recap_monthly_title),
+                    subtitle = stringResource(R.string.notif_recap_monthly_subtitle),
                     onClick = { onOpenTool("recap") },
                     showDivider = false
                 )

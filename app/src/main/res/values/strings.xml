@@ -1644,4 +1644,13 @@
     <string name="tasbih_custom_arabic_label">Arabic text (optional)</string>
     <string name="tasbih_custom_meaning_label">Meaning (optional)</string>
     <string name="tasbih_delete">Delete</string>
+
+    <!-- Adhan behavior & monthly recap -->
+    <string name="notif_respect_silent_title">Respect silent &amp; vibrate mode</string>
+    <string name="notif_respect_silent_subtitle">Vibrate in vibrate mode, stay silent in silent mode</string>
+    <string name="notif_friday_quiet_title">Friday Jumu\'ah quiet mode</string>
+    <string name="notif_friday_quiet_subtitle">Turn Friday Dhuhr adhan into a notification</string>
+    <string name="notif_section_recap">WORSHIP RECAP</string>
+    <string name="notif_recap_monthly_title">Monthly Worship Recap</string>
+    <string name="notif_recap_monthly_subtitle">Summary of prayers, reading, dhikr &amp; sunnah</string>
 </resources>

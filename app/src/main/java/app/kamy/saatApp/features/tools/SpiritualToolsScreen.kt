@@ -223,52 +223,108 @@ fun SpiritualToolsScreen(
         "guide" to Triple("islamGuide", "islamGuideDesc", R.drawable.saat_guide_lentera),
         "finance" to Triple("islamCalculator", "islamCalculatorDesc", R.drawable.saat_zakat_lentera)
     )
+    val screenBg = SaatColors.panel(Color(0xFFF7EFE4))
     LazyColumn(
-        modifier = Modifier.fillMaxSize().background(SaatColors.panel(Color(0xFFF7EFE4))),
+        modifier = Modifier.fillMaxSize().background(screenBg),
         contentPadding = PaddingValues(
-            start = 20.dp,
-            end = 20.dp,
             bottom = if (selected != null) 28.dp else floatingNavBottomPadding() + 24.dp
         ),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         item(key = "heading") {
-            Column(Modifier.fillMaxWidth().tabContentStatusBarInset().padding(top = 16.dp, bottom = 4.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                if (selected != null) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        IconButton(onClick = { selectedGroup = null }) {
-                            Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, null)
-                        }
-                        Text(journeyText(display.getValue(selected.id).first), color = SaatColors.ink(Color(0xFF173728)),
-                            style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            if (selected != null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .tabContentStatusBarInset()
+                        .padding(start = 12.dp, end = 20.dp, top = 12.dp, bottom = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(onClick = { selectedGroup = null }) {
+                        Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, null)
                     }
-                } else {
-                    Box(Modifier.fillMaxWidth()) {
-                        Image(painterResource(R.drawable.journey_leaves), null,
-                            Modifier.align(Alignment.TopEnd).size(62.dp))
-                        Column(Modifier.fillMaxWidth(.79f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                            Text(stringResource(R.string.worship_header_title), color = SaatColors.ink(Color(0xFF173728)),
-                                style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-                            Text(journeyText("worshipIntro"), color = SaatColors.muted(Color(0xFF45584D)),
-                                style = MaterialTheme.typography.bodyMedium)
-                        }
-                    }
-                    OutlinedTextField(
-                        value = query, onValueChange = { query = it }, modifier = Modifier.fillMaxWidth(),
-                        singleLine = true, shape = RoundedCornerShape(18.dp),
-                        placeholder = { Text(stringResource(R.string.tool_search_hint)) },
-                        leadingIcon = { Icon(Icons.Default.Search, null, tint = SaatColors.Accent) },
-                        trailingIcon = {
-                            if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
-                                Icon(Icons.Default.Clear, stringResource(R.string.saat_clear_search))
-                            }
-                        },
-                        keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { focus.clearFocus() }),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = SaatColors.panel(Color(0xFFE3EBDD)), unfocusedContainerColor = SaatColors.panel(Color(0xFFE3EBDD)),
-                            focusedBorderColor = SaatColors.Accent, unfocusedBorderColor = SaatColors.panel(Color(0xFFC5D5BE)))
+                    Text(
+                        journeyText(display.getValue(selected.id).first),
+                        color = SaatColors.ink(Color(0xFF173728)),
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
                     )
+                }
+            } else {
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    // Full-bleed illustrated Worship header background matching Quran tab
+                    Image(
+                        painter = painterResource(R.drawable.bg_worship_header),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        alignment = Alignment.TopCenter,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(212.dp)
+                    )
+                    // Soft vertical gradient blending smoothly into screen background
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(212.dp)
+                            .background(
+                                Brush.verticalGradient(
+                                    colorStops = arrayOf(
+                                        0.0f to screenBg.copy(alpha = 0.35f),
+                                        0.38f to Color.Transparent,
+                                        0.72f to screenBg.copy(alpha = 0.65f),
+                                        1.0f to screenBg
+                                    )
+                                )
+                            )
+                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .tabContentStatusBarInset()
+                            .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(0.76f),
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            Text(
+                                stringResource(R.string.worship_header_title),
+                                color = SaatColors.ink(Color(0xFF173728)),
+                                style = MaterialTheme.typography.headlineLarge,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                journeyText("worshipIntro"),
+                                color = SaatColors.muted(Color(0xFF36493E)),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Medium
+                            )
+                        }
+                        Spacer(Modifier.height(22.dp))
+                        OutlinedTextField(
+                            value = query,
+                            onValueChange = { query = it },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            shape = RoundedCornerShape(18.dp),
+                            placeholder = { Text(stringResource(R.string.tool_search_hint)) },
+                            leadingIcon = { Icon(Icons.Default.Search, null, tint = SaatColors.Accent) },
+                            trailingIcon = {
+                                if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
+                                    Icon(Icons.Default.Clear, stringResource(R.string.saat_clear_search))
+                                }
+                            },
+                            keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { focus.clearFocus() }),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = SaatColors.panel(Color(0xFFEFF4EA)).copy(alpha = 0.94f),
+                                unfocusedContainerColor = SaatColors.panel(Color(0xFFEFF4EA)).copy(alpha = 0.92f),
+                                focusedBorderColor = SaatColors.Accent,
+                                unfocusedBorderColor = SaatColors.panel(Color(0xFFC5D5BE))
+                            )
+                        )
+                    }
                 }
             }
         }
@@ -278,7 +334,7 @@ fun SpiritualToolsScreen(
                     quickAccessRoutes.mapNotNull(byRoute::get)
                         .ifEmpty { QuickAccessPrefsStore.DEFAULT_ROUTES.mapNotNull(byRoute::get) }
                 }
-                Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
+                Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp).clip(RoundedCornerShape(24.dp))
                     .background(Brush.horizontalGradient(listOf(SaatColors.panel(Color(0xFFE7EDD5)), SaatColors.panel(Color(0xFFDCE8C8))))).saatGlassPanel()
                     .padding(16.dp)) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -366,26 +422,30 @@ fun SpiritualToolsScreen(
                 }
             }
             item(key = "explore_title") {
-                Text(journeyText("exploreWorship"), Modifier.padding(top = 8.dp), color = SaatColors.ink(Color(0xFF173728)),
+                Text(journeyText("exploreWorship"), Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp), color = SaatColors.ink(Color(0xFF173728)),
                     style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
             items(toolGroups, key = { it.id }) { group ->
                 val (title, desc, icon) = display.getValue(group.id)
-                WorshipFeatureRow(journeyText(title), journeyText(desc), icon) {
-                    haptic()
-                    if (group.routes.size == 1) onOpenTool(if (group.id == "quran") "quran-audio" else group.routes.first())
-                    else selectedGroup = group.id
+                Box(Modifier.padding(horizontal = 20.dp)) {
+                    WorshipFeatureRow(journeyText(title), journeyText(desc), icon) {
+                        haptic()
+                        if (group.routes.size == 1) onOpenTool(if (group.id == "quran") "quran-audio" else group.routes.first())
+                        else selectedGroup = group.id
+                    }
                 }
             }
         } else {
             val tools = if (selected != null) selected.routes.mapNotNull(byRoute::get)
                 else allTools.filter { it.route in matches }
             if (tools.isEmpty()) item {
-                Text(stringResource(R.string.tool_search_empty), Modifier.padding(16.dp), color = SaatColors.Slate700)
+                Text(stringResource(R.string.tool_search_empty), Modifier.padding(horizontal = 24.dp, vertical = 16.dp), color = SaatColors.Slate700)
             }
             items(tools, key = { it.route }) { tool ->
-                WorshipFeatureRow(stringResource(tool.titleRes), stringResource(tool.descRes), tool.iconRes) {
-                    haptic(); focus.clearFocus(); onOpenTool(if (tool.route == "radio") "quran-audio" else tool.route)
+                Box(Modifier.padding(horizontal = 20.dp)) {
+                    WorshipFeatureRow(stringResource(tool.titleRes), stringResource(tool.descRes), tool.iconRes) {
+                        haptic(); focus.clearFocus(); onOpenTool(if (tool.route == "radio") "quran-audio" else tool.route)
+                    }
                 }
             }
         }

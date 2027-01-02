@@ -23,7 +23,7 @@
     <string name="dhikr_title">Tasbih</string>
     <string name="tasbih_target_left">Target: %1$d  |  Sisa: %2$d</string>
     <string name="tasbih_tap_instruction">Ketuk atau geser untuk menghitung</string>
-    <string name="tasbih_reset_button">Riset</string>
+    <string name="tasbih_reset_button">Reset</string>
     <string name="tasbih_end_button">Akhiri</string>
     <string name="tasbih_reset_dialog_title">Apakah Anda yakin ingin Meriset?</string>
     <string name="tasbih_reset_dialog_desc">Anda telah mengklik %1$d kali hari ini. Meriset akan menghapus seluruh hitungan tasbih hari ini.</string>

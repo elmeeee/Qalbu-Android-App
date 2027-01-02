@@ -1161,4 +1161,13 @@
     <string name="tasbih_custom_arabic_label">Teks Arab (opsional)</string>
     <string name="tasbih_custom_meaning_label">Arti (opsional)</string>
     <string name="tasbih_delete">Hapus</string>
+
+    <!-- Adhan behavior & monthly recap -->
+    <string name="notif_respect_silent_title">Hormati mode senyap &amp; getar</string>
+    <string name="notif_respect_silent_subtitle">Getar saat mode getar, diam saat mode senyap</string>
+    <string name="notif_friday_quiet_title">Mode tenang Salat Jumat</string>
+    <string name="notif_friday_quiet_subtitle">Ubah adzan Dzuhur hari Jumat menjadi notifikasi</string>
+    <string name="notif_section_recap">REKAP IBADAH</string>
+    <string name="notif_recap_monthly_title">Rekap Ibadah Bulanan</string>
+    <string name="notif_recap_monthly_subtitle">Ringkasan salat, tilawah, dzikir &amp; sunnah</string>
 </resources>
