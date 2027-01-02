@@ -30,7 +30,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Saat"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="false">
 
         <activity
             android:name=".MainActivity"
@@ -76,7 +76,7 @@
 
         <receiver
             android:name=".infrastructure.notifications.RamadanCountdownNotificationReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="app.kamy.saatApp.action.TRIGGER_RAMADAN_COUNTDOWN" />
             </intent-filter>
@@ -160,7 +160,7 @@
 
         <receiver
             android:name=".infrastructure.widget.PrayerWidgetProvider"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/widget_large_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -172,7 +172,7 @@
 
         <receiver
             android:name=".infrastructure.widget.PrayerWidgetSmallProvider"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/widget_small_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -184,7 +184,7 @@
 
         <receiver
             android:name=".infrastructure.widget.PrayerWidgetMediumProvider"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/widget_medium_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -196,7 +196,7 @@
 
         <receiver
             android:name=".infrastructure.widget.PrayerWidgetTimesProvider"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/widget_times_title">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -204,6 +204,54 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/prayer_widget_times_info" />
+        </receiver>
+
+        <receiver
+            android:name=".infrastructure.widget.QuickAttendWidgetProvider"
+            android:exported="false"
+            android:label="Absen Cepat Salat">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_quick_attend_info" />
+        </receiver>
+
+        <receiver
+            android:name=".infrastructure.widget.TasbihWidgetProvider"
+            android:exported="false"
+            android:label="Tasbih Cepat">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tasbih_info" />
+        </receiver>
+
+        <receiver
+            android:name=".infrastructure.widget.ReadingStreakWidgetProvider"
+            android:exported="false"
+            android:label="Terakhir Dibaca &amp; Streak">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_reading_streak_info" />
+        </receiver>
+
+        <receiver
+            android:name=".infrastructure.widget.NextPrayerClearWidgetProvider"
+            android:exported="false"
+            android:label="Salat Berikutnya (Transparan)">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_prayer_clear_info" />
         </receiver>
 
         <service

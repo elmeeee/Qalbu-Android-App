@@ -3,6 +3,8 @@ package app.kamy.saatApp.infrastructure.notifications
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import androidx.core.app.NotificationManagerCompat
+import app.kamy.saatApp.domain.adhan.AdhanDecisionEngine
 import app.kamy.saatApp.domain.adhan.AdhanVoiceCatalog
 import app.kamy.saatApp.infrastructure.audio.AdhanPlaybackLauncher
 import app.kamy.saatApp.infrastructure.preferences.AdhanPreferencesStore
@@ -11,96 +13,173 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import java.util.Calendar
+import java.util.Locale
 
 class PrayerNotificationReceiver : BroadcastReceiver() {
 
     override fun onReceive(context: Context, intent: Intent?) {
         if (intent == null) return
         val appContext = context.applicationContext
-
-        // Check if user allows notifications. If disabled, skip BOTH push notification AND adhan sound!
-        val areNotificationsEnabled = androidx.core.app.NotificationManagerCompat.from(appContext).areNotificationsEnabled()
-        if (!areNotificationsEnabled) {
-            CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
-                runCatching { PrayerNotificationCoordinator.rescheduleFromCache(appContext) }
-            }
-            return
-        }
+        val pendingResult = goAsync()
+        val nowMs = System.currentTimeMillis()
 
         val channelId = intent.getStringExtra(EXTRA_CHANNEL_ID) ?: NotificationChannels.PRAYER
         val notificationId = intent.getIntExtra(EXTRA_NOTIFICATION_ID, 0)
         val playAdhan = intent.getBooleanExtra(EXTRA_PLAY_ADHAN, false)
         val prayerName = intent.getStringExtra(EXTRA_PRAYER_NAME)
         val kind = intent.getStringExtra(EXTRA_KIND)
-        val fireAt = intent.getLongExtra(EXTRA_FIRE_AT, System.currentTimeMillis())
+        val fireAt = intent.getLongExtra(EXTRA_FIRE_AT, nowMs)
+        val delayMs = nowMs - fireAt
+
         val title = AppNotificationCopy.resolveTitle(appContext, kind, prayerName, fireAt)
             .ifBlank { intent.getStringExtra(EXTRA_TITLE).orEmpty() }
         val body = AppNotificationCopy.resolveBody(appContext, kind, prayerName)
             .ifBlank { intent.getStringExtra(EXTRA_BODY).orEmpty() }
 
+        val adhanPrefs = AdhanPreferencesStore.from(appContext)
         val globalAdhanSoundEnabled = PrayerNotificationPreferencesStore.from(appContext).isAdhanSoundEnabled()
-        val shouldPlayAdhan = playAdhan && globalAdhanSoundEnabled
+        val isTahajud = kind?.contains("LAST_THIRD") == true ||
+            kind?.contains("tahajud") == true ||
+            prayerName?.equals("tahajud", ignoreCase = true) == true
+        val shouldPlayAdhan = (playAdhan && globalAdhanSoundEnabled) || (playAdhan && isTahajud)
 
-        val isTahajud = kind?.contains("LAST_THIRD") == true || kind?.contains("tahajud") == true || prayerName?.equals("tahajud", ignoreCase = true) == true
-        var adhanRawRes: Int? = null
-        val isPlaybackStarted = if (playAdhan && isTahajud) {
-            adhanRawRes = app.kamy.saatApp.R.raw.tahajud_alarm
-            AdhanPlaybackLauncher.startAdhanPlayback(
-                context = appContext,
-                rawRes = app.kamy.saatApp.R.raw.tahajud_alarm,
-                title = title,
-                body = body,
-                notificationId = notificationId,
-                prayerName = "tahajud"
-            )
-        } else if (shouldPlayAdhan && !prayerName.isNullOrBlank()) {
-            val store = AdhanPreferencesStore.from(appContext)
-            val voice = store.currentVoice()
-            val fajrVoice = store.currentFajrVoice()
-            val rawRes = AdhanVoiceCatalog.rawResForPrayer(prayerName, voice, fajrVoice)
-            adhanRawRes = rawRes
-            AdhanPlaybackLauncher.startAdhanPlayback(
-                context = appContext,
-                rawRes = rawRes,
-                title = title,
-                body = body,
-                notificationId = notificationId,
-                prayerName = prayerName
-            )
-        } else {
-            false
-        }
+        val notificationsEnabled = NotificationManagerCompat.from(appContext).areNotificationsEnabled()
+        val ringChannelBlocked = AdhanReliabilityChecker.isRingChannelBlocked(appContext)
+        val isFridayDhuhr = prayerName?.equals("Dhuhr", ignoreCase = true) == true &&
+            Calendar.getInstance().apply { timeInMillis = fireAt }.get(Calendar.DAY_OF_WEEK) == Calendar.FRIDAY
 
-        // Only show separate push notification if AdhanPlaybackService was NOT started,
-        // preventing duplicate/double notifications when adhan plays.
-        if (title.isNotEmpty() && !isPlaybackStarted) {
-            val alertChannel = when {
-                kind?.startsWith("prayer_") == true || kind == "imsak" -> {
-                    NotificationChannels.PRAYER_ALERT
+        val decision = AdhanDecisionEngine.decideDelivery(
+            scheduledAtMs = fireAt,
+            nowMs = nowMs,
+            notificationsEnabled = notificationsEnabled,
+            playAdhanRequested = shouldPlayAdhan,
+            ringChannelBlocked = ringChannelBlocked,
+            isFridayDhuhr = isFridayDhuhr,
+            quietOnFridayJumuah = adhanPrefs.isQuietOnFridayJumuah()
+        )
+
+        AdhanAlarmLog.record(
+            context = appContext,
+            stage = "fired",
+            prayer = prayerName.orEmpty(),
+            detail = decision.name.lowercase(Locale.ROOT),
+            delayMs = delayMs,
+            nowMs = nowMs
+        )
+
+        when (decision) {
+            AdhanDecisionEngine.DeliveryDecision.STALE -> {
+                AdhanAlarmLog.markHeldBack(appContext, nowMs)
+                AdhanAlarmLog.record(
+                    context = appContext,
+                    stage = "stale_held_back",
+                    prayer = prayerName.orEmpty(),
+                    detail = kind.orEmpty(),
+                    delayMs = delayMs,
+                    nowMs = nowMs
+                )
+                if (AdhanAlarmLog.takeLateNotice(appContext, shouldPlayAdhan, nowMs) && title.isNotEmpty()) {
+                    PrayerNotificationScheduler.showNotification(
+                        context = appContext,
+                        notificationId = notificationId,
+                        channelId = NotificationChannels.PRAYER,
+                        title = title,
+                        body = body,
+                        silent = true,
+                        showStopAdhan = false,
+                        kind = kind
+                    )
                 }
-                else -> channelId
             }
-            PrayerNotificationScheduler.showNotification(
-                context = appContext,
-                notificationId = notificationId,
-                channelId = alertChannel,
-                title = title,
-                body = body,
-                silent = false,
-                showStopAdhan = (shouldPlayAdhan || (playAdhan && isTahajud)),
-                adhanSoundRes = if (shouldPlayAdhan) adhanRawRes else null,
-                kind = kind,
-                useFullScreenIntent = isTahajud
-            )
+
+            AdhanDecisionEngine.DeliveryDecision.MUTED -> {
+                // Notifications disabled globally by the user; reschedule still runs below.
+            }
+
+            AdhanDecisionEngine.DeliveryDecision.NOTIFY -> {
+                if (title.isNotEmpty()) {
+                    val alertChannel = when {
+                        kind?.startsWith("prayer_") == true || kind == "imsak" -> NotificationChannels.PRAYER_ALERT
+                        else -> channelId
+                    }
+                    PrayerNotificationScheduler.showNotification(
+                        context = appContext,
+                        notificationId = notificationId,
+                        channelId = alertChannel,
+                        title = title,
+                        body = body,
+                        silent = false,
+                        showStopAdhan = false,
+                        adhanSoundRes = null,
+                        kind = kind,
+                        useFullScreenIntent = isTahajud
+                    )
+                }
+            }
+
+            AdhanDecisionEngine.DeliveryDecision.RING -> {
+                val adhanRawRes = if (isTahajud) {
+                    app.kamy.saatApp.R.raw.tahajud_alarm
+                } else if (!prayerName.isNullOrBlank()) {
+                    AdhanVoiceCatalog.rawResForPrayer(
+                        prayerName,
+                        adhanPrefs.currentVoice(),
+                        adhanPrefs.currentFajrVoice()
+                    )
+                } else {
+                    null
+                }
+
+                val isPlaybackStarted = if (adhanRawRes != null) {
+                    AdhanPlaybackLauncher.startAdhanPlayback(
+                        context = appContext,
+                        rawRes = adhanRawRes,
+                        title = title,
+                        body = body,
+                        notificationId = notificationId,
+                        prayerName = if (isTahajud) "tahajud" else prayerName
+                    )
+                } else {
+                    false
+                }
+
+                if (!isPlaybackStarted) {
+                    AdhanAlarmLog.record(
+                        context = appContext,
+                        stage = "fgs_denied",
+                        prayer = prayerName.orEmpty(),
+                        detail = if (adhanRawRes == null) "no_raw_res" else "launcher_returned_false",
+                        delayMs = delayMs,
+                        nowMs = nowMs
+                    )
+                    if (title.isNotEmpty()) {
+                        PrayerNotificationScheduler.showNotification(
+                            context = appContext,
+                            notificationId = notificationId,
+                            channelId = NotificationChannels.PRAYER_ALERT,
+                            title = title,
+                            body = body,
+                            silent = false,
+                            showStopAdhan = shouldPlayAdhan,
+                            adhanSoundRes = if (shouldPlayAdhan) adhanRawRes else null,
+                            kind = kind,
+                            useFullScreenIntent = isTahajud
+                        )
+                    }
+                }
+            }
         }
 
-        // Roll alarms forward in background — do not block the broadcast receiver.
+        // Roll alarms forward in background while holding goAsync() so OS does not kill the process early.
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
             try {
                 PrayerNotificationCoordinator.rescheduleFromCache(appContext)
                 LivePrayerCountdownManager.update(appContext)
             } catch (_: Throwable) {
-                // Reschedule failure is non-critical; next app launch will repair alarms.
+                // Reschedule failure is non-critical; next app launch or reschedule receiver repairs alarms.
+            } finally {
+                pendingResult.finish()
             }
         }
     }

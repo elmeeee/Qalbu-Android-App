@@ -6,6 +6,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.media.AudioAttributes as PlatformAudioAttributes
+import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
@@ -13,7 +15,10 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
-import kotlin.math.roundToInt
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import androidx.annotation.RawRes
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -26,8 +31,11 @@ import app.kamy.saatApp.AdhanAlarmActivity
 import app.kamy.saatApp.MainActivity
 import app.kamy.saatApp.R
 import app.kamy.saatApp.core.locale.AppLocale
+import app.kamy.saatApp.domain.adhan.AdhanDecisionEngine
 import app.kamy.saatApp.infrastructure.airplane.AirplaneModeReceiver
+import app.kamy.saatApp.infrastructure.notifications.AdhanAlarmLog
 import app.kamy.saatApp.infrastructure.notifications.NotificationChannels
+import app.kamy.saatApp.infrastructure.preferences.AdhanPreferencesStore
 import app.kamy.saatApp.infrastructure.preferences.AppLanguageStore
 import app.kamy.saatApp.infrastructure.util.BootContextChecker
 
@@ -52,14 +60,45 @@ class AdhanPlaybackService : Service() {
     private var playbackStarted = false
     private var volumeStopEnabled = false
     private var linkedNotificationId = -1
+    private var currentPrayerName: String? = null
     private var volumeReceiver: BroadcastReceiver? = null
     private var savedAlarmVolume: Int? = null
+    private var audioFocusRequest: AudioFocusRequest? = null
+    private var focusLoss: AdhanDecisionEngine.FocusLoss = AdhanDecisionEngine.FocusLoss.NONE
     private var wakeLock: PowerManager.WakeLock? = null
     private val audioManager: AudioManager by lazy {
         getSystemService(Context.AUDIO_SERVICE) as AudioManager
     }
     private val mainHandler = Handler(Looper.getMainLooper())
     private val enableVolumeStopRunnable = Runnable { volumeStopEnabled = true }
+    private val maxRingStopRunnable = Runnable {
+        AdhanAlarmLog.record(this, "ring_stopped", currentPrayerName.orEmpty(), "max_duration")
+        releaseAndStop()
+    }
+    private val callWatchRunnable = object : Runnable {
+        override fun run() {
+            if (shouldStopNow()) {
+                val reason = if (isDeviceInCall()) "in_call" else "focus_lost"
+                AdhanAlarmLog.record(this@AdhanPlaybackService, "ring_stopped", currentPrayerName.orEmpty(), reason)
+                releaseAndStop()
+                return
+            }
+            mainHandler.postDelayed(this, CALL_CHECK_INTERVAL_MS)
+        }
+    }
+    private val audioFocusListener = AudioManager.OnAudioFocusChangeListener { change ->
+        focusLoss = when (change) {
+            AudioManager.AUDIOFOCUS_LOSS -> AdhanDecisionEngine.FocusLoss.PERMANENT
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT,
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> AdhanDecisionEngine.FocusLoss.TRANSIENT
+            AudioManager.AUDIOFOCUS_GAIN -> AdhanDecisionEngine.FocusLoss.NONE
+            else -> focusLoss
+        }
+        if (AdhanDecisionEngine.shouldStop(isDeviceInCall(), focusLoss)) {
+            AdhanAlarmLog.record(this, "ring_stopped", currentPrayerName.orEmpty(), "focus_lost")
+            releaseAndStop()
+        }
+    }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -82,19 +121,20 @@ class AdhanPlaybackService : Service() {
                 val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
                 val body = intent.getStringExtra(EXTRA_BODY).orEmpty()
                 val prayerName = intent.getStringExtra(EXTRA_PRAYER_NAME)
+                currentPrayerName = prayerName
                 val rawRes = intent.getIntExtra(EXTRA_RAW_RES, 0)
                 val soundUriStr = intent.getStringExtra(EXTRA_SOUND_URI)
                 val useSystemAlarm = intent.getBooleanExtra(EXTRA_USE_SYSTEM_ALARM, false)
 
                 val fgSuccess = promoteToForeground(title, body, prayerName)
                 if (!fgSuccess) {
-                    android.util.Log.w("AdhanPlaybackService", "promoteToForeground failed; proceeding with background playback")
+                    AdhanAlarmLog.record(this, "boot_grace_fallback", prayerName.orEmpty(), "promote_failed")
+                    android.util.Log.w("AdhanPlaybackService", "promoteToForeground failed; proceeding with fallback")
                 }
 
                 acquireWakeLock()
                 if (AirplaneModeReceiver.isAirplaneModeOn(this)) {
-                    // Airplane mode active — skip adhan audio but keep the visual
-                    // notification + full-screen alarm overlay already shown above.
+                    AdhanAlarmLog.record(this, "ring_muted", prayerName.orEmpty(), "airplane_mode")
                 } else {
                     startPlayback(rawRes, soundUriStr, useSystemAlarm, title, body, prayerName)
                 }
@@ -162,6 +202,34 @@ class AdhanPlaybackService : Service() {
         body: String,
         prayerName: String? = null
     ) {
+        val isTahajudAlarm = prayerName?.equals("tahajud", ignoreCase = true) == true ||
+            rawRes == R.raw.tahajud_alarm
+        val adhanPrefs = AdhanPreferencesStore.from(this)
+        val ringerMode = currentRingerMode()
+        val output = AdhanDecisionEngine.outputFor(
+            quietOnSilent = adhanPrefs.isQuietOnSilentRinger(),
+            ringerMode = ringerMode
+        )
+
+        when (output) {
+            AdhanDecisionEngine.RingOutput.NONE -> {
+                AdhanAlarmLog.record(this, "ring_muted", prayerName.orEmpty(), "ringer_silent")
+                return
+            }
+            AdhanDecisionEngine.RingOutput.VIBRATE -> {
+                AdhanAlarmLog.record(this, "ring_vibrate", prayerName.orEmpty(), "ringer_vibrate")
+                vibrateAlarm()
+                mainHandler.postDelayed(maxRingStopRunnable, VIBRATE_AUTO_STOP_MS)
+                return
+            }
+            AdhanDecisionEngine.RingOutput.PLAY -> Unit
+        }
+
+        if (isDeviceInCall()) {
+            AdhanAlarmLog.record(this, "ring_stopped", prayerName.orEmpty(), "in_call_before_start")
+            return
+        }
+
         val fallbackRawUri = Uri.parse("android.resource://$packageName/raw/tahajud_alarm")
         val primaryUri: Uri? = when {
             rawRes != 0 -> {
@@ -175,6 +243,8 @@ class AdhanPlaybackService : Service() {
         }
         val mediaUri = primaryUri ?: fallbackRawUri
         releasePlayer()
+        focusLoss = AdhanDecisionEngine.FocusLoss.NONE
+        requestAlarmAudioFocus()
 
         val exo = ExoPlayer.Builder(this)
             .setAudioAttributes(
@@ -182,15 +252,13 @@ class AdhanPlaybackService : Service() {
                     .setUsage(C.USAGE_ALARM)
                     .setContentType(C.AUDIO_CONTENT_TYPE_SONIFICATION)
                     .build(),
-                // Alarms must not defer to media audio-focus while the device is locked.
+                // Managed explicitly via AudioFocusRequest + in-call polling below.
                 /* handleAudioFocus= */ false
             )
             .setHandleAudioBecomingNoisy(false)
             .setWakeMode(C.WAKE_MODE_LOCAL)
             .build()
 
-        val isTahajudAlarm = prayerName?.equals("tahajud", ignoreCase = true) == true ||
-            rawRes == R.raw.tahajud_alarm
         if (isTahajudAlarm) {
             exo.repeatMode = Player.REPEAT_MODE_ONE
         }
@@ -228,12 +296,73 @@ class AdhanPlaybackService : Service() {
 
         exo.setMediaItem(MediaItem.fromUri(mediaUri))
         exo.volume = 1f
-        runCatching { boostAlarmVolume() }
+        applyAlarmVolumeIfCustom(adhanPrefs.customVolumeFraction())
         exo.prepare()
         exo.play()
 
         player = exo
-        // Volume keys now adjust the adhan loudness (STREAM_ALARM) instead of stopping playback.
+        AdhanAlarmLog.record(this, "ring_started", prayerName.orEmpty(), if (isTahajudAlarm) "tahajud" else "adhan")
+        mainHandler.removeCallbacks(callWatchRunnable)
+        mainHandler.postDelayed(callWatchRunnable, CALL_CHECK_INTERVAL_MS)
+        mainHandler.removeCallbacks(maxRingStopRunnable)
+        mainHandler.postDelayed(maxRingStopRunnable, AdhanDecisionEngine.maxRingDurationMs(isTahajudAlarm))
+        // Volume keys adjust STREAM_ALARM loudness instead of stopping playback.
+    }
+
+    private fun currentRingerMode(): AdhanDecisionEngine.RingerMode = when (audioManager.ringerMode) {
+        AudioManager.RINGER_MODE_SILENT -> AdhanDecisionEngine.RingerMode.SILENT
+        AudioManager.RINGER_MODE_VIBRATE -> AdhanDecisionEngine.RingerMode.VIBRATE
+        else -> AdhanDecisionEngine.RingerMode.NORMAL
+    }
+
+    private fun isDeviceInCall(): Boolean = when (audioManager.mode) {
+        AudioManager.MODE_IN_CALL,
+        AudioManager.MODE_IN_COMMUNICATION,
+        AudioManager.MODE_RINGTONE -> true
+        else -> false
+    }
+
+    private fun shouldStopNow(): Boolean =
+        AdhanDecisionEngine.shouldStop(isDeviceInCall(), focusLoss)
+
+    private fun requestAlarmAudioFocus() {
+        runCatching {
+            val attrs = PlatformAudioAttributes.Builder()
+                .setUsage(PlatformAudioAttributes.USAGE_ALARM)
+                .setContentType(PlatformAudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+            val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+                .setAudioAttributes(attrs)
+                .setOnAudioFocusChangeListener(audioFocusListener, mainHandler)
+                .build()
+            audioFocusRequest = req
+            audioManager.requestAudioFocus(req)
+        }
+    }
+
+    private fun abandonAlarmAudioFocus() {
+        val req = audioFocusRequest ?: return
+        audioFocusRequest = null
+        runCatching { audioManager.abandonAudioFocusRequest(req) }
+    }
+
+    private fun vibrateAlarm() {
+        runCatching {
+            val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                vm?.defaultVibrator
+            } else {
+                @Suppress("DEPRECATION")
+                getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+            } ?: return@runCatching
+            if (!vibrator.hasVibrator()) return@runCatching
+            val effect = VibrationEffect.createWaveform(VIBRATE_PATTERN, -1)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                vibrator.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ALARM))
+            } else {
+                vibrator.vibrate(effect)
+            }
+        }
     }
 
     private fun acquireWakeLock() {
@@ -252,33 +381,44 @@ class AdhanPlaybackService : Service() {
         wakeLock = null
     }
 
-    private fun boostAlarmVolume() {
-        val maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM)
-        if (maxVolume <= 0) return
-        val targetVolume = (maxVolume * ADHAN_VOLUME_FRACTION)
-            .roundToInt()
-            .coerceIn(1, maxVolume)
-        val currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
-        savedAlarmVolume = currentVolume
-        if (currentVolume < targetVolume) {
-            audioManager.setStreamVolume(
-                AudioManager.STREAM_ALARM,
-                targetVolume,
-                /* flags= */ 0
-            )
+    private fun applyAlarmVolumeIfCustom(customVolumeFraction: Float?) {
+        if (customVolumeFraction == null) return
+        if (audioManager.isVolumeFixed) return
+        runCatching {
+            val minVolume = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                audioManager.getStreamMinVolume(AudioManager.STREAM_ALARM)
+            } else {
+                1
+            }
+            val maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+            val targetVolume = AdhanDecisionEngine.alarmStreamIndex(
+                customVolumeFraction = customVolumeFraction,
+                minVolume = minVolume,
+                maxVolume = maxVolume
+            ) ?: return@runCatching
+            val currentVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
+            if (currentVolume == targetVolume) return@runCatching
+            savedAlarmVolume = currentVolume
+            audioManager.setStreamVolume(AudioManager.STREAM_ALARM, targetVolume, /* flags= */ 0)
+        }.onFailure { e ->
+            AdhanAlarmLog.record(this, "volume_denied", currentPrayerName.orEmpty(), e.javaClass.simpleName)
         }
     }
 
     private fun restoreAlarmVolume() {
         val previousVolume = savedAlarmVolume ?: return
         savedAlarmVolume = null
-        val maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM)
-        if (maxVolume <= 0) return
-        audioManager.setStreamVolume(
-            AudioManager.STREAM_ALARM,
-            previousVolume.coerceIn(0, maxVolume),
-            /* flags= */ 0
-        )
+        runCatching {
+            val maxVolume = audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+            if (maxVolume <= 0) return@runCatching
+            audioManager.setStreamVolume(
+                AudioManager.STREAM_ALARM,
+                previousVolume.coerceIn(0, maxVolume),
+                /* flags= */ 0
+            )
+        }.onFailure { e ->
+            AdhanAlarmLog.record(this, "volume_denied", currentPrayerName.orEmpty(), "restore:${e.javaClass.simpleName}")
+        }
     }
 
     private fun scheduleVolumeStopListener() {
@@ -394,8 +534,12 @@ class AdhanPlaybackService : Service() {
             .build()
 
     private fun releasePlayer() {
+        mainHandler.removeCallbacks(callWatchRunnable)
+        mainHandler.removeCallbacks(maxRingStopRunnable)
         unregisterVolumeStopListener()
+        abandonAlarmAudioFocus()
         restoreAlarmVolume()
+        focusLoss = AdhanDecisionEngine.FocusLoss.NONE
         playbackStarted = false
         player?.release()
         player = null
@@ -404,7 +548,9 @@ class AdhanPlaybackService : Service() {
     companion object {
         private const val NOTIFICATION_ID = 12_001
         private const val VOLUME_STOP_GRACE_MS = 1_500L
-        private const val ADHAN_VOLUME_FRACTION = 0.40f
+        private const val CALL_CHECK_INTERVAL_MS = 500L
+        private const val VIBRATE_AUTO_STOP_MS = 4_000L
+        private val VIBRATE_PATTERN = longArrayOf(0, 600, 400, 600, 400, 600)
         private const val BOOT_GRACE_PERIOD_MS = 60_000L
         private const val EXTRA_RAW_RES = "raw_res"
         private const val EXTRA_SOUND_URI = "sound_uri"

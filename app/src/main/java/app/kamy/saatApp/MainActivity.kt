@@ -58,6 +58,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        runCatching {
+            app.kamy.saatApp.infrastructure.widget.WidgetTapQueue.reconcileIntoStores(applicationContext)
+            app.kamy.saatApp.infrastructure.widget.WidgetCoordinator.refreshAll(applicationContext)
+        }
         val currentUser = FirebaseAuth.getInstance().currentUser
         if (currentUser != null) {
             lifecycleScope.launch(Dispatchers.IO) {

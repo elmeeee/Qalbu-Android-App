@@ -236,15 +236,22 @@ fun ChapterReaderScreen(
     val activeTajweedType = remember { mutableStateOf<TajweedType?>(null) }
     val showImageShareSheet = remember { mutableStateOf(false) }
     val showReaderIndexSheet = remember { mutableStateOf(false) }
+    val showExitLastReadDialog = remember { mutableStateOf(false) }
+    val initialSavedProgress = remember {
+        app.kamy.saatApp.infrastructure.preferences.LocalReadingProgressStore.load(context)
+    }
+    var manuallyMarkedThisSession by remember { mutableStateOf(false) }
 
     // Let Android handle back unless a reader overlay needs to be dismissed first.
     val hasDismissibleOverlay = showImageShareSheet.value ||
         activeTajweedType.value != null ||
         verseMenuExpanded.value ||
         settingsVisible.value ||
-        showReaderIndexSheet.value
+        showReaderIndexSheet.value ||
+        showExitLastReadDialog.value
     BackHandler(enabled = hasDismissibleOverlay) {
         when {
+            showExitLastReadDialog.value -> showExitLastReadDialog.value = false
             showImageShareSheet.value -> showImageShareSheet.value = false
             activeTajweedType.value != null -> activeTajweedType.value = null
             verseMenuExpanded.value -> verseMenuExpanded.value = false
@@ -625,10 +632,62 @@ fun ChapterReaderScreen(
                 stringResource(R.string.verse_key_label, ref)
             } ?: stringResource(R.string.verse_label, "—")
         }
+        val requestExit: () -> Unit = {
+            val verseNum = titleVerse?.resolvedVerseNumber
+                ?: (currentVerseIndex + 1).takeIf { state.verses.isNotEmpty() }
+                ?: 0
+            val sameAsInitial = initialSavedProgress != null &&
+                initialSavedProgress.chapterNumber == state.chapterNumber &&
+                initialSavedProgress.verseNumber == verseNum
+            val alreadyMarked = manuallyMarkedThisSession || sameAsInitial
+            if (app.kamy.saatApp.features.reader.shouldPromptLastReadOnExit(
+                    askEnabled = onboardingStore.shouldAskLastReadOnExit(),
+                    chapterNumber = state.chapterNumber,
+                    verseNumber = verseNum,
+                    alreadyMarkedSameVerse = alreadyMarked
+                )
+            ) {
+                showExitLastReadDialog.value = true
+            } else {
+                onBack()
+            }
+        }
+        BackHandler(enabled = !hasDismissibleOverlay) {
+            requestExit()
+        }
+        if (showExitLastReadDialog.value) {
+            val verseNum = titleVerse?.resolvedVerseNumber
+                ?: (currentVerseIndex + 1).coerceAtLeast(1)
+            app.kamy.saatApp.features.reader.ExitLastReadDialog(
+                surahTitle = surahTitle,
+                verseNumber = verseNum,
+                onMarkAndExit = {
+                    manuallyMarkedThisSession = true
+                    app.kamy.saatApp.infrastructure.preferences.LocalReadingProgressStore.save(
+                        context,
+                        state.chapterNumber,
+                        verseNum
+                    )
+                    app.kamy.saatApp.infrastructure.widget.ReadingStreakWidgetProvider.update(context)
+                    showExitLastReadDialog.value = false
+                    onBack()
+                },
+                onSkipAndExit = {
+                    showExitLastReadDialog.value = false
+                    onBack()
+                },
+                onNeverAskAgain = {
+                    onboardingStore.setAskLastReadOnExit(false)
+                    showExitLastReadDialog.value = false
+                    onBack()
+                },
+                onDismiss = { showExitLastReadDialog.value = false }
+            )
+        }
         if (readerChromeVisible || state.readingStyle == QuranReadingStyle.SCROLL) QuranReaderHeader(
             title = surahTitle,
             subtitle = ayahLabel,
-            onBack = onBack,
+            onBack = requestExit,
             modifier = Modifier.align(Alignment.TopCenter),
             onTitleClick = { showReaderIndexSheet.value = true },
             titleActionDescription = stringResource(
@@ -1040,6 +1099,7 @@ fun ChapterReaderScreen(
     if (settingsVisible.value) {
         ReaderSettingsSheet(
             state = state,
+            ambienceState = audioPlaybackState.ambienceState,
             onDismiss = { settingsVisible.value = false },
             onFontScaleChange = vm::setFontScale,
             onToggleTranslation = vm::toggleTranslation,
@@ -1048,7 +1108,10 @@ fun ChapterReaderScreen(
             onSelectRecitation = vm::selectRecitation,
             onSetPlaybackMode = vm::setPlaybackMode,
             onArabicTextTypeChange = vm::setArabicTextType,
-            onReadingStyleChange = vm::setReadingStyle
+            onReadingStyleChange = vm::setReadingStyle,
+            onSelectAmbienceLayerVolume = vm::setAmbienceLayerVolume,
+            onSelectAmbiencePreset = vm::applyAmbiencePreset,
+            onClearAmbience = vm::clearAmbience
         )
     }
 
@@ -1432,6 +1495,7 @@ private fun ReaderActionPill(
 @Composable
 private fun ReaderSettingsSheet(
     state: ChapterReaderUiState,
+    ambienceState: app.kamy.saatApp.domain.audio.LofiAmbienceState,
     onDismiss: () -> Unit,
     onFontScaleChange: (Float) -> Unit,
     onToggleTranslation: (Boolean) -> Unit,
@@ -1440,7 +1504,10 @@ private fun ReaderSettingsSheet(
     onSelectRecitation: (Int) -> Unit,
     onSetPlaybackMode: (AyahPlaybackMode) -> Unit,
     onArabicTextTypeChange: (ArabicTextType) -> Unit,
-    onReadingStyleChange: (QuranReadingStyle) -> Unit
+    onReadingStyleChange: (QuranReadingStyle) -> Unit,
+    onSelectAmbienceLayerVolume: (app.kamy.saatApp.domain.audio.LofiAmbienceLayer, Float) -> Unit,
+    onSelectAmbiencePreset: (app.kamy.saatApp.domain.audio.LofiMoodPreset) -> Unit,
+    onClearAmbience: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(
@@ -1708,6 +1775,15 @@ private fun ReaderSettingsSheet(
                                 if (enabled) AyahPlaybackMode.CONTINUOUS else AyahPlaybackMode.SINGLE
                             )
                         }
+                    )
+
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(SaatColors.SoftGrey))
+
+                    app.kamy.saatApp.ui.components.LofiAmbienceMixerSection(
+                        ambienceState = ambienceState,
+                        onSelectLayerVolume = onSelectAmbienceLayerVolume,
+                        onSelectPreset = onSelectAmbiencePreset,
+                        onClearAmbience = onClearAmbience
                     )
 
                     Box(Modifier.fillMaxWidth().height(1.dp).background(SaatColors.SoftGrey))

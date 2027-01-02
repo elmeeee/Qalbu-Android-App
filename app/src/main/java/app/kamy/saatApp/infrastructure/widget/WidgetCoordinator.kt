@@ -9,6 +9,10 @@ object WidgetCoordinator {
     fun refreshAll(context: Context) {
         val appContext = context.applicationContext
         PrayerWidgetUpdater.updateAll(appContext)
+        QuickAttendWidgetProvider.update(appContext)
+        TasbihWidgetProvider.update(appContext)
+        ReadingStreakWidgetProvider.update(appContext)
+        NextPrayerClearWidgetProvider.update(appContext)
         WidgetRefreshScheduler.schedule(appContext)
     }
 
@@ -34,6 +38,10 @@ object WidgetCoordinator {
         PrayerWidgetProvider::class.java,
         PrayerWidgetSmallProvider::class.java,
         PrayerWidgetMediumProvider::class.java,
-        PrayerWidgetTimesProvider::class.java
+        PrayerWidgetTimesProvider::class.java,
+        QuickAttendWidgetProvider::class.java,
+        TasbihWidgetProvider::class.java,
+        ReadingStreakWidgetProvider::class.java,
+        NextPrayerClearWidgetProvider::class.java
     )
 }

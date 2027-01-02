@@ -2,11 +2,11 @@
 
 <div align="center">
 
-![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)
 ![Kotlin Multiplatform](https://img.shields.io/badge/KMP-Supported-6B46C1?style=for-the-badge&logo=kotlin&logoColor=white)
-![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-2024.12.01-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
-![Android SDK](https://img.shields.io/badge/Android-SDK%2026%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![Hilt](https://img.shields.io/badge/DI-Hilt%202.52-FDAE04?style=for-the-badge)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-2025.10.00-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)
+![Android SDK](https://img.shields.io/badge/Android-SDK%2030%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Hilt](https://img.shields.io/badge/DI-Hilt%202.59-FDAE04?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-Proprietary-red?style=for-the-badge)
 
 **Sāat (ساعات)** is a modern Muslim companion application designed for the Android platform and powered by a **Kotlin Multiplatform (KMP)** architecture. Combining serene **Material 3** aesthetics, an ad-free experience, and comprehensive spiritual functionality to accompany every moment of your daily worship.
@@ -44,8 +44,19 @@
 * **AI Reflection**: Daily Islamic reflection draft feature on the *Today* tab powered by generative LLM APIs (Groq API).
 * **Ask Kīmi**: Groq-powered Q&A on Islamic teachings, Qur'an, hadith, duas, fiqh, and Islamic history, with selectable GPT-OSS 120B and Qwen 3.8 27B models and Quran/dua cards resolved from local app data.
 
-### 6. Home Screen Widget (Jetpack Glance)
-* **Glance App Widget (`PrayerNextGlanceWidget`)**: Upcoming prayer time information placed directly on the Android home screen with minimal battery consumption.
+### 6. Home Screen Widgets (Interactive & Transparent)
+* **8 Native App Widgets** (`RemoteViews` with idempotent `WidgetTapQueue`):
+  * **Prayer Times**: Small, Medium, Large (chronometer countdown), Times list, and **Next Prayer (Transparent/Clear)** for wallpapers.
+  * **Quick Attend (`QuickAttendWidgetProvider`)**: One-tap check-in for the active prayer.
+  * **Interactive Tasbih (`TasbihWidgetProvider`)**: Count dhikr and switch presets directly from the home screen.
+  * **Reading & Streak (`ReadingStreakWidgetProvider`)**: Jump back to the last read ayah with live streak status.
+
+### 7. Reliability, Privacy & Spiritual Continuity
+* **Adhan Decision Engine (`AdhanDecisionEngine`)**: Pure Kotlin policy handling stale-alarm suppression, Friday Jumu'ah quiet mode, silent/vibrate ringer respect, active call interruption monitoring, explicit AudioFocus handling, custom vs follow-device alarm volume, and 200-event local diagnostic log (`AdhanAlarmLog`).
+* **OEM Reliability Checklist (`AdhanReliabilitySettingsCard`)**: Live checks for notifications, adhan channel, exact alarm, full-screen intent (API 34+), battery optimization, and OEM autostart intents.
+* **Murottal Sleep Timer & Fade-Out**: Duration presets with smooth 30s quadratic fade-out plus stop-at-end-of-surah mode in `AudioPlayerController`.
+* **Monthly Worship Recap (`MonthlyRecapScreen`)**: Free shareable summary that excludes menstrual/maternal paused days from mandatory prayer expectations.
+* **Family Domain Module**: Privacy-first contracts (`FamilyModels`) ready for Firestore integration.
 
 ---
 
@@ -114,18 +125,18 @@ flowchart LR
 
 | Component | Technology / Library |
 | :--- | :--- |
-| **Primary Language** | Kotlin 2.0.21 |
+| **Primary Language** | Kotlin 2.2.10 |
 | **Multiplatform Architecture** | Kotlin Multiplatform (KMP) |
-| **UI Framework** | Jetpack Compose + Material 3 (BOM `2024.12.01`) |
-| **Dependency Injection** | Hilt `2.52` |
+| **UI Framework** | Jetpack Compose + Material 3 (BOM `2025.10.00`) |
+| **Dependency Injection** | Hilt `2.59` |
 | **Async & Concurrency** | Kotlin Coroutines `1.9.0` + StateFlow |
 | **Prayer Times** | Batoul Apps `Adhan 1.2.1` |
-| **Media Player** | AndroidX Media3 ExoPlayer `1.4.1` |
+| **Media Player** | AndroidX Media3 ExoPlayer `1.5.1` |
 | **Networking** | Retrofit `2.11.0` + OkHttp `4.12.0` + Kotlinx Serialization |
-| **OAuth Authentication** | OpenID `AppAuth 0.11.1` (PKCE Flow) |
-| **App Widget** | AndroidX Glance `1.1.1` |
-| **Local Storage** | DataStore Preferences `1.1.1` + Encrypted SharedPreferences |
-| **Telemetry & Debugging** | Prowl `1.0.1` |
+| **Authentication & Sync** | Firebase Auth/Firestore + Credential Manager + RevenueCat `10.15.1` |
+| **App Widgets** | Native `AppWidgetProvider` (`RemoteViews`) + `WidgetTapQueue` |
+| **Local Storage** | DataStore Preferences `1.1.1` + Encrypted SharedPreferences + SQLite |
+| **Camera** | AndroidX CameraX `1.4.1` |
 
 ---
 
@@ -163,10 +174,10 @@ Saat-Android/
 Ensure your development environment meets the following minimum requirements:
 
 - **JDK**: Java Development Kit (JDK) 17
-- **Android Studio**: Android Studio Ladybug / Koala (or newer)
-- **Minimum Android SDK**: API Level 26 (Android 8.0 Oreo)
-- **Target Android SDK**: API Level 35 (Android 15)
-- **Gradle Version**: 8.13+ (with AGP 8.13.2)
+- **Android Studio**: Android Studio Ladybug / Meerkat (or newer)
+- **Minimum Android SDK**: API Level 30 (Android 11)
+- **Target / Compile Android SDK**: API Level 36 (Android 16)
+- **Gradle / AGP**: Gradle 9.5.x with AGP 9.3.1
 
 ---
 

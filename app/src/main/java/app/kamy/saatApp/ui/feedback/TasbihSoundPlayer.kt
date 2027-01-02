@@ -37,8 +37,12 @@ class TasbihSoundPlayer(private val context: Context) {
                 if (sampleId == stopSoundId) stopLoaded = true
             }
         }
-        clickSoundId = soundPool.load(context, R.raw.tasbih_click, 1)
-        stopSoundId = soundPool.load(context, R.raw.tasbih_stop, 1)
+        clickSoundId = runCatching {
+            context.assets.openFd("tasbih/butir.mp3").use { soundPool.load(it, 1) }
+        }.getOrElse { soundPool.load(context, R.raw.tasbih_click, 1) }
+        stopSoundId = runCatching {
+            context.assets.openFd("tasbih/butir_biliar.mp3").use { soundPool.load(it, 1) }
+        }.getOrElse { soundPool.load(context, R.raw.tasbih_stop, 1) }
     }
 
     fun playClick() {

@@ -56,7 +56,7 @@ class TenLastNightsFeatureTest {
 
         val meaningSection = resolvedGuideId.sections.first { it.id == "meaning" }
         assertNotNull("Should contain Quran reference in meaning section", meaningSection.quranReference)
-        assertEquals("QS. Al-Qadr (97:1)", meaningSection.quranReference?.reference)
+        assertEquals("Qur’an 97:1", meaningSection.quranReference?.reference)
 
         val resolvedGuideEn = TenLastNightsRepository.resolveGuide(rawGuide, AppLanguage.ENGLISH)
         assertEquals("About Lailatul Qadr", resolvedGuideEn.title)
@@ -73,7 +73,7 @@ class TenLastNightsFeatureTest {
         val mainDua = resolvedDuasId.first { it.id == "dua_lailatul_qadr" }
         assertTrue(mainDua.reference.contains("3513"))
         assertTrue(mainDua.arabic.contains("عَفُوٌّ"))
-        assertTrue(mainDua.transliteration.contains("Allahumma innaka 'afuwwun"))
+        assertTrue(mainDua.transliteration.contains("Allaahumma innaka ‘afuwwun"))
         assertTrue(mainDua.translation.contains("Maha Pemaaf"))
 
         val resolvedDuasEn = TenLastNightsRepository.resolveDuas(rawDuas, AppLanguage.ENGLISH)

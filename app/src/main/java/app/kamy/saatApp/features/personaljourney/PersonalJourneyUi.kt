@@ -385,6 +385,7 @@ private fun JourneyConditionPicker(onDismiss: () -> Unit) {
     var editing by remember { mutableStateOf<JourneyKind?>(null) }
     var showCalendar by remember { mutableStateOf(false) }
     var confirmNormal by remember { mutableStateOf(false) }
+    var showGhuslKind by remember { mutableStateOf<JourneyKind?>(null) }
     val state by store.state.collectAsStateWithLifecycle()
     val active = state.active()
     if (showCalendar) {
@@ -431,11 +432,22 @@ private fun JourneyConditionPicker(onDismiss: () -> Unit) {
             title = { Text(journeyText("normal")) },
             text = { Text(journeyText("endConditionInfo")) },
             confirmButton = { TextButton(onClick = {
+                val endingKind = active.kind
                 store.finish(active.id)
                 confirmNormal = false
-                onDismiss()
+                if (endingKind == JourneyKind.PERIOD || endingKind == JourneyKind.POSTPARTUM) {
+                    showGhuslKind = endingKind
+                } else {
+                    onDismiss()
+                }
             }) { Text(journeyText("confirmEnd")) } },
             dismissButton = { TextButton(onClick = { confirmNormal = false }) { Text(journeyText("cancel")) } })
+    }
+    showGhuslKind?.let { kind ->
+        GhuslGuideSheet(kind = kind, onDismiss = {
+            showGhuslKind = null
+            onDismiss()
+        })
     }
 }
 
@@ -527,6 +539,8 @@ private fun JourneyEditor(kind: JourneyKind, existing: JourneyRecord?, onClose: 
             val active = store.state.value.active()
             if (existing == null && active != null && active.kind != kind) {
                 pendingTransition = record
+            } else if (kind == JourneyKind.PERIOD) {
+                if (store.putWithAutoMerge(record) != null) completeSave() else error = true
             } else if (store.put(record)) completeSave() else error = true
         }
         TextButton(onClick = onClose, modifier = Modifier.align(Alignment.CenterHorizontally)) { Text(journeyText("cancel"), color = Forest) }
@@ -648,6 +662,7 @@ fun PersonalJourneyHost(
     var finishDate by remember { mutableStateOf<LocalDate?>(null) }
     var deleting by remember { mutableStateOf<String?>(null) }
     var browseGuideKind by remember { mutableStateOf<JourneyKind?>(null) }
+    var ghuslKind by remember { mutableStateOf<JourneyKind?>(null) }
     var selected by remember(state.active()?.id) { mutableStateOf(state.active()?.kind) }
     fun back() {
         if (browseGuideKind != null) { browseGuideKind = null; return }
@@ -718,7 +733,29 @@ fun PersonalJourneyHost(
                         else if (selected == null && active != null) edit(active.kind, active, finish = LocalDate.now())
                         else selected?.let { kind -> edit(kind) }
                     }
-                    if (active != null) JourneyRow(journeyText("guide"), R.drawable.worship_ui_ibadah) { page = "guide" }
+                    if (active != null) {
+                        when (active.kind) {
+                            JourneyKind.PERIOD -> StillOnPeriodBanner(
+                                record = active,
+                                estimatedDays = state.estimatedPeriodDuration(),
+                                onMarkFinished = {
+                                    store.finish(active.id)
+                                    ghuslKind = JourneyKind.PERIOD
+                                }
+                            )
+                            JourneyKind.PREGNANCY -> PregnancyStatusCard(record = active)
+                            JourneyKind.POSTPARTUM -> PostpartumStatusCard(
+                                record = active,
+                                onOpenGhusl = { ghuslKind = JourneyKind.POSTPARTUM }
+                            )
+                        }
+                        JourneyRow(journeyText("guide"), R.drawable.worship_ui_ibadah) { page = "guide" }
+                    }
+                    RamadanQadhaDebtCard(state = state, store = store)
+                    JourneyRow("Panduan Mandi Wajib (Ghusl)", R.drawable.period_ui_lantern) {
+                        ghuslKind = if (active?.kind == JourneyKind.POSTPARTUM) JourneyKind.POSTPARTUM else JourneyKind.PERIOD
+                    }
+                    ShareJourneyFeatureRow()
                     Text(journeyText("worshipGuide"), color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Bold)
                     JourneyKind.entries.forEach { kind ->
                         JourneyRow(journeyText(kind.guideTitleKey()), kind.icon()) {
@@ -746,12 +783,18 @@ fun PersonalJourneyHost(
     }
     editKind?.let { kind ->
         JourneyFullDialog({ editKind = null }) { close ->
+            val wasEnding = finishDate != null && (kind == JourneyKind.PERIOD || kind == JourneyKind.POSTPARTUM)
             JourneyEditor(kind, editing, {
                 close()
-                if (initial == "calendar") { page = "calendar" }
+                if (wasEnding) {
+                    ghuslKind = kind
+                } else if (initial == "calendar") { page = "calendar" }
                 else if (page == "manage") onDismiss()
             }, initialDate = editDate, finishOn = finishDate, requireDue = kind == JourneyKind.PREGNANCY)
         }
+    }
+    ghuslKind?.let { kind ->
+        GhuslGuideSheet(kind = kind, onDismiss = { ghuslKind = null })
     }
     deleting?.let { id ->
         AlertDialog(onDismissRequest = { deleting = null }, text = { Text(journeyText("deleteConfirm")) },

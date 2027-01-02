@@ -244,7 +244,8 @@ fun AccountScreen(
                 NotificationAdhanScreen(
                     state = state,
                     vm = vm,
-                    onBack = { currentDetailScreen.value = null }
+                    onBack = { currentDetailScreen.value = null },
+                    onOpenTool = onOpenJourneyTool
                 )
             }
             "PRIVACY_POLICY" -> {
@@ -736,7 +737,8 @@ private fun AccountSettingsContent(
 fun NotificationAdhanScreen(
     state: AccountUiState,
     vm: AccountViewModel,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenTool: (String) -> Unit = {}
 ) {
     var showTahajudTimePicker by remember { mutableStateOf(false) }
     var showDhuhaTimePicker by remember { mutableStateOf(false) }
@@ -1014,6 +1016,24 @@ fun NotificationAdhanScreen(
                         Text(journeyText(if (android.os.Build.VERSION.SDK_INT >= 33) "notificationPermission" else "notificationSettings"))
                     }
                 }
+            }
+
+            Spacer(Modifier.height(16.dp))
+            SettingsSectionHeader("RELIABILITAS & VOLUME ADZAN")
+            AdhanReliabilitySettingsCard(
+                modifier = Modifier.padding(horizontal = 0.dp, vertical = 4.dp)
+            )
+
+            Spacer(Modifier.height(12.dp))
+            SettingsSectionHeader("REKAP IBADAH")
+            SettingsCard {
+                SettingsCustomRow(
+                    iconRes = R.drawable.settings_ui_reminder,
+                    title = "Rekap Ibadah Bulanan",
+                    subtitle = "Ringkasan salat, tilawah, dzikir, & sunnah gratis",
+                    onClick = { onOpenTool("recap") },
+                    showDivider = false
+                )
             }
 
             if (app.kamy.saatApp.BuildConfig.DEBUG) {

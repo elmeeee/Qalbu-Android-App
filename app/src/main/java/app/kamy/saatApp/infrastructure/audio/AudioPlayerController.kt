@@ -9,6 +9,12 @@ import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import app.kamy.saatApp.core.config.AppConfig
+import app.kamy.saatApp.domain.audio.AmbienceMixRules
+import app.kamy.saatApp.domain.audio.LofiAmbienceLayer
+import app.kamy.saatApp.domain.audio.LofiAmbienceState
+import app.kamy.saatApp.domain.audio.LofiMoodPreset
+import app.kamy.saatApp.domain.audio.MurottalSleepTimerPolicy
+import app.kamy.saatApp.domain.audio.SleepTimerMode
 import app.kamy.saatApp.infrastructure.airplane.AirplaneModeReceiver
 import app.kamy.saatApp.infrastructure.util.BootContextChecker
 import app.kamy.saatApp.premium.QuranDownloads
@@ -49,7 +55,10 @@ data class AudioPlaybackState(
     val juzNumber: Int? = null,
     val ayahNumber: Int? = null,
     val currentPositionMs: Long = 0L,
-    val lastError: String? = null
+    val lastError: String? = null,
+    val sleepTimerMode: SleepTimerMode = SleepTimerMode.OFF,
+    val sleepTimerRemainingMs: Long = 0L,
+    val ambienceState: LofiAmbienceState = LofiAmbienceState()
 ) {
     val hasReaderNavigation: Boolean = chapterNumber != null && chapterNumber > 0
 }
@@ -74,6 +83,10 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
     private val _state = MutableStateFlow(AudioPlaybackState())
     val state: StateFlow<AudioPlaybackState> = _state.asStateFlow()
 
+    private val ambiencePlayer = AmbienceMixPlayer(context)
+    private var sleepTimerTargetEndMs: Long? = null
+    private var currentFadeMultiplier: Float = 1f
+
     /**
      * Called when the current single-track playback ends and the queue has no more items.
      * ViewModel subscribes to this to implement continuous playback / auto-advance logic.
@@ -84,6 +97,7 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
         player.addListener(object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 _state.value = _state.value.copy(isPlaying = isPlaying)
+                ambiencePlayer.sync(_state.value.ambienceState, isPlaying, currentFadeMultiplier)
                 if (isPlaying) {
                     ensurePlaybackService()
                 }
@@ -118,6 +132,7 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
             override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                 android.util.Log.e("AudioPlayerController", "Playback error", error)
                 val errorMsg = error.localizedMessage ?: "Gagal memutar audio"
+                ambiencePlayer.stop()
                 _state.value = _state.value.copy(isPlaying = false, lastError = errorMsg)
                 runCatching { player.stop() }
                 runCatching { player.clearMediaItems() }
@@ -129,6 +144,28 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
 
         scope.launch {
             while (true) {
+                val current = _state.value
+                if (current.sleepTimerMode == SleepTimerMode.DURATION) {
+                    val now = System.currentTimeMillis()
+                    val remaining = MurottalSleepTimerPolicy.remainingMs(
+                        mode = current.sleepTimerMode,
+                        targetEndMs = sleepTimerTargetEndMs,
+                        nowMs = now
+                    )
+                    if (MurottalSleepTimerPolicy.shouldStop(current.sleepTimerMode, sleepTimerTargetEndMs, now, false)) {
+                        cancelSleepTimer()
+                        pause()
+                        ambiencePlayer.stop()
+                    } else {
+                        val fade = MurottalSleepTimerPolicy.fadeMultiplier(remaining)
+                        currentFadeMultiplier = fade
+                        player.volume = fade
+                        ambiencePlayer.sync(_state.value.ambienceState, player.isPlaying, fade)
+                        _state.value = _state.value.copy(sleepTimerRemainingMs = remaining)
+                    }
+                } else {
+                    currentFadeMultiplier = 1f
+                }
                 if (player.isPlaying) {
                     val dur = player.duration.coerceAtLeast(0L)
                     val pos = player.currentPosition.coerceAtLeast(0L)
@@ -257,8 +294,65 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
 
     fun pause() = player.pause()
 
+    fun setSleepTimerMinutes(minutes: Int) {
+        if (minutes <= 0) {
+            cancelSleepTimer()
+            return
+        }
+        val durationMs = minutes * 60_000L
+        sleepTimerTargetEndMs = System.currentTimeMillis() + durationMs
+        player.volume = 1f
+        _state.value = _state.value.copy(
+            sleepTimerMode = SleepTimerMode.DURATION,
+            sleepTimerRemainingMs = durationMs
+        )
+    }
+
+    fun setSleepTimerEndOfSurah() {
+        sleepTimerTargetEndMs = null
+        player.volume = 1f
+        _state.value = _state.value.copy(
+            sleepTimerMode = SleepTimerMode.END_OF_SURAH,
+            sleepTimerRemainingMs = 0L
+        )
+    }
+
+    fun cancelSleepTimer() {
+        sleepTimerTargetEndMs = null
+        currentFadeMultiplier = 1f
+        runCatching { player.volume = 1f }
+        _state.value = _state.value.copy(
+            sleepTimerMode = SleepTimerMode.OFF,
+            sleepTimerRemainingMs = 0L
+        )
+        ambiencePlayer.sync(_state.value.ambienceState, player.isPlaying, 1f)
+    }
+
+    fun setAmbienceLayerVolume(layer: LofiAmbienceLayer, volume: Float) {
+        val updated = AmbienceMixRules.withLayerVolume(_state.value.ambienceState, layer, volume)
+        _state.value = _state.value.copy(ambienceState = updated)
+        ambiencePlayer.sync(updated, player.isPlaying, currentFadeMultiplier)
+    }
+
+    fun applyAmbiencePreset(preset: LofiMoodPreset) {
+        val updated = AmbienceMixRules.applyPreset(preset)
+        _state.value = _state.value.copy(ambienceState = updated)
+        ambiencePlayer.sync(updated, player.isPlaying, currentFadeMultiplier)
+    }
+
+    fun clearAmbience() {
+        val cleared = AmbienceMixRules.clearAll()
+        _state.value = _state.value.copy(ambienceState = cleared)
+        ambiencePlayer.stop()
+    }
+
     fun stop() {
-        _state.value = AudioPlaybackState(lastError = _state.value.lastError)
+        cancelSleepTimer()
+        ambiencePlayer.stop()
+        _state.value = AudioPlaybackState(
+            lastError = _state.value.lastError,
+            ambienceState = _state.value.ambienceState
+        )
         runCatching { player.stop() }
         runCatching { player.clearMediaItems() }
         runCatching {
@@ -320,6 +414,11 @@ class AudioPlayerController @OptIn(UnstableApi::class) @Inject constructor(
             player.seekToNext()
             player.play()
         } else {
+            if (MurottalSleepTimerPolicy.shouldStop(current.sleepTimerMode, sleepTimerTargetEndMs, System.currentTimeMillis(), surahEnded = true)) {
+                cancelSleepTimer()
+                stop()
+                return
+            }
             // Notify ViewModel first so it can handle continuous-play advance.
             // If no listener is registered, stop immediately.
             val listener = onTrackEnded

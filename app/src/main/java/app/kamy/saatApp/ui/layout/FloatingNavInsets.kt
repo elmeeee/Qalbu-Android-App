@@ -16,6 +16,12 @@ object FloatingNavBarMetrics {
     val barHeight = 58.dp
     val outerVerticalPadding = 8.dp
     val extraScrollGap = 12.dp
+    /** Exact visible pill height (52dp tab item + 6dp top/bottom inner padding) */
+    val visiblePillHeight = 64.dp
+    /** Exact outer bottom margin used by FloatingTabBar above navigationBars inset */
+    val visibleOuterBottomPadding = 10.dp
+    /** Exact offset from the top of navigationBars inset to the top edge of FloatingTabBar pill */
+    val visibleTopOffset = visiblePillHeight + visibleOuterBottomPadding
 
     val contentClearance: Dp
         @Composable get() = barHeight + outerVerticalPadding * 2 + extraScrollGap

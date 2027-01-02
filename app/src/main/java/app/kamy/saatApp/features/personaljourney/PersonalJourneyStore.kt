@@ -35,7 +35,10 @@ data class JourneyState(
     val displayDay: LocalDate = LocalDate.now(),
     val profilePromptCompleted: Boolean = false,
     val cycleLength: Int = 28,
-    val journeyReminders: Boolean = true
+    val journeyReminders: Boolean = true,
+    val legacyQadhaDebt: Int = 0,
+    val pregnancyQadhaDebt: Int = 0,
+    val paidQadhaDates: Set<LocalDate> = emptySet()
 ) {
     fun active(today: LocalDate = displayDay) = if (gender != JourneyGender.FEMALE) null else
         records.firstOrNull { it.end == null && !it.start.isAfter(today) }
@@ -106,12 +109,19 @@ class PersonalJourneyStore private constructor(context: Context) {
                     r.optJSONArray("symptoms")?.let { a -> (0 until a.length()).map { a.optString(it) } } ?: emptyList())
             }.getOrNull()
         }
+        val paidArray = obj.optJSONArray("paidQadhaDates") ?: JSONArray()
+        val paidDates = (0 until paidArray.length()).mapNotNull { i ->
+            runCatching { LocalDate.parse(paidArray.optString(i)) }.getOrNull()
+        }.toSet()
         JourneyState(JourneyGender.valueOf(obj.optString("gender", "UNSPECIFIED")), records,
             obj.optBoolean("pauseTracker", true), obj.optBoolean("pauseReminders", true),
             profilePromptCompleted = obj.optBoolean("profilePromptCompleted",
                 obj.optString("gender", "UNSPECIFIED") != "UNSPECIFIED" || records.isNotEmpty()),
             cycleLength = obj.optInt("cycleLength", 28).coerceIn(15, 60),
-            journeyReminders = obj.optBoolean("journeyReminders", true))
+            journeyReminders = obj.optBoolean("journeyReminders", true),
+            legacyQadhaDebt = obj.optInt("legacyQadhaDebt", 0).coerceAtLeast(0),
+            pregnancyQadhaDebt = obj.optInt("pregnancyQadhaDebt", 0).coerceAtLeast(0),
+            paidQadhaDates = paidDates)
     }.getOrDefault(JourneyState())
 
     @Synchronized private fun save(value: JourneyState) {
@@ -126,6 +136,9 @@ class PersonalJourneyStore private constructor(context: Context) {
             .put("pauseTracker", value.pauseTracker).put("pauseReminders", value.pauseReminders)
             .put("profilePromptCompleted", value.profilePromptCompleted)
             .put("cycleLength", value.cycleLength).put("journeyReminders", value.journeyReminders)
+            .put("legacyQadhaDebt", value.legacyQadhaDebt)
+            .put("pregnancyQadhaDebt", value.pregnancyQadhaDebt)
+            .put("paidQadhaDates", JSONArray(value.paidQadhaDates.map { it.toString() }.sorted()))
         prefs.edit().putString("state", obj.toString()).apply()
         mutable.value = value
         PrayerNotificationCoordinator.rescheduleFromCache(app, force = true)
@@ -140,6 +153,22 @@ class PersonalJourneyStore private constructor(context: Context) {
         save(state.value.copy(pauseTracker = tracker, pauseReminders = reminders))
     fun setCycleLength(days: Int) = save(state.value.copy(cycleLength = days.coerceIn(15, 60)))
     fun setJourneyReminders(enabled: Boolean) = save(state.value.copy(journeyReminders = enabled))
+    fun setLegacyQadhaDebt(days: Int) = save(state.value.copy(legacyQadhaDebt = days.coerceAtLeast(0)))
+    fun setPregnancyQadhaDebt(days: Int) = save(state.value.copy(pregnancyQadhaDebt = days.coerceAtLeast(0)))
+    fun togglePaidQadhaDate(date: LocalDate) {
+        val next = state.value.paidQadhaDates.toMutableSet()
+        if (!next.add(date)) next.remove(date)
+        save(state.value.copy(paidQadhaDates = next))
+    }
+
+    fun putWithAutoMerge(record: JourneyRecord): MergeResult? {
+        val today = LocalDate.now()
+        if (state.value.gender != JourneyGender.FEMALE || record.start.isAfter(today)) return null
+        if (record.end?.let { it.isBefore(record.start) || it.isAfter(today) } == true) return null
+        val (updatedList, mergeResult) = PersonalJourneyEngine.mergeAdjacentPeriodRecords(state.value.records, record)
+        save(state.value.copy(records = updatedList))
+        return mergeResult
+    }
     fun hasOfferedReminderPermission() = prefs.getBoolean("reminderPermissionOffered", false)
     fun markReminderPermissionOffered() { prefs.edit().putBoolean("reminderPermissionOffered", true).apply() }
 

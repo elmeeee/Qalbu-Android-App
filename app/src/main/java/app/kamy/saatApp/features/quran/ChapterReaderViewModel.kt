@@ -739,6 +739,18 @@ class ChapterReaderViewModel @Inject constructor(
         _state.update { it.copy(currentlyPlayingVerseKey = null) }
     }
 
+    fun setAmbienceLayerVolume(layer: app.kamy.saatApp.domain.audio.LofiAmbienceLayer, volume: Float) {
+        audioPlayer.setAmbienceLayerVolume(layer, volume)
+    }
+
+    fun applyAmbiencePreset(preset: app.kamy.saatApp.domain.audio.LofiMoodPreset) {
+        audioPlayer.applyAmbiencePreset(preset)
+    }
+
+    fun clearAmbience() {
+        audioPlayer.clearAmbience()
+    }
+
     private fun playAyahAtIndex(index: Int, page: RandomAyahPayload) {
         val s = _state.value
         val chapterNum = page.chapterNumber ?: s.chapterNumber

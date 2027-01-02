@@ -79,6 +79,19 @@ object LocalQuranConfig {
         else -> app.kamy.saatApp.R.drawable.reciter_alafasy
     }
 
+    @androidx.annotation.DrawableRes
+    fun reciterAvatarByNameOrUrl(reciterName: String, url: String? = null): Int? {
+        val nameKey = reciterName.trim().lowercase()
+        val urlKey = url.orEmpty().lowercase()
+        val match = recitations.firstOrNull { payload ->
+            val slug = payload.reciterName.orEmpty().lowercase()
+            val display = payload.displayName.lowercase()
+            (nameKey.isNotEmpty() && (nameKey == display || nameKey.contains(display) || display.contains(nameKey) || (slug.isNotEmpty() && nameKey.contains(slug)))) ||
+                (slug.isNotEmpty() && urlKey.contains("/ar.$slug/"))
+        }
+        return match?.let { reciterAvatar(it.identifiableId) }
+    }
+
     @androidx.annotation.StringRes
     fun reciterSubtitleRes(recitationId: Int): Int? = when (recitationId) {
         RECITATION_ALAFASY -> app.kamy.saatApp.R.string.reciter_subtitle_alafasy

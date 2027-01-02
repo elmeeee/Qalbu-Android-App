@@ -65,6 +65,7 @@ import app.kamy.saatApp.ui.components.FloatingAudioBar
 import app.kamy.saatApp.ui.components.FloatingAudioBarMetrics
 import app.kamy.saatApp.ui.components.FloatingTabBar
 import app.kamy.saatApp.ui.components.ForceUpdateSheet
+import app.kamy.saatApp.ui.layout.FloatingNavBarMetrics
 import app.kamy.saatApp.ui.layout.floatingNavBottomPadding
 import app.kamy.saatApp.ui.navigation.RootTab
 import app.kamy.saatApp.infrastructure.update.AppUpdateManager
@@ -152,7 +153,7 @@ fun RootScreen(
         !(currentRoute == RootTab.Tools.route && isToolsDetailOpen)
     val showAudioBar = audioState.currentUrl != null && !isTanyaSaatOpen && !isReaderRoute
     val audioBarBottomPadding = if (showBottomBar) {
-        floatingNavBottomPadding() + FloatingAudioBarMetrics.bottomGap
+        FloatingNavBarMetrics.visibleTopOffset + FloatingAudioBarMetrics.bottomGap
     } else {
         FloatingAudioBarMetrics.bottomGap
     }
@@ -245,6 +246,11 @@ fun RootScreen(
             }
             composable("prayer/calendar") {
                 PrayerCalendarScreen(onBack = { navController.popBackStack() })
+            }
+            composable("prayer/recap") {
+                app.kamy.saatApp.features.recap.MonthlyRecapScreen(
+                    onBack = { navController.popBackStack() }
+                )
             }
             composable("prayer/tracker/calendar") {
                 PrayerTrackerCalendarScreen(
@@ -395,6 +401,11 @@ fun RootScreen(
                     onBack = { navController.popBackStack() }
                 )
             }
+            composable("tools/recap") {
+                app.kamy.saatApp.features.recap.MonthlyRecapScreen(
+                    onBack = { navController.popBackStack() }
+                )
+            }
             composable(
                 route = "tools/encyclopedia/{topicId}",
                 arguments = listOf(navArgument("topicId") { type = NavType.StringType })
@@ -506,12 +517,15 @@ fun RootScreen(
             }
         }
 
+        var showSleepTimerSheet by remember { mutableStateOf(false) }
+
         if (showAudioBar) {
             FloatingAudioBar(
                 state = audioState,
                 visible = true,
                 onToggle = { audioPlayer.toggle() },
                 onDismiss = { audioPlayer.stop() },
+                onOpenSleepTimer = { showSleepTimerSheet = true },
                 onOpenPlayback = {
                     if (isReaderRoute) return@FloatingAudioBar
                     val chapter = audioState.chapterNumber ?: return@FloatingAudioBar
@@ -568,6 +582,21 @@ fun RootScreen(
                     modifier = Modifier.align(Alignment.BottomCenter)
                 )
             }
+        }
+
+        if (showSleepTimerSheet) {
+            app.kamy.saatApp.ui.components.SleepTimerSheet(
+                currentMode = audioState.sleepTimerMode,
+                remainingMs = audioState.sleepTimerRemainingMs,
+                ambienceState = audioState.ambienceState,
+                onSelectLayerVolume = { layer, vol -> audioPlayer.setAmbienceLayerVolume(layer, vol) },
+                onSelectPreset = { preset -> audioPlayer.applyAmbiencePreset(preset) },
+                onClearAmbience = { audioPlayer.clearAmbience() },
+                onSelectMinutes = { audioPlayer.setSleepTimerMinutes(it) },
+                onSelectEndOfSurah = { audioPlayer.setSleepTimerEndOfSurah() },
+                onTurnOff = { audioPlayer.cancelSleepTimer() },
+                onDismiss = { showSleepTimerSheet = false }
+            )
         }
 
         if (showForceUpdateSheet) {

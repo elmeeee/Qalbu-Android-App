@@ -8,6 +8,7 @@
         <include domain="sharedpref" path="."/>
         <exclude domain="sharedpref" path="personal_journey_private.xml"/>
         <exclude domain="sharedpref" path="journey_reminder_delivery.xml"/>
+        <exclude domain="sharedpref" path="saat_adhan_alarm_log.xml"/>
         <exclude domain="sharedpref" path="saat_onboarding.xml"/>
         <exclude domain="sharedpref" path="saat_reader_onboarding.xml"/>
     </cloud-backup>
@@ -15,6 +16,7 @@
         <include domain="sharedpref" path="."/>
         <exclude domain="sharedpref" path="personal_journey_private.xml"/>
         <exclude domain="sharedpref" path="journey_reminder_delivery.xml"/>
+        <exclude domain="sharedpref" path="saat_adhan_alarm_log.xml"/>
         <exclude domain="sharedpref" path="saat_onboarding.xml"/>
         <exclude domain="sharedpref" path="saat_reader_onboarding.xml"/>
     </device-transfer>
