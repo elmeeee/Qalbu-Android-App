@@ -88,8 +88,7 @@ internal fun MaternalWorshipGuide(
     onFinish: () -> Unit,
     onBirth: (LocalDate) -> Boolean,
     onRecovery: () -> Unit,
-    onOpenVerse: (Int, Int) -> Unit = { _, _ -> },
-    reminders: @Composable () -> Unit
+    onOpenVerse: (Int, Int) -> Unit = { _, _ -> }
 ) {
     val pregnant = record.kind == JourneyKind.PREGNANCY
     val context = LocalContext.current
@@ -185,10 +184,6 @@ internal fun MaternalWorshipGuide(
                                 R.drawable.journey_postpartum, onRecovery)
                         }
                         GuideRow(journeyText("notes"), journeyText("journeyNotes"), R.drawable.period_ui_book, { onEdit() })
-                        Column(
-                            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-                                .background(SaatColors.panel(Color(0xFFE5E9D5))).padding(14.dp)
-                        ) { reminders() }
                     }
                 )
             } else {
@@ -217,8 +212,6 @@ internal fun MaternalWorshipGuide(
                             R.drawable.journey_postpartum, onRecovery)
                     }
                     GuideRow(journeyText("notes"), journeyText("journeyNotes"), R.drawable.period_ui_book, { onEdit() })
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp))
-                        .background(SaatColors.panel(Color(0xFFE5E9D5))).padding(14.dp)) { reminders() }
                 }
             }
             GuideLandscape()

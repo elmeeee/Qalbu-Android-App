@@ -142,6 +142,12 @@ import app.kamy.saatApp.infrastructure.preferences.LocationPreferencesStore
 import app.kamy.saatApp.ui.common.rememberErrorDisplay
 import app.kamy.saatApp.ui.layout.floatingNavBottomPadding
 import app.kamy.saatApp.ui.layout.tabContentStatusBarInset
+import app.kamy.saatApp.ui.permissions.openAppNotificationSettings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import androidx.core.app.NotificationManagerCompat
+import app.kamy.saatApp.infrastructure.notifications.JourneyReminderScheduler
 import java.util.Locale
 import app.kamy.saatApp.domain.model.BrandAvatar
 import androidx.compose.material.icons.outlined.Edit
@@ -734,6 +740,26 @@ fun NotificationAdhanScreen(
 ) {
     var showTahajudTimePicker by remember { mutableStateOf(false) }
     var showDhuhaTimePicker by remember { mutableStateOf(false) }
+    val notifContext = LocalContext.current
+    val journeyStore = remember(notifContext) { PersonalJourneyStore.from(notifContext) }
+    val journeyState by journeyStore.state.collectAsStateWithLifecycle()
+    fun hasJourneyNotifPermission() = NotificationManagerCompat.from(notifContext).areNotificationsEnabled() &&
+        (android.os.Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(notifContext, android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED)
+    var journeyNotifGranted by remember { mutableStateOf(hasJourneyNotifPermission()) }
+    val journeyPermissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        journeyNotifGranted = granted
+        journeyStore.setJourneyReminders(granted)
+    }
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        journeyNotifGranted = hasJourneyNotifPermission()
+        onPauseOrDispose {}
+    }
+    LaunchedEffect(journeyNotifGranted, journeyState.gender) {
+        if (journeyNotifGranted && journeyState.gender == JourneyGender.FEMALE) {
+            JourneyReminderScheduler.schedule(notifContext)
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -931,6 +957,63 @@ fun NotificationAdhanScreen(
                     },
                     showDivider = false
                 )
+            }
+
+            if (journeyState.gender == JourneyGender.FEMALE) {
+                Spacer(Modifier.height(16.dp))
+                SettingsSectionHeader(journeyText("journeyReminder"))
+                SettingsCard {
+                    val personalOn = journeyState.journeyReminders && journeyNotifGranted
+                    SettingsCustomRow(
+                        iconRes = R.drawable.settings_ui_reminder,
+                        title = journeyText("journeyReminder"),
+                        subtitle = if (personalOn) stringResource(R.string.state_on) else stringResource(R.string.state_off),
+                        checked = personalOn,
+                        onCheckedChange = { enabled ->
+                            if (enabled && !journeyNotifGranted) {
+                                if (android.os.Build.VERSION.SDK_INT >= 33) {
+                                    journeyPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                                } else {
+                                    notifContext.openAppNotificationSettings()
+                                }
+                            } else {
+                                journeyStore.setJourneyReminders(enabled)
+                            }
+                        },
+                        showDivider = true
+                    )
+                    SettingsCustomRow(
+                        iconRes = R.drawable.settings_ui_notification,
+                        title = journeyText("pauseReminders"),
+                        subtitle = if (journeyState.pauseReminders) stringResource(R.string.state_on) else stringResource(R.string.state_off),
+                        checked = journeyState.pauseReminders,
+                        onCheckedChange = { pause ->
+                            journeyStore.setPreferences(journeyState.pauseTracker, pause)
+                        },
+                        showDivider = false
+                    )
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = journeyText("journeyReminderInfo"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+                if (!journeyNotifGranted) {
+                    Spacer(Modifier.height(4.dp))
+                    TextButton(
+                        onClick = {
+                            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                                journeyPermissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                            } else {
+                                notifContext.openAppNotificationSettings()
+                            }
+                        }
+                    ) {
+                        Text(journeyText(if (android.os.Build.VERSION.SDK_INT >= 33) "notificationPermission" else "notificationSettings"))
+                    }
+                }
             }
 
             if (app.kamy.saatApp.BuildConfig.DEBUG) {

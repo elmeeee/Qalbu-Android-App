@@ -31,7 +31,6 @@ import androidx.compose.ui.window.DialogWindowProvider
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import app.kamy.saatApp.ui.permissions.openAppNotificationSettings
 import app.kamy.saatApp.infrastructure.notifications.JourneyReminderScheduler
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.kamy.saatApp.R
@@ -378,48 +377,6 @@ private fun JourneyCycleLength(days: Int, onChange: (Int) -> Unit) {
     }
 }
 
-@Composable
-private fun JourneyReminderSettings(state: JourneyState) {
-    val context = LocalContext.current
-    val store = remember(context) { PersonalJourneyStore.from(context) }
-    fun permitted() = androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled() &&
-        (android.os.Build.VERSION.SDK_INT < 33 ||
-        ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED)
-    var permission by remember { mutableStateOf(permitted()) }
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        permission = granted
-        store.setJourneyReminders(granted)
-    }
-    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
-        permission = permitted()
-        onPauseOrDispose {}
-    }
-    LaunchedEffect(permission) { if (permission) JourneyReminderScheduler.schedule(context) }
-    Column {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(journeyText("journeyReminder"), Modifier.weight(1f), color = Ink, fontWeight = FontWeight.SemiBold)
-            Switch(state.journeyReminders && permission, { enabled ->
-                if (enabled && !permission) {
-                    if (android.os.Build.VERSION.SDK_INT >= 33) launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
-                    else context.openAppNotificationSettings()
-                }
-                else store.setJourneyReminders(enabled)
-            })
-        }
-        Text(journeyText("journeyReminderInfo"), color = Forest, fontSize = 13.sp)
-        if (!permission) {
-            if (android.os.Build.VERSION.SDK_INT >= 33) {
-                TextButton(onClick = { launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS) }) {
-                    Text(journeyText("notificationPermission"), color = Forest)
-                }
-            }
-            TextButton(onClick = { context.openAppNotificationSettings() }) {
-                Text(journeyText("notificationSettings"), color = Forest)
-            }
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun JourneyConditionPicker(onDismiss: () -> Unit) {
@@ -737,8 +694,7 @@ fun PersonalJourneyHost(
                 onRecovery = {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.who.int/health-topics/maternal-health"))) }
                 },
-                onOpenVerse = { chapter, ayah -> onDismiss(); onOpenVerse(chapter, ayah) },
-                reminders = { JourneyReminderSettings(state) }
+                onOpenVerse = { chapter, ayah -> onDismiss(); onOpenVerse(chapter, ayah) }
             )
             else -> JourneyPage(journeyText("personal"), { back() }) {
                 if (state.gender == JourneyGender.FEMALE) {
@@ -773,11 +729,7 @@ fun PersonalJourneyHost(
                         Text(journeyText("pauseTracker"), Modifier.weight(1f), color = Ink)
                         Switch(state.pauseTracker, { store.setPreferences(it, state.pauseReminders) })
                     }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(journeyText("pauseReminders"), Modifier.weight(1f), color = Ink)
-                        Switch(state.pauseReminders, { store.setPreferences(state.pauseTracker, it) })
-                    }
-                    JourneyReminderSettings(state)
+                    Text(journeyText("journeyReminderInSettings"), color = Forest, fontSize = 13.sp)
                 } else Text(journeyText("genderIntro"), color = Ink)
                 Text(journeyText("privateData"), color = Ink, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                 Text(journeyText("privacy"), color = Forest, fontSize = 14.sp)
@@ -929,10 +881,6 @@ private fun JourneyCalendar(state: JourneyState, onBack: () -> Unit, onHistory: 
                     Text(journeyText(label), color = Forest, fontSize = 13.sp)
                 }
             }
-        }
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(SaatColors.panel(Color(0xFFFCF6ED)))
-            .border(1.dp, SaatColors.panel(Color(0xFFE5D9CA)), RoundedCornerShape(18.dp)).padding(12.dp)) {
-            JourneyReminderSettings(state)
         }
         JourneyRow(journeyText("periodHistory"), R.drawable.saat_history_active, onHistory)
         Text(journeyText("predictionNote"), color = Forest, fontSize = 13.sp)
