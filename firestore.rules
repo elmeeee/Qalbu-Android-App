@@ -34,7 +34,8 @@ rules_version = '2';
  *                           prayerMethod (string <= 100), prayerMadhab (string <= 100),
  *                           quran (map <= 50 keys),
  *                           location (map <= 20 keys: isAutomatic, mode, city, label,
- *                                     latitude, longitude, countryCode, regionId, cityCode),
+ *                                     latitude, longitude, countryCode, regionId, cityCode,
+ *                                     manualSelection (map <= 2 keys: city, countryCode)),
  *                           notifications (map <= 50 keys), surahReminders (list <= 100)
  *   - encyclopedia/reading: pages (map <= 1000 keys), updatedAtMillis (valid time)
  *   - private/{document=**}: RETIRED. Writes (create/update) are blocked; deletes permitted.
@@ -120,7 +121,7 @@ service cloud.firestore {
              loc.keys().hasOnly([
                'isAutomatic', 'mode', 'city', 'label',
                'latitude', 'longitude', 'countryCode',
-               'regionId', 'cityCode'
+               'regionId', 'cityCode', 'manualSelection'
              ]) &&
              (!('isAutomatic' in loc) || loc.isAutomatic is bool) &&
              (!('mode' in loc) || (loc.mode is string && loc.mode.size() <= 30)) &&
@@ -130,7 +131,14 @@ service cloud.firestore {
              (!('longitude' in loc) || loc.longitude is number) &&
              (!('countryCode' in loc) || (loc.countryCode is string && loc.countryCode.size() <= 10)) &&
              (!('regionId' in loc) || (loc.regionId is string && loc.regionId.size() <= 50)) &&
-             (!('cityCode' in loc) || (loc.cityCode is string && loc.cityCode.size() <= 50));
+             (!('cityCode' in loc) || (loc.cityCode is string && loc.cityCode.size() <= 50)) &&
+             (!('manualSelection' in loc) || (
+               loc.manualSelection is map &&
+               loc.manualSelection.keys().size() <= 2 &&
+               loc.manualSelection.keys().hasOnly(['city', 'countryCode']) &&
+               (!('city' in loc.manualSelection) || (loc.manualSelection.city is string && loc.manualSelection.city.size() <= 150)) &&
+               (!('countryCode' in loc.manualSelection) || (loc.manualSelection.countryCode is string && loc.manualSelection.countryCode.size() <= 10))
+             ));
     }
 
     // ===============================================================
@@ -285,12 +293,14 @@ service cloud.firestore {
           section in ['saat_fidyah_store', 'saat_ramadan', 'saat_ten_last_nights',
             'hajj_checklist_prefs', 'saat_ramadan_countdown', 'saat_prayer_tracker_prefs',
             'quran_last_read_reminder_prefs', 'saat_local_reading',
-            'personal_journey_private', 'saat_faraidh_scenarios'] &&
+            'saat_quick_access_prefs', 'kimi_preferences', 'saat_dhikr',
+            'personal_journey_private', 'women_guide_checklist_private',
+            'saat_faraidh_scenarios'] &&
           request.resource.data.keys().hasOnly(['uid', 'payload']) &&
           request.resource.data.uid == userId &&
           request.resource.data.payload is string &&
           request.resource.data.payload.size() <= 180000 &&
-          (!(section in ['personal_journey_private', 'saat_faraidh_scenarios']) ||
+          (!(section in ['personal_journey_private', 'women_guide_checklist_private', 'saat_faraidh_scenarios']) ||
             get(/databases/$(database)/documents/users/$(userId)/syncSettings/sensitive).data.enabled == true);
       }
 

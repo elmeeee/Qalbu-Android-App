@@ -32,6 +32,11 @@ class WomenGuideChecklistStore private constructor(context: Context) {
         mutableCheckedIds.value = next
     }
 
+    @Synchronized
+    fun reloadFromStorage() {
+        mutableCheckedIds.value = load()
+    }
+
     companion object {
         private const val PREFS_NAME = "women_guide_checklist_private"
         private const val KEY_CHECKED_IDS = "checked_ids"

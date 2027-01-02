@@ -530,6 +530,8 @@ class FirestoreUserDataSyncRepository @Inject constructor(
 
                     (notifMap["selectedAdhanVoiceId"] as? String)?.let { adhanPrefs.setVoice(AdhanVoice.fromId(it)) }
                     (notifMap["selectedFajrAdhanVoiceId"] as? String)?.let { adhanPrefs.setFajrVoice(FajrAdhanVoice.fromId(it)) }
+                    (notifMap["quietOnSilentRinger"] as? Boolean)?.let { adhanPrefs.setQuietOnSilentRinger(it) }
+                    (notifMap["quietOnFridayJumuah"] as? Boolean)?.let { adhanPrefs.setQuietOnFridayJumuah(it) }
 
                     (notifMap["dailyVerse"] as? Boolean)?.let { dailyVerseStore.setEnabled(it) }
                     val dvh = (notifMap["dailyVerseHour"] as? Number)?.toInt()
@@ -723,6 +725,8 @@ class FirestoreUserDataSyncRepository @Inject constructor(
             "liveCountdown" to prayerNotificationPrefs.isLiveCountdownEnabled(),
             "selectedAdhanVoiceId" to adhanPrefs.currentVoice().id,
             "selectedFajrAdhanVoiceId" to adhanPrefs.currentFajrVoice().id,
+            "quietOnSilentRinger" to adhanPrefs.isQuietOnSilentRinger(),
+            "quietOnFridayJumuah" to adhanPrefs.isQuietOnFridayJumuah(),
             "dailyVerse" to dailyVerseStore.isEnabled(),
             "dailyVerseHour" to dailyVerseStore.morningHour(),
             "dailyVerseMinute" to dailyVerseStore.morningMinute(),

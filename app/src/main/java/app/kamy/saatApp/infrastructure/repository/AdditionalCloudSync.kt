@@ -3,6 +3,7 @@ package app.kamy.saatApp.infrastructure.repository
 import android.content.Context
 import android.content.SharedPreferences
 import app.kamy.saatApp.features.personaljourney.PersonalJourneyStore
+import app.kamy.saatApp.features.personaljourney.WomenGuideChecklistStore
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
@@ -29,8 +30,8 @@ class AdditionalCloudSync @Inject constructor(
     val sections = setOf(
         "saat_fidyah_store", "saat_ramadan", "saat_ten_last_nights",
         "hajj_checklist_prefs", "saat_ramadan_countdown", "saat_prayer_tracker_prefs",
-        "saat_local_reading",
-        "personal_journey_private", "saat_faraidh_scenarios"
+        "saat_local_reading", "saat_quick_access_prefs", "kimi_preferences", "saat_dhikr",
+        "personal_journey_private", "women_guide_checklist_private", "saat_faraidh_scenarios"
     )
     private val ephemeralKeys = setOf(
         "reminderPermissionOffered",
@@ -41,10 +42,10 @@ class AdditionalCloudSync @Inject constructor(
         "reminder_7d_sent",
         "last_notif_date"
     )
-    private val sensitive = setOf("personal_journey_private", "saat_faraidh_scenarios")
+    private val sensitive = setOf("personal_journey_private", "women_guide_checklist_private", "saat_faraidh_scenarios")
     private val accountStores = sections + setOf(
         "quran_last_read_reminder_prefs",
-        "saat_quran_personal", "saat_prayer_tracker", "saat_dhikr", "saat_encyclopedia_reading"
+        "saat_quran_personal", "saat_prayer_tracker", "saat_encyclopedia_reading"
     )
     private val meta = context.getSharedPreferences("saat_additional_sync_meta", Context.MODE_PRIVATE)
     private val syncMutex = Mutex()
@@ -75,6 +76,7 @@ class AdditionalCloudSync @Inject constructor(
             else restore(section, saved)
         }
         PersonalJourneyStore.from(context).reloadFromStorage()
+        WomenGuideChecklistStore.from(context).reloadFromStorage()
         meta.edit().putString("owner", next).apply()
     }
 
@@ -136,6 +138,12 @@ class AdditionalCloudSync @Inject constructor(
                                 transaction.set(ref, mapOf("uid" to uid, "payload" to local))
                             }
                             winner
+                        } else if (section == "saat_dhikr" && base == null && remote != null) {
+                            val merged = mergeDhikrFreshInstall(local, remote)
+                            if (merged != remote) {
+                                transaction.set(ref, mapOf("uid" to uid, "payload" to merged))
+                            }
+                            merged
                         } else {
                             null
                         }
@@ -174,6 +182,7 @@ class AdditionalCloudSync @Inject constructor(
         if (meta.getString("owner", null) == owner) {
             accountStores.forEach { prefs(it).edit().clear().commit() }
             PersonalJourneyStore.from(context).reloadFromStorage()
+            WomenGuideChecklistStore.from(context).reloadFromStorage()
             meta.edit().remove("owner").commit()
         }
         forgetAccount(uid)
@@ -191,6 +200,29 @@ class AdditionalCloudSync @Inject constructor(
         }.getOrDefault(0L)
         return if (localUpdated >= remoteUpdated) local else remote
     }
+
+    private fun mergeDhikrFreshInstall(local: String, remote: String): String = runCatching {
+        val localObj = JSONObject(local)
+        val remoteObj = JSONObject(remote)
+        val merged = JSONObject(remoteObj.toString())
+        val keys = localObj.keys()
+        while (keys.hasNext()) {
+            val key = keys.next()
+            val localEntry = localObj.getJSONObject(key)
+            if (!merged.has(key)) {
+                merged.put(key, localEntry)
+            } else if ((key.startsWith("count_") || key.startsWith("total_") || key.startsWith("daily_")) &&
+                localEntry.optString("t") == "i"
+            ) {
+                val remoteVal = merged.getJSONObject(key).optInt("v", 0)
+                val localVal = localEntry.optInt("v", 0)
+                if (localVal > remoteVal) {
+                    merged.put(key, localEntry)
+                }
+            }
+        }
+        merged.toString()
+    }.getOrDefault(remote)
 
     private fun encode(prefs: SharedPreferences, enforceLimit: Boolean = true): String {
         val obj = JSONObject()
@@ -248,5 +280,6 @@ class AdditionalCloudSync @Inject constructor(
         }
         check(editor.commit())
         if (section == "personal_journey_private") PersonalJourneyStore.from(context).reloadFromStorage()
+        if (section == "women_guide_checklist_private") WomenGuideChecklistStore.from(context).reloadFromStorage()
     }
 }
