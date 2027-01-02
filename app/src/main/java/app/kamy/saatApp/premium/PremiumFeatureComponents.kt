@@ -134,13 +134,15 @@ internal fun PremiumFeatureHero(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
+                        .size(56.dp)
                         .clip(RoundedCornerShape(14.dp))
                         .background(Color.White.copy(alpha = 0.14f))
                         .border(1.dp, PremiumPalette.Gold.copy(alpha = 0.4f), RoundedCornerShape(14.dp)),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(icon, null, tint = PremiumPalette.Gold, modifier = Modifier.size(24.dp))
+                    PremiumLenteraIcon(icon, Modifier.size(44.dp)) {
+                        Icon(icon, null, tint = PremiumPalette.Gold, modifier = Modifier.size(24.dp))
+                    }
                 }
                 Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     if (!badge.isNullOrBlank()) {

@@ -976,9 +976,12 @@ private fun ChapterRow(
             .fillMaxWidth()
             .padding(vertical = 4.dp),
         shape = RoundedCornerShape(16.dp),
-        color = SaatColors.LastReadBg,
+        color = if (isRead) Color(0xFFF0F6EE) else SaatColors.LastReadBg,
         shadowElevation = 1.dp,
-        border = BorderStroke(1.dp, SaatColors.SoftGrey)
+        border = BorderStroke(
+            width = if (isRead) 1.2.dp else 1.dp,
+            color = if (isRead) Color(0xFF0E5E42).copy(alpha = 0.34f) else SaatColors.SoftGrey
+        )
     ) {
         Row(
             modifier = Modifier
@@ -996,7 +999,8 @@ private fun ChapterRow(
                 verticalArrangement = Arrangement.Center
             ) {
                 Row(
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
                         text = chapter.displayComplexName,
@@ -1004,16 +1008,11 @@ private fun ChapterRow(
                         fontWeight = FontWeight.Bold,
                         color = SaatColors.Slate900,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false)
                     )
                     if (isRead) {
-                        Spacer(Modifier.width(6.dp))
-                        Icon(
-                            imageVector = androidx.compose.material.icons.Icons.Default.Check,
-                            contentDescription = stringResource(R.string.khatam_completed),
-                            tint = SaatColors.Accent,
-                            modifier = Modifier.size(16.dp)
-                        )
+                        KhatamDoneBadge(label = stringResource(R.string.khatam_completed))
                     }
                 }
                 if (meaning.isNotEmpty()) {
@@ -1087,9 +1086,12 @@ private fun JuzRow(
             .fillMaxWidth()
             .padding(vertical = 4.dp),
         shape = RoundedCornerShape(16.dp),
-        color = SaatColors.LastReadBg,
+        color = if (isRead) Color(0xFFF0F6EE) else SaatColors.LastReadBg,
         shadowElevation = 1.dp,
-        border = BorderStroke(1.dp, SaatColors.SoftGrey)
+        border = BorderStroke(
+            width = if (isRead) 1.2.dp else 1.dp,
+            color = if (isRead) Color(0xFF0E5E42).copy(alpha = 0.34f) else SaatColors.SoftGrey
+        )
     ) {
         Row(
             modifier = Modifier
@@ -1101,7 +1103,10 @@ private fun JuzRow(
             ChapterNumberBadge(number = juz.juzNumber)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
                     Text(
                         text = stringResource(R.string.juz_number, juz.juzNumber),
                         style = MaterialTheme.typography.titleMedium,
@@ -1109,13 +1114,7 @@ private fun JuzRow(
                         color = SaatColors.Slate900
                     )
                     if (isRead) {
-                        Spacer(Modifier.width(6.dp))
-                        Icon(
-                            imageVector = androidx.compose.material.icons.Icons.Default.Check,
-                            contentDescription = stringResource(R.string.khatam_completed),
-                            tint = SaatColors.Accent,
-                            modifier = Modifier.size(16.dp)
-                        )
+                        KhatamDoneBadge(label = stringResource(R.string.khatam_completed))
                     }
                 }
                 startLabel?.let { label ->
@@ -1132,7 +1131,7 @@ private fun JuzRow(
                     Text(
                         text = pluralStringResource(R.plurals.juz_verse_count, count, count),
                         style = MaterialTheme.typography.labelMedium,
-                        color = SaatColors.Teal,
+                        color = if (isRead) Color(0xFF0E5E42) else SaatColors.Teal,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.padding(top = 6.dp)
                     )
@@ -1141,19 +1140,63 @@ private fun JuzRow(
             Spacer(Modifier.width(8.dp))
             Box(
                 modifier = Modifier
-                    .size(32.dp)
+                    .size(34.dp)
                     .clip(CircleShape)
-                    .background(SaatColors.Teal.copy(alpha = 0.10f)),
+                    .background(if (isRead) Color(0xFF0E5E42) else SaatColors.Teal.copy(alpha = 0.10f))
+                    .border(
+                        width = if (isRead) 1.dp else 0.dp,
+                        color = if (isRead) Color(0xFFFFD88A).copy(alpha = 0.7f) else Color.Transparent,
+                        shape = CircleShape
+                    ),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                    contentDescription = null,
-                    tint = SaatColors.Teal,
+                    imageVector = if (isRead) Icons.Default.Check else Icons.AutoMirrored.Filled.ArrowForward,
+                    contentDescription = if (isRead) stringResource(R.string.khatam_completed) else null,
+                    tint = if (isRead) Color.White else SaatColors.Teal,
                     modifier = Modifier.size(16.dp)
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun KhatamDoneBadge(label: String) {
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(Color(0xFF073E2C), Color(0xFF146B4C))
+                )
+            )
+            .border(1.dp, Color(0xFFFFD88A).copy(alpha = 0.55f), RoundedCornerShape(50))
+            .padding(start = 4.dp, end = 8.dp, top = 2.dp, bottom = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(15.dp)
+                .clip(CircleShape)
+                .background(Color(0xFFFFD88A)),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.Check,
+                contentDescription = null,
+                tint = Color(0xFF073E2C),
+                modifier = Modifier.size(10.dp)
+            )
+        }
+        Text(
+            text = label,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.White,
+            maxLines = 1
+        )
     }
 }
 

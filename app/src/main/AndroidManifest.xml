@@ -89,6 +89,12 @@
         <receiver
             android:name=".infrastructure.notifications.JourneyReminderReceiver"
             android:exported="false" />
+        <receiver
+            android:name=".infrastructure.notifications.JourneyDailySpiritualReceiver"
+            android:exported="false" />
+        <receiver
+            android:name=".premium.KhatamReminderReceiver"
+            android:exported="false" />
 
         <receiver
             android:name=".infrastructure.notifications.LivePrayerCountdownReceiver"

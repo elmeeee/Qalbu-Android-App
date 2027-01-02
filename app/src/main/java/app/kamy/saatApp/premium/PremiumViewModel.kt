@@ -89,6 +89,14 @@ class PremiumViewModel @Inject constructor(
         PremiumLearningStore.update(context) {
             it.copy(plan = KhatamPlan(today, LearningSchedule.endDay(today, days), QuranPersonalStore.readJuzs(context)))
         }
+        KhatamReminderScheduler.schedule(context)
+        reload()
+    }
+
+    fun cancelPlan() {
+        if (!PremiumAccess.isActive()) return
+        PremiumLearningStore.update(context) { it.copy(plan = null) }
+        KhatamReminderScheduler.cancel(context)
         reload()
     }
 
@@ -103,6 +111,7 @@ class PremiumViewModel @Inject constructor(
             })
         }
         nowCompleted?.let { QuranPersonalStore.setJuzRead(context, juz, it) }
+        KhatamReminderScheduler.schedule(context)
         reload()
     }
 

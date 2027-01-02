@@ -328,10 +328,12 @@ private fun FeatureRow(feature: Feature, open: Boolean, onClick: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Box(
-            Modifier.size(48.dp).background(badgeBg, RoundedCornerShape(15.dp)),
+            Modifier.size(54.dp).background(badgeBg, RoundedCornerShape(15.dp)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(feature.icon, null, Modifier.size(24.dp), tint = tint)
+            PremiumLenteraIcon(feature.icon, Modifier.size(44.dp)) {
+                Icon(feature.icon, null, Modifier.size(24.dp), tint = tint)
+            }
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(stringResource(feature.title), style = MaterialTheme.typography.titleSmall,

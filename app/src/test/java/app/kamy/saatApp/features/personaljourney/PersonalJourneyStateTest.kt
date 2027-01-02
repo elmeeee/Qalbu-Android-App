@@ -102,4 +102,18 @@ class PersonalJourneyStateTest {
         assertEquals(day(26), s.predictedPeriod())
         assertNull(s.active())
     }
+
+    @Test fun dailySpiritualNotificationsOnlyShowForActiveHaidHamilNifas() {
+        assertNull(JourneyReminderScheduler.dailySpiritualMessage(state(), today))
+        assertNull(JourneyReminderScheduler.dailySpiritualMessage(
+            state(JourneyRecord(kind = JourneyKind.PERIOD, start = day(-10), end = day(-5))), today))
+        assertNull(JourneyReminderScheduler.dailySpiritualMessage(
+            state(JourneyRecord(kind = JourneyKind.PREGNANCY, start = day(-10))).copy(gender = JourneyGender.MALE), today))
+        assertNotNull(JourneyReminderScheduler.dailySpiritualMessage(
+            state(JourneyRecord(kind = JourneyKind.PERIOD, start = day(-1))), today))
+        assertNotNull(JourneyReminderScheduler.dailySpiritualMessage(
+            state(JourneyRecord(kind = JourneyKind.PREGNANCY, start = day(-40), due = day(200))), today))
+        assertNotNull(JourneyReminderScheduler.dailySpiritualMessage(
+            state(JourneyRecord(kind = JourneyKind.POSTPARTUM, start = day(-3))), today))
+    }
 }

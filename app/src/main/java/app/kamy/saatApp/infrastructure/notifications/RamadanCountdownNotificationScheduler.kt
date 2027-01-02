@@ -249,7 +249,7 @@ object RamadanCountdownNotificationScheduler {
         val vibrationPattern = longArrayOf(0, 400, 200, 400)
 
         val largeKimiIcon = runCatching {
-            BitmapFactory.decodeResource(context.resources, R.drawable.kimi_thinking_11)
+            BitmapFactory.decodeResource(context.resources, R.drawable.saat_kimi_premium)
         }.getOrNull()
 
         val notificationBuilder = NotificationCompat.Builder(context, CHANNEL_ID)

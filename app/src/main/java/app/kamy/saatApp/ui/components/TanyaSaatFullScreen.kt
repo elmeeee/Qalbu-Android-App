@@ -412,7 +412,7 @@ private fun KimiAvatar(
         shadowElevation = 0.5.dp
     ) {
         Image(
-            painter = painterResource(R.drawable.kimi_thinking_11),
+            painter = painterResource(R.drawable.saat_kimi_premium),
             contentDescription = "Kīmi",
             modifier = Modifier
                 .fillMaxSize()
@@ -915,7 +915,7 @@ private fun KimiThinkingBubble() {
             ) {
                 AsyncImage(
                     model = ImageRequest.Builder(context)
-                        .data(R.drawable.kimi_thinking_preview)
+                        .data(R.drawable.kimi_lentera)
                         .crossfade(true)
                         .build(),
                     imageLoader = imageLoader,

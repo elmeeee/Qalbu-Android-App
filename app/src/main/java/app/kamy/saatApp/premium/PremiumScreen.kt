@@ -698,6 +698,8 @@ private fun KhatamPage(vm: PremiumViewModel, content: PremiumContent, onOpenJuz:
     val plan = content.learning.plan
     var days by rememberSaveable { mutableIntStateOf(30) }
     var confirm by remember { mutableStateOf(false) }
+    var confirmCancel by remember { mutableStateOf(false) }
+    var reminderEnabled by remember { mutableStateOf(KhatamReminderScheduler.isEnabled(context)) }
     val today = LearningSchedule.todayDay()
     val completedCount = plan?.completedJuz?.size ?: 0
     val remainingCount = (30 - completedCount).coerceAtLeast(0)
@@ -869,6 +871,55 @@ private fun KhatamPage(vm: PremiumViewModel, content: PremiumContent, onOpenJuz:
                     onClick = { if (plan == null) vm.createPlan(days) else confirm = true },
                     icon = if (plan == null) Icons.Rounded.Add else Icons.Rounded.Replay
                 )
+                if (plan != null) {
+                    HorizontalDivider(color = SaatColors.panel(PremiumPalette.Border))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = pText(
+                                    lang,
+                                    "Pengingat harian (${String.format("%02d:%02d", KhatamReminderScheduler.REMINDER_HOUR, KhatamReminderScheduler.REMINDER_MINUTE)})",
+                                    "Peringatan harian (${String.format("%02d:%02d", KhatamReminderScheduler.REMINDER_HOUR, KhatamReminderScheduler.REMINDER_MINUTE)})",
+                                    "Daily reminder (${String.format("%02d:%02d", KhatamReminderScheduler.REMINDER_HOUR, KhatamReminderScheduler.REMINDER_MINUTE)})"
+                                ),
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 13.5.sp,
+                                color = SaatColors.ink(PremiumPalette.Deep)
+                            )
+                            Text(
+                                text = pText(
+                                    lang,
+                                    "Mengingatkan target juz hari ini bila belum selesai.",
+                                    "Mengingatkan sasaran juz hari ini jika belum selesai.",
+                                    "Gently reminds you about today's remaining juz."
+                                ),
+                                fontSize = 11.5.sp,
+                                color = SaatColors.muted(PremiumPalette.Slate)
+                            )
+                        }
+                        androidx.compose.material3.Switch(
+                            checked = reminderEnabled,
+                            onCheckedChange = { enabled ->
+                                reminderEnabled = enabled
+                                KhatamReminderScheduler.setEnabled(context, enabled)
+                            },
+                            colors = androidx.compose.material3.SwitchDefaults.colors(
+                                checkedTrackColor = PremiumPalette.Forest
+                            )
+                        )
+                    }
+                    PremiumSecondaryButton(
+                        text = pText(lang, "Batalkan Rencana Khatam", "Batalkan Pelan Khatam", "Cancel Khatam Plan"),
+                        onClick = { confirmCancel = true },
+                        icon = Icons.Rounded.Close,
+                        contentColor = PremiumPalette.Danger,
+                        borderColor = PremiumPalette.Danger.copy(alpha = 0.35f)
+                    )
+                }
             }
         }
 
@@ -926,6 +977,44 @@ private fun KhatamPage(vm: PremiumViewModel, content: PremiumContent, onOpenJuz:
             },
             dismissButton = {
                 TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.premium_cancel)) }
+            }
+        )
+    }
+    if (confirmCancel) {
+        AlertDialog(
+            onDismissRequest = { confirmCancel = false },
+            title = {
+                Text(
+                    pText(lang, "Batalkan Rencana Khatam?", "Batalkan Pelan Khatam?", "Cancel Khatam Plan?"),
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    pText(
+                        lang,
+                        "Target harian & pengingat khatam akan dihentikan. Riwayat surah/juz yang sudah kamu baca tetap aman tersimpan.",
+                        "Sasaran harian & peringatan khatam akan dihentikan. Sejarah surah/juz yang dibaca kekal selamat.",
+                        "Daily targets and khatam reminders will stop. Your read surah/juz history stays safe."
+                    )
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    vm.cancelPlan()
+                    confirmCancel = false
+                }) {
+                    Text(
+                        pText(lang, "Ya, Batalkan", "Ya, Batalkan", "Yes, Cancel"),
+                        color = PremiumPalette.Danger,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmCancel = false }) {
+                    Text(stringResource(R.string.premium_cancel))
+                }
             }
         )
     }

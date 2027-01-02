@@ -157,7 +157,7 @@ fun TanyaSaatFab(
                 ) {
                     AsyncImage(
                         model = ImageRequest.Builder(context)
-                            .data(R.drawable.kimi_idle_preview)
+                            .data(R.drawable.kimi_lentera)
                             .crossfade(true)
                             .build(),
                         imageLoader = imageLoader,
