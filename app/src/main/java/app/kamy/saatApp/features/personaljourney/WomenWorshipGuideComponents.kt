@@ -1313,7 +1313,13 @@ internal fun WomenGuideBrowserScreen(
                 Image(
                     painter = painterResource(heroArt),
                     contentDescription = null,
-                    modifier = Modifier.align(Alignment.CenterEnd).padding(end = 10.dp).size(136.dp)
+                    contentScale = if (kind == JourneyKind.PERIOD) androidx.compose.ui.layout.ContentScale.Fit
+                        else androidx.compose.ui.layout.ContentScale.FillHeight,
+                    modifier = if (kind == JourneyKind.PERIOD) {
+                        Modifier.align(Alignment.CenterEnd).padding(end = 14.dp).size(128.dp)
+                    } else {
+                        Modifier.align(Alignment.BottomEnd).padding(end = 12.dp).height(144.dp)
+                    }
                 )
                 Column(
                     modifier = Modifier.align(Alignment.CenterStart).fillMaxWidth(0.60f).padding(start = 20.dp),

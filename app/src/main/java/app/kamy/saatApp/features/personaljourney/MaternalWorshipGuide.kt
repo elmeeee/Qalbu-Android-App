@@ -50,8 +50,12 @@ internal fun MaternalEditorHero(kind: JourneyKind) {
         else listOf(SaatColors.panel(Color(0xFFF4E6ED)), SaatColors.panel(Color(0xFFE6D3E2)))
     Box(Modifier.fillMaxWidth().height(122.dp).clip(RoundedCornerShape(20.dp))
         .background(Brush.horizontalGradient(colors))) {
-        Image(painterResource(if (pregnant) R.drawable.journey_pregnancy else R.drawable.journey_postpartum),
-            null, Modifier.align(Alignment.BottomEnd).padding(end = 6.dp).size(112.dp))
+        Image(
+            painterResource(if (pregnant) R.drawable.journey_pregnancy else R.drawable.journey_postpartum),
+            null,
+            Modifier.align(Alignment.BottomEnd).padding(end = 10.dp).height(116.dp),
+            contentScale = androidx.compose.ui.layout.ContentScale.FillHeight
+        )
         Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.64f).padding(start = 16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(journeyText(kind.guideTitleKey()), color = MaternalInk, fontSize = 20.sp, fontWeight = FontWeight.Bold)
@@ -119,8 +123,12 @@ internal fun MaternalWorshipGuide(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Box(Modifier.fillMaxWidth().height(174.dp).background(Brush.horizontalGradient(colors))) {
-                Image(painterResource(if (pregnant) R.drawable.journey_pregnancy else R.drawable.journey_postpartum),
-                    null, Modifier.align(Alignment.CenterEnd).padding(end = 8.dp).size(154.dp))
+                Image(
+                    painterResource(if (pregnant) R.drawable.journey_pregnancy else R.drawable.journey_postpartum),
+                    null,
+                    Modifier.align(Alignment.BottomEnd).padding(end = 12.dp).height(166.dp),
+                    contentScale = androidx.compose.ui.layout.ContentScale.FillHeight
+                )
                 Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.59f).padding(start = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(journeyText("periodHeroTitle"), color = MaternalInk, fontFamily = FontFamily.Serif,

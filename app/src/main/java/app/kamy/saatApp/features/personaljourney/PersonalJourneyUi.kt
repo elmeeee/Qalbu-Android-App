@@ -125,8 +125,12 @@ fun JourneyBanner(record: JourneyRecord, onClick: () -> Unit, modifier: Modifier
             Image(painterResource(R.drawable.journey_mascot), null,
                 Modifier.align(Alignment.CenterEnd).padding(end = 24.dp).size(96.dp))
         } else {
-            Image(painterResource(record.kind.art()), null,
-                Modifier.align(Alignment.BottomEnd).padding(end = 13.dp).size(138.dp))
+            Image(
+                painterResource(record.kind.art()),
+                null,
+                Modifier.align(Alignment.BottomEnd).padding(end = 12.dp).height(138.dp),
+                contentScale = androidx.compose.ui.layout.ContentScale.FillHeight
+            )
         }
         Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.62f).padding(start = 18.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -174,8 +178,12 @@ fun JourneyHomeCard(state: JourneyState, onOpen: (String) -> Unit, modifier: Mod
         Box(Modifier.fillMaxWidth().height(158.dp).clip(RoundedCornerShape(22.dp))
             .background(Brush.horizontalGradient(record.kind.colors())).clickable { onOpen("guide") }) {
             JourneyLandscape()
-            Image(painterResource(record.kind.art()), null,
-                Modifier.align(Alignment.BottomEnd).padding(end = 6.dp).size(150.dp))
+            Image(
+                painterResource(record.kind.art()),
+                null,
+                Modifier.align(Alignment.BottomEnd).padding(end = 10.dp).height(152.dp),
+                contentScale = androidx.compose.ui.layout.ContentScale.FillHeight
+            )
             Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.59f).padding(start = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(journeyText(record.kind.nameKey()), color = Forest, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
@@ -187,8 +195,14 @@ fun JourneyHomeCard(state: JourneyState, onOpen: (String) -> Unit, modifier: Mod
                 if (record.kind == JourneyKind.PREGNANCY && record.due != null) {
                     Text(journeyText("due"), color = Forest, fontSize = 12.sp)
                     Text(journeyShortDate(record.due), color = Ink, fontSize = 14.sp)
-                    LinearProgressIndicator(progress = { ((gestation ?: 0) / 280f).coerceIn(0f, 1f) },
-                        modifier = Modifier.fillMaxWidth(.85f).height(5.dp).clip(RoundedCornerShape(5.dp)), color = Forest)
+                    LinearProgressIndicator(
+                        progress = { ((gestation ?: 0) / 280f).coerceIn(0f, 1f) },
+                        modifier = Modifier.fillMaxWidth(.9f).height(6.dp).clip(RoundedCornerShape(6.dp)),
+                        color = Forest,
+                        trackColor = Color.White.copy(alpha = 0.65f),
+                        gapSize = 0.dp,
+                        drawStopIndicator = {}
+                    )
                 } else Text(journeyShortDate(record.start), color = Ink, fontSize = 15.sp)
             }
         }
@@ -628,7 +642,12 @@ private fun JourneyHero(record: JourneyRecord) {
     Box(Modifier.fillMaxWidth().height(190.dp).clip(RoundedCornerShape(22.dp))
         .background(Brush.horizontalGradient(record.kind.colors()))) {
         JourneyLandscape()
-        Image(painterResource(record.kind.art()), null, Modifier.align(Alignment.BottomEnd).size(174.dp))
+        Image(
+            painterResource(record.kind.art()),
+            null,
+            Modifier.align(Alignment.BottomEnd).padding(end = 10.dp).height(176.dp),
+            contentScale = androidx.compose.ui.layout.ContentScale.FillHeight
+        )
         Column(Modifier.align(Alignment.CenterStart).fillMaxWidth(.60f).padding(start = 16.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(record.subtitle()?.let { journeyText(it.first) + " " + it.second } ?: journeyText(record.kind.nameKey()),
@@ -640,8 +659,14 @@ private fun JourneyHero(record: JourneyRecord) {
             }
             if (record.kind == JourneyKind.PREGNANCY && record.due != null) {
                 val progress = (ChronoUnit.DAYS.between(record.due.minusDays(280), LocalDate.now()) / 280f).coerceIn(0f, 1f)
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth(.8f).height(5.dp)
-                    .clip(RoundedCornerShape(5.dp)), color = Forest, trackColor = SaatColors.panel(Color(0xFFCCD2AC)))
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth(.85f).height(6.dp).clip(RoundedCornerShape(6.dp)),
+                    color = Forest,
+                    trackColor = SaatColors.panel(Color(0xFFCCD2AC)),
+                    gapSize = 0.dp,
+                    drawStopIndicator = {}
+                )
             }
         }
     }
@@ -720,7 +745,12 @@ fun PersonalJourneyHost(
                     val art = selected?.art() ?: R.drawable.journey_mascot
                     Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(22.dp))
                         .background(Brush.horizontalGradient(selected?.colors() ?: listOf(SaatColors.panel(Color(0xFFF5F0DD)), SaatColors.panel(Color(0xFFE1E6BF)))))) {
-                        Image(painterResource(art), null, Modifier.align(Alignment.BottomEnd).size(145.dp))
+                        Image(
+                            painterResource(art),
+                            null,
+                            Modifier.align(Alignment.BottomEnd).padding(end = 10.dp).height(144.dp),
+                            contentScale = androidx.compose.ui.layout.ContentScale.FillHeight
+                        )
                         Text(journeyText("personal"), Modifier.align(Alignment.CenterStart).fillMaxWidth(.55f).padding(start = 14.dp),
                             color = Forest, fontSize = 22.sp, fontWeight = FontWeight.Bold)
                     }
