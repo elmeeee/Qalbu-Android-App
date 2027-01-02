@@ -35,13 +35,13 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.NightsStay
-import androidx.compose.material.icons.rounded.VolumeOff
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material.icons.rounded.Waves
 import androidx.compose.material3.Icon
@@ -63,6 +63,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
@@ -73,6 +74,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.kamy.saatApp.R
 import app.kamy.saatApp.design.components.pressScale
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.domain.audio.AmbienceMixRules
@@ -139,6 +141,21 @@ private fun LofiMoodPreset.visualStyle(): LayerVisualStyle = when (id) {
     )
 }
 
+private fun LofiAmbienceLayer.localizedNameRes(): Int = when (this) {
+    LofiAmbienceLayer.RAIN -> R.string.lofi_layer_rain_name
+    LofiAmbienceLayer.RIVER -> R.string.lofi_layer_river_name
+    LofiAmbienceLayer.FIRE -> R.string.lofi_layer_fire_name
+    LofiAmbienceLayer.NIGHT -> R.string.lofi_layer_night_name
+    LofiAmbienceLayer.LOFI_PAD -> R.string.lofi_layer_pad_name
+}
+
+private fun LofiMoodPreset.localizedTitleRes(): Int = when (id) {
+    "hujan_malam" -> R.string.lofi_preset_hujan_malam
+    "tepi_sungai" -> R.string.lofi_preset_tepi_sungai
+    "unggun_tenang" -> R.string.lofi_preset_unggun_tenang
+    else -> R.string.lofi_preset_fokus_penuh
+}
+
 /**
  * Reusable inline Lo-fi & nature ambience mixer used in both
  * the Audio & Tilawah bottom sheet and the floating player SleepTimerSheet.
@@ -162,18 +179,18 @@ fun LofiAmbienceMixerSection(
                     stiffness = Spring.StiffnessMediumLow
                 )
             ),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         // Header with tactile icon badge and animated clear pill
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
-                    .clip(RoundedCornerShape(13.dp))
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(11.dp))
                     .background(
                         Brush.linearGradient(
                             colors = listOf(Color(0xFF114B3C), Color(0xFF0A2E25))
@@ -185,25 +202,26 @@ fun LofiAmbienceMixerSection(
                     imageVector = Icons.Rounded.GraphicEq,
                     contentDescription = null,
                     tint = SaatColors.Gold,
-                    modifier = Modifier.size(21.dp)
+                    modifier = Modifier.size(18.dp)
                 )
             }
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(0.dp)) {
                 Text(
-                    text = "Suara Alam & Lo-fi",
-                    style = MaterialTheme.typography.titleMedium.copy(
+                    text = stringResource(R.string.lofi_title),
+                    style = MaterialTheme.typography.titleSmall.copy(
                         fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
                         letterSpacing = (-0.2).sp
                     ),
                     color = SaatColors.Slate900
                 )
                 Text(
                     text = if (ambienceState.hasActiveLayers) {
-                        "${ambienceState.activeLayerCount} layer aktif · ikut jeda & fade-out"
+                        stringResource(R.string.lofi_subtitle_active, ambienceState.activeLayerCount)
                     } else {
-                        "Pilih suasana atau atur volume tiap suara"
+                        stringResource(R.string.lofi_subtitle_idle)
                     },
-                    style = MaterialTheme.typography.bodySmall,
+                    fontSize = 11.5.sp,
                     color = if (ambienceState.hasActiveLayers) SaatColors.DeepEmerald else SaatColors.Slate500,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -238,12 +256,12 @@ fun LofiAmbienceMixerSection(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Close,
-                            contentDescription = "Matikan semua suara alam",
+                            contentDescription = stringResource(R.string.lofi_turn_off_all_cd),
                             tint = Color(0xFF9F3A2B),
                             modifier = Modifier.size(13.dp)
                         )
                         Text(
-                            text = "Matikan",
+                            text = stringResource(R.string.lofi_turn_off),
                             fontSize = 11.5.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Color(0xFF9F3A2B)
@@ -367,14 +385,14 @@ private fun MoodPresetCard(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 11.dp, vertical = 10.dp),
+                .padding(horizontal = 10.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(9.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Box(
                 modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .size(30.dp)
+                    .clip(RoundedCornerShape(9.dp))
                     .background(badgeBg),
                 contentAlignment = Alignment.Center
             ) {
@@ -382,21 +400,21 @@ private fun MoodPresetCard(
                     imageVector = style.icon,
                     contentDescription = null,
                     tint = iconTint,
-                    modifier = Modifier.size(18.dp)
+                    modifier = Modifier.size(16.dp)
                 )
             }
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = preset.title,
-                    fontSize = 12.5.sp,
+                    text = stringResource(preset.localizedTitleRes()),
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = titleColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${preset.volumes.size} suara",
-                    fontSize = 10.5.sp,
+                    text = stringResource(R.string.lofi_preset_sound_count, preset.volumes.size),
+                    fontSize = 10.sp,
                     color = if (selected) Color(0xFFD7E4DF) else SaatColors.Slate500,
                     maxLines = 1
                 )
@@ -404,16 +422,16 @@ private fun MoodPresetCard(
             if (selected) {
                 Box(
                     modifier = Modifier
-                        .size(18.dp)
+                        .size(16.dp)
                         .clip(CircleShape)
                         .background(SaatColors.Gold),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Check,
-                        contentDescription = "Preset aktif",
+                        contentDescription = stringResource(R.string.lofi_preset_active_cd),
                         tint = SaatColors.DeepEmerald,
-                        modifier = Modifier.size(12.dp)
+                        modifier = Modifier.size(11.dp)
                     )
                 }
             }
@@ -457,81 +475,82 @@ private fun AmbienceLayerRow(
     )
     val iconInteraction = remember { MutableInteractionSource() }
 
-    Column(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(11.dp)
+        // Tapping the icon toggles mute <-> restore previous volume immediately
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .pressScale(iconInteraction, pressedScale = 0.90f)
+                .clip(CircleShape)
+                .background(badgeBg)
+                .clickable(
+                    interactionSource = iconInteraction,
+                    indication = null
+                ) {
+                    onQuickToggle(if (active) 0f else lastNonZeroVolume)
+                },
+            contentAlignment = Alignment.Center
         ) {
-            // Tapping the icon toggles mute <-> restore previous volume immediately
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .pressScale(iconInteraction, pressedScale = 0.90f)
-                    .clip(CircleShape)
-                    .background(badgeBg)
-                    .clickable(
-                        interactionSource = iconInteraction,
-                        indication = null
-                    ) {
-                        onQuickToggle(if (active) 0f else lastNonZeroVolume)
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = if (active) style.icon else Icons.Rounded.VolumeOff,
-                    contentDescription = if (active) "Matikan ${layer.displayName}" else "Nyalakan ${layer.displayName}",
-                    tint = badgeIconTint,
-                    modifier = Modifier.size(18.dp)
-                )
-            }
+            val layerLabel = stringResource(layer.localizedNameRes())
+            Icon(
+                imageVector = if (active) style.icon else Icons.AutoMirrored.Rounded.VolumeOff,
+                contentDescription = stringResource(
+                    if (active) R.string.lofi_mute_cd else R.string.lofi_unmute_cd,
+                    layerLabel
+                ),
+                tint = badgeIconTint,
+                modifier = Modifier.size(17.dp)
+            )
+        }
 
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        val layerName = stringResource(layer.localizedNameRes())
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Text(
-                    text = layer.displayName,
-                    fontSize = 14.sp,
+                    text = layerName,
+                    fontSize = 13.sp,
                     fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
                     color = if (active) SaatColors.Slate900 else SaatColors.Slate700,
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
                 )
-                Text(
-                    text = layer.description,
-                    fontSize = 11.5.sp,
-                    color = SaatColors.Slate500,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(pillBg)
+                        .padding(horizontal = 7.dp, vertical = 2.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (!active) stringResource(R.string.lofi_off_label) else "${(volume * 100).roundToInt()}%",
+                        fontSize = 10.5.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = pillText
+                    )
+                }
             }
 
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(pillBg)
-                    .padding(horizontal = 9.dp, vertical = 4.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = if (!active) "Mati" else "${(volume * 100).roundToInt()}%",
-                    fontSize = 11.5.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = pillText,
-                    letterSpacing = 0.1.sp
-                )
-            }
+            TactileVolumeBar(
+                value = volume,
+                accent = style.accent,
+                label = layerName,
+                onValueChange = onVolumeChange
+            )
         }
-
-        TactileVolumeBar(
-            value = volume,
-            accent = style.accent,
-            label = layer.displayName,
-            onValueChange = onVolumeChange
-        )
     }
 }
 
@@ -547,8 +566,8 @@ private fun TactileVolumeBar(
     onValueChange: (Float) -> Unit
 ) {
     val density = LocalDensity.current
-    val thumbSize = 20.dp
-    val trackHeight = 8.dp
+    val thumbSize = 18.dp
+    val trackHeight = 6.dp
     val clamped = value.coerceIn(0f, 1f)
     val latestOnValueChange by rememberUpdatedState(onValueChange)
 
@@ -558,12 +577,13 @@ private fun TactileVolumeBar(
         label = "thumb_scale"
     )
 
+    val volumeA11y = stringResource(R.string.lofi_volume_cd, label)
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .height(28.dp)
+            .height(22.dp)
             .semantics {
-                contentDescription = "Volume $label"
+                contentDescription = volumeA11y
                 progressBarRangeInfo = ProgressBarRangeInfo(clamped, 0f..1f)
                 setProgress { target ->
                     latestOnValueChange(target.coerceIn(0f, 1f))

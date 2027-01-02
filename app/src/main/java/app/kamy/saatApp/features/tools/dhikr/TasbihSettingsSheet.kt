@@ -47,13 +47,41 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import app.kamy.saatApp.R
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.domain.tasbih.TasbihAmbientMode
 import app.kamy.saatApp.domain.tasbih.TasbihCustomRules
 import app.kamy.saatApp.domain.tasbih.TasbihTheme
 import kotlin.math.roundToInt
+
+private fun TasbihTheme.nameRes(): Int = when (this) {
+    TasbihTheme.NEBULA_GLASS -> R.string.tasbih_theme_nebula_name
+    TasbihTheme.EMERALD_GOLD -> R.string.tasbih_theme_emerald_name
+    TasbihTheme.PASTEL_2D -> R.string.tasbih_theme_pastel_name
+}
+
+private fun TasbihTheme.descRes(): Int = when (this) {
+    TasbihTheme.NEBULA_GLASS -> R.string.tasbih_theme_nebula_desc
+    TasbihTheme.EMERALD_GOLD -> R.string.tasbih_theme_emerald_desc
+    TasbihTheme.PASTEL_2D -> R.string.tasbih_theme_pastel_desc
+}
+
+private fun TasbihAmbientMode.nameRes(): Int = when (this) {
+    TasbihAmbientMode.NONE -> R.string.tasbih_ambient_none_name
+    TasbihAmbientMode.TENANG -> R.string.tasbih_ambient_tenang_name
+    TasbihAmbientMode.TEDUH -> R.string.tasbih_ambient_teduh_name
+    TasbihAmbientMode.SYAHDU -> R.string.tasbih_ambient_syahdu_name
+}
+
+private fun TasbihAmbientMode.descRes(): Int = when (this) {
+    TasbihAmbientMode.NONE -> R.string.tasbih_ambient_none_desc
+    TasbihAmbientMode.TENANG -> R.string.tasbih_ambient_tenang_desc
+    TasbihAmbientMode.TEDUH -> R.string.tasbih_ambient_teduh_desc
+    TasbihAmbientMode.SYAHDU -> R.string.tasbih_ambient_syahdu_desc
+}
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -89,14 +117,14 @@ fun TasbihSettingsSheet(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Text(
-                text = "Pengaturan Tasbih",
+                text = stringResource(R.string.tasbih_settings_title),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
 
             // 1. Themes
             Text(
-                text = "Tema Visual",
+                text = stringResource(R.string.tasbih_theme_section),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -123,8 +151,8 @@ fun TasbihSettingsSheet(
                         ThemeSwatch(theme = theme)
                         Spacer(Modifier.width(12.dp))
                         Column(modifier = Modifier.weight(1f)) {
-                            Text(theme.displayName, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                            Text(theme.subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(stringResource(theme.nameRes()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(theme.descRes()), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         if (selected) {
                             Icon(Icons.Outlined.CheckCircle, contentDescription = null, tint = SaatColors.DeepEmerald)
@@ -137,7 +165,7 @@ fun TasbihSettingsSheet(
 
             // 2. Cycle targets
             Text(
-                text = "Target Siklus",
+                text = stringResource(R.string.tasbih_target_section),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -164,7 +192,7 @@ fun TasbihSettingsSheet(
                         trailingIcon = {
                             Icon(
                                 imageVector = Icons.Outlined.Close,
-                                contentDescription = "Hapus target $t",
+                                contentDescription = stringResource(R.string.tasbih_remove_target_cd, t),
                                 modifier = Modifier
                                     .size(16.dp)
                                     .clickable { onRemoveCustomTarget(t) }
@@ -179,7 +207,7 @@ fun TasbihSettingsSheet(
                 FilterChip(
                     selected = false,
                     onClick = onRequestAddTarget,
-                    label = { Text("+ Target") }
+                    label = { Text(stringResource(R.string.tasbih_add_target_chip)) }
                 )
             }
 
@@ -187,7 +215,7 @@ fun TasbihSettingsSheet(
 
             // 3. Ambient Zen Pad (zero-KB procedural audio)
             Text(
-                text = "Musik Latar Meditasi (Tanpa Vokal & Perkusi)",
+                text = stringResource(R.string.tasbih_ambient_section),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -199,7 +227,7 @@ fun TasbihSettingsSheet(
                     FilterChip(
                         selected = mode == ambientMode,
                         onClick = { onSelectAmbientMode(mode) },
-                        label = { Text(mode.displayName) },
+                        label = { Text(stringResource(mode.nameRes())) },
                         colors = FilterChipDefaults.filterChipColors(
                             selectedContainerColor = SaatColors.DeepEmerald,
                             selectedLabelColor = Color.White
@@ -210,7 +238,7 @@ fun TasbihSettingsSheet(
             AnimatedVisibility(visible = ambientMode != TasbihAmbientMode.NONE) {
                 Column {
                     Text(
-                        text = "${ambientMode.description} · ${(ambientVolume * 100).roundToInt()}%",
+                        text = "${stringResource(ambientMode.descRes())} · ${(ambientVolume * 100).roundToInt()}%",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -227,15 +255,15 @@ fun TasbihSettingsSheet(
             // 4. Haptics & bead sound
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Suara butir", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                    Text("Bunyi klik lembut tiap butir bergeser", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.tasbih_bead_sound_title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.tasbih_bead_sound_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(checked = soundEnabled, onCheckedChange = onToggleSound)
             }
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Getaran halus", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-                    Text("Umpan balik haptik saat tap & selesai siklus", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.tasbih_haptics_title), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.tasbih_haptics_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Switch(checked = hapticsEnabled, onCheckedChange = onToggleHaptics)
             }
@@ -249,7 +277,7 @@ fun TasbihSettingsSheet(
             ) {
                 Icon(Icons.Outlined.Add, contentDescription = null)
                 Spacer(Modifier.width(6.dp))
-                Text("Tambah Zikir Pribadi")
+                Text(stringResource(R.string.tasbih_add_custom_btn))
             }
 
             Spacer(Modifier.height(12.dp))

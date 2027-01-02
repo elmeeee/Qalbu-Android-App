@@ -1,6 +1,9 @@
 package app.kamy.saatApp.features.tools
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -76,6 +79,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.kamy.saatApp.R
+import app.kamy.saatApp.design.components.pressScale
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.design.theme.SaatSpacing
 import app.kamy.saatApp.domain.tasbih.CustomDhikr
@@ -128,7 +132,8 @@ fun DhikrScreen(onBack: () -> Unit) {
     var pulseKey by remember { mutableIntStateOf(0) }
     val chipListState = rememberLazyListState()
 
-    val allItems = remember(customDhikrList, context) {
+    val customFallbackMeaning = stringResource(R.string.tasbih_custom_meaning_fallback)
+    val allItems = remember(customDhikrList, context, customFallbackMeaning) {
         val builtIn = DhikrStore.presets.map { preset ->
             DhikrDisplayItem(
                 id = preset.id,
@@ -145,7 +150,7 @@ fun DhikrScreen(onBack: () -> Unit) {
                 chipLabel = item.latin,
                 arabic = item.arabic,
                 transliteration = item.latin,
-                meaning = item.meaning.ifBlank { "Zikir pribadi" },
+                meaning = item.meaning.ifBlank { customFallbackMeaning },
                 defaultTarget = item.target,
                 customSource = item
             )
@@ -208,13 +213,37 @@ fun DhikrScreen(onBack: () -> Unit) {
                 .navigationBarsPadding()
         ) {
             // Unified Top Bar with quick Ambient Music toggle & Tasbih Settings trigger
+            val themeLabel = stringResource(
+                when (selectedTheme) {
+                    TasbihTheme.NEBULA_GLASS -> R.string.tasbih_theme_nebula_name
+                    TasbihTheme.EMERALD_GOLD -> R.string.tasbih_theme_emerald_name
+                    TasbihTheme.PASTEL_2D -> R.string.tasbih_theme_pastel_name
+                }
+            )
+            val ambientLabel = stringResource(
+                when (ambientMode) {
+                    TasbihAmbientMode.NONE -> R.string.tasbih_ambient_none_name
+                    TasbihAmbientMode.TENANG -> R.string.tasbih_ambient_tenang_name
+                    TasbihAmbientMode.TEDUH -> R.string.tasbih_ambient_teduh_name
+                    TasbihAmbientMode.SYAHDU -> R.string.tasbih_ambient_syahdu_name
+                }
+            )
+            val moodLabel = stringResource(
+                when (skyMood) {
+                    app.kamy.saatApp.domain.tasbih.TasbihSkyMood.SUBUH -> R.string.tasbih_mood_subuh
+                    app.kamy.saatApp.domain.tasbih.TasbihSkyMood.DZUHUR -> R.string.tasbih_mood_dzuhur
+                    app.kamy.saatApp.domain.tasbih.TasbihSkyMood.ASHAR -> R.string.tasbih_mood_ashar
+                    app.kamy.saatApp.domain.tasbih.TasbihSkyMood.MAGHRIB -> R.string.tasbih_mood_maghrib
+                    app.kamy.saatApp.domain.tasbih.TasbihSkyMood.ISYA -> R.string.tasbih_mood_isya
+                }
+            )
             Box(modifier = Modifier.fillMaxWidth()) {
                 app.kamy.saatApp.features.tools.components.SpiritualToolTopBar(
                     title = stringResource(R.string.dhikr_title),
                     subtitle = if (ambientMode != TasbihAmbientMode.NONE) {
-                        "${selectedTheme.displayName} · ${ambientMode.displayName}"
+                        "$themeLabel · $ambientLabel"
                     } else {
-                        "${selectedTheme.displayName} · ${skyMood.label}"
+                        "$themeLabel · $moodLabel"
                     },
                     onBack = onBack
                 )
@@ -234,14 +263,14 @@ fun DhikrScreen(onBack: () -> Unit) {
                     ) {
                         Icon(
                             imageVector = if (ambientMode == TasbihAmbientMode.NONE) Icons.Outlined.MusicOff else Icons.Outlined.MusicNote,
-                            contentDescription = "Ganti musik latar meditasi",
+                            contentDescription = stringResource(R.string.tasbih_ambient_toggle_cd),
                             tint = if (ambientMode == TasbihAmbientMode.NONE) SaatColors.Slate500 else SaatColors.DeepEmerald
                         )
                     }
                     IconButton(onClick = { showSettingsSheet = true }) {
                         Icon(
                             imageVector = Icons.Outlined.Tune,
-                            contentDescription = "Pengaturan tasbih",
+                            contentDescription = stringResource(R.string.tasbih_settings_cd),
                             tint = SaatColors.DeepEmerald
                         )
                     }
@@ -273,7 +302,7 @@ fun DhikrScreen(onBack: () -> Unit) {
                     FilterChip(
                         selected = false,
                         onClick = { showAddCustomDhikrDialog = true },
-                        label = { Text("+ Zikir") },
+                        label = { Text(stringResource(R.string.tasbih_add_dhikr_chip)) },
                         leadingIcon = { Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(16.dp)) }
                     )
                 }
@@ -304,133 +333,147 @@ fun DhikrScreen(onBack: () -> Unit) {
                 val cycle = TasbihGeometry.cycleNumber(pageCount, pageTarget)
                 val leftCount = (pageTarget - (pageCount % pageTarget).let { if (pageCount > 0 && it == 0) pageTarget else it }).coerceAtLeast(0)
                 val progress = TasbihGeometry.cycleProgress(pageCount, pageTarget)
+                val animatedBarProgress by animateFloatAsState(
+                    targetValue = progress,
+                    animationSpec = tween(260, easing = FastOutSlowInEasing),
+                    label = "dhikr_bar_progress"
+                )
 
                 Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(horizontal = 16.dp),
+                    modifier = Modifier.fillMaxSize(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    // 1. Arabic (if present)
-                    if (item.arabic.isNotBlank()) {
-                        Text(
-                            text = item.arabic,
-                            style = MaterialTheme.typography.headlineMedium.copy(fontSize = 28.sp, lineHeight = 42.sp),
-                            color = SaatColors.DeepEmerald,
-                            textAlign = TextAlign.Center
-                        )
-                        Spacer(Modifier.height(6.dp))
-                    }
-
-                    // 2. Transliteration & Meaning (+ edit button for custom dhikr)
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = item.transliteration,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = SaatColors.Teal,
-                            fontWeight = FontWeight.Bold,
-                            textAlign = TextAlign.Center
-                        )
-                        item.customSource?.let { custom ->
-                            Spacer(Modifier.width(4.dp))
-                            IconButton(
-                                onClick = { editingCustomDhikr = custom },
-                                modifier = Modifier.size(24.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Edit,
-                                    contentDescription = "Ubah zikir pribadi",
-                                    tint = SaatColors.Slate500,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                        }
-                    }
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = item.meaning,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = SaatColors.Slate500,
-                        textAlign = TextAlign.Center
-                    )
-
-                    Spacer(Modifier.height(10.dp))
-
-                    // 3. Target, Stats & Page Nav
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        if (pageIndex > 0) {
-                            IconButton(
-                                onClick = { scope.launch { pagerState.animateScrollToPage(pageIndex - 1) } },
-                                modifier = Modifier.size(24.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = "Previous",
-                                    tint = SaatColors.Slate500,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                            Spacer(Modifier.width(6.dp))
-                        }
-
-                        Text(
-                            text = "Target $pageTarget · sisa $leftCount",
-                            style = MaterialTheme.typography.labelMedium,
-                            color = SaatColors.Slate500,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.clickable { showSettingsSheet = true }
-                        )
-
-                        if (pageIndex < allItems.size - 1) {
-                            Spacer(Modifier.width(6.dp))
-                            IconButton(
-                                onClick = { scope.launch { pagerState.animateScrollToPage(pageIndex + 1) } },
-                                modifier = Modifier.size(24.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.ChevronRight,
-                                    contentDescription = "Next",
-                                    tint = SaatColors.Slate500,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                            }
-                        }
-                    }
-
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = "Siklus $cycle  ·  Hari ini $todayCount  ·  Total $totalCount",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = SaatColors.Slate500.copy(alpha = 0.85f)
-                    )
-
-                    Spacer(Modifier.height(6.dp))
-
-                    // 4. Progress
-                    LinearProgressIndicator(
-                        progress = { progress },
+                    // Header content keeps comfortable horizontal margin
+                    Column(
                         modifier = Modifier
-                            .fillMaxWidth(0.7f)
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(3.dp)),
-                        color = SaatColors.Teal,
-                        trackColor = SaatColors.SageTint
-                    )
+                            .fillMaxWidth()
+                            .padding(horizontal = 24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        // 1. Arabic (if present)
+                        if (item.arabic.isNotBlank()) {
+                            Text(
+                                text = item.arabic,
+                                style = MaterialTheme.typography.headlineMedium.copy(fontSize = 29.sp, lineHeight = 44.sp),
+                                color = SaatColors.DeepEmerald,
+                                textAlign = TextAlign.Center
+                            )
+                            Spacer(Modifier.height(6.dp))
+                        }
 
-                    Spacer(Modifier.height(14.dp))
+                        // 2. Transliteration & Meaning (+ edit button for custom dhikr)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                text = item.transliteration,
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = SaatColors.Teal,
+                                fontWeight = FontWeight.Bold,
+                                textAlign = TextAlign.Center
+                            )
+                            item.customSource?.let { custom ->
+                                Spacer(Modifier.width(4.dp))
+                                IconButton(
+                                    onClick = { editingCustomDhikr = custom },
+                                    modifier = Modifier.size(24.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Edit,
+                                        contentDescription = stringResource(R.string.tasbih_edit_custom_cd),
+                                        tint = SaatColors.Slate500,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            }
+                        }
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            text = item.meaning,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = SaatColors.Slate500,
+                            textAlign = TextAlign.Center
+                        )
 
-                    // 5. Curved 2.5D Tasbih Counter (Nebula Glass / Emerald Gold / Pastel 2D)
+                        Spacer(Modifier.height(12.dp))
+
+                        // 3. Target, Stats & Page Nav
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            if (pageIndex > 0) {
+                                IconButton(
+                                    onClick = { scope.launch { pagerState.animateScrollToPage(pageIndex - 1) } },
+                                    modifier = Modifier.size(24.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                                        contentDescription = "Previous",
+                                        tint = SaatColors.Slate500,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                                Spacer(Modifier.width(6.dp))
+                            }
+
+                            Text(
+                                text = stringResource(R.string.tasbih_target_remaining, pageTarget, leftCount),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = SaatColors.Slate700,
+                                fontWeight = FontWeight.SemiBold,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.clickable { showSettingsSheet = true }
+                            )
+
+                            if (pageIndex < allItems.size - 1) {
+                                Spacer(Modifier.width(6.dp))
+                                IconButton(
+                                    onClick = { scope.launch { pagerState.animateScrollToPage(pageIndex + 1) } },
+                                    modifier = Modifier.size(24.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.ChevronRight,
+                                        contentDescription = "Next",
+                                        tint = SaatColors.Slate500,
+                                        modifier = Modifier.size(16.dp)
+                                    )
+                                }
+                            }
+                        }
+
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.tasbih_stats_summary, cycle, todayCount, totalCount),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = SaatColors.Slate500.copy(alpha = 0.88f)
+                        )
+
+                        Spacer(Modifier.height(8.dp))
+
+                        // 4. Smooth gapless progress bar (no M3 stop dot)
+                        LinearProgressIndicator(
+                            progress = { animatedBarProgress },
+                            modifier = Modifier
+                                .fillMaxWidth(0.66f)
+                                .height(5.dp)
+                                .clip(RoundedCornerShape(3.dp)),
+                            color = SaatColors.Teal,
+                            trackColor = SaatColors.DeepEmerald.copy(alpha = 0.10f),
+                            gapSize = 0.dp,
+                            drawStopIndicator = {}
+                        )
+                    }
+
+                    Spacer(Modifier.height(16.dp))
+
+                    // 5. Full-bleed edge-to-edge frameless Curved Tasbih (zero horizontal padding)
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(340.dp)
+                            .height(292.dp)
                             .coachMarkTarget(
                                 coachMarkState,
                                 0,
@@ -484,12 +527,18 @@ fun DhikrScreen(onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
+                    val minusInteraction = remember { MutableInteractionSource() }
                     Surface(
                         modifier = Modifier
                             .width(68.dp)
                             .height(52.dp)
+                            .pressScale(minusInteraction, pressedScale = 0.95f)
                             .clip(RoundedCornerShape(26.dp))
-                            .clickable(enabled = currentPresetCount > 0) {
+                            .clickable(
+                                interactionSource = minusInteraction,
+                                indication = null,
+                                enabled = currentPresetCount > 0
+                            ) {
                                 DhikrStore.decrement(context, activeItem.id)
                                 sessionVersion++
                                 if (hapticsEnabled) tapHaptic()
@@ -510,12 +559,17 @@ fun DhikrScreen(onBack: () -> Unit) {
                         }
                     }
 
+                    val resetInteraction = remember { MutableInteractionSource() }
                     Surface(
                         modifier = Modifier
                             .weight(1f)
                             .height(52.dp)
+                            .pressScale(resetInteraction, pressedScale = 0.96f)
                             .clip(RoundedCornerShape(26.dp))
-                            .clickable { showResetBottomSheet = true },
+                            .clickable(
+                                interactionSource = resetInteraction,
+                                indication = null
+                            ) { showResetBottomSheet = true },
                         shape = RoundedCornerShape(26.dp),
                         color = SaatColors.PureWhite,
                         shadowElevation = 2.dp,
@@ -531,23 +585,27 @@ fun DhikrScreen(onBack: () -> Unit) {
                         }
                     }
 
+                    val endInteraction = remember { MutableInteractionSource() }
                     Surface(
                         modifier = Modifier
                             .weight(1f)
                             .height(52.dp)
+                            .pressScale(endInteraction, pressedScale = 0.96f)
                             .clip(RoundedCornerShape(26.dp))
-                            .clickable { showEndBottomSheet = true },
+                            .clickable(
+                                interactionSource = endInteraction,
+                                indication = null
+                            ) { showEndBottomSheet = true },
                         shape = RoundedCornerShape(26.dp),
-                        color = SaatColors.PureWhite,
-                        shadowElevation = 2.dp,
-                        border = BorderStroke(1.dp, Color(0xFFE2E8F0))
+                        color = SaatColors.DeepEmerald,
+                        shadowElevation = 3.dp
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Text(
                                 text = stringResource(R.string.tasbih_end_button),
                                 style = MaterialTheme.typography.bodyLarge,
                                 fontWeight = FontWeight.Bold,
-                                color = SaatColors.DeepEmerald
+                                color = Color(0xFFFFFBF2)
                             )
                         }
                     }
@@ -638,6 +696,8 @@ fun DhikrScreen(onBack: () -> Unit) {
         }
 
         // Bottom Sheets for Reset and End
+        val resetMessage = stringResource(R.string.tasbih_reset_snackbar)
+        val undoLabel = stringResource(R.string.tasbih_undo)
         if (showResetBottomSheet) {
             TasbihResetBottomSheet(
                 count = currentPresetCount,
@@ -653,8 +713,8 @@ fun DhikrScreen(onBack: () -> Unit) {
                         scope.launch {
                             snackbarHostState.currentSnackbarData?.dismiss()
                             val result = snackbarHostState.showSnackbar(
-                                message = "Hitungan diatur ulang",
-                                actionLabel = "Urungkan",
+                                message = resetMessage,
+                                actionLabel = undoLabel,
                                 duration = SnackbarDuration.Short
                             )
                             if (result == SnackbarResult.ActionPerformed) {

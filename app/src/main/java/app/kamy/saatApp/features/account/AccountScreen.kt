@@ -583,10 +583,10 @@ private fun AccountSettingsContent(
             Spacer(Modifier.height(16.dp))
 
             // 1. General settings
-            SettingsSectionHeader(stringResource(R.string.settings_section_general))
+            SettingsSectionHeader(stringResource(R.string.settings_section_general), R.drawable.saat_nav_art_general)
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_language,
+                    iconRes = R.drawable.saat_setting_art_language,
                     title = stringResource(R.string.settings_item_language),
                     subtitle = stringResource(state.appLanguage.labelRes),
                     onClick = { vm.openLanguageSheet() },
@@ -594,7 +594,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_user,
+                    iconRes = R.drawable.saat_setting_art_user,
                     title = journeyText("gender"),
                     subtitle = journeyText(when (rememberJourneyState().gender) {
                         JourneyGender.MALE -> "male"
@@ -604,7 +604,7 @@ private fun AccountSettingsContent(
                     onClick = onOpenGender, showChevron = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_translator,
+                    iconRes = R.drawable.saat_setting_art_translator,
                     title = stringResource(R.string.reading_translator),
                     subtitle = state.selectedTranslationName.ifBlank { LocalQuranConfig.translationForAppLanguage(state.appLanguage).authorName },
                     onClick = { vm.openTranslator() },
@@ -612,7 +612,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_verse,
+                    iconRes = R.drawable.saat_setting_art_verse,
                     title = stringResource(R.string.reading_style_title),
                     subtitle = stringResource(
                         when (state.readingStyle) {
@@ -625,7 +625,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_notification,
+                    iconRes = R.drawable.saat_setting_art_notification,
                     title = stringResource(R.string.settings_item_notification),
                     subtitle = stringResource(R.string.settings_item_advance_options),
                     onClick = onOpenNotificationAdhan,
@@ -640,7 +640,7 @@ private fun AccountSettingsContent(
             SettingsSectionHeader(stringResource(R.string.settings_section_prayer_calc))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_madhab,
+                    iconRes = R.drawable.saat_setting_art_madhab,
                     title = stringResource(R.string.settings_item_madhab),
                     subtitle = stringResource(state.prayerMadhab.displayNameRes),
                     onClick = { vm.openMadhabSheet() },
@@ -648,7 +648,7 @@ private fun AccountSettingsContent(
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_institution,
+                    iconRes = R.drawable.saat_setting_art_institution,
                     title = stringResource(R.string.settings_item_institution),
                     subtitle = state.prayerMethod.organization,
                     onClick = { vm.togglePrayerSheet(true) },
@@ -695,28 +695,28 @@ private fun AccountSettingsContent(
             SettingsSectionHeader(stringResource(R.string.settings_section_about_saat))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_about,
+                    iconRes = R.drawable.saat_setting_art_about,
                     title = stringResource(R.string.settings_item_about),
                     onClick = onOpenAbout,
                     showChevron = true,
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_privacy,
+                    iconRes = R.drawable.saat_setting_art_privacy,
                     title = stringResource(R.string.settings_item_privacy),
                     onClick = onOpenPrivacyPolicy,
                     showChevron = true,
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_terms,
+                    iconRes = R.drawable.saat_setting_art_terms,
                     title = stringResource(R.string.settings_item_terms),
                     onClick = onOpenTerms,
                     showChevron = true,
                     showDivider = true
                 )
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_update,
+                    iconRes = R.drawable.saat_setting_art_update,
                     title = stringResource(R.string.settings_item_check_update),
                     subtitle = stringResource(R.string.settings_item_up_to_date),
                     onClick = onCheckUpdate,
@@ -868,7 +868,7 @@ fun NotificationAdhanScreen(
             SettingsSectionHeader(stringResource(R.string.channel_live_prayer_countdown))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_notification,
+                    iconRes = R.drawable.saat_setting_art_notification,
                     title = stringResource(R.string.setting_live_prayer_countdown),
                     subtitle = if (state.liveCountdownEnabled) stringResource(R.string.state_on) else stringResource(R.string.state_off),
                     checked = state.liveCountdownEnabled,
@@ -890,7 +890,7 @@ fun NotificationAdhanScreen(
             SettingsSectionHeader(stringResource(R.string.notif_section_reading))
             SettingsCard {
                 SettingsCustomRow(
-                    iconRes = R.drawable.settings_ui_verse,
+                    iconRes = R.drawable.saat_setting_art_verse,
                     title = stringResource(R.string.reading_daily_verse),
                     subtitle = if (state.dailyVerseEnabled) stringResource(R.string.state_on) else stringResource(R.string.state_off),
                     checked = state.dailyVerseEnabled,
@@ -985,7 +985,7 @@ fun NotificationAdhanScreen(
                         showDivider = true
                     )
                     SettingsCustomRow(
-                        iconRes = R.drawable.settings_ui_notification,
+                        iconRes = R.drawable.saat_setting_art_notification,
                         title = journeyText("pauseReminders"),
                         subtitle = if (journeyState.pauseReminders) stringResource(R.string.state_on) else stringResource(R.string.state_off),
                         checked = journeyState.pauseReminders,
@@ -1201,16 +1201,28 @@ private fun SettingsCard(
 }
 
 @Composable
-private fun SettingsSectionHeader(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.bodyMedium.copy(
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold
-        ),
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 4.dp, bottom = 6.dp, top = 8.dp)
-    )
+private fun SettingsSectionHeader(text: String, iconRes: Int? = null) {
+    Row(
+        modifier = Modifier.padding(start = 4.dp, bottom = 6.dp, top = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        if (iconRes != null) {
+            Image(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(22.dp)
+            )
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Bold
+            ),
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
 }
 
 @Composable
@@ -1323,7 +1335,7 @@ private fun UpToDateSheet(
                 contentAlignment = Alignment.Center
             ) {
                 Image(
-                    painter = painterResource(R.drawable.ic_update_custom),
+                    painter = painterResource(R.drawable.saat_setting_art_update),
                     contentDescription = null,
                     modifier = Modifier.size(36.dp)
                 )

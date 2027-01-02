@@ -1,11 +1,17 @@
 package app.kamy.saatApp.features.tools.dhikr
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -17,66 +23,100 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.res.imageResource
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
-import app.kamy.saatApp.R
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import app.kamy.saatApp.R
 import app.kamy.saatApp.domain.tasbih.TasbihGeometry
 import app.kamy.saatApp.domain.tasbih.TasbihSkyMood
 import app.kamy.saatApp.domain.tasbih.TasbihTheme
 import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private val NebulaPalettes = listOf(
-    listOf(Color(0xFF0E1B4D), Color(0xFF2E5BFF), Color(0xFF7BE3FF)),
-    listOf(Color(0xFF2E1047), Color(0xFF9333EA), Color(0xFFF9A8D4)),
-    listOf(Color(0xFF06322B), Color(0xFF0D9488), Color(0xFF6EE7B7)),
-    listOf(Color(0xFF3E190C), Color(0xFFEA580C), Color(0xFFFCD34D)),
-    listOf(Color(0xFF1E1B4B), Color(0xFF6366F1), Color(0xFFC4B5FD)),
-    listOf(Color(0xFF3F1228), Color(0xFFDB2777), Color(0xFFFBCFE8)),
-    listOf(Color(0xFF0A2A3B), Color(0xFF0284C7), Color(0xFFBAE6FD))
+private data class TasbihAccentPalette(
+    val ringStart: Color,
+    val ringEnd: Color,
+    val ringTrack: Color,
+    val cord: Color,
+    val cordHighlight: Color,
+    val primaryText: Color,
+    val mutedText: Color,
+    val cycleLabel: Color,
+    val glow: Color
 )
 
-private val PastelColors = listOf(
-    Color(0xFF86EFAC),
-    Color(0xFFC4B5FD),
-    Color(0xFFFDBA74),
-    Color(0xFF7DD3FC),
-    Color(0xFFFEF3C7)
-)
+private fun TasbihTheme.accentPalette(): TasbihAccentPalette = when (this) {
+    TasbihTheme.EMERALD_GOLD -> TasbihAccentPalette(
+        ringStart = Color(0xFF0E6249),
+        ringEnd = Color(0xFFD9A441),
+        ringTrack = Color(0xFF0E4F3C).copy(alpha = 0.10f),
+        cord = Color(0xFFBFA062).copy(alpha = 0.72f),
+        cordHighlight = Color(0xFFF6E0A6).copy(alpha = 0.65f),
+        primaryText = Color(0xFF14241E),
+        mutedText = Color(0xFF5D6B65),
+        cycleLabel = Color(0xFF9E7423),
+        glow = Color(0xFFD9A441)
+    )
+    TasbihTheme.NEBULA_GLASS -> TasbihAccentPalette(
+        ringStart = Color(0xFF3A4EA8),
+        ringEnd = Color(0xFF8B5CF6),
+        ringTrack = Color(0xFF3A4EA8).copy(alpha = 0.11f),
+        cord = Color(0xFF8B93C4).copy(alpha = 0.68f),
+        cordHighlight = Color(0xFFE0E5FF).copy(alpha = 0.65f),
+        primaryText = Color(0xFF1A1D2E),
+        mutedText = Color(0xFF5F647B),
+        cycleLabel = Color(0xFF5A45B5),
+        glow = Color(0xFF8B5CF6)
+    )
+    TasbihTheme.PASTEL_2D -> TasbihAccentPalette(
+        ringStart = Color(0xFFC97822),
+        ringEnd = Color(0xFFEAAC4B),
+        ringTrack = Color(0xFF8F5A20).copy(alpha = 0.11f),
+        cord = Color(0xFF6B5542).copy(alpha = 0.65f),
+        cordHighlight = Color(0xFFF5D8A9).copy(alpha = 0.55f),
+        primaryText = Color(0xFF2B2219),
+        mutedText = Color(0xFF706153),
+        cycleLabel = Color(0xFFB0681C),
+        glow = Color(0xFFEAAC4B)
+    )
+}
 
+/**
+ * Full-bleed, frameless curved 2.5D tasbih track designed to sit directly on the
+ * screen surface with zero enclosing card background and edge-to-edge cord travel.
+ */
 @Composable
 fun CurvedTasbihView(
     count: Int,
@@ -89,72 +129,109 @@ fun CurvedTasbihView(
     modifier: Modifier = Modifier
 ) {
     val beadImage = ImageBitmap.imageResource(theme.beadDrawable())
+    val palette = remember(theme) { theme.accentPalette() }
     val scope = rememberCoroutineScope()
+
     val slideOffset = remember { Animatable(0f) }
-    val rippleProgress = remember { Animatable(0f) }
+    val pressScale = remember { Animatable(1f) }
+    val rippleProgress = remember { Animatable(1f) }
+    val celebrationProgress = remember { Animatable(1f) }
     var dragAccum by remember { mutableFloatStateOf(0f) }
+    var prevCount by remember { mutableIntStateOf(count) }
+    val isCountingUp = count >= prevCount
 
     val cycle = TasbihGeometry.cycleNumber(count, target)
     val rawProgress = TasbihGeometry.cycleProgress(count, target)
     val animatedProgress by animateFloatAsState(
         targetValue = rawProgress,
-        animationSpec = tween(durationMillis = 260, easing = FastOutSlowInEasing),
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = 380f
+        ),
         label = "tasbih_ring_progress"
     )
 
-    val isDarkSky = theme == TasbihTheme.NEBULA_GLASS ||
-        (theme == TasbihTheme.EMERALD_GOLD && TasbihGeometry.isDarkBackdrop(skyMood))
-    val primaryTextColor = if (isDarkSky) Color(0xFFFFF8EB) else Color(0xFF1E293B)
-    val mutedTextColor = if (isDarkSky) Color(0xFFF3D697).copy(alpha = 0.88f) else Color(0xFF64748B)
-    val ringTrackColor = if (isDarkSky) Color.White.copy(alpha = 0.16f) else Color(0xFF124C31).copy(alpha = 0.12f)
-    val ringFillColor = when (theme) {
-        TasbihTheme.NEBULA_GLASS -> Color(0xFFF3D697)
-        TasbihTheme.EMERALD_GOLD -> Color(0xFFF3D697)
-        TasbihTheme.PASTEL_2D -> Color(0xFFD97706)
+    LaunchedEffect(count) {
+        if (count > 0 && count != prevCount && count % target.coerceAtLeast(1) == 0) {
+            celebrationProgress.snapTo(0f)
+            celebrationProgress.animateTo(
+                targetValue = 1f,
+                animationSpec = tween(durationMillis = 620, easing = FastOutSlowInEasing)
+            )
+        }
+        prevCount = count
     }
 
     LaunchedEffect(pulseKey) {
         if (pulseKey > 0) {
-            scope.launch {
-                slideOffset.snapTo(1f)
+            launch {
+                slideOffset.snapTo(0.92f)
                 slideOffset.animateTo(
                     targetValue = 0f,
                     animationSpec = spring(
-                        dampingRatio = 0.68f,
-                        stiffness = 320f
+                        dampingRatio = 0.78f,
+                        stiffness = 440f
                     )
                 )
             }
-            scope.launch {
+            launch {
                 rippleProgress.snapTo(0f)
                 rippleProgress.animateTo(
                     targetValue = 1f,
-                    animationSpec = tween(durationMillis = 480, easing = FastOutSlowInEasing)
+                    animationSpec = tween(durationMillis = 360, easing = FastOutSlowInEasing)
                 )
             }
         }
     }
 
+    val countA11y = stringResource(R.string.tasbih_count_cd, count, target)
     BoxWithConstraints(
         modifier = modifier
-            .clip(RoundedCornerShape(28.dp))
             .semantics {
-                contentDescription = "Hitung zikir, $count dari $target"
+                contentDescription = countA11y
             }
             .pointerInput(Unit) {
-                detectTapGestures { onTap() }
+                detectTapGestures(
+                    onPress = {
+                        scope.launch {
+                            pressScale.animateTo(
+                                targetValue = 0.93f,
+                                animationSpec = tween(durationMillis = 90, easing = FastOutSlowInEasing)
+                            )
+                        }
+                        tryAwaitRelease()
+                        scope.launch {
+                            pressScale.animateTo(
+                                targetValue = 1f,
+                                animationSpec = spring(
+                                    dampingRatio = 0.65f,
+                                    stiffness = 520f
+                                )
+                            )
+                        }
+                    },
+                    onTap = { onTap() }
+                )
             }
             .pointerInput(Unit) {
                 detectHorizontalDragGestures(
+                    onDragStart = {
+                        scope.launch {
+                            pressScale.animateTo(0.96f, tween(90, easing = FastOutSlowInEasing))
+                        }
+                    },
                     onHorizontalDrag = { _, dragAmount ->
                         dragAccum += dragAmount
-                        val preview = (-dragAccum / 140f).coerceIn(-0.85f, 0.85f)
+                        val preview = (-dragAccum / 120f).coerceIn(-0.95f, 0.95f)
                         scope.launch { slideOffset.snapTo(preview) }
                     },
                     onDragEnd = {
-                        val shouldAdvance = dragAccum < -55f
-                        val shouldUndo = dragAccum > 85f
+                        val shouldAdvance = dragAccum < -48f
+                        val shouldUndo = dragAccum > 72f
                         dragAccum = 0f
+                        scope.launch {
+                            pressScale.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = 480f))
+                        }
                         when {
                             shouldAdvance -> onTap()
                             shouldUndo -> onDecrement()
@@ -163,230 +240,291 @@ fun CurvedTasbihView(
                             slideOffset.animateTo(
                                 targetValue = 0f,
                                 animationSpec = spring(
-                                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                                    stiffness = Spring.StiffnessMedium
+                                    dampingRatio = 0.78f,
+                                    stiffness = 440f
                                 )
                             )
                         }
                     },
                     onDragCancel = {
                         dragAccum = 0f
-                        scope.launch { slideOffset.animateTo(0f) }
+                        scope.launch {
+                            pressScale.animateTo(1f, tween(140))
+                            slideOffset.animateTo(0f, spring(dampingRatio = 0.8f, stiffness = 400f))
+                        }
                     }
                 )
             }
     ) {
-        val ringCenterYDp = maxHeight * 0.34f
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            // 1. Dynamic sky mood backdrop
-            drawTasbihBackdrop(theme = theme, skyMood = skyMood)
+        val ringCenterYDp = maxHeight * 0.30f
 
+        Canvas(modifier = Modifier.fillMaxSize()) {
             val width = size.width
             val height = size.height
 
-            // 2. Center circular progress ring
-            val ringCenter = Offset(width / 2f, height * 0.34f)
-            val ringRadius = (minOf(width, height) * 0.21f).coerceIn(58.dp.toPx(), 84.dp.toPx())
-            val ringStroke = 7.dp.toPx()
+            // 1. Minimal floating circular progress dial (no enclosing card background)
+            val ringCenter = Offset(width / 2f, height * 0.30f)
+            val ringRadius = (minOf(width, height) * 0.21f).coerceIn(54.dp.toPx(), 70.dp.toPx())
+            val ringStroke = 6.dp.toPx()
 
+            // Soft floating shadow halo beneath the dial
             drawCircle(
-                color = if (isDarkSky) Color.Black.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.72f),
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        Color(0xFF0E3328).copy(alpha = 0.08f),
+                        Color.Transparent
+                    ),
+                    center = Offset(ringCenter.x, ringCenter.y + 4.dp.toPx()),
+                    radius = ringRadius * 1.32f
+                ),
+                radius = ringRadius * 1.32f,
+                center = Offset(ringCenter.x, ringCenter.y + 4.dp.toPx())
+            )
+
+            // Crisp soft-white inner dial disc
+            drawCircle(
+                color = Color.White.copy(alpha = 0.90f),
                 radius = ringRadius,
                 center = ringCenter
             )
+
+            // Cycle completion expanding golden halo
+            val celebration = celebrationProgress.value
+            if (celebration in 0.01f..0.99f) {
+                val cAlpha = (1f - celebration) * 0.55f
+                drawCircle(
+                    color = palette.glow.copy(alpha = cAlpha),
+                    radius = ringRadius * (1.0f + celebration * 0.38f),
+                    center = ringCenter,
+                    style = Stroke(width = (3.5f * (1f - celebration) + 0.5f).dp.toPx())
+                )
+            }
+
+            // Progress ring track
             drawCircle(
-                color = ringTrackColor,
+                color = palette.ringTrack,
                 radius = ringRadius,
                 center = ringCenter,
                 style = Stroke(width = ringStroke)
             )
-            drawArc(
-                color = ringFillColor,
-                startAngle = -90f,
-                sweepAngle = 360f * animatedProgress,
-                useCenter = false,
-                topLeft = Offset(ringCenter.x - ringRadius, ringCenter.y - ringRadius),
-                size = Size(ringRadius * 2f, ringRadius * 2f),
-                style = Stroke(width = ringStroke, cap = StrokeCap.Round)
-            )
 
-            // 3. Curved bead track geometry
-            val arcCenterY = height * 0.78f
-            val arcLift = height * 0.24f
-            val horizontalSpread = width * 0.54f
-            val baseBeadRadius = (minOf(width, height) * 0.115f).coerceIn(28.dp.toPx(), 44.dp.toPx())
+            // Active gradient progress arc
+            if (animatedProgress > 0.002f) {
+                val sweep = 360f * animatedProgress
+                drawArc(
+                    brush = Brush.linearGradient(
+                        colors = listOf(palette.ringStart, palette.ringEnd),
+                        start = Offset(ringCenter.x - ringRadius, ringCenter.y - ringRadius),
+                        end = Offset(ringCenter.x + ringRadius, ringCenter.y + ringRadius)
+                    ),
+                    startAngle = -90f,
+                    sweepAngle = sweep,
+                    useCenter = false,
+                    topLeft = Offset(ringCenter.x - ringRadius, ringCenter.y - ringRadius),
+                    size = Size(ringRadius * 2f, ringRadius * 2f),
+                    style = Stroke(width = ringStroke, cap = StrokeCap.Round)
+                )
 
-            // Cord / Rope behind beads
+                // Leading-edge luminous dot
+                val endRad = ((-90f + sweep) * PI / 180.0)
+                val dotCenter = Offset(
+                    ringCenter.x + (cos(endRad) * ringRadius).toFloat(),
+                    ringCenter.y + (sin(endRad) * ringRadius).toFloat()
+                )
+                drawCircle(
+                    color = palette.ringEnd.copy(alpha = 0.28f),
+                    radius = ringStroke * 1.15f,
+                    center = dotCenter
+                )
+                drawCircle(
+                    color = Color.White,
+                    radius = ringStroke * 0.42f,
+                    center = dotCenter
+                )
+            }
+
+            // 2. Full-bleed edge-to-edge curved cord & refined smaller beads
+            val arcCenterY = height * 0.75f
+            val arcLift = height * 0.14f
+            val horizontalSpread = width * 0.50f
+            val baseBeadRadius = (minOf(width, height) * 0.088f).coerceIn(20.dp.toPx(), 27.dp.toPx())
+
+            // Full-bleed cord stretching strictly past both screen edges (-1.10 .. +1.10)
             val cordPath = Path()
-            val cordSteps = 28
+            val cordSteps = 32
             for (i in 0..cordSteps) {
-                val u = -1.15f + (2.30f * i / cordSteps)
+                val u = -1.10f + (2.20f * i / cordSteps)
                 val x = width / 2f + u * horizontalSpread
                 val y = arcCenterY - (u * u) * arcLift
                 if (i == 0) cordPath.moveTo(x, y) else cordPath.lineTo(x, y)
             }
-            val cordColor = when (theme) {
-                TasbihTheme.NEBULA_GLASS -> Color(0xFFD9B675).copy(alpha = 0.65f)
-                TasbihTheme.EMERALD_GOLD -> Color(0xFFD6A84F).copy(alpha = 0.80f)
-                TasbihTheme.PASTEL_2D -> Color(0xFF3E352B).copy(alpha = 0.85f)
-            }
             drawPath(
                 path = cordPath,
-                color = cordColor,
-                style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round)
+                color = palette.cord,
+                style = Stroke(width = 2.6.dp.toPx(), cap = StrokeCap.Round)
+            )
+            drawPath(
+                path = cordPath,
+                color = palette.cordHighlight,
+                style = Stroke(width = 0.9.dp.toPx(), cap = StrokeCap.Round)
             )
 
-            // Center tap ripple halo
+            // Center bead subtle focus halo
+            drawCircle(
+                brush = Brush.radialGradient(
+                    colors = listOf(
+                        palette.glow.copy(alpha = 0.16f),
+                        Color.Transparent
+                    ),
+                    center = Offset(width / 2f, arcCenterY),
+                    radius = baseBeadRadius * 1.85f
+                ),
+                radius = baseBeadRadius * 1.85f,
+                center = Offset(width / 2f, arcCenterY)
+            )
+
+            // Center tap ripple ring (never starts at scale 0)
             val ripple = rippleProgress.value
             if (ripple in 0.01f..0.99f) {
-                val rippleAlpha = (1f - ripple) * 0.45f
+                val rippleAlpha = (1f - ripple) * 0.50f
                 drawCircle(
-                    color = ringFillColor.copy(alpha = rippleAlpha),
-                    radius = baseBeadRadius * (1.15f + ripple * 1.15f),
+                    color = palette.glow.copy(alpha = rippleAlpha),
+                    radius = baseBeadRadius * (0.95f + ripple * 0.95f),
                     center = Offset(width / 2f, arcCenterY),
-                    style = Stroke(width = (3f * (1f - ripple) + 0.5f).dp.toPx())
+                    style = Stroke(width = (2.6f * (1f - ripple) + 0.5f).dp.toPx())
                 )
             }
 
-            // 4. Draw miniature spacer beads between main beads
+            // 3. Proportional spacer beads placed smoothly edge-to-edge
             val phase = slideOffset.value
-            for (slot in -TasbihGeometry.HALF_VISIBLE_SLOTS - 1..TasbihGeometry.HALF_VISIBLE_SLOTS) {
+            val slotSpacing = width / 5.4f
+            for (slot in -4..4) {
                 val midOffset = slot + 0.5f + phase
-                val metrics = TasbihGeometry.beadMetrics(midOffset)
-                if (metrics.alpha <= 0.02f) continue
-                val cx = width / 2f + metrics.normalizedX * horizontalSpread
-                val cy = arcCenterY + metrics.normalizedY * arcLift
-                val spacerRadius = baseBeadRadius * 0.22f * metrics.scale
+                val x = width / 2f + midOffset * slotSpacing
+                val u = ((x - width / 2f) / horizontalSpread).coerceIn(-1.2f, 1.2f)
+                val y = arcCenterY - (u * u) * arcLift
+                val absDist = abs(midOffset)
+                val scale = (1.0f - 0.08f * absDist).coerceIn(0.72f, 1.0f)
+                val spacerRadius = baseBeadRadius * 0.17f * scale
+                if (x < -spacerRadius * 2 || x > width + spacerRadius * 2) continue
                 drawSpacerBead(
-                    center = Offset(cx, cy),
+                    center = Offset(x, y),
                     radius = spacerRadius,
-                    alpha = metrics.alpha,
+                    alpha = 1f,
                     theme = theme
                 )
             }
 
-            // 5. Draw main beads (outer first so center bead always overlaps cleanly)
-            val slots = (-TasbihGeometry.HALF_VISIBLE_SLOTS - 1..TasbihGeometry.HALF_VISIBLE_SLOTS + 1)
-                .sortedByDescending { abs(it + phase) }
+            // 4. Main beads spanning edge-to-edge (outer first so center bead always sits in front)
+            val press = pressScale.value
+            val slots = (-4..4).sortedByDescending { abs(it + phase) }
 
             for (slot in slots) {
                 val animatedSlot = slot + phase
-                val metrics = TasbihGeometry.beadMetrics(animatedSlot)
-                if (metrics.alpha <= 0.02f) continue
+                val cx = width / 2f + animatedSlot * slotSpacing
+                val u = ((cx - width / 2f) / horizontalSpread).coerceIn(-1.25f, 1.25f)
+                val cy = arcCenterY - (u * u) * arcLift
+                val absSlot = abs(animatedSlot)
+                val isCenter = absSlot < 0.38f
+
+                // Refined smooth depth falloff: center bead slightly larger & proud, never huge
+                val depthScale = (1.08f - 0.105f * absSlot).coerceIn(0.68f, 1.08f)
+                val centerPressFactor = if (isCenter) press else (1f - (1f - press) * 0.35f)
+                val radius = baseBeadRadius * depthScale * centerPressFactor
+                if (cx < -radius * 1.6f || cx > width + radius * 1.6f) continue
 
                 val globalBeadIndex = (count + slot).coerceAtLeast(0)
-                val cx = width / 2f + metrics.normalizedX * horizontalSpread
-                val cy = arcCenterY + metrics.normalizedY * arcLift
-                val radius = baseBeadRadius * metrics.scale
                 val isImam = TasbihGeometry.isImamBead(globalBeadIndex, target)
+                val rotationDegrees = animatedSlot * 16f
 
-                // Soft grounding shadow
+                // Soft grounded shadow onto the cream surface
                 drawCircle(
                     brush = Brush.radialGradient(
                         colors = listOf(
-                            Color.Black.copy(alpha = 0.28f * metrics.alpha),
+                            Color(0xFF0E2B21).copy(alpha = if (isCenter) 0.24f else 0.16f),
                             Color.Transparent
                         ),
-                        center = Offset(cx, cy + radius * 0.55f),
-                        radius = radius * 1.15f
+                        center = Offset(cx, cy + radius * 0.48f),
+                        radius = radius * 1.12f
                     ),
-                    radius = radius * 1.15f,
-                    center = Offset(cx, cy + radius * 0.55f)
+                    radius = radius * 1.12f,
+                    center = Offset(cx, cy + radius * 0.48f)
                 )
 
                 drawBead(
                     beadImage = beadImage,
-                    theme = theme,
                     center = Offset(cx, cy),
                     radius = radius,
-                    beadIndex = globalBeadIndex,
-                    rotationDegrees = metrics.rotationDegrees,
-                    alpha = metrics.alpha,
+                    rotationDegrees = rotationDegrees,
+                    alpha = 1f,
                     isImam = isImam,
-                    isCenter = metrics.isCenter
+                    isCenter = isCenter,
+                    imamRingColor = palette.glow
                 )
             }
         }
 
-        // Crisp typographic readout mathematically dead-centered inside progress ring
+        // Crisp typographic readout dead-centered inside floating progress ring
         Column(
             modifier = Modifier
                 .align(Alignment.TopCenter)
-                .offset(y = ringCenterYDp - 44.dp),
+                .offset(y = ringCenterYDp - 42.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             if (cycle > 1) {
                 Text(
-                    text = "Siklus $cycle",
+                    text = stringResource(R.string.tasbih_cycle_label, cycle),
                     fontSize = 11.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = ringFillColor
+                    color = palette.cycleLabel,
+                    letterSpacing = 0.2.sp
                 )
             } else {
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(13.dp))
             }
+
+            AnimatedContent(
+                targetState = count,
+                transitionSpec = {
+                    val dir = if (isCountingUp) 1 else -1
+                    (slideInVertically(tween(170, easing = FastOutSlowInEasing)) { height -> dir * height / 2 } +
+                        fadeIn(tween(140)))
+                        .togetherWith(
+                            slideOutVertically(tween(140, easing = FastOutSlowInEasing)) { height -> -dir * height / 2 } +
+                                fadeOut(tween(110))
+                        )
+                },
+                label = "tasbih_count_roll"
+            ) { displayCount ->
+                Text(
+                    text = displayCount.toString(),
+                    fontSize = 38.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = palette.primaryText,
+                    letterSpacing = (-1.0).sp
+                )
+            }
+
             Text(
-                text = count.toString(),
-                fontSize = 42.sp,
-                fontWeight = FontWeight.Bold,
-                color = primaryTextColor
-            )
-            Text(
-                text = "dari $target",
-                fontSize = 12.sp,
+                text = stringResource(R.string.tasbih_of_target, target),
+                fontSize = 11.5.sp,
                 fontWeight = FontWeight.Medium,
-                color = mutedTextColor
+                color = palette.mutedText
             )
         }
 
-        // Subtle gesture hint at bottom edge
+        // Subtle gesture hint along bottom edge
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(bottom = 12.dp),
+                .padding(bottom = 4.dp),
             contentAlignment = Alignment.BottomCenter
         ) {
             Text(
-                text = "Ketuk atau geser butir · geser kanan untuk -1",
+                text = stringResource(R.string.tasbih_gesture_hint),
                 fontSize = 11.sp,
-                color = mutedTextColor.copy(alpha = 0.78f),
-                modifier = Modifier.offset(y = 0.dp)
-            )
-        }
-    }
-}
-
-private fun DrawScope.drawTasbihBackdrop(
-    theme: TasbihTheme,
-    skyMood: TasbihSkyMood
-) {
-    val gradientColors = when (theme) {
-        TasbihTheme.PASTEL_2D -> listOf(Color(0xFFFFF8EC), Color(0xFFF6EBD5))
-        TasbihTheme.NEBULA_GLASS -> when (skyMood) {
-            TasbihSkyMood.SUBUH -> listOf(Color(0xFF0B1530), Color(0xFF1E3A5F), Color(0xFF6B4C6A))
-            TasbihSkyMood.DZUHUR -> listOf(Color(0xFF0C2233), Color(0xFF16435C), Color(0xFF286073))
-            TasbihSkyMood.ASHAR -> listOf(Color(0xFF1A2538), Color(0xFF47374F), Color(0xFF9E5A3C))
-            TasbihSkyMood.MAGHRIB -> listOf(Color(0xFF151430), Color(0xFF4A2545), Color(0xFFB4533C))
-            TasbihSkyMood.ISYA -> listOf(Color(0xFF060E1F), Color(0xFF0F223A), Color(0xFF133B36))
-        }
-        TasbihTheme.EMERALD_GOLD -> when (skyMood) {
-            TasbihSkyMood.DZUHUR, TasbihSkyMood.ASHAR -> listOf(Color(0xFFF2F7F4), Color(0xFFE0EFE8))
-            else -> listOf(Color(0xFF0B2A22), Color(0xFF123F33), Color(0xFF1C5343))
-        }
-    }
-    drawRect(brush = Brush.verticalGradient(gradientColors))
-
-    // Ambient twinkling micro-stars for cosmic/night mood
-    if (theme == TasbihTheme.NEBULA_GLASS || (theme == TasbihTheme.EMERALD_GOLD && TasbihGeometry.isDarkBackdrop(skyMood))) {
-        val starCount = 26
-        for (i in 0 until starCount) {
-            val sx = ((i * 73 + 19) % 100) / 100f * size.width
-            val sy = ((i * 41 + 11) % 62) / 100f * size.height
-            val sr = if (i % 4 == 0) 2.2f else 1.2f
-            drawCircle(
-                color = Color(0xFFFFF4D6).copy(alpha = 0.16f + (i % 5) * 0.08f),
-                radius = sr.dp.toPx(),
-                center = Offset(sx, sy)
+                color = palette.mutedText.copy(alpha = 0.78f),
+                letterSpacing = 0.1.sp
             )
         }
     }
@@ -401,15 +539,15 @@ private fun DrawScope.drawSpacerBead(
     when (theme) {
         TasbihTheme.PASTEL_2D -> {
             drawCircle(Color(0xFFF6C667).copy(alpha = alpha), radius, center)
-            drawCircle(Color(0xFF3E352B).copy(alpha = alpha), radius, center, style = Stroke(2.dp.toPx()))
+            drawCircle(Color(0xFF4C3C2E).copy(alpha = alpha * 0.75f), radius, center, style = Stroke(1.4.dp.toPx()))
         }
         else -> {
             drawCircle(
                 brush = Brush.radialGradient(
                     colors = listOf(
-                        Color(0xFFFFF2C2).copy(alpha = alpha),
+                        Color(0xFFFFF4CC).copy(alpha = alpha),
                         Color(0xFFD6A043).copy(alpha = alpha),
-                        Color(0xFF7B5416).copy(alpha = alpha)
+                        Color(0xFF835B1A).copy(alpha = alpha)
                     ),
                     center = Offset(center.x - radius * 0.3f, center.y - radius * 0.3f),
                     radius = radius * 1.4f
@@ -429,30 +567,32 @@ internal fun TasbihTheme.beadDrawable(): Int = when (this) {
 
 private fun DrawScope.drawBead(
     beadImage: ImageBitmap,
-    theme: TasbihTheme,
     center: Offset,
     radius: Float,
-    beadIndex: Int,
     rotationDegrees: Float,
     alpha: Float,
     isImam: Boolean,
-    isCenter: Boolean
+    isCenter: Boolean,
+    imamRingColor: Color
 ) {
     val diameter = (radius * 2f).roundToInt().coerceAtLeast(1)
-    rotate(degrees = (rotationDegrees * 0.12f).coerceIn(-12f, 12f), pivot = center) {
+    rotate(degrees = (rotationDegrees * 0.22f).coerceIn(-16f, 16f), pivot = center) {
         drawImage(
             image = beadImage,
-            dstOffset = IntOffset((center.x - diameter / 2f).roundToInt(), (center.y - diameter / 2f).roundToInt()),
+            dstOffset = IntOffset(
+                (center.x - diameter / 2f).roundToInt(),
+                (center.y - diameter / 2f).roundToInt()
+            ),
             dstSize = IntSize(diameter, diameter),
             alpha = alpha
         )
     }
     if (isImam) {
         drawCircle(
-            color = Color(0xFFF3D697).copy(alpha = alpha),
-            radius = radius * 0.97f,
+            color = imamRingColor.copy(alpha = alpha * 0.92f),
+            radius = radius * 0.98f,
             center = center,
-            style = Stroke(width = if (isCenter) 2.2.dp.toPx() else 1.4.dp.toPx())
+            style = Stroke(width = if (isCenter) 2.dp.toPx() else 1.2.dp.toPx())
         )
     }
 }

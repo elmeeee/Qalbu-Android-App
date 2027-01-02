@@ -15,9 +15,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import app.kamy.saatApp.R
 import app.kamy.saatApp.design.theme.SaatColors
 import app.kamy.saatApp.domain.tasbih.CustomDhikr
 import app.kamy.saatApp.domain.tasbih.TasbihCustomRules
@@ -30,9 +32,10 @@ fun AddCustomTargetDialog(
     var input by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
 
+    val targetErrorText = stringResource(R.string.tasbih_custom_target_error)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Target siklus sendiri", fontWeight = FontWeight.SemiBold) },
+        title = { Text(stringResource(R.string.tasbih_custom_target_title), fontWeight = FontWeight.SemiBold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
@@ -41,7 +44,7 @@ fun AddCustomTargetDialog(
                         input = it.filter { ch -> ch.isDigit() }.take(4)
                         error = null
                     },
-                    label = { Text("Jumlah hitungan (1–9999)") },
+                    label = { Text(stringResource(R.string.tasbih_custom_target_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     isError = error != null,
@@ -56,18 +59,18 @@ fun AddCustomTargetDialog(
             TextButton(onClick = {
                 val parsed = TasbihCustomRules.parseAndValidateTarget(input)
                 if (parsed == null) {
-                    error = "Isi angka antara 1 sampai 9999"
+                    error = targetErrorText
                 } else {
                     onAdd(parsed)
                     onDismiss()
                 }
             }) {
-                Text("Simpan", color = SaatColors.DeepEmerald, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.save), color = SaatColors.DeepEmerald, fontWeight = FontWeight.SemiBold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Batal")
+                Text(stringResource(R.string.cancel))
             }
         }
     )
@@ -86,11 +89,14 @@ fun CustomDhikrEditorDialog(
     var targetText by remember(existing) { mutableStateOf((existing?.target ?: 33).toString()) }
     var error by remember { mutableStateOf<String?>(null) }
 
+    val latinErrorText = stringResource(R.string.tasbih_custom_latin_error)
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                text = if (existing == null) "Tambah Zikir Pribadi" else "Ubah Zikir Pribadi",
+                text = stringResource(
+                    if (existing == null) R.string.tasbih_add_custom_btn else R.string.tasbih_edit_custom_title
+                ),
                 fontWeight = FontWeight.SemiBold
             )
         },
@@ -102,29 +108,29 @@ fun CustomDhikrEditorDialog(
                         latin = it
                         error = null
                     },
-                    label = { Text("Bacaan (latin) *") },
-                    placeholder = { Text("Contoh: Laa ilaaha illaa anta") },
+                    label = { Text(stringResource(R.string.tasbih_custom_latin_label)) },
+                    placeholder = { Text(stringResource(R.string.tasbih_custom_latin_hint)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = arabic,
                     onValueChange = { arabic = it },
-                    label = { Text("Teks Arab (opsional)") },
+                    label = { Text(stringResource(R.string.tasbih_custom_arabic_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = meaning,
                     onValueChange = { meaning = it },
-                    label = { Text("Arti (opsional)") },
+                    label = { Text(stringResource(R.string.tasbih_custom_meaning_label)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
                     value = targetText,
                     onValueChange = { targetText = it.filter { ch -> ch.isDigit() }.take(4) },
-                    label = { Text("Target siklus (1–9999)") },
+                    label = { Text(stringResource(R.string.tasbih_custom_target_label)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()
@@ -145,13 +151,13 @@ fun CustomDhikrEditorDialog(
                     existingId = existing?.id
                 )
                 if (validated == null) {
-                    error = "Bacaan latin wajib diisi"
+                    error = latinErrorText
                 } else {
                     onSave(validated)
                     onDismiss()
                 }
             }) {
-                Text("Simpan", color = SaatColors.DeepEmerald, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(R.string.save), color = SaatColors.DeepEmerald, fontWeight = FontWeight.SemiBold)
             }
         },
         dismissButton = {
@@ -160,11 +166,11 @@ fun CustomDhikrEditorDialog(
                     onDelete(existing.id)
                     onDismiss()
                 }) {
-                    Text("Hapus", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.tasbih_delete), color = MaterialTheme.colorScheme.error)
                 }
             }
             TextButton(onClick = onDismiss) {
-                Text("Batal")
+                Text(stringResource(R.string.cancel))
             }
         }
     )

@@ -4,6 +4,8 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -180,13 +182,14 @@ private fun NetflixTabItem(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(
+        Image(
             painter = painterResource(
                 id = if (isSelected) tab.selectedIconRes else tab.unselectedIconRes
             ),
             contentDescription = null,
-            tint = if (isSelected) activeContentColor else SaatColors.Slate500,
-            modifier = Modifier.size(22.dp)
+            contentScale = ContentScale.Fit,
+            alpha = if (isSelected) 1f else 0.72f,
+            modifier = Modifier.size(24.dp)
         )
 
         Spacer(modifier = Modifier.height(2.dp))

@@ -213,7 +213,7 @@ fun FloatingAudioBar(
                     ) {
                         val surahTitle = state.trackTitle.ifBlank { stringResource(R.string.playing) }
                         val ayahLabel = when {
-                            state.ayahNumber != null && state.ayahNumber > 0 -> "Ayat ${state.ayahNumber}"
+                            state.ayahNumber != null && state.ayahNumber > 0 -> stringResource(R.string.audio_ayah_label, state.ayahNumber)
                             state.trackSubtitle.isNotBlank() -> state.trackSubtitle
                             else -> ""
                         }
@@ -235,9 +235,9 @@ fun FloatingAudioBar(
                         ) {
                             MiniLiveWaveEqualizer(isPlaying = state.isPlaying)
                             val subText = when {
-                                isRadioStream -> if (state.isPlaying) "Live Radio" else "Dijeda"
+                                isRadioStream -> stringResource(if (state.isPlaying) R.string.audio_live_radio else R.string.audio_paused)
                                 state.reciterName.isNotBlank() -> state.reciterName
-                                else -> if (state.isPlaying) "Sedang diputar" else "Dijeda"
+                                else -> stringResource(if (state.isPlaying) R.string.audio_playing_status else R.string.audio_paused)
                             }
                             Text(
                                 text = subText,
@@ -256,7 +256,7 @@ fun FloatingAudioBar(
                                 val mins = ((state.sleepTimerRemainingMs + 59_999L) / 60_000L).coerceAtLeast(1L)
                                 "${mins}m"
                             }
-                            state.sleepTimerMode == SleepTimerMode.END_OF_SURAH -> "Akhir"
+                            state.sleepTimerMode == SleepTimerMode.END_OF_SURAH -> stringResource(R.string.audio_end_short)
                             state.ambienceState.hasActiveLayers -> "${state.ambienceState.activeLayerCount}"
                             else -> null
                         }
@@ -278,7 +278,7 @@ fun FloatingAudioBar(
                             ) {
                                 Icon(
                                     imageVector = if (state.ambienceState.hasActiveLayers) Icons.Outlined.GraphicEq else Icons.Outlined.Bedtime,
-                                    contentDescription = "Lo-fi & timer tidur",
+                                    contentDescription = stringResource(R.string.audio_lofi_sleep_cd),
                                     tint = if (hasAmbienceOrTimer) SaatColors.Gold else Color(0xFFD6E4DE),
                                     modifier = Modifier.size(15.dp)
                                 )
